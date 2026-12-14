@@ -3,6 +3,15 @@
   // while the root is unreachable, and read what the screen says.
   const ws = window.__eiWorkspace;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const until = async (fn, ms = 12000) => {
+    const end = Date.now() + ms;
+    while (Date.now() < end) {
+      const v = fn();
+      if (v) return v;
+      await wait(150);
+    }
+    return null;
+  };
   const out = {};
 
   await ws.delete({ path: 'e2b-ui-dst' }).catch(() => {});
@@ -10,23 +19,44 @@
   await ws.writeText({ path: 'e2b-ui-src.bin', content: 'w'.repeat(2 * 1024 * 1024) });
 
   location.hash = '#/files';
-  await wait(1400);
-  const ack = document.querySelector('[data-action="ack-root"]');
-  if (ack) {
-    ack.click();
-    await wait(1800);
+  // Wait until the Files screen has rendered the row we need.
+  const row = await until(() =>
+    [...document.querySelectorAll('[data-copy]')].find((b) => b.dataset.copy === 'e2b-ui-src.bin'),
+  );
+  if (!row) {
+    const ack = document.querySelector('[data-action="ack-root"]');
+    out.blockedByWarning = Boolean(ack);
+    if (ack) {
+      ack.click();
+      await wait(2000);
+    }
+  }
+  const finalRow = row ?? (await until(() =>
+    [...document.querySelectorAll('[data-copy]')].find((b) => b.dataset.copy === 'e2b-ui-src.bin'),
+  ));
+  out.rowFound = Boolean(finalRow);
+  if (!finalRow) {
+    out.domText = document.body.innerText.replace(/\s+/g, ' ').slice(0, 300);
+    return JSON.stringify(out, null, 1);
   }
 
-  const row = [...document.querySelectorAll('[data-copy]')].find(
-    (b) => b.dataset.copy === 'e2b-ui-src.bin',
+  finalRow.click();
+  const here0 = await until(() => document.querySelector('[data-action="dest-here"]'), 6000);
+  out.destSheet = Boolean(here0);
+  if (!here0) return JSON.stringify(out, null, 1);
+
+  // Walk into the destination folder rather than copying into the source's own
+  // folder, which the UI must refuse.
+  const destDir = [...document.querySelectorAll('[data-dest-dir]')].find(
+    (b) => b.dataset.destDir === 'e2b-ui-dst',
   );
-  out.rowFound = Boolean(row);
-  if (!row) return JSON.stringify(out, null, 1);
-  row.click();
-  await wait(800);
-  out.destSheet = Boolean(document.querySelector('[data-testid="dest-sheet"]'));
+  out.destFolderVisible = Boolean(destDir);
+  if (destDir) {
+    destDir.click();
+    await wait(900);
+  }
   const here = document.querySelector('[data-action="dest-here"]');
-  out.hereButton = Boolean(here);
+  if (!here) return JSON.stringify(out, null, 1);
 
   await ws.debugSimulateUnavailable({ seconds: 22 });
   here.click();

@@ -9,6 +9,7 @@ import {
 } from '../workspace/native';
 import { assessRootBreadth, broadRootNotice, type RootBreadth } from '../workspace/rootguard';
 import {
+  assertTransferScope,
   baseName,
   joinRel,
   humanBytes,
@@ -430,12 +431,23 @@ async function runTransfer(overwrite = false): Promise<void> {
   if (sheet?.kind !== 'dest' && sheet?.kind !== 'conflict') return;
   const mode = sheet.mode;
   const from = sheet.from;
+  const fromIsDir = sheet.kind === 'dest' ? sheet.fromIsDir : false;
   let to: string;
   if (sheet.kind === 'dest') {
     const name = baseName(from);
     to = joinRel(sheet.dir, name);
   } else {
     to = sheet.to;
+  }
+  // Refuse nonsense before touching the filesystem: a folder into itself, or a
+  // "copy" that would land on top of the source.
+  try {
+    assertTransferScope(from, to, fromIsDir);
+  } catch (e) {
+    error = e instanceof Error ? e.message : String(e);
+    sheet = null;
+    render();
+    return;
   }
   const copyId = `t${Date.now()}`;
   sheet = null;
