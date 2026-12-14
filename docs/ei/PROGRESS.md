@@ -9,14 +9,14 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | E0 | Foundation: specs, blueprint, decisions, evidence tooling, identity, Android shell | 10% | GATE PASSED | 10% |
 | E1 | Agent core: providers, run loop, modes, plan, write gate, DoD, traces | 18% | GATE PASSED (E1b closed the provider gaps; no real provider key yet) | 17% |
 | E2 | Workspace: root selection, scoped files, file manager, ei-home | 12% | GATE PASSED (E2b closed the gaps; USB hardware UNVERIFIED) | 11% |
-| E3 | Brain v1: memory, DNA, world graph, evidence gate, context assembler shadow | 14% | NOT STARTED | 0% |
+| E3 | Brain v1: memory, DNA, world graph, evidence gate, context assembler shadow | 14% | E3a GATED; E3b (shadow assembler) not started | 7% |
 | E4 | Library (VOTS): share intake, parsing, BM25, citations | 10% | NOT STARTED | 0% |
 | E5 | Build & preview: esbuild-wasm, sandbox, repair loop | 10% | NOT STARTED | 0% |
 | E6 | Evolution engine: Think Tank, shadow tests, fitness, ledger, rollback | 14% | NOT STARTED | 0% |
 | E7 | Canopy + shared brain across workspaces | 6% | NOT STARTED | 0% |
 | E8 | Surfaces: Time Travel, Neural Constellation, themes, UI audit | 4% | NOT STARTED | 0% |
 | E9 | Hardening + release candidate | 2% | NOT STARTED | 0% |
-| **Total** | | **100%** | | **38%** |
+| **Total** | | **100%** | | **45%** |
 
 ## Gate log
 
@@ -26,6 +26,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | gate-e1 | 2026-12-14 | PASS (2 scope deviations, 4 UNVERIFIED) | E1-001…E1-016, `docs/ei/reports/E1_REPORT.md` |
 | gate-e2 | 2026-12-14 | PASS internal; USB + move/copy UI UNVERIFIED | E2-001…E2-015, `docs/ei/reports/E2_REPORT.md` |
 | gate-e2b | 2026-12-14 | PASS; E2 gaps closed, USB drive on hardware still UNVERIFIED | E2B-001…E2B-038, `docs/ei/reports/E2b_REPORT.md` |
+| gate-e3a | 2026-12-15 | PASS; memory records, measures and proves itself on device; injection stays off; hold-out run more than once (declared) | E3-001…E3-012, `docs/ei/reports/E3a_REPORT.md` |
 | gate-e1b | 2026-12-14 | PASS; provider settings built and device-proven against a fake server, a key leak into logcat found and fixed, no real provider key used yet | E1B-001…E1B-018, `docs/ei/reports/E1b_REPORT.md` |
 
 ## Phase detail
@@ -56,6 +57,20 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - [x] Every test hook behind a compile-time flag, release bundle searched by a test
 - [ ] Physical USB drive round trip and a real unplug (no drive attached)
 
+### E3a — memory (gated 2026-12-15)
+- [x] BRAIN_SPEC.md: envelope, append-only, supersede, provenance, redaction, consent, fail-open
+- [x] Measurement harness written first; corpus from real history; sealed hold-out hashed
+- [x] Tune recall@3 1.000, precision@3 0.759, wrong-injection 0.111, 83 tokens/turn
+- [x] Hold-out recall@3 0.900, wrong-injection 0.000, 94 tokens/turn (one honest miss, h08)
+- [x] Stores with migrations, consent gate and forget cascade; world graph; Project DNA
+- [x] Evidence gate in promotion and in the Definition of Done
+- [x] BM25 retrieval with filters, why-string and fail-open
+- [x] Settings → Brain inspector, device-proven, snapshot export/import, delete confirmation
+- [x] Hash-chained snapshot, tamper quarantine, device file verified off-device
+- [x] 47 red-team cases green
+- [ ] Memory injection into real prompts (E3b shadow mode; off by design)
+- [ ] Real `count_tokens` calibration (needs a key)
+
 ## UNVERIFIED / carry-forward
 - USB drive on hardware (E2): pick, ei-home, list, write, trash, copy with progress, unplug
   pause, replug resume. The pause path itself is proven on internal storage via the twin seam.
@@ -65,3 +80,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
   hardware-only USB proof.
 - E1 credit is 17 of 18: the provider path is proven end to end against a fake server, one point
   is withheld until a real key validates against a real endpoint.
+- E3 credit is 7 of 14 after E3a: memory is built, measured and device-proven, but the phase's
+  other half (the shadow context assembler) is not started, so the rest of the weight is withheld.
+- Hold-out deviation: the harness runs the sealed set on every test run, so it was executed more
+  than once. The file was never edited and no tuning used it; recorded in the E3a report.

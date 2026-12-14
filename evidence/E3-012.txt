@@ -1,0 +1,11 @@
+# E3-012
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ dumpsys\ window\ \|\ grep\ mCurrentFocus\ \|\ head\ -1\;\ adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ exec-out\ screencap\ -p\ \>\ evidence/device/e3a-brain-inspector.png\;\ sha256sum\ evidence/device/e3a-brain-inspector.png\;\ ls\ -l\ evidence/device/e3a-brain-inspector.png
+# started: 2026-12-14T21:07:25Z
+# --- output ---
+  mCurrentFocus=Window{f0d3465 u0 com.ei.agent.test/com.ei.agent.MainActivity}
+f002430e53c8bba73fc0934807a3e66896b13d2093fdc5866621ce5a227af1a7  evidence/device/e3a-brain-inspector.png
+-rw-rw-r-- 1 prp prp 209601 Dec 15 01:07 evidence/device/e3a-brain-inspector.png
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T21:07:26Z
