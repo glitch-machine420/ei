@@ -23,6 +23,8 @@ The names therefore do not appear anywhere in a release bundle.
 | hook | where | why it exists | proof it is absent from release |
 |---|---|---|---|
 | `__eiWorkspace` | `src/workspace/native.ts` | the device harness has no other way to call the SAF bridge directly, which is what proves native path rejection, trash round trips and the pause path | `tests/release-hooks.test.ts` builds `EI_RELEASE=1` and greps the bundle |
+| `__eiKeys` | `src/agent/providers/keys.ts` | proves the Keystore store never returns a key, and drives the native HTTP path with the fake provider server | same test |
+| `__eiProviders` | `src/agent/providers/debug.ts` | runs the real validation pipeline against every error state without a real provider | same test |
 
 ## Native seams
 
