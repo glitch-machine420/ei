@@ -29,3 +29,6 @@
 | E1-011 | `npm test` | 0 | `092853bdc3285539cbc053f4426d1ed55d70062c4097386528b5d794ebfb414b` |
 | E1-012 | `npm run build` | 0 | `5b1ec9aff9039886e7c79ea816987179c4139788fad307165a1fb37a6f786f13` |
 | E1-013 | `npm test` | 0 | `c3ee7bcfdc0bc2b9f2927910c5d8b513fceec10a889f62ba0de5d3b4cb9f7768` |
+| E1-014 | `bash scripts/android-build.sh` | 0 | `2f45d330725aad80b17e289ec6284da565849f0e68c4510ecfc21fce1ac4f350` |
+| E1-015 | `bash scripts/device-install.sh gate-e1` | 0 | `a50dfa812e4c5c170ac0e9c2911ddbc97407eaa478de4feb26287df98691eed8` |
+| E1-016 | `bash -c PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ echo\ \"pid=\$PID\"\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-drive.mjs\ 9222\ evidence/device\ 43161JEKB05998\;\ rc=\$\?\;\ adb\ -s\ 43161JEKB05998\ forward\ --remove\ tcp:9222\ \>/dev/null\;\ exit\ \$rc` | 0 | `f61af0011d36828f9921bf96e9e1f93fbea63d4e27b3ec3c55d8dcde985a01d7` |

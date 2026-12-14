@@ -20,7 +20,7 @@ Show that rejecting a hunk leaves the workspace untouched.
 
 Propose a file write
 Wait for the owner decision
-plan rejected
+plan approved
 NEW FILE
 notes/reject-me.txt
 @@ -1,0 +1,2 @@
