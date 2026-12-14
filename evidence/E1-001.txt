@@ -1,0 +1,15 @@
+# E1-001
+# cwd: /home/prp/Downloads/ei
+# cmd: npm run typecheck
+# started: 2026-12-14T07:11:08Z
+# --- output ---
+
+> ei@0.1.0 typecheck
+> tsc --noEmit
+
+src/ui/spark.ts(166,9): error TS2322: Type '(ws: MemoryWorkspace) => { ok: boolean; detail: string; }' is not assignable to type '(ws: Workspace) => VerificationResult'.
+  Types of parameters 'ws' and 'ws' are incompatible.
+    Type 'Workspace' is missing the following properties from type 'MemoryWorkspace': files, snapshot
+# --- end ---
+# exit: 2
+# ended: 2026-12-14T07:11:10Z

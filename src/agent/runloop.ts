@@ -1,0 +1,179 @@
+import { evaluateDod, dodHeadline, type VerificationResult } from './dod';
+import { canProposeWrites } from './modes';
+import type { ProviderAdapter } from './providers/provider';
+import { TraceRecorder } from './traces';
+import type { EvidenceEvent, Mode, RunState } from './types';
+import { WriteGate } from './writegate';
+import { SecurityViolation } from './pathscope';
+import type { Workspace } from './workspace';
+
+export interface RunDeps {
+  provider: ProviderAdapter;
+  workspace: Workspace;
+  traces: TraceRecorder;
+  verify: (ws: Workspace) => VerificationResult;
+  persist?: (state: RunState) => void;
+  now?: () => string;
+  /** `legacy` is the fallback runtime: no plan card, same write gate. */
+  runtime?: 'graph' | 'legacy';
+}
+
+/**
+ * One agent run. The loop is deliberately explicit: plan → owner approval →
+ * proposed writes → owner approval per hunk → machine verification → checklist.
+ * There is no path that applies a write without a recorded approval, and no
+ * path that reports "done" without every checklist item carrying evidence.
+ */
+export class AgentRun {
+  readonly gate: WriteGate;
+  readonly events: EvidenceEvent[] = [];
+  private verification: VerificationResult | null = null;
+  private seq = 0;
+
+  constructor(
+    public state: RunState,
+    private readonly deps: RunDeps,
+  ) {
+    this.gate = new WriteGate(deps.workspace);
+  }
+
+  static create(task: string, mode: Mode, deps: RunDeps): AgentRun {
+    const now = deps.now?.() ?? new Date().toISOString();
+    return new AgentRun(
+      {
+        id: `run-${now.replace(/\D/g, '').slice(0, 14)}`,
+        task,
+        mode,
+        phase: 'idle',
+        messages: [{ role: 'user', text: task }],
+        writes: [],
+        dod: evaluateDod([], null),
+        statusLine: 'not started',
+      },
+      deps,
+    );
+  }
+
+  async start(): Promise<RunState> {
+    this.state.phase = 'running';
+    this.state.statusLine = 'asking the provider for a plan…';
+    this.deps.traces.record('provider.request', 'agent', {
+      provider: this.deps.provider.id,
+      mode: this.state.mode,
+      task: this.state.task,
+    });
+    const reply = await this.deps.provider.respond({ task: this.state.task, mode: this.state.mode });
+    this.deps.traces.record('provider.response', 'agent', {
+      provider: this.deps.provider.id,
+      chars: reply.message.length,
+    });
+    this.state.messages.push({ role: 'assistant', text: reply.message });
+    this.state.plan = reply.plan;
+    this.state.planWrites = reply.writes ?? [];
+    if (!reply.plan) {
+      this.state.phase = 'done';
+      this.state.statusLine = 'answered — no plan or writes were proposed';
+      this.sync();
+      return this.state;
+    }
+    if (this.deps.runtime === 'legacy') {
+      // Fallback runtime: skip the plan card and go straight to the same gate.
+      if (canProposeWrites(this.state.mode)) {
+        this.state.writes = this.state.planWrites.map((w) => this.gate.propose(w.path, w.content));
+      }
+      this.state.phase = this.state.writes.length ? 'awaiting_write' : 'done';
+      this.sync();
+      return this.state;
+    }
+    this.state.phase = 'awaiting_plan';
+    this.state.statusLine = 'plan ready — waiting for your approval';
+    this.sync();
+    return this.state;
+  }
+
+  approvePlan(): RunState {
+    if (this.state.phase !== 'awaiting_plan') throw new Error('no plan is awaiting approval');
+    this.addEvent('plan-approved', this.state.plan?.title);
+
+    if (canProposeWrites(this.state.mode)) {
+      const writes = this.state.planWrites ?? [];
+      try {
+        this.state.writes = writes.map((w) => this.gate.propose(w.path, w.content));
+      } catch (err) {
+        if (err instanceof SecurityViolation) {
+          this.deps.traces.record('write.gate', 'system', { blocked: err.code, path: err.path }, 'blocked');
+          this.state.phase = 'blocked';
+          this.state.statusLine = `blocked — ${err.message}`;
+          this.sync();
+          return this.state;
+        }
+        throw err;
+      }
+    }
+    this.state.phase = this.state.writes.length ? 'awaiting_write' : 'done';
+    this.sync();
+    return this.state;
+  }
+
+  rejectPlan(): RunState {
+    if (this.state.phase !== 'awaiting_plan') throw new Error('no plan is awaiting approval');
+    this.addEvent('plan-rejected', this.state.plan?.title);
+    this.state.phase = 'rejected';
+    this.state.statusLine = 'plan rejected — nothing was changed';
+    this.sync();
+    return this.state;
+  }
+
+  approveWrite(id: string): RunState {
+    const proposed = this.gate.get(id);
+    if (!proposed) throw new Error(`unknown write ${id}`);
+    this.gate.approve(id);
+    this.addEvent('diff-approved', proposed.diff.path);
+    this.deps.traces.record('write.gate', 'user', { decision: 'approve', path: proposed.diff.path });
+
+    this.verification = this.deps.verify(this.deps.workspace);
+    this.addEvent(this.verification.ok ? 'check-pass' : 'check-fail', this.verification.detail);
+    this.state.writes = this.state.writes.map((w) => this.gate.get(w.id) ?? w);
+    this.state.phase = this.gate.pending().length ? 'awaiting_write' : 'done';
+    this.sync();
+    return this.state;
+  }
+
+  rejectWrite(id: string): RunState {
+    const proposed = this.gate.get(id);
+    if (!proposed) throw new Error(`unknown write ${id}`);
+    this.gate.reject(id);
+    this.addEvent('diff-rejected', proposed.diff.path);
+    this.deps.traces.record('write.gate', 'user', { decision: 'reject', path: proposed.diff.path });
+    this.state.writes = this.state.writes.map((w) => this.gate.get(w.id) ?? w);
+    this.state.phase = 'rejected';
+    this.state.statusLine = 'change rejected — the workspace is unchanged';
+    this.sync();
+    return this.state;
+  }
+
+  private addEvent(type: EvidenceEvent['type'], detail?: string): void {
+    this.events.push({
+      id: `ev-${++this.seq}`,
+      type,
+      at: new Date().toISOString(),
+      detail,
+    });
+  }
+
+  private sync(): void {
+    this.state.dod = evaluateDod(this.events, this.verification, {
+      requirePlan: this.deps.runtime !== 'legacy',
+    });
+    if (this.state.phase === 'done' && this.state.mode !== 'ask') {
+      this.state.statusLine = dodHeadline(this.state.dod);
+    } else if (this.state.phase === 'rejected' || this.state.phase === 'blocked') {
+      // Keep the explicit reason: a rejected or blocked run must never read as
+      // a generic checklist summary.
+    } else if (this.state.phase === 'awaiting_write') {
+      const pending = this.gate.pending().length;
+      this.state.statusLine = `${pending} change(s) awaiting your review — nothing applied yet`;
+    }
+    this.deps.persist?.(this.state);
+  }
+}

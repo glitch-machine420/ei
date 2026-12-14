@@ -50,16 +50,11 @@ export function renderHeader(title: string): string {
   </header>`;
 }
 
-const PLACEHOLDERS: Record<Exclude<TabId, 'home'>, { title: string; body: string; phase: string }> = {
+const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark'>, { title: string; body: string; phase: string }> = {
   files: {
     title: 'files',
     body: 'The workspace is not open yet. In E2 you pick one root folder — internal storage or a USB drive — and ei stays inside it, with a hard stop on any escape attempt.',
     phase: 'lands in E2 · workspace',
-  },
-  spark: {
-    title: 'spark',
-    body: 'The prompt surface is not wired yet. E1 brings the run loop, Ask / Debug / Build modes, the plan card and the write gate with hunk-diff approval.',
-    phase: 'lands in E1 · agent core',
   },
   library: {
     title: 'library',
@@ -96,6 +91,7 @@ function homeScreen(): string {
 
 export function renderScreen(tab: TabId): string {
   if (tab === 'home') return homeScreen();
+  if (tab === 'spark') return '<div id="ei-spark"></div>';
   const p = PLACEHOLDERS[tab];
   return `<section class="ei-empty">
     ${wordmarkSvg()}

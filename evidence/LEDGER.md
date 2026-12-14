@@ -16,3 +16,9 @@
 | E0-012 | `bash scripts/android-build.sh` | 0 | `6493c11f382d382d15b3ca20c021fc4e7ef4a629c4b57028352c40ce37168a70` |
 | E0-013 | `bash scripts/device-install.sh gate-e0` | 137 | `31f51f91f5ea497a4b6de80d43b77e1cd74ad382701ebbc095924a6e6e72f246` |
 | E0-014 | `bash scripts/device-install.sh gate-e0` | 0 | `fe53afaa97f3ca6a0c06fdc8516ee990dd1828d30a25ac783647f9dbc8e30d57` |
+| E1-001 | `npm run typecheck` | 2 | `a5c0ccc5cd893c784cc7c1fde88c28fdccc491d944eefc7609828bdaf0c27356` |
+| E1-002 | `npm run typecheck` | 0 | `aa42689b96ce67470bc9b61b4d2e58a7ef1e7c71e96f8057e997daef131514d5` |
+| E1-003 | `npm test` | 1 | `c3f91cead56c1f4583cba21d3bf653aeea965a43ddaa871d4d48763f4d0beb3c` |
+| E1-004 | `npm test` | 1 | `0e84cd415db687a9382df6a44afb2801cfb3a4093b36cca5b738094ba1ce7224` |
+| E1-005 | `npm test` | 0 | `968b8bda6f7dca837e5f0904d667faad1a059eec95f21a56f056da1eae8a61a9` |
+| E1-006 | `npm run build` | 0 | `d4dcd2e7d2dd47abf3fa11f5da987e8e31156d01a39ccdaad8c5ead643526847` |
