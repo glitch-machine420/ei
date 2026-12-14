@@ -35,10 +35,11 @@ echo "installed: $SHA_INSTALLED"
 
 echo "== launch =="
 A shell am force-stop com.ei.agent.test || true
-A shell am start -n com.ei.agent.test/com.ei.agent.MainActivity
+A shell am start -S -n com.ei.agent.test/com.ei.agent.MainActivity
 
-# Splash proof: the in-app splash holds ~850ms, so capture early.
-sleep 0.5
+# Splash proof: the in-app splash holds ~850ms after first paint, so capture
+# at 0.9s (0.5s catches the native black launch frame instead).
+sleep 0.9
 A shell screencap -p /sdcard/ei-splash.png
 A pull /sdcard/ei-splash.png "evidence/device/${TAG}-splash.png" >/dev/null
 sleep 3.5
@@ -61,6 +62,17 @@ PY
 echo "== screenshot =="
 A shell screencap -p /sdcard/ei-shot.png
 A pull /sdcard/ei-shot.png "evidence/device/${TAG}-screen.png" >/dev/null
+
+echo "== webview dom =="
+PID="$(A shell pidof com.ei.agent.test | tr -d '\r')"
+if [ -n "$PID" ]; then
+  A forward tcp:9222 "localabstract:webview_devtools_remote_$PID" >/dev/null
+  node scripts/device-dom.mjs 9222 > "evidence/device/${TAG}-dom.txt" 2>&1 || true
+  sed -n '1,12p' "evidence/device/${TAG}-dom.txt"
+  A forward --remove tcp:9222 >/dev/null || true
+else
+  echo "app process not found; DOM dump skipped"
+fi
 
 echo "== logcat (errors only) =="
 A logcat -d -t 400 '*:E' > "evidence/device/${TAG}-logcat-errors.txt" || true

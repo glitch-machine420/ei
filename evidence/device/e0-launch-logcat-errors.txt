@@ -1,0 +1,5 @@
+--------- beginning of main
+12-14 10:41:53.030  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 10:41:55.382 20278 20278 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 10:41:56.125  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 10:41:57.465  1493  1554 E CHRE    : @ 347503.062: [AV] Client 3 is not found.

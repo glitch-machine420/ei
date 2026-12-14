@@ -9,3 +9,5 @@
 | E0-005 | `bash scripts/android-build.sh` | 0 | `eabc44d02910d8d95cc62dd35536fa8d4ad25b8dfd699d87e0d5a84e7d9b95c0` |
 | E0-006 | `bash scripts/device-install.sh e0-launch` | 1 | `e7de78b231067b1bb716915829b73a06ca13c83445c418f14d0c442f14b4b01e` |
 | E0-007 | `bash scripts/device-install.sh e0-launch` | 0 | `e9e17bc7de3423b9dc1aa08994162a753aa8b1e229f16777e93428e7e6a4f5ab` |
+| E0-008 | `bash scripts/android-build.sh` | 0 | `eb18e031e9ca4dddae4feab9d992a2a921163478011eccd0889ef8116871e16e` |
+| E0-009 | `bash scripts/device-install.sh e0-launch` | 0 | `d5a69f62cb91657537c91f021adb6821e2365a96a96c68d8c128ace2362b01db` |

@@ -1,0 +1,30 @@
+# E0-009
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh e0-launch
+# started: 2026-12-14T06:41:47Z
+# --- output ---
+device: 43161JEKB05998
+== install ==
+Performing Streamed Install
+Success
+package:com.ei.agent.test
+== installed apk sha256 ==
+/data/app/~~9qVXGzqmE27SnoLqC1NXnA==/com.ei.agent.test-r7wjGrlx_8VsXKbhI-3GrQ==/base.apk: 1 file pulled, 0 skipped. 39.4 MB/s (3956599 bytes in 0.096s)
+built:     20687bbb28e58f395ea8fe9884fea87f202579453b67b0af18b4da35b582031a
+installed: 20687bbb28e58f395ea8fe9884fea87f202579453b67b0af18b4da35b582031a
+== launch ==
+Starting: Intent { cmp=com.ei.agent.test/com.ei.agent.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+/sdcard/ei-splash.png: 1 file pulled, 0 skipped. 0.6 MB/s (24925 bytes in 0.041s)
+== ui dump ==
+/sdcard/ei-ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (2649 bytes in 0.048s)
+UI TEXT: 
+== screenshot ==
+/sdcard/ei-shot.png: 1 file pulled, 0 skipped. 8.2 MB/s (125060 bytes in 0.015s)
+== logcat (errors only) ==
+5
+no ei/AndroidRuntime errors in the last 400 error lines
+expected build head: 2d56ffab874fea9319af32de718ab2b246ec61b4
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T06:41:57Z
