@@ -1,0 +1,9 @@
+{
+  "set": "e3",
+  "file": "src/brain/holdout.ts",
+  "sha256": "c555994f35409364e9b430fb62ebe57396410cde6df4ba04f3fc12d2a4963edf",
+  "consumedAt": "2026-12-14T21:28:01Z",
+  "ledgerId": "E3-014",
+  "contaminated": true,
+  "note": "contaminated: used as repeated feedback; ran on every npm test in E3; never a generalisation estimate; n=10"
+}

@@ -1,0 +1,10 @@
+# E4-008
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/holdout.sh E4-008 e3
+# started: 2026-12-14T22:43:04Z
+# --- output ---
+REFUSING: set e3 (sha256 c555994f35409364e9b430fb62ebe57396410cde6df4ba04f3fc12d2a4963edf) was already consumed on 2026-12-14T21:28:01Z
+A sealed set can be run exactly once. Nothing ran.
+# --- end ---
+# exit: 1
+# ended: 2026-12-14T22:43:04Z

@@ -1,0 +1,27 @@
+# E4-001
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ HEAD=\$\(git\ rev-parse\ --short\ HEAD\)\;\ echo\ dirty=\$\(git\ status\ --porcelain\ \|\ wc\ -l\)\;\ git\ tag\ --list\ \'gate-\*\'\;\ echo\ installed=\$\(adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ pm\ path\ com.ei.agent.test\ \|\ tr\ -d\ \'\\r\'\ \|\ sed\ \'s/\^package://\'\)\;\ adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ pull\ \$\(adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ pm\ path\ com.ei.agent.test\ \|\ tr\ -d\ \'\\r\'\ \|\ sed\ \'s/\^package://\'\)\ /tmp/installed-e4.apk\ \>/dev/null\ 2\>\&1\;\ sha256sum\ /tmp/installed-e4.apk\ artifacts/ei-twin-435fb178e9f8.apk\;\ cat\ artifacts/build-info.json
+# started: 2026-12-14T22:42:57Z
+# --- output ---
+HEAD=95d2e8f
+dirty=13
+gate-e0
+gate-e1
+gate-e1b
+gate-e2
+gate-e2b
+gate-e3a
+gate-e3b
+installed=/data/app/~~qCc-5nFC1vaxSh2okSo3Ow==/com.ei.agent.test-NsRBg1aH9vsMWcV1nrrUDA==/base.apk
+73bd78390d49463d26444f088ea54484b44036fc94b42b24c6305715eb6ff104  /tmp/installed-e4.apk
+73bd78390d49463d26444f088ea54484b44036fc94b42b24c6305715eb6ff104  artifacts/ei-twin-435fb178e9f8.apk
+{
+  "apk": "/home/prp/Downloads/ei/artifacts/ei-twin-435fb178e9f8.apk",
+  "sha256": "73bd78390d49463d26444f088ea54484b44036fc94b42b24c6305715eb6ff104",
+  "gitHead": "435fb178e9f8eae28eda563e3da256312357d05b",
+  "builtAt": "2026-12-14T21:04:27Z",
+  "appId": "com.ei.agent.test",
+  "variant": "debug"
+}# --- end ---
+# exit: 0
+# ended: 2026-12-14T22:43:00Z

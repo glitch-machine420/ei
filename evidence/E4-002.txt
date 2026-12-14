@@ -1,0 +1,12 @@
+# E4-002
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ \'skip\ guards\ in\ tests:\'\;\ grep\ -rn\ \'skipIf\\\|\\.skip\'\ tests/\ \|\|\ true\;\ echo\ \'snapshot\ fixture:\'\;\ ls\ -l\ evidence/device/e3a-brain-snapshot.jsonl\;\ sha256sum\ evidence/device/e3a-brain-snapshot.jsonl
+# started: 2026-12-14T22:43:00Z
+# --- output ---
+skip guards in tests:
+snapshot fixture:
+-rw-r--r-- 1 prp prp 2277 Dec 15 01:52 evidence/device/e3a-brain-snapshot.jsonl
+19f22bafc957a2a05907df9a53b154da07f3f83d26f61f13c109098d9bd3055f  evidence/device/e3a-brain-snapshot.jsonl
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T22:43:00Z

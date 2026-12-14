@@ -9,7 +9,8 @@
 
 import { estimateTokens, search } from './retrieve';
 import { HOLDOUT_CASES } from './holdout';
-import { SEED_RECORDS, TUNE_CASES, type SeedCase } from './seed';
+import { FUTURE_CASES, FUTURE_RECORDS } from './future';
+import { SEED_RECORDS, TUNE_CASES, type SeedCase, type SeedRecord } from './seed';
 import { BrainStore } from './store';
 import type { BrainRecord } from './types';
 
@@ -28,7 +29,7 @@ export interface CaseResult {
 }
 
 export interface EvalReport {
-  set: 'tune' | 'holdout' | 'baseline';
+  set: 'tune' | 'holdout' | 'future' | 'baseline';
   cases: CaseResult[];
   recallAt3: number;
   precisionAt3: number;
@@ -42,9 +43,9 @@ export interface EvalReport {
 }
 
 /** Seeds the corpus and returns the mapping from seed key to allocated record id. */
-export function seedStore(store: BrainStore): Map<string, string> {
+export function seedStore(store: BrainStore, extra: SeedRecord[] = []): Map<string, string> {
   const keys = new Map<string, string>();
-  for (const seed of SEED_RECORDS) {
+  for (const seed of [...SEED_RECORDS, ...extra]) {
     const made = store.propose({
       kind: seed.kind,
       title: seed.title,
@@ -123,7 +124,21 @@ export function runHoldout(store: BrainStore, keys: Map<string, string>): EvalRe
   return runCases(store.active(), keys, HOLDOUT_CASES, 'holdout');
 }
 
-/** Baseline: no memory at all, so nothing is retrieved and nothing is injected. */
+/** Sealed future set built from real E4 events; run once via scripts/holdout.sh. */
+export function runFuture(store: BrainStore, keys: Map<string, string>): EvalReport {
+  return runCases(store.active(), keys, FUTURE_CASES, 'future');
+}
+
+/** Seeds the E4 future corpus extension on top of the E3 corpus. */
+export function seedFutureStore(store: BrainStore): Map<string, string> {
+  return seedStore(store, FUTURE_RECORDS);
+}
+
+/**
+ * Baseline: no memory at all, so nothing is retrieved and nothing is injected.
+ * Measured on the tune set only; the sealed hold-out is not touched by normal
+ * test runs (C1 of the E4 Task 0 repair).
+ */
 export function runBaseline(keys: Map<string, string>): EvalReport {
-  return runCases([], keys, [...TUNE_CASES, ...HOLDOUT_CASES], 'baseline');
+  return runCases([], keys, TUNE_CASES, 'baseline');
 }
