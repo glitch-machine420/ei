@@ -1,0 +1,24 @@
+# E2-005
+# cwd: /home/prp/Downloads/ei
+# cmd: npm test
+# started: 2026-12-14T07:34:37Z
+# --- output ---
+
+> ei@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/workspace-security.test.ts (22 tests) 20ms
+ ✓ tests/identity.test.ts (4 tests) 13ms
+ ✓ tests/agent.test.ts (31 tests) 75ms
+
+ Test Files  3 passed (3)
+      Tests  57 passed (57)
+   Start at  11:34:38
+   Duration  1.05s (transform 491ms, setup 0ms, collect 736ms, tests 107ms, environment 1ms, prepare 634ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:34:39Z

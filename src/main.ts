@@ -4,6 +4,7 @@ import './styles/agent.css';
 import { wordmarkSvg } from './identity/wordmark';
 import { renderDock, renderHeader, renderScreen, type TabId, TABS } from './ui/shell';
 import { mountSpark } from './ui/spark';
+import { mountFiles } from './ui/files';
 import { APP } from './core/config';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -33,6 +34,7 @@ function render(): void {
     });
   });
   if (tab === 'spark') mountSpark();
+  if (tab === 'files') void mountFiles();
 }
 
 function showSplash(): void {

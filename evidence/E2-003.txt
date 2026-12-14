@@ -1,0 +1,14 @@
+# E2-003
+# cwd: /home/prp/Downloads/ei
+# cmd: npx cap sync android
+# started: 2026-12-14T07:32:57Z
+# --- output ---
+✔ Copying web assets from dist to android/app/src/main/assets/public in 14.70ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 818.53μs
+✔ copy android in 24.73ms
+✔ Updating Android plugins in 1.76ms
+✔ update android in 38.07ms
+[info] Sync finished in 0.085s
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:32:58Z

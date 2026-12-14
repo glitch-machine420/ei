@@ -50,12 +50,7 @@ export function renderHeader(title: string): string {
   </header>`;
 }
 
-const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark'>, { title: string; body: string; phase: string }> = {
-  files: {
-    title: 'files',
-    body: 'The workspace is not open yet. In E2 you pick one root folder — internal storage or a USB drive — and ei stays inside it, with a hard stop on any escape attempt.',
-    phase: 'lands in E2 · workspace',
-  },
+const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark' | 'files'>, { title: string; body: string; phase: string }> = {
   library: {
     title: 'library',
     body: 'No sources yet. E4 adds share-sheet intake, dedupe, readable excerpts, BM25 search and citations. Fetched page text is always treated as data, never instructions.',
@@ -92,6 +87,7 @@ function homeScreen(): string {
 export function renderScreen(tab: TabId): string {
   if (tab === 'home') return homeScreen();
   if (tab === 'spark') return '<div id="ei-spark"></div>';
+  if (tab === 'files') return '<div id="ei-files"></div>';
   const p = PLACEHOLDERS[tab];
   return `<section class="ei-empty">
     ${wordmarkSvg()}

@@ -32,3 +32,8 @@
 | E1-014 | `bash scripts/android-build.sh` | 0 | `2f45d330725aad80b17e289ec6284da565849f0e68c4510ecfc21fce1ac4f350` |
 | E1-015 | `bash scripts/device-install.sh gate-e1` | 0 | `a50dfa812e4c5c170ac0e9c2911ddbc97407eaa478de4feb26287df98691eed8` |
 | E1-016 | `bash -c PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ echo\ \"pid=\$PID\"\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-drive.mjs\ 9222\ evidence/device\ 43161JEKB05998\;\ rc=\$\?\;\ adb\ -s\ 43161JEKB05998\ forward\ --remove\ tcp:9222\ \>/dev/null\;\ exit\ \$rc` | 0 | `f61af0011d36828f9921bf96e9e1f93fbea63d4e27b3ec3c55d8dcde985a01d7` |
+| E2-001 | `npm run typecheck` | 0 | `01b43de9ff69a9867df28aa882533a285d753b0cfe79bf36184fe3167e3d3d5c` |
+| E2-002 | `npm test` | 1 | `9eb457a4136038651af3fb4f5cc70dcbdb79323aa0bad56d0824cd8a437480cf` |
+| E2-003 | `npx cap sync android` | 0 | `6846b96c42d18567165a0a491ae1894d7e5d21730dc388dc45e99fc626ef579a` |
+| E2-004 | `bash scripts/android-build.sh --allow-dirty` | 0 | `7d8aa97f3083306c862665b464a418b52f538ef328c527d1c4e9fd02c4f816cd` |
+| E2-005 | `npm test` | 0 | `206c3a4dd5ec6f67dd04697839cf883cecda7684ee4614c62f736192f8f735cd` |
