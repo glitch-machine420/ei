@@ -60,3 +60,6 @@
 | E2B-011 | `bash scripts/device-check.sh scripts/checks/e2b-copy-device.js` | 1 | `79105924169d655b65af8ffe53adc1aefb399458e194cd12616bde55273d768c` |
 | E2B-012 | `bash scripts/device-check.sh scripts/checks/e2b-copy-device.js` | 0 | `396a516ad5e1ead0ee4d9c6a22bb5d1ce87cda7e46b1ab9b14c41db7b0a9eac3` |
 | E2B-013 | `bash scripts/device-check.sh scripts/checks/e2b-trash-device.js` | 0 | `8d870609b4cac7a9cad86253f3b10b81a41c44dc219e0b40ec40b202cd1c8348` |
+| E2B-014 | `bash scripts/device-install.sh e2b-t3` | 0 | `0e63ee09c98620b24c5e21a5cec816e3613687566a3a922b8d366d3cd8d1c569` |
+| E2B-015 | `bash scripts/device-check.sh scripts/checks/e2b-trash-device.js` | 0 | `428e427cc6e31db29f081847a7aa97f7b4346500e6b8f0dcba2d3849150d296c` |
+| E2B-016 | `bash scripts/device-check.sh scripts/checks/e2b-pause-device.js` | 0 | `3e088e1eff5c5709f60ecb0ddd8e7c58c935c082c38ddbb1763f3298417c1f0f` |

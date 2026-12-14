@@ -850,6 +850,9 @@ public class EiWorkspacePlugin extends Plugin {
             o.put("name", meta.optString("name", id));
             o.put("originalPath", meta.optString("originalPath", ""));
             o.put("trashedAt", meta.optLong("trashedAt", 0));
+            // SAF reports a meaningless size for a directory, so trust the byte
+            // count recorded when the item was actually copied into the trash.
+            o.put("bytes", meta.optLong("bytes", bytes));
             o.put("indexed", true);
         } else {
             o.put("name", id);

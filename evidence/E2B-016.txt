@@ -1,0 +1,31 @@
+# E2B-016
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-pause-device.js
+# started: 2026-12-14T09:02:58Z
+# --- output ---
+device: 43161JEKB05998
+{
+ "duringPause": [],
+ "statesDuringPause": [
+  "paused"
+ ],
+ "elapsedMs": 5576,
+ "states": [
+  "paused",
+  "resumed",
+  "done"
+ ],
+ "result": {
+  "cancelled": false,
+  "bytes": 2097152,
+  "to": "e2b-pause-dst/pause.bin"
+ },
+ "afterPause": [
+  "pause.bin"
+ ],
+ "copiedBytes": 2097152,
+ "identical": true
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:03:06Z
