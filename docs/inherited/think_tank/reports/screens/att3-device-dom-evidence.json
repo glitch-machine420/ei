@@ -1,0 +1,11 @@
+{
+  "url": "https://localhost/preview.html",
+  "title": "Space Diver",
+  "hasSDFlags": false,
+  "hasSDDesign": false,
+  "hasSDThinkTank": false,
+  "testidCount": 0,
+  "scriptSrcs": [
+    "https://localhost/matey-sd.js?v=7f2b9534"
+  ]
+}

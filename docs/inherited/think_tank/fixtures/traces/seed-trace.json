@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "session_id": "sess_seed_1",
+      "task_id": "task_seed_1",
+      "events": [
+        {
+          "id": "evt_sess_seed_1_000001",
+          "task_id": "task_seed_1",
+          "session_id": "sess_seed_1",
+          "ts_ms": 1700000000000,
+          "mono_ms": 0,
+          "kind": "plan",
+          "signature": "edit|fs_write|web|gemini/gemini-2.5-flash@1|act",
+          "sig_hash": 808069231,
+          "trust": "agent",
+          "payload": "{\"steps\":[\"read\",\"edit\",\"verify\"]}",
+          "payload_truncated": false,
+          "payload_original_tokens": 9,
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        {
+          "id": "evt_sess_seed_1_000002",
+          "task_id": "task_seed_1",
+          "session_id": "sess_seed_1",
+          "ts_ms": 1700000001200,
+          "mono_ms": 1200,
+          "kind": "tool_result",
+          "signature": "edit|fs_write|web|gemini/gemini-2.5-flash@1|act",
+          "sig_hash": 808069231,
+          "trust": "tool_trusted",
+          "payload": "{\"tool\":\"read_file\",\"path\":\"app/public/index.html\",\"ok\":true}",
+          "payload_truncated": false,
+          "payload_original_tokens": 16,
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        {
+          "id": "evt_sess_seed_1_000003",
+          "task_id": "task_seed_1",
+          "session_id": "sess_seed_1",
+          "ts_ms": 1700000002000,
+          "mono_ms": 2000,
+          "kind": "completion",
+          "signature": "edit|fs_write|web|gemini/gemini-2.5-flash@1|act",
+          "sig_hash": 808069231,
+          "trust": "agent",
+          "payload": "{\"outcome\":\"completed\"}",
+          "payload_truncated": false,
+          "payload_original_tokens": 6,
+          "tokens_in": 1200,
+          "tokens_out": 340
+        }
+      ]
+    }
+  ]
+}

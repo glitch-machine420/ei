@@ -1,0 +1,26 @@
+{
+  "name": "ei",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ei — evolving intelligence. Android-first AI agent.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "build:android": "bash scripts/android-build.sh",
+    "sync": "cap sync android",
+    "install:twin": "bash scripts/device-install.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "typescript": "5.9.3",
+    "vite": "7.2.2",
+    "vitest": "3.2.4"
+  }
+}

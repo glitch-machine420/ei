@@ -1,0 +1,11 @@
+--- restore worktree tracked file ---
+RESTORED
+--- worktree status before remove ---
+--- remove worktree ---
+WORKTREE_REMOVED
+--- p0 worktree gone? ---
+0
+0 (gone)
+--- main tree: tracked changes to source (should be empty) ---
+--- main tree dirty count OUTSIDE docs/context ---
+0

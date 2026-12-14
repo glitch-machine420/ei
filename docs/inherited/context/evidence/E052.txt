@@ -1,0 +1,6 @@
+ask runtimeGraph=false system=67 tools=1 projectMd=0 prefix=68 bareUser=1 netPrefixMinusBare=67 floor512gap=444
+ask runtimeGraph=true system=67 tools=1 projectMd=0 prefix=68 bareUser=1 netPrefixMinusBare=67 floor512gap=444
+debug runtimeGraph=false system=67 tools=77 projectMd=0 prefix=144 bareUser=1 netPrefixMinusBare=143 floor512gap=368
+debug runtimeGraph=true system=67 tools=77 projectMd=0 prefix=144 bareUser=1 netPrefixMinusBare=143 floor512gap=368
+build runtimeGraph=false system=67 tools=77 projectMd=0 prefix=144 bareUser=1 netPrefixMinusBare=143 floor512gap=368
+build runtimeGraph=true system=67 tools=77 projectMd=0 prefix=144 bareUser=1 netPrefixMinusBare=143 floor512gap=368

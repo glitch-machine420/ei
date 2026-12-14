@@ -1,0 +1,22 @@
+=== P2 GOLDEN-SET SHADOW RUN (25 calls, ESTIMATED tokens, no network) ===
+calls executed: 25
+epoch-log entries: 25 / 25  (completeness 25/25)
+BUG-UNATTRIBUTED count: 0 (target 0)
+epoch transitions: 2 -> project-md-edit, project-md-edit
+sync snapshot time per call (ms): avg=0.1597  max=2.0444
+per-task entries / syncMaxMs:
+  T1-add-feature     entries=5  syncMaxMs=2.044
+  T2-fix-test        entries=5  syncMaxMs=0.261
+  T3-refactor        entries=5  syncMaxMs=0.181
+  T4-build-error     entries=5  syncMaxMs=0.179
+  T5-resume          entries=5  syncMaxMs=0.139
+per-layer diff (SUM over 25 calls; v2 - legacy, ESTIMATED tokens):
+  system      -260
+  tools       +0
+  projectMd   +1355
+  summary     +0
+  scratchpad  +0
+  retrieved   +0
+  history     +0
+  dynamic     +0
+  userMessage +0

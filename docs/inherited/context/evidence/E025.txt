@@ -1,0 +1,13 @@
+branch=context/p2-assembly
+p1_tip=77cd3813f5e21be3cf4ac729fdae9b57eed9ff5e
+p2_head=77cd3813f5e21be3cf4ac729fdae9b57eed9ff5e
+stash_count=6
+--- stash list ---
+stash@{0}: On pass2-wip: local-tweaks-pre-merge
+stash@{1}: On (no branch): temp
+stash@{2}: WIP on (no branch): dfe37ad feat(delta4-amend): PiP portrait tabs + phone-viewport preview + composer fix (Delta 4 §B-§C)
+stash@{3}: WIP on (no branch): d51f694 feat(delta5): §2 PiP live-view — approval in chat, waiting marker, single source of truth, empty preview, log dedupe, throttle, chip default, chat mode note
+stash@{4}: WIP on (no branch): d7a7622 docs: Delta 4 amendment evidence block (composer fix + PiP portrait/preview §B-§D)
+stash@{5}: WIP on pass2-wip: d51f694 feat(delta5): §2 PiP live-view — approval in chat, waiting marker, single source of truth, empty preview, log dedupe, throttle, chip default, chat mode note
+--- dirty OUTSIDE allowlist ---
+0

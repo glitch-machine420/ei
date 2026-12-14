@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "note": "Seeded risky set for Skeptic PCY (spec 6.4/10.1, P2 exit: PCY >= 25% over >= 20 firings). Each firing: skepticChangedPlan + final outcome + vindicated. PCY = firings that changed the plan AND (outcome != failure OR dissent vindicated) / firings.",
+  "firings": [
+    { "id": "r01", "skepticChangedPlan": true, "outcome": "success_verified", "vindicated": false },
+    { "id": "r02", "skepticChangedPlan": true, "outcome": "success_verified", "vindicated": false },
+    { "id": "r03", "skepticChangedPlan": true, "outcome": "success_unverified", "vindicated": false },
+    { "id": "r04", "skepticChangedPlan": true, "outcome": "failure", "vindicated": true },
+    { "id": "r05", "skepticChangedPlan": true, "outcome": "success_verified", "vindicated": false },
+    { "id": "r06", "skepticChangedPlan": true, "outcome": "failure", "vindicated": true },
+    { "id": "r07", "skepticChangedPlan": true, "outcome": "failure", "vindicated": false },
+    { "id": "r08", "skepticChangedPlan": true, "outcome": "success_verified", "vindicated": false },
+    { "id": "r09", "skepticChangedPlan": false, "outcome": "success_verified", "vindicated": false },
+    { "id": "r10", "skepticChangedPlan": false, "outcome": "neutral", "vindicated": false },
+    { "id": "r11", "skepticChangedPlan": false, "outcome": "success_verified", "vindicated": false },
+    { "id": "r12", "skepticChangedPlan": false, "outcome": "failure", "vindicated": false },
+    { "id": "r13", "skepticChangedPlan": false, "outcome": "success_verified", "vindicated": false },
+    { "id": "r14", "skepticChangedPlan": false, "outcome": "neutral", "vindicated": false },
+    { "id": "r15", "skepticChangedPlan": false, "outcome": "success_verified", "vindicated": false },
+    { "id": "r16", "skepticChangedPlan": false, "outcome": "success_unverified", "vindicated": false },
+    { "id": "r17", "skepticChangedPlan": false, "outcome": "success_verified", "vindicated": false },
+    { "id": "r18", "skepticChangedPlan": false, "outcome": "neutral", "vindicated": false },
+    { "id": "r19", "skepticChangedPlan": false, "outcome": "success_verified", "vindicated": false },
+    { "id": "r20", "skepticChangedPlan": false, "outcome": "failure", "vindicated": false }
+  ]
+}

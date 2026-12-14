@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "note": "Replay mix for the overhead ratio (spec 6.10/10.1, P2 exit: overhead <= 8%). thinkTankTokens / totalTokens must be <= 0.08. Numbers are synthetic but realistic for a 40-task offline replay.",
+  "tasks": 40,
+  "totalTokens": 100000,
+  "thinkTankTokens": 5800,
+  "byCategory": { "reflex": 0, "lens": 4200, "convene": 0, "case": 1100, "scout": 0, "inject": 500 }
+}

@@ -1,0 +1,54 @@
+worktree ready
+patch applied
+==============================================================================
+P0 BASELINE — HarnessMock scripted tasks (NO network; tokens ESTIMATED)
+tokenizer: /tmp/kilo/p0-prefix-probe/app/public/matey-tokenizer.js  (o200k_base)
+router   : /tmp/kilo/p0-prefix-probe/app/public/matey-api-router.js
+==============================================================================
+
+TASK T1-add-feature  |  "Add a retry button to the composer"
+  call                    L1sys  L2tools  L6ctx   L7hist   L8dyn   L9task   TOTAL   prefixHash
+  call0(initial)            92      220     34       0     24       9      379   99e74c2abdfb
+  call1(read_file)          92      220     34    2880     24       9     3259   99e74c2abdfb
+  call2(edit_file)          92      220     34    2886     24       9     3265   99e74c2abdfb
+  call3(test)               92      220     34    2896     24       9     3275   99e74c2abdfb
+  TASK TOTAL (sum of per-call input tokens): 10178  |  prefix stable across calls: true  |  msgs=7
+
+TASK T2-fix-failing-test  |  "Fix the failing composer test"
+  call                    L1sys  L2tools  L6ctx   L7hist   L8dyn   L9task   TOTAL   prefixHash
+  call0(initial)            92      220     34       0     24       7      377   99e74c2abdfb
+  call1(test)               92      220     34      37     24       7      414   99e74c2abdfb
+  call2(read_file)          92      220     34     757     24       7     1134   99e74c2abdfb
+  call3(edit_file)          92      220     34     764     24       7     1141   99e74c2abdfb
+  call4(test)               92      220     34     774     24       7     1151   99e74c2abdfb
+  TASK TOTAL (sum of per-call input tokens): 4217  |  prefix stable across calls: true  |  msgs=9
+
+TASK T3-refactor  |  "Refactor the tool dispatcher"
+  call                    L1sys  L2tools  L6ctx   L7hist   L8dyn   L9task   TOTAL   prefixHash
+  call0(initial)            92      220     34       0     24       7      377   99e74c2abdfb
+  call1(search_codebase)    92      220     34      25     24       7      402   99e74c2abdfb
+  call2(read_file)          92      220     34    3765     24       7     4142   99e74c2abdfb
+  call3(edit_file)          92      220     34    3771     24       7     4148   99e74c2abdfb
+  TASK TOTAL (sum of per-call input tokens): 9069  |  prefix stable across calls: true  |  msgs=7
+
+TASK T4-build-error  |  "Fix the build error"
+  call                    L1sys  L2tools  L6ctx   L7hist   L8dyn   L9task   TOTAL   prefixHash
+  call0(initial)            92      220     34       0     24       6      376   99e74c2abdfb
+  call1(test)               92      220     34      18     24       6      394   99e74c2abdfb
+  call2(read_file)          92      220     34    1038     24       6     1414   99e74c2abdfb
+  call3(edit_file)          92      220     34    1044     24       6     1420   99e74c2abdfb
+  TASK TOTAL (sum of per-call input tokens): 3604  |  prefix stable across calls: true  |  msgs=7
+
+TASK T5-long-history-resume  |  "Continue: finish the remaining TODO"
+  call                    L1sys  L2tools  L6ctx   L7hist   L8dyn   L9task   TOTAL   prefixHash
+  call0(initial)            92      220     34     333     24       8      711   99e74c2abdfb
+  call1(read_file)          92      220     34    2373     24       8     2751   99e74c2abdfb
+  call2(edit_file)          92      220     34    2379     24       8     2757   99e74c2abdfb
+  TASK TOTAL (sum of per-call input tokens): 6219  |  prefix stable across calls: true  |  msgs=34
+
+------------------------------------------------------------------------------
+GRAND TOTAL input tokens across 5 tasks (ESTIMATED): 33287
+Layers: L1 system, L2 tools, L3 PROJECT.md(=0, ABSENT), L6 retrieved/context, L7 history, L8 dynamic(continuum), L9 task.
+Tokens are ESTIMATED (HarnessMock assembly structure), NOT provider usage, NOT R-CTX-6 ground truth.
+==============================================================================
+EXIT=0

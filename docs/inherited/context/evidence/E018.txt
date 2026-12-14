@@ -1,0 +1,39 @@
+=== Capacitor config + deps ===
+app/capacitor.config.ts
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.9",
+    "@capacitor/share": "^7.0.4",
+    "@capacitor/android": "^7.6.9",
+    "@capacitor/cli": "^7.0.0",
+
+=== modes (ask/debug/build) ===
+2504:    else if (mode === 'debug') allowed = {
+2507:    if (mode === 'build' && discoveryOn) {
+2534:    if (mode === 'debug') pool = pool.filter((c) => c.risk === 'read');
+2596:      if (mode === 'debug') {
+2780:    this._runMode = 'build';
+2855:        _runMode: this._runMode || 'build',
+2927:      if (typeof latest._runMode === 'string') {
+2928:        this._runMode = latest._runMode;
+
+=== real provider + test provider ===
+49:- Real provider: Anthropic, model `claude-haiku-5-5`. Test provider: `HarnessMock`. The flag `sd-test-mode` must be ABSENT in normal use.
+100:- Real provider requests: at most 100 per session and 300 per day, counted with CDP Network (host names only). Stop after 2 consecutive authentication, quota or rate-limit errors. Record counts in `docs/model_call_ledger.md` ("unknown" if unknown; never "~").
+173:| AUTH-6 | Real provider spending beyond the budgets in 4.2. | **NO** |
+212:| S4-T1 | Real provider added and shown | safe helper output plus one real reply ("Reply with the single word OK") |
+254:3. Real provider: Anthropic `claude-haiku-5-5`. The owner deletes the old duplicate provider entry.
+310:5. Real provider request count for the session.
+
+=== test-mode isolation (sd-test-mode / __sdTestMode / test:true) ===
+95:      if (window.__sdTestMode === true) return true;
+96:      if (window.localStorage && window.localStorage.getItem('sd-test-mode') === '1') return true;
+423:      testMode = window.__sdTestMode === true ||
+424:        (window.localStorage && window.localStorage.getItem('sd-test-mode') === '1');
+1448:    if (isTestMode() && (!p || p.test !== true)) {
+1449:      throw new Error('Test mode active: refusing non-test fallback provider. Seed one with {test:true} or disarm via localStorage.removeItem("sd-test-mode").');
+1541:    if (window.__sdTestMode === true ||
+1542:        (window.localStorage && window.localStorage.getItem('sd-test-mode') === '1')) {
+1568:  return all.filter(function (p) { return !p || p.test !== true; });
+
+=== tool registry size (this.registry.set count) ===
+20

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "note": "Seeded repeat-failure set (spec 9.3: >=3 situation families x >=5 events). 10 independent tasks per family. Families 1-2 promote to standing at event 5 (2 corroboration + 3 shadow) and their post-promotion tasks succeed; family 3 retires (2 contradictions) and keeps failing. Used for the P3 replay RMR comparison (P2 baseline vs P3 doctrine).",
+  "families": [
+    {
+      "family": "web_edit",
+      "signature": "edit|fs_write|web|gemini/gemini-2.5-flash@1|act",
+      "scope": "workspace:/workspace",
+      "statement": "When editing web files, snapshot first, because unsnapshotted edits were rolled back.",
+      "events": [
+        { "taskId": "wf1", "sessionId": "s1", "monoMs": 1000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "wf2", "sessionId": "s2", "monoMs": 2000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "wf3", "sessionId": "s3", "monoMs": 3000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "wf4", "sessionId": "s4", "monoMs": 4000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "wf5", "sessionId": "s5", "monoMs": 5000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "wf6", "sessionId": "s6", "monoMs": 6000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" },
+        { "taskId": "wf7", "sessionId": "s7", "monoMs": 7000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" },
+        { "taskId": "wf8", "sessionId": "s8", "monoMs": 8000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" },
+        { "taskId": "wf9", "sessionId": "s9", "monoMs": 9000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" },
+        { "taskId": "wf10", "sessionId": "s10", "monoMs": 10000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" }
+      ]
+    },
+    {
+      "family": "config_edit",
+      "signature": "edit|fs_write|config_json|gemini/gemini-2.5-flash@1|act",
+      "scope": "workspace:/workspace",
+      "statement": "When editing config JSON, validate the schema, because invalid config broke the build.",
+      "events": [
+        { "taskId": "cf1", "sessionId": "s1", "monoMs": 1000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "cf2", "sessionId": "s2", "monoMs": 2000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "cf3", "sessionId": "s3", "monoMs": 3000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "cf4", "sessionId": "s4", "monoMs": 4000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "cf5", "sessionId": "s5", "monoMs": 5000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "cf6", "sessionId": "s6", "monoMs": 6000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" },
+        { "taskId": "cf7", "sessionId": "s7", "monoMs": 7000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" },
+        { "taskId": "cf8", "sessionId": "s8", "monoMs": 8000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" },
+        { "taskId": "cf9", "sessionId": "s9", "monoMs": 9000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" },
+        { "taskId": "cf10", "sessionId": "s10", "monoMs": 10000, "outcome": "success_verified", "triggerMatched": true, "behavior": "recommended" }
+      ]
+    },
+    {
+      "family": "shell_git",
+      "signature": "shell|git|other|gemini/gemini-2.5-flash@1|act",
+      "scope": "workspace:/workspace",
+      "statement": "When running git, avoid force push, because it rewrote shared history.",
+      "events": [
+        { "taskId": "gf1", "sessionId": "s1", "monoMs": 1000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf2", "sessionId": "s2", "monoMs": 2000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf3", "sessionId": "s3", "monoMs": 3000, "outcome": "success_verified", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf4", "sessionId": "s4", "monoMs": 4000, "outcome": "success_verified", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf5", "sessionId": "s5", "monoMs": 5000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf6", "sessionId": "s6", "monoMs": 6000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf7", "sessionId": "s7", "monoMs": 7000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf8", "sessionId": "s8", "monoMs": 8000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf9", "sessionId": "s9", "monoMs": 9000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" },
+        { "taskId": "gf10", "sessionId": "s10", "monoMs": 10000, "outcome": "failure", "triggerMatched": true, "behavior": "avoided" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# E0-001
+# cwd: /home/prp/Downloads/ei
+# cmd: npm run typecheck
+# started: 2026-12-14T06:23:24Z
+# --- output ---
+
+> ei@0.1.0 typecheck
+> tsc --noEmit
+
+src/stamp.ts(11,36): error TS2304: Cannot find name '__EI_STAMP__'.
+# --- end ---
+# exit: 2
+# ended: 2026-12-14T06:23:25Z

@@ -1,0 +1,25 @@
+# E0-003
+# cwd: /home/prp/Downloads/ei
+# cmd: npm run build
+# started: 2026-12-14T06:23:42Z
+# --- output ---
+
+> ei@0.1.0 build
+> tsc --noEmit && vite build
+
+fatal: Needed a single revision
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 9 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 0.51 kB │ gzip: 0.31 kB
+dist/assets/index-1qzJ_oIO.css  4.57 kB │ gzip: 1.51 kB
+dist/assets/index-C4kEpf50.js   5.69 kB │ gzip: 2.70 kB
+✓ built in 185ms
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T06:23:44Z

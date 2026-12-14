@@ -1,0 +1,48 @@
+=== api-router: body build + message conversion (openai path) ===
+453:function convertMessages(messages) {
+696:function convertMessagesAnthropic(messages) {
+697:  var systemParts = [];
+702:      _anthBlocks(msg.content).forEach(function (b) { if (b && b.type === 'text') systemParts.push(b.text); });
+799:  return { system: systemParts.length ? systemParts.join('\n\n') : undefined, messages: validated };
+807:  const conv = convertMessagesAnthropic(messages);
+812:  const body = { model: model, max_tokens: clampMaxTokens(), messages: conv.messages, stream: !!onToken };
+824:  if (conv.system) body.system = conv.system;
+828:      body.tools = toAnthropicTools(tools);
+829:      if (tc !== undefined) body.tool_choice = tc;
+923:    body: JSON.stringify(body),
+1016:  var converted = convertMessages(messages);
+1018:  const body = { model: model, messages: converted, stream: false, max_tokens: clampMaxTokens(), temperature: temperature !== undefined ? temperature : 0.5 };
+1019:  if (tools && tools.length) { body.tools = tools; if (toolChoice) body.tool_choice = toolChoice; }
+1029:    body: JSON.stringify(body),
+1049:    body.messages = convertMessages(dropUnsignedToolRounds(messages));
+1053:      body: JSON.stringify(body),
+1085:  var converted = convertMessages(messages);
+1087:  const body = { model: model, messages: converted, stream: true, max_tokens: clampMaxTokens(), temperature: temperature !== undefined ? temperature : 0.5 };
+1093:  if (tools && tools.length) { body.tools = tools; if (toolChoice) body.tool_choice = toolChoice; }
+1101:    body: JSON.stringify(body),
+1109:      body.messages = convertMessages(dropUnsignedToolRounds(messages));
+1113:        body: JSON.stringify(body),
+1197:  const systemParts = [];
+1200:    if (msg.role === 'system') systemParts.push({ text: msg.content });
+1203:    else if (msg.role === 'tool') systemParts.push({ text: 'Tool result: ' + JSON.stringify(msg.content) });
+1205:  if (systemParts.length > 0 && contents.length > 0) {
+1207:    if (firstUser.role === 'user') firstUser.parts = [{ text: systemParts.map(s => s.text).join('\n\n') + '\n\n' + (firstUser.parts[0].text || '') }];
+1208:    else contents.unshift({ role: 'user', parts: systemParts });
+1234:      body: JSON.stringify(body),
+1266:    body: JSON.stringify(body),
+1358:  // This will be set after convertMessagesAnthropic (Yr) processes the messages
+
+=== usage fields read across byok/api-router/telemetry ===
+app/public/matey-api-router.js:1062:      if (j2.usage) m2.usage = j2.usage;
+app/public/matey-api-router.js:1078:if (j.usage) msg.usage = j.usage;
+app/public/matey-api-router.js:1150:        if (chunk.usage) usage = chunk.usage;
+app/public/matey-agent-telemetry.js:300:    var input = usage.prompt_tokens || usage.input_tokens || usage.promptTokenCount || 0;
+app/public/matey-agent-telemetry.js:301:    var output = usage.completion_tokens || usage.output_tokens || usage.candidatesTokenCount || 0;
+app/public/matey-agent-telemetry.js:302:    var cached = usage.cached_tokens || (usage.prompt_tokens_details && usage.prompt_tokens_details.cached_tokens) ||
+app/public/matey-agent-telemetry.js:303:      usage.cachedContentTokenCount || 0;
+app/public/matey-agent-telemetry.js:314:    var usage = parseUsage(opts.usage);
+app/public/matey-agent-telemetry.js:319:      input = usage.input;
+app/public/matey-agent-telemetry.js:320:      output = usage.output;
+app/public/matey-agent-telemetry.js:321:      cached = usage.cached;
+app/public/matey-agent-telemetry.js:341:      thinkingTokens: (opts.usage && (opts.usage.thoughtsTokenCount ||
+app/public/matey-agent-telemetry.js:342:        (opts.usage.completion_tokens_details && opts.usage.completion_tokens_details.reasoning_tokens))) || 0,

@@ -1,0 +1,26 @@
+# E0-004
+# cwd: /home/prp/Downloads/ei
+# cmd: npm test
+# started: 2026-12-14T06:35:19Z
+# --- output ---
+
+> ei@0.1.0 test
+> vitest run
+
+fatal: Needed a single revision
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/identity.test.ts (4 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:35:20
+   Duration  529ms (transform 81ms, setup 0ms, collect 70ms, tests 9ms, environment 0ms, prepare 136ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T06:35:20Z

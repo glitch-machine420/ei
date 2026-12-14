@@ -1,0 +1,223 @@
+TAP version 13
+# R-CTX-2 clean  A=5c70d41cc2891080… B=5c70d41cc2891080… equal=true
+# R-CTX-2 leaky   A=e04fa3d098125ed2… B=24e9fe95a689f0d7… equal=false
+# LEAKY-BUILDER EQUALITY ASSERTION FAILED AS EXPECTED (leak detected)
+# Subtest: R-CTX-2 perturbation: dynamic inputs mutated, [1]-[3] hash strictly equal
+ok 1 - R-CTX-2 perturbation: dynamic inputs mutated, [1]-[3] hash strictly equal
+  ---
+  duration_ms: 44.257683
+  ...
+# Subtest: R-CTX-2 negative control: leaky builder injecting a timestamp into [1] is DETECTED
+ok 2 - R-CTX-2 negative control: leaky builder injecting a timestamp into [1] is DETECTED
+  ---
+  duration_ms: 8.459127
+  ...
+# Subtest: anthropic stub knownBugs contains the graph-runtime prefix-corruption entry
+ok 3 - anthropic stub knownBugs contains the graph-runtime prefix-corruption entry
+  ---
+  duration_ms: 8.259526
+  ...
+# Subtest: stub declares UNVERIFIED window size and required contract fields
+ok 4 - stub declares UNVERIFIED window size and required contract fields
+  ---
+  duration_ms: 3.894758
+  ...
+# Subtest: cacheReport 476+68 scenario: Anthropic floor met; OpenAI/Gemini gap computed
+ok 5 - cacheReport 476+68 scenario: Anthropic floor met; OpenAI/Gemini gap computed
+  ---
+  duration_ms: 8.986168
+  ...
+# Subtest: anthropicAdapter.epochHash uses REAL convertMessagesAnthropic (not a mirror)
+ok 6 - anthropicAdapter.epochHash uses REAL convertMessagesAnthropic (not a mirror)
+  ---
+  duration_ms: 56.867456
+  ...
+# Subtest: assemble runtimeGraph=false produces a valid NeutralMessage
+ok 7 - assemble runtimeGraph=false produces a valid NeutralMessage
+  ---
+  duration_ms: 171.205589
+  ...
+# Subtest: runtimeGraph=true AND contextV2=true strips dated memory; stripped=true
+ok 8 - runtimeGraph=true AND contextV2=true strips dated memory; stripped=true
+  ---
+  duration_ms: 2.34467
+  ...
+# Subtest: runtimeGraph=true AND contextV2=false keeps dated memory; knownPrefixBugs has graph entry
+ok 9 - runtimeGraph=true AND contextV2=false keeps dated memory; knownPrefixBugs has graph entry
+  ---
+  duration_ms: 1.500155
+  ...
+# Subtest: Ask mode: tools layer is empty; validate passes
+ok 10 - Ask mode: tools layer is empty; validate passes
+  ---
+  duration_ms: 3.162255
+  ...
+# Subtest: [3] slot populated when projectMd provided; empty when null
+ok 11 - [3] slot populated when projectMd provided; empty when null
+  ---
+  duration_ms: 3.641317
+  ...
+# Subtest: identical consecutive calls: same epoch hash, epochCause=null
+ok 12 - identical consecutive calls: same epoch hash, epochCause=null
+  ---
+  duration_ms: 60.11079
+  ...
+# Subtest: mode switch: detected, cause=(1) mode-switch
+ok 13 - mode switch: detected, cause=(1) mode-switch
+  ---
+  duration_ms: 7.875669
+  ...
+# Subtest: provider switch: detected, cause=(2) provider-or-model-switch
+ok 14 - provider switch: detected, cause=(2) provider-or-model-switch
+  ---
+  duration_ms: 7.580327
+  ...
+# Subtest: context.v2 toggle: detected, cause=(3) tool-set-toggle
+ok 15 - context.v2 toggle: detected, cause=(3) tool-set-toggle
+  ---
+  duration_ms: 5.468885
+  ...
+# Subtest: PROJECT.md content change: detected, cause=(4) project-md-edit
+ok 16 - PROJECT.md content change: detected, cause=(4) project-md-edit
+  ---
+  duration_ms: 11.113277
+  ...
+# Subtest: timestamp in system layer: assembler throws via validate before epochHash
+ok 17 - timestamp in system layer: assembler throws via validate before epochHash
+  ---
+  duration_ms: 33.81343
+  ...
+# Subtest: negative control: leaky builder injecting dynamic datum -> BUG-UNATTRIBUTED
+ok 18 - negative control: leaky builder injecting dynamic datum -> BUG-UNATTRIBUTED
+  ---
+  duration_ms: 5.025065
+  ...
+# Subtest: shadowFieldsMissing: all fields present => no missing fields
+ok 19 - shadowFieldsMissing: all fields present => no missing fields
+  ---
+  duration_ms: 2.886555
+  ...
+# Subtest: shadowFieldsMissing: provider undefined => logs missing-field:provider
+ok 20 - shadowFieldsMissing: provider undefined => logs missing-field:provider
+  ---
+  duration_ms: 5.453489
+  ...
+# Subtest: shadowFieldsMissing: model undefined => logs missing-field:model
+ok 21 - shadowFieldsMissing: model undefined => logs missing-field:model
+  ---
+  duration_ms: 33.887475
+  ...
+# Subtest: shadowFieldsMissing: mode undefined => logs missing-field:mode
+ok 22 - shadowFieldsMissing: mode undefined => logs missing-field:mode
+  ---
+  duration_ms: 1.516876
+  ...
+# Subtest: shadowFieldsMissing: multiple undefined => logs each missing-field
+ok 23 - shadowFieldsMissing: multiple undefined => logs each missing-field
+  ---
+  duration_ms: 1.393783
+  ...
+# Subtest: shadowFieldsMissing: null fields => treats as missing (undefined access safe)
+ok 24 - shadowFieldsMissing: null fields => treats as missing (undefined access safe)
+  ---
+  duration_ms: 1.246278
+  ...
+# Subtest: buildNeutralMessage produces a valid 9-layer structure
+ok 25 - buildNeutralMessage produces a valid 9-layer structure
+  ---
+  duration_ms: 13.7335
+  ...
+# Subtest: validate rejects a timestamp in layers.system content (R-CTX-2)
+ok 26 - validate rejects a timestamp in layers.system content (R-CTX-2)
+  ---
+  duration_ms: 37.093031
+  ...
+# Subtest: validate rejects isTrusted=true on a retrieved chunk (R-CTX-5)
+ok 27 - validate rejects isTrusted=true on a retrieved chunk (R-CTX-5)
+  ---
+  duration_ms: 2.685079
+  ...
+# Subtest: knownPrefixBugs is populated when the runtime.graph flag is passed
+ok 28 - knownPrefixBugs is populated when the runtime.graph flag is passed
+  ---
+  duration_ms: 3.490813
+  ...
+# Subtest: project-md embedded string is byte-equal to PROJECT.md
+ok 29 - project-md embedded string is byte-equal to PROJECT.md
+  ---
+  duration_ms: 17.809967
+  ...
+# Subtest: loadProjectMd returns the embedded content on success
+ok 30 - loadProjectMd returns the embedded content on success
+  ---
+  duration_ms: 0.752694
+  ...
+# Subtest: loadProjectMd never throws and returns a string
+ok 31 - loadProjectMd never throws and returns a string
+  ---
+  duration_ms: 4.266165
+  ...
+# Subtest: context.v2=true: routeRequest gets legacy payload only; shadow diff logged
+ok 32 - context.v2=true: routeRequest gets legacy payload only; shadow diff logged
+  ---
+  duration_ms: 131.380108
+  ...
+# Subtest: context.v2=false: routeRequest called; no shadow entry
+ok 33 - context.v2=false: routeRequest called; no shadow entry
+  ---
+  duration_ms: 55.597761
+  ...
+# Subtest: shadow exception is caught; legacy call completes; error logged
+ok 34 - shadow exception is caught; legacy call completes; error logged
+  ---
+  duration_ms: 26.23948
+  ...
+# Subtest: R-CTX-8: no v2 layer tokens (NeutralMessage) in routeRequest arguments
+ok 35 - R-CTX-8: no v2 layer tokens (NeutralMessage) in routeRequest arguments
+  ---
+  duration_ms: 27.5965
+  ...
+# Subtest: Condition 4 / R-CTX-13: planted fake key never appears in any shadow log entry
+ok 36 - Condition 4 / R-CTX-13: planted fake key never appears in any shadow log entry
+  ---
+  duration_ms: 25.593795
+  ...
+# Subtest: flag set after module evaluation: shadow still activates at call time
+ok 37 - flag set after module evaluation: shadow still activates at call time
+  ---
+  duration_ms: 26.27248
+  ...
+# Subtest: estimate returns a number (ESTIMATED; JSDoc contract, not a runtime label)
+ok 38 - estimate returns a number (ESTIMATED; JSDoc contract, not a runtime label)
+  ---
+  duration_ms: 32.661258
+  ...
+# Subtest: check refuses when the ceiling is exceeded (R-CTX-7)
+ok 39 - check refuses when the ceiling is exceeded (R-CTX-7)
+  ---
+  duration_ms: 1.336524
+  ...
+# Subtest: check returns UNVERIFIED-WINDOW reason when windowSize is UNVERIFIED
+ok 40 - check returns UNVERIFIED-WINDOW reason when windowSize is UNVERIFIED
+  ---
+  duration_ms: 0.890201
+  ...
+# Subtest: calibrate sets driftBlocking after >10% drift over 20 samples (R-CTX-6)
+ok 41 - calibrate sets driftBlocking after >10% drift over 20 samples (R-CTX-6)
+  ---
+  duration_ms: 5.486321
+  ...
+# Subtest: cacheReport computes gap for Anthropic profile (min 512, prefix 312)
+ok 42 - cacheReport computes gap for Anthropic profile (min 512, prefix 312)
+  ---
+  duration_ms: 0.595571
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5995.337362

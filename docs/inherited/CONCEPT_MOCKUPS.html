@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Diver — Mobile Agent Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --screen:#0e0f12; --surface:#15171a; --surface2:#1b1e22; --line:#2a2d33; --line2:#22252a;
+  --text:#ededef; --mute:#9a9ea6; --faint:#62666e;
+  --lime:#c8f169; --limedim:rgba(200,241,105,.12); --limeline:rgba(200,241,105,.35);
+  --green:#5fd68a; --greendim:rgba(95,214,138,.12);
+  --red:#ff7c6e; --reddim:rgba(255,124,110,.12);
+  --amber:#f2b65a; --amberdim:rgba(242,182,90,.12);
+  --sans:'Geist','Segoe UI',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* page chrome */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line2)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.logo b{width:26px;height:26px;border-radius:8px;background:var(--lime);color:#111;display:grid;place-items:center}
+.logo b svg{width:15px;height:15px;stroke-width:2.2}
+.top nav{display:flex;gap:22px;font-size:13px;color:var(--mute)}
+.top nav a{color:inherit;text-decoration:none}
+.top nav a:hover{color:var(--text)}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
+.hero h1 span{color:var(--lime)}
+.hero p{color:var(--mute);font-size:15px;line-height:1.65}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.sec{padding:64px 0;border-top:1px solid var(--line2)}
+.sechead{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;margin-bottom:32px}
+.sechead h2{font-size:28px;letter-spacing:-.025em;font-weight:600;line-height:1.15}
+.sechead p{color:var(--mute);font-size:14px;line-height:1.6}
+
+/* track */
+.track{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 28px;margin:0 -24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.track::-webkit-scrollbar{height:6px}.track::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+.shot{scroll-snap-align:start;flex-shrink:0;width:300px}
+.cap{margin-top:18px}
+.cap .n{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-right:8px}
+.cap b{font-size:14px;font-weight:600}
+.cap p{color:var(--mute);font-size:12.5px;line-height:1.55;margin-top:6px}
+
+/* phone */
+.phone{width:300px;height:640px;border-radius:46px;background:#050506;padding:8px;box-shadow:0 0 0 1px #2c2f35,0 30px 60px -20px rgba(0,0,0,.9)}
+.scr{width:100%;height:100%;border-radius:39px;background:var(--screen);overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:12px}
+.isl{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:86px;height:25px;background:#000;border-radius:20px;z-index:9}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0;height:42px;font-weight:600;font-size:12.5px;flex-shrink:0}
+.sb .r{display:flex;gap:4px;align-items:center}.sb .r svg{width:14px;height:14px}
+.content{flex:1;overflow:hidden;padding:6px 14px 0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.hdr{display:flex;align-items:center;gap:10px;padding:4px 14px 10px;border-bottom:1px solid var(--line2);flex-shrink:0}
+.hdr .t{flex:1;min-width:0;text-align:center}
+.hdr .t b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .t span{font-family:var(--mono);font-size:10px;color:var(--faint);white-space:nowrap;overflow:hidden;display:flex;gap:4px;align-items:center;justify-content:center}
+.hdr .t span svg{width:11px;height:11px}
+.ib{width:30px;height:30px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);flex-shrink:0}
+.ib svg{width:14px;height:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-top:2px}
+.lbl a{text-transform:none;letter-spacing:0;color:var(--mute);font-family:var(--sans);font-size:10.5px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.b-lime{color:var(--lime);background:var(--limedim)}
+.b-green{color:var(--green);background:var(--greendim)}
+.b-red{color:var(--red);background:var(--reddim)}
+.b-amber{color:var(--amber);background:var(--amberdim)}
+.b-gray{color:var(--mute);background:var(--surface2)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-size:10.5px;color:var(--mute);white-space:nowrap}
+.chip svg{width:12px;height:12px}
+.chip.on{color:var(--lime);border-color:var(--limeline);background:var(--limedim)}
+.send{width:28px;height:28px;border-radius:9px;background:var(--lime);color:#111;display:grid;place-items:center;flex-shrink:0}
+.send svg{width:14px;height:14px;stroke-width:2.4}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:10px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--text);flex:1}
+.btn svg{width:13px;height:13px}
+.btn.lime{background:var(--lime);color:#111;border-color:var(--lime)}
+.btn.amber{background:var(--amber);color:#1d1300;border-color:var(--amber)}
+.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.3}}
+
+/* tab bar */
+.tabs{display:flex;justify-content:space-around;align-items:center;padding:8px 8px 22px;border-top:1px solid var(--line2);background:var(--screen);flex-shrink:0}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:var(--faint);width:48px}
+.tabs div svg{width:17px;height:17px}
+.tabs .on{color:var(--text)}
+.tabs .fab{width:40px;height:32px;border-radius:10px;background:var(--lime);color:#111;display:grid;place-items:center}
+.tabs .fab svg{stroke-width:2.1}
+
+/* composer */
+.comp{padding:8px 12px 12px;border-top:1px solid var(--line2);flex-shrink:0;display:flex;flex-direction:column;gap:8px}
+.comp .row{display:flex;gap:6px}
+.comp .in{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;color:var(--faint);font-size:11.5px}
+.comp .in .sp{flex:1}
+.stopb{width:28px;height:28px;border-radius:9px;background:var(--reddim);border:1px solid rgba(255,124,110,.35);display:grid;place-items:center}
+.stopb i{width:9px;height:9px;border-radius:2px;background:var(--red)}
+
+/* home */
+.greet small{color:var(--mute);font-size:11px}
+.greet h3{font-size:19px;letter-spacing:-.02em;font-weight:600;margin-top:2px}
+.prompt{padding:11px 11px 9px}
+.prompt p{font-size:12px;line-height:1.5;color:var(--text)}
+.prompt p span{color:var(--faint)}
+.prompt .row{display:flex;gap:5px;align-items:center;margin-top:10px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.quick div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9.5px;color:var(--mute)}
+.quick div svg{width:16px;height:16px;color:var(--text)}
+.run{padding:11px;border-color:var(--limeline);background:linear-gradient(180deg,rgba(200,241,105,.06),var(--surface))}
+.run .h{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;color:var(--lime)}
+.run b{display:block;font-size:12.5px;font-weight:600;margin:6px 0 4px}
+.run .f{font-family:var(--mono);font-size:10px;color:var(--mute);display:flex;gap:5px;align-items:center}
+.run .f svg{width:11px;height:11px}
+.prog{height:3px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--lime);border-radius:3px}
+.proj{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.proj .av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;flex-shrink:0}
+.proj .m{flex:1;min-width:0}.proj .m b{display:block;font-size:12px;font-weight:600}
+.proj .m span{font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+
+/* session */
+.umsg{align-self:flex-end;background:var(--surface2);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 11px;max-width:84%;line-height:1.5;font-size:11.5px}
+.who{display:flex;gap:6px;align-items:center;font-family:var(--mono);font-size:10px;color:var(--mute)}
+.who i{width:16px;height:16px;border-radius:5px;background:var(--lime);color:#111;font-style:normal;display:grid;place-items:center;font-weight:700;font-size:9px}
+.plan{padding:9px 10px}
+.plan .h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--mute);margin-bottom:6px}
+.plan li{list-style:none;display:flex;gap:8px;align-items:center;padding:4.5px 0;font-size:11.5px}
+.cb{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--faint);display:grid;place-items:center;flex-shrink:0}
+.cb.d{background:var(--green);border-color:var(--green);color:#0c2414}
+.cb.d svg{width:10px;height:10px;stroke-width:3}
+.cb.a{border-color:var(--lime);background:var(--limedim)}
+.cb.a::after{content:"";width:5px;height:5px;border-radius:1px;background:var(--lime)}
+.plan li.dn{color:var(--mute)}
+.tool{display:flex;align-items:center;gap:9px;padding:8px 10px;font-size:11.5px}
+.tool .ti{width:22px;height:22px;border-radius:7px;background:var(--surface2);display:grid;place-items:center;color:var(--mute);flex-shrink:0}
+.tool .ti svg{width:12px;height:12px}
+.tool b{font-weight:600}
+.tool .x{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint);display:flex;gap:6px;align-items:center}
+.add{color:var(--green)}.del{color:var(--red)}
+.warn{border-color:rgba(242,182,90,.45);background:linear-gradient(180deg,rgba(242,182,90,.08),var(--surface));padding:10px}
+.warn .h{display:flex;gap:6px;align-items:center;color:var(--amber);font-size:11px;font-weight:600}
+.warn .h svg{width:13px;height:13px}
+.cmd{font-family:var(--mono);font-size:10.5px;background:#0a0b0d;border:1px solid var(--line2);border-radius:9px;padding:7px 9px;margin:8px 0;line-height:1.6;color:var(--text)}
+.cmd .p{color:var(--lime)}
+.cmd .c{color:var(--faint)}
+
+/* diff */
+.ftabs{display:flex;gap:4px;padding:8px 12px 0;flex-shrink:0;overflow:hidden}
+.ftabs span{font-family:var(--mono);font-size:10px;padding:5px 8px;border-radius:7px;color:var(--mute);white-space:nowrap;display:flex;gap:5px;align-items:center}
+.ftabs span.on{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.ftabs span i{width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.fh{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--mute);padding:10px 12px 6px}
+.hunk{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 4px 12px;background:#121c26;font-family:var(--mono);font-size:10px;color:#7aa2c8}
+.hunk .acts{display:flex;gap:4px}
+.hunk .acts span{padding:3px 7px;border-radius:6px;font-size:9.5px;display:flex;gap:3px;align-items:center}
+.hunk .acts .rj{background:var(--reddim);color:var(--red)}
+.hunk .acts .ac{background:var(--greendim);color:var(--green)}
+.hunk .acts svg{width:10px;height:10px;stroke-width:2.6}
+.code{font-family:var(--mono);font-size:10px;line-height:1.75}
+.code div{display:block;padding:0 12px;white-space:pre}
+.code div em{font-style:normal;color:var(--faint);width:30px;display:inline-block}
+.code .a{background:rgba(95,214,138,.09)}.code .a em{color:var(--green)}
+.code .d{background:rgba(255,124,110,.09)}.code .d em{color:var(--red)}
+.kw{color:#c792ea}.st{color:#c3e88d}.fn{color:#82aaff}
+.keys{display:flex;gap:5px;padding:8px 12px;flex-shrink:0}
+.keys span{flex:1;text-align:center;font-family:var(--mono);font-size:10.5px;padding:6px 0;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--mute)}
+.keys span.ai{flex:1.6;color:var(--lime);border-color:var(--limeline);background:var(--limedim);font-family:var(--sans);font-weight:600;display:flex;gap:4px;align-items:center;justify-content:center}
+.keys span.ai svg{width:11px;height:11px}
+
+/* approval sheet */
+.dim{position:absolute;inset:0;background:rgba(5,6,8,.72);z-index:3}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--surface);border-top:1px solid rgba(242,182,90,.4);border-radius:24px 24px 0 0;padding:8px 16px 24px;display:flex;flex-direction:column;gap:10px}
+.grab{width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 4px}
+.sheet h4{font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.sheet p{font-size:11.5px;color:var(--mute);line-height:1.5}
+.kv{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.kv div{display:flex;justify-content:space-between;padding:7px 10px;font-size:11px;border-bottom:1px solid var(--line2)}
+.kv div:last-child{border:none}
+.kv div span:last-child{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.tog{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mute)}
+.tog i{width:28px;height:16px;border-radius:10px;background:var(--line);position:relative}
+.tog i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--mute)}
+
+/* build */
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg span{flex:1;text-align:center;padding:6px 0;font-size:11px;color:var(--mute);border-radius:7px}
+.seg span.on{background:var(--surface2);color:var(--text);font-weight:500}
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.targets div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px}
+.targets div svg{width:15px;height:15px;color:var(--mute)}
+.targets div b{display:block;font-size:11.5px;font-weight:600;margin-top:8px}
+.targets div span{font-size:9.5px;color:var(--faint)}
+.targets div.on{border-color:var(--limeline);background:var(--limedim)}.targets div.on svg{color:var(--lime)}
+.pipe{padding:6px 10px}
+.pipe div{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:11.5px;position:relative}
+.pipe .s{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.pipe .s.d{background:var(--green);color:#0c2414}.pipe .s.d svg{width:10px;height:10px;stroke-width:3}
+.pipe .s.r{border:1.5px solid var(--lime)}
+.pipe .s.w{border:1.5px solid var(--line)}
+.pipe .x{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.pipe .q{color:var(--faint)}
+.term{font-family:var(--mono);font-size:10px;line-height:1.7;padding:9px 10px;background:#0a0b0d}
+.term .p{color:var(--lime)}.term .g{color:var(--faint)}.term .ok{color:var(--green)}
+.cur{display:inline-block;width:6px;height:10px;background:var(--lime);vertical-align:-1px;animation:pl 1s steps(1) infinite}
+
+/* library */
+.srch{display:flex;align-items:center;gap:8px;padding:9px 11px;font-size:11.5px;color:var(--faint)}
+.srch kbd{margin-left:auto;font-family:var(--mono);font-size:9.5px;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.hits{display:flex;gap:5px;overflow:hidden;flex-shrink:0}
+.li{display:flex;gap:10px;padding:10px}
+.li .th{width:32px;height:32px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;flex-shrink:0;color:var(--mute)}
+.li .th svg{width:15px;height:15px}
+.li .m{flex:1;min-width:0}
+.li .m b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .m p{font-size:10.5px;color:var(--mute);line-height:1.45;margin:2px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .m .row{display:flex;gap:5px;align-items:center;font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.li.used{border-color:var(--limeline)}
+
+/* resume */
+.pz{text-align:center;padding:14px 4px 4px}
+.pz .ring{width:96px;height:96px;margin:0 auto 12px}
+.pz h4{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.pz p{font-size:11.5px;color:var(--mute);line-height:1.55;margin-top:6px}
+.tl{padding:4px 10px}
+.tl div{display:flex;gap:9px;align-items:center;padding:7px 0;font-size:11.5px;border-bottom:1px dashed var(--line2)}
+.tl div:last-child{border:none}
+.tl .x{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+
+/* keys */
+.prov{display:flex;align-items:center;gap:10px;padding:10px}
+.prov .lg{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:11px;flex-shrink:0}
+.prov .m{flex:1;min-width:0}.prov .m b{display:block;font-size:12px;font-weight:600}
+.prov .m span{font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.trust{padding:10px;display:flex;flex-direction:column;gap:8px}
+.trust div{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--mute);line-height:1.45}
+.trust div svg{width:13px;height:13px;color:var(--lime);margin-top:1px}
+.trust div b{color:var(--text);font-weight:500}
+
+/* loop grid */
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.lc .k{font-family:var(--mono);font-size:11.5px;color:var(--lime);margin-bottom:10px}
+.lc b{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.lc p{font-size:13px;color:var(--mute);line-height:1.55}
+/* design system */
+.ds{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:14px;font-weight:600}
+.panel .ph span{font-family:var(--mono);font-size:11px;color:var(--faint);font-weight:400}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sw div i{display:block;height:48px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px}
+.sw div b{display:block;font-size:12px;font-weight:600}
+.sw div span{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.ty div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line2);gap:12px}
+.ty div span{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
+.demo{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.demo .btn{flex:0 0 auto;padding:8px 14px}
+.prin{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prin .lc b{font-size:14px}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 40px;border-top:1px solid var(--line2);color:var(--faint);font-size:12px}
+
+@media (max-width:860px){
+  .hero,.sechead{grid-template-columns:1fr;gap:16px}
+  .hero{padding:48px 0 40px}
+  .loop,.prin{grid-template-columns:1fr}
+  .sw{grid-template-columns:repeat(2,1fr)}
+  .top nav{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="files" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM4 14h6v6H4zM14 7h6M14 17h6M17 4v6M17 14v6"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6M8 7h7"/></symbol>
+  <symbol id="hammer" viewBox="0 0 24 24"><path d="m14 7 3-3 3 3-3 3M15.5 8.5 5 19l-1-1L14.5 7.5"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+  <symbol id="term" viewBox="0 0 24 24"><path d="m4 7 5 5-5 5M12 18h8"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="bug" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M8 11H4M20 11h-4M8 16H5M19 16h-3M9 5l1.5 2M15 5l-1.5 2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="wifi0" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+  <symbol id="sig" viewBox="0 0 24 24"><path d="M4 18v-2M9 18v-5M14 18V9M19 18V5"/></symbol>
+  <symbol id="bat" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M5 10h9v4H5z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/></symbol>
+ </defs>
+</svg>
+
+<div class="wrap">
+<header class="top">
+  <div class="logo"><b><svg class="i"><use href="#spark"/></svg></b>Space Diver</div>
+  <nav><a href="#screens">Screens</a><a href="#loop">Agent loop</a><a href="#system">Design system</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Concept · Mobile AI agent</div>
+    <h1>An agent that builds <span>on your phone</span>, inside a locked workspace.</h1>
+  </div>
+  <div>
+    <p>Say what to do, watch it write, edit, run and build inline, and approve anything risky. A Smart Library of your saved links and notes gives it context. Bring your own key. Nothing goes to our servers. Stop and resume any time.</p>
+    <div class="tags"><span class="badge b-lime">BYOK</span><span class="badge b-green">No cloud</span><span class="badge b-amber">Approve on risk</span><span class="badge b-gray">Stop / resume</span></div>
+  </div>
+</section>
+
+<section class="sec" id="screens">
+  <div class="sechead">
+    <div><div class="eyebrow">01 — Screens</div><h2>Every screen, side by side</h2></div>
+    <p>Scroll sideways. Each screen covers one step of the dive: ask, watch, approve, review, build, use the library, resume and manage keys.</p>
+  </div>
+
+  <div class="track">
+
+  <!-- 01 HOME -->
+  <div class="shot">
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="sb"><span>9:41</span><span class="r"><svg class="i"><use href="#sig"/></svg><svg class="i"><use href="#wifi0"/></svg><svg class="i"><use href="#bat"/></svg></span></div>
+    <div class="content">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="greet"><small>Good evening, Prabhu</small><h3>Where are we diving?</h3></div>
+        <div class="ib"><svg class="i"><use href="#bell"/></svg></div>
+      </div>
+      <div class="card prompt">
+        <p>Turn my saved Stripe notes into a checkout flow for the recipe app<span>…</span></p>
+        <div class="row">
+          <span class="chip"><svg class="i"><use href="#clip"/></svg></span>
+          <span class="chip on"><svg class="i"><use href="#spark"/></svg>Agent</span>
+          <span class="chip"><svg class="i"><use href="#book"/></svg>Library</span>
+          <span style="flex:1"></span>
+          <span class="chip" style="border:none;background:none"><svg class="i"><use href="#mic"/></svg></span>
+          <span class="send"><svg class="i"><use href="#up"/></svg></span>
+        </div>
+      </div>
+      <div class="quick">
+        <div><svg class="i"><use href="#plus"/></svg>New app</div>
+        <div><svg class="i"><use href="#bug"/></svg>Fix bug</div>
+        <div><svg class="i"><use href="#hammer"/></svg>Build</div>
+        <div><svg class="i"><use href="#link"/></svg>Save link</div>
+      </div>
+      <div class="lbl"><span>Diving now</span><span>1 active</span></div>
+      <div class="card run">
+        <div class="h"><span><span class="pulse">●</span> agent · 06:18</span><svg class="i" style="width:12px;height:12px;color:var(--faint)"><use href="#back" transform="rotate(180 12 12)"/></svg></div>
+        <b>Add offline favourites to Recipe app</b>
+        <div class="f"><svg class="i"><use href="#edit"/></svg>Editing src/store/favs.ts</div>
+        <div class="prog"><i style="width:64%"></i></div>
+      </div>
+      <div class="lbl"><span>Workspaces</span><a>See all</a></div>
+      <div>
+        <div class="proj"><div class="av" style="background:#1d2a14;color:var(--lime)">Rx</div><div class="m"><b>recipe-app</b><span>Expo · 2m ago</span></div><span class="badge b-lime">agent</span></div>
+        <div class="proj" style="border:none"><div class="av" style="background:#2b2112;color:var(--amber)">Ip</div><div class="m"><b>invoice-parser</b><span>Python · 9m ago</span></div><span class="badge b-amber">needs you</span></div>
+              </div>
+    </div>
+    <div class="tabs">
+      <div class="on"><svg class="i"><use href="#home"/></svg>Home</div>
+      <div><svg class="i"><use href="#files"/></svg>Files</div>
+      <div><span class="fab"><svg class="i"><use href="#spark"/></svg></span></div>
+      <div><svg class="i"><use href="#book"/></svg>Library</div>
+      <div><svg class="i"><use href="#hammer"/></svg>Build</div>
+    </div>
+   </div></div>
+   <div class="cap"><span class="n">01</span><b>Home</b><p>Mission control. A large prompt box with a Library toggle, one-tap shortcuts, the dive in progress, and every locked workspace with its status.</p></div>
+  </div>
+
+  <!-- 02 SESSION -->
+  <div class="shot">
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="sb"><span>9:41</span><span class="r"><svg class="i"><use href="#sig"/></svg><svg class="i"><use href="#wifi0"/></svg><svg class="i"><use href="#bat"/></svg></span></div>
+    <div class="hdr">
+      <div class="ib"><svg class="i"><use href="#back"/></svg></div>
+      <div class="t"><b>Offline favourites</b><span><svg class="i"><use href="#lock"/></svg>recipe-app · 4 files</span></div>
+      <div class="ib"><svg class="i"><use href="#more"/></svg></div>
+    </div>
+    <div class="content" style="padding-top:10px">
+      <div class="umsg">Add a favourites tab and keep it offline. Use my AsyncStorage note.</div>
+      <div class="who"><i>D</i>Diver · plan</div>
+      <div class="card plan">
+        <div class="h"><span>Plan</span><span>3 / 5</span></div>
+        <ul>
+          <li class="dn"><span class="cb d"><svg class="i"><use href="#check"/></svg></span>Read library note: AsyncStorage</li>
+          <li class="dn"><span class="cb d"><svg class="i"><use href="#check"/></svg></span>Create usePersisted hook</li>
+          <li class="dn"><span class="cb d"><svg class="i"><use href="#check"/></svg></span>Build Favourites screen</li>
+          <li><span class="cb a"></span>Install async-storage</li>
+          <li style="color:var(--faint)"><span class="cb"></span>Run tests and build</li>
+        </ul>
+      </div>
+      <div class="card tool"><span class="ti"><svg class="i"><use href="#book"/></svg></span><span><b>Library</b> 1 note used</span><span class="x">2 hits</span></div>
+      <div class="card tool"><span class="ti"><svg class="i"><use href="#edit"/></svg></span><span><b>Edit</b> 3 files</span><span class="x"><span class="add">+48</span><span class="del">−6</span></span></div>
+      <div class="card warn" style="padding:9px 10px">
+        <div class="h"><svg class="i"><use href="#warn"/></svg>Wants to run a command</div>
+      </div>
+    </div>
+    <div class="comp">
+      <div class="row"><span class="chip on"><svg class="i"><use href="#spark"/></svg>Auto-edit</span><span class="chip"><svg class="i"><use href="#key"/></svg>Claude</span><span class="chip"><svg class="i"><use href="#book"/></svg>Library</span></div>
+      <div class="in"><span class="sp">Steer the agent…</span><svg class="i" style="width:14px;height:14px"><use href="#mic"/></svg><span class="stopb"><i></i></span></div>
+    </div>
+   </div></div>
+   <div class="cap"><span class="n">02</span><b>Agent session</b><p>The agent shows its plan and turns each action (library lookup, edit, run) into a compact card. The stop button stays one tap away.</p></div>
+  </div>
+
+  <!-- 03 APPROVAL -->
+  <div class="shot">
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="sb"><span>9:41</span><span class="r"><svg class="i"><use href="#sig"/></svg><svg class="i"><use href="#wifi0"/></svg><svg class="i"><use href="#bat"/></svg></span></div>
+    <div class="hdr">
+      <div class="ib"><svg class="i"><use href="#back"/></svg></div>
+      <div class="t"><b>Offline favourites</b><span><svg class="i"><use href="#lock"/></svg>paused for approval</span></div>
+      <div class="ib"><svg class="i"><use href="#more"/></svg></div>
+    </div>
+    <div class="content" style="padding-top:10px">
+      <div class="card tool"><span class="ti"><svg class="i"><use href="#edit"/></svg></span><span><b>Edit</b> 3 files</span><span class="x"><span class="add">+48</span><span class="del">−6</span></span></div>
+      <div class="card tool"><span class="ti"><svg class="i"><use href="#eye"/></svg></span><span><b>Read</b> package.json</span><span class="x">1 file</span></div>
+    </div>
+    <div class="dim"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <span class="badge b-amber" style="align-self:flex-start">needs approval</span>
+      <h4>Install a package and clear the build cache?</h4>
+      <div class="cmd" style="margin:0"><span class="p">$</span> npx expo install @react-native-async-storage/async-storage<br><span class="p">$</span> rm -rf .expo/cache</div>
+      <div class="kv">
+        <div><span>Deletes</span><span>1 folder · 212 files</span></div>
+        <div><span>Network</span><span>registry.npmjs.org</span></div>
+        <div><span>Scope</span><span style="color:var(--green)">inside workspace</span></div>
+      </div>
+      <div class="tog">Always allow installs in recipe-app<i></i></div>
+      <div style="display:flex;gap:8px">
+        <span class="btn">Edit</span>
+        <span class="btn" style="color:var(--red)">Deny</span>
+        <span class="btn amber" style="flex:1.2"><svg class="i"><use href="#check"/></svg>Approve</span>
+      </div>
+    </div>
+   </div></div>
+   <div class="cap"><span class="n">03</span><b>Approve what's risky</b><p>Installs, deletes and network calls pause the dive. You see the exact command, how far its effects reach, and whether it stays inside the workspace.</p></div>
+  </div>
+
+  <!-- 04 DIFF -->
+  <div class="shot">
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="sb"><span>9:41</span><span class="r"><svg class="i"><use href="#sig"/></svg><svg class="i"><use href="#wifi0"/></svg><svg class="i"><use href="#bat"/></svg></span></div>
+    <div class="hdr" style="border:none;padding-bottom:4px">
+      <div class="ib"><svg class="i"><use href="#back"/></svg></div>
+      <div class="t"><b>Review changes</b><span>3 files · <span class="add">+48</span> <span class="del">−6</span></span></div>
+      <div class="ib"><svg class="i"><use href="#branch"/></svg></div>
+    </div>
+    <div class="ftabs"><span class="on"><i></i>favs.ts</span><span><i></i>Favourites.tsx</span><span>tabs.tsx</span></div>
+    <div style="flex:1;overflow:hidden;border-top:1px solid var(--line2);margin-top:8px">
+      <div class="fh"><span>src/store/favs.ts</span><span>modified</span></div>
+      <div class="hunk"><span>@@ 1,12 @@</span><span class="acts"><span class="rj"><svg class="i"><use href="#x"/></svg></span><span class="ac"><svg class="i"><use href="#check"/></svg>Accept</span></span></div>
+      <div class="code">
+        <div><em>1</em><span class="kw">import</span> AsyncStorage <span class="kw">from</span> <span class="st">'@rn/async'</span></div>
+        <div class="d"><em>2 −</em><span class="kw">const</span> [favs] = <span class="fn">useState</span>([])</div>
+        <div class="a"><em>2 +</em><span class="kw">const</span> [favs, set] = <span class="fn">usePersisted</span>(</div>
+        <div class="a"><em>3 +</em>  <span class="st">'favs'</span>, [] <span class="kw">as</span> Recipe[])</div>
+        <div class="a"><em>4 +</em></div>
+        <div class="a"><em>5 +</em><span class="kw">const</span> <span class="fn">toggle</span> = (r) =&gt;</div>
+        <div class="a"><em>6 +</em>  <span class="fn">set</span>(f =&gt; f.<span class="fn">has</span>(r.id)</div>
+        <div class="a"><em>7 +</em>    ? f.<span class="fn">without</span>(r) : [...f, r])</div>
+      </div>
+      <div class="fh" style="padding-top:12px"><span>app/tabs.tsx</span><span><span class="add">+4</span> <span class="del">−1</span></span></div>
+      <div class="hunk"><span>@@ 18,6 @@ Tabs</span><span class="acts"><span class="ac"><svg class="i"><use href="#check"/></svg>Accept</span></span></div>
+      <div class="code">
+        <div><em>18</em>&lt;<span class="fn">Tabs</span>&gt;</div>
+        <div class="d"><em>19 −</em>  &lt;<span class="fn">Tab</span> name=<span class="st">"saved"</span> /&gt;</div>
+        <div class="a"><em>19 +</em>  &lt;<span class="fn">Tab</span> name=<span class="st">"favourites"</span></div>
+      </div>
+    </div>
+    <div class="keys"><span class="ai"><svg class="i"><use href="#spark"/></svg>Ask AI</span><span>→</span><span>{ }</span><span>( )</span><span>=&gt;</span><span>;</span></div>
+    <div style="display:flex;gap:8px;padding:0 12px 10px"><span class="btn">Comment</span><span class="btn lime" style="flex:1.5"><svg class="i"><use href="#check"/></svg>Accept all</span></div>
+    <div class="tabs" style="padding-top:6px">
+      <div><svg class="i"><use href="#home"/></svg>Home</div>
+      <div class="on"><svg class="i"><use href="#files"/></svg>Files</div>
+      <div><span class="fab"><svg class="i"><use href="#spark"/></svg></span></div>
+      <div><svg class="i"><use href="#book"/></svg>Library</div>
+      <div><svg class="i"><use href="#hammer"/></svg>Build</div>
+    </div>
+   </div></div>
+   <div class="cap"><span class="n">04</span><b>Diff review</b><p>Diffs readable on a small screen, with accept or reject on each change, a row of coding keys, and an Ask AI key for quick inline edits.</p></div>
+  </div>
+
+  <!-- 05 BUILD -->
+  <div class="shot">
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="sb"><span>9:41</span><span class="r"><svg class="i"><use href="#sig"/></svg><svg class="i"><use href="#wifi0"/></svg><svg class="i"><use href="#bat"/></svg></span></div>
+    <div class="content">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div class="greet"><small>recipe-app</small><h3>Run &amp; build</h3></div>
+        <div class="ib"><svg class="i"><use href="#clock"/></svg></div>
+      </div>
+      <div class="seg"><span class="on">Pipeline</span><span>Terminal</span><span>Env</span></div>
+      <div class="targets">
+        <div class="on"><svg class="i"><use href="#phone"/></svg><b>Android</b><span>APK · local</span></div>
+        <div><svg class="i"><use href="#globe"/></svg><b>Web</b><span>Static</span></div>
+        <div><svg class="i"><use href="#box"/></svg><b>Tests</b><span>Jest</span></div>
+      </div>
+      <div class="lbl"><span>Run #41 · on-device</span><span>01:12</span></div>
+      <div class="card pipe">
+        <div><span class="s d"><svg class="i"><use href="#check"/></svg></span>Install deps<span class="x">14.2s</span></div>
+        <div><span class="s d"><svg class="i"><use href="#check"/></svg></span>Typecheck<span class="x">5.1s</span></div>
+        <div><span class="s d"><svg class="i"><use href="#check"/></svg></span>Tests · 38 passed<span class="x">9.8s</span></div>
+        <div><span class="s r pulse"></span>Bundle APK<span class="x">…</span></div>
+        <div class="q"><span class="s w"></span>Sign &amp; export<span class="x">—</span></div>
+      </div>
+      <div class="card term">
+        <div><span class="p">❯</span> eas build -p android --local</div>
+        <div>Bundling index.js 1,284 modules</div>
+        <div class="ok">✓ JS bundle 2.1 MB <span class="cur"></span></div>
+      </div>
+      <div style="display:flex;gap:8px"><span class="btn" style="color:var(--red)"><svg class="i"><use href="#pause"/></svg>Stop</span><span class="btn"><svg class="i"><use href="#box"/></svg>APK · 18 MB</span></div>
+    </div>
+    <div class="tabs">
+      <div><svg class="i"><use href="#home"/></svg>Home</div>
+      <div><svg class="i"><use href="#files"/></svg>Files</div>
+      <div><span class="fab"><svg class="i"><use href="#spark"/></svg></span></div>
+      <div><svg class="i"><use href="#book"/></svg>Library</div>
+      <div class="on"><svg class="i"><use href="#hammer"/></svg>Build</div>
+    </div>
+   </div></div>
+   <div class="cap"><span class="n">05</span><b>Run &amp; build</b><p>Builds run on the device inside the workspace. A live pipeline shows how long each stage took, with a streaming terminal and a stop button.</p></div>
+  </div>
+
+  <!-- 06 LIBRARY -->
+  <div class="shot">
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="sb"><span>9:41</span><span class="r"><svg class="i"><use href="#sig"/></svg><svg class="i"><use href="#wifi0"/></svg><svg class="i"><use href="#bat"/></svg></span></div>
+    <div class="content">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div class="greet"><small>184 items · on device</small><h3>Smart Library</h3></div>
+        <div class="ib" style="background:var(--lime);border-color:var(--lime);color:#111"><svg class="i"><use href="#plus"/></svg></div>
+      </div>
+      <div class="card srch"><svg class="i" style="width:14px;height:14px"><use href="#search"/></svg>offline storage<kbd>semantic</kbd></div>
+      <div class="hits"><span class="chip on">All</span><span class="chip"><svg class="i"><use href="#link"/></svg>Links</span><span class="chip"><svg class="i"><use href="#note"/></svg>Notes</span><span class="chip"><svg class="i"><use href="#code"/></svg>Snippets</span></div>
+      <div class="card li used">
+        <div class="th" style="color:var(--lime);background:var(--limedim)"><svg class="i"><use href="#note"/></svg></div>
+        <div class="m"><b>AsyncStorage patterns</b><p>Persisted hooks, versioned keys, and the 6 MB Android limit.</p><div class="row"><span class="badge b-lime">used by agent · 2m</span></div></div>
+      </div>
+      <div class="card li">
+        <div class="th"><svg class="i"><use href="#link"/></svg></div>
+        <div class="m"><b>docs.expo.dev / sqlite</b><p>When to move from key-value storage to SQLite for offline data.</p><div class="row">#expo · saved 3d ago</div></div>
+      </div>
+      <div class="card li">
+        <div class="th"><svg class="i"><use href="#code"/></svg></div>
+        <div class="m"><b>Snippet · usePersisted.ts</b><p>Generic hook that writes state to storage when the app goes to the background.</p><div class="row">#react-native · 24 lines</div></div>
+      </div>
+      <div class="card li">
+        <div class="th"><svg class="i"><use href="#link"/></svg></div>
+        <div class="m"><b>Offline-first UX checklist</b><p>Sync indicators, conflict handling, and empty states.</p><div class="row">#ux · from share sheet</div></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <div><svg class="i"><use href="#home"/></svg>Home</div>
+      <div><svg class="i"><use href="#files"/></svg>Files</div>
+      <div><span class="fab"><svg class="i"><use href="#spark"/></svg></span></div>
+      <div class="on"><svg class="i"><use href="#book"/></svg>Library</div>
+      <div><svg class="i"><use href="#hammer"/></svg>Build</div>
+    </div>
+   </div></div>
+   <div class="cap"><span class="n">06</span><b>Smart Library</b><p>Save links and notes from any app's share sheet. The agent searches them by meaning and marks each item it uses.</p></div>
+  </div>
+
+  <!-- 07 RESUME -->
+  <div class="shot">
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="sb"><span>9:41</span><span class="r"><svg class="i"><use href="#sig"/></svg><svg class="i"><use href="#wifi0"/></svg><svg class="i"><use href="#bat"/></svg></span></div>
+    <div class="hdr">
+      <div class="ib"><svg class="i"><use href="#back"/></svg></div>
+      <div class="t"><b>Blog drafts</b><span>paused 2h ago · saved</span></div>
+      <div class="ib"><svg class="i"><use href="#more"/></svg></div>
+    </div>
+    <div class="content">
+      <div class="pz">
+        <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2d33" stroke-width="6"/><circle cx="50" cy="50" r="42" fill="none" stroke="#c8f169" stroke-width="6" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="96" transform="rotate(-90 50 50)"/><rect x="40" y="36" width="6" height="28" rx="2" fill="#ededef"/><rect x="54" y="36" width="6" height="28" rx="2" fill="#ededef"/></svg>
+        <h4>Stopped at step 7 of 11</h4>
+        <p>Context, files and plan are saved on the phone. Resume exactly where it stopped, or change the plan first.</p>
+      </div>
+      <div class="card tl">
+        <div><span class="cb d"><svg class="i"><use href="#check"/></svg></span>Outline 4 posts<span class="x">done</span></div>
+        <div><span class="cb d"><svg class="i"><use href="#check"/></svg></span>Draft "Offline-first apps"<span class="x">done</span></div>
+        <div><span class="cb a"></span>Draft "BYOK explained"<span class="x">next</span></div>
+        <div style="color:var(--faint)"><span class="cb"></span>Proofread and export<span class="x">queued</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-bottom:22px">
+        <span class="btn lime"><svg class="i"><use href="#play"/></svg>Resume dive</span>
+        <span class="btn"><svg class="i"><use href="#edit"/></svg>Edit plan, then resume</span>
+      </div>
+    </div>
+   </div></div>
+   <div class="cap"><span class="n">07</span><b>Stop &amp; resume</b><p>Each session saves a checkpoint on the phone. Pick up at the exact step or rewrite the plan. Nothing is lost if you close the app.</p></div>
+  </div>
+
+  <!-- 08 KEYS -->
+  <div class="shot">
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="sb"><span>9:41</span><span class="r"><svg class="i"><use href="#sig"/></svg><svg class="i"><use href="#wifi0"/></svg><svg class="i"><use href="#bat"/></svg></span></div>
+    <div class="content">
+      <div class="greet"><small>Settings</small><h3>Keys &amp; models</h3></div>
+      <div class="lbl"><span>Your keys</span><span>in keychain</span></div>
+      <div class="card prov"><div class="lg" style="background:#2a1f17;color:#e8a77a">A</div><div class="m"><b>Anthropic</b><span>sk-ant-•••••3f9a</span></div><span class="badge b-lime">default</span></div>
+      <div class="card prov"><div class="lg" style="background:#16241f;color:#7fd3b5">O</div><div class="m"><b>OpenAI</b><span>sk-•••••81c2</span></div><span class="badge b-green">valid</span></div>
+      <div class="card prov"><div class="lg" style="background:#1a1f2e;color:#8fb1ff">G</div><div class="m"><b>Gemini</b><span>not added</span></div><span class="chip"><svg class="i"><use href="#plus"/></svg>Add</span></div>
+      <div class="card prov"><div class="lg" style="background:var(--surface2);color:var(--mute)"><svg class="i"><use href="#phone"/></svg></div><div class="m"><b>On-device model</b><span>Llama 3.2 3B · 1.9 GB</span></div><span class="badge b-gray">offline</span></div>
+      <div class="lbl"><span>Privacy</span><span></span></div>
+      <div class="card trust">
+        <div><svg class="i"><use href="#shield"/></svg><span><b>No cloud.</b> Requests go straight from your phone to your provider.</span></div>
+        <div><svg class="i"><use href="#lock"/></svg><span><b>Locked workspace.</b> The agent can't touch files outside ~/diver.</span></div>
+        <div><svg class="i"><use href="#key"/></svg><span><b>Keys in keychain</b>, protected by Face ID.</span></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <div><svg class="i"><use href="#home"/></svg>Home</div>
+      <div><svg class="i"><use href="#files"/></svg>Files</div>
+      <div><span class="fab"><svg class="i"><use href="#spark"/></svg></span></div>
+      <div><svg class="i"><use href="#book"/></svg>Library</div>
+      <div><svg class="i"><use href="#hammer"/></svg>Build</div>
+    </div>
+   </div></div>
+   <div class="cap"><span class="n">08</span><b>Keys &amp; models</b><p>Bring your own key from any provider, or run a model on the device. The privacy promises sit right next to the keys.</p></div>
+  </div>
+
+  </div>
+</section>
+
+<section class="sec" id="loop">
+  <div class="sechead">
+    <div><div class="eyebrow">02 — Agent loop</div><h2>How a dive moves through the app</h2></div>
+    <p>The interface mirrors what the agent is actually doing, so you always know what it's doing, why, and where it will stop for you.</p>
+  </div>
+  <div class="loop">
+    <div class="lc"><div class="k">01 · Ask</div><b>Intent in, by voice or text</b><p>The Home prompt box accepts a prompt, a screenshot or a link. Turn on Library and the agent pulls in your saved context.</p></div>
+    <div class="lc"><div class="k">02 · Plan</div><b>Agent proposes a checklist</b><p>A visible plan you can reorder or strike through before it touches any file in the locked workspace.</p></div>
+    <div class="lc"><div class="k">03 · Act</div><b>Search, read, edit, run</b><p>Each action becomes a compact card: library hits, files read, lines changed, commands run.</p></div>
+    <div class="lc"><div class="k">04 · Approve</div><b>Pause on risk</b><p>Deletes, installs and network calls stop and wait for one tap. Accept diffs change by change.</p></div>
+    <div class="lc"><div class="k">05 · Build</div><b>Run and ship on the device</b><p>Run tests, bundle an APK or a web build inside the workspace, and watch each stage live.</p></div>
+    <div class="lc"><div class="k">06 · Resume</div><b>Stop any time, lose nothing</b><p>One tap stops the agent. A checkpoint saves the plan, context and files, ready to resume.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="system">
+  <div class="sechead">
+    <div><div class="eyebrow">03 — Design system</div><h2>Graphite, signal lime and mono</h2></div>
+    <p>A dark, low-glare base for long sessions. One lime accent means "the agent is acting" and marks primary actions. Other colours are reserved for diffs, approvals and build states.</p>
+  </div>
+  <div class="ds">
+    <div class="panel">
+      <div class="ph">Color<span>tokens</span></div>
+      <div class="sw">
+        <div><i style="background:#0e0f12"></i><b>Screen</b><span>#0E0F12</span></div>
+        <div><i style="background:#15171a"></i><b>Surface</b><span>#15171A</span></div>
+        <div><i style="background:#2a2d33"></i><b>Line</b><span>#2A2D33</span></div>
+        <div><i style="background:#ededef"></i><b>Text</b><span>#EDEDEF</span></div>
+        <div><i style="background:#c8f169;border-color:#c8f169"></i><b>Agent / primary</b><span>#C8F169</span></div>
+        <div><i style="background:#5fd68a;border-color:#5fd68a"></i><b>Added / pass</b><span>#5FD68A</span></div>
+        <div><i style="background:#ff7c6e;border-color:#ff7c6e"></i><b>Removed / stop</b><span>#FF7C6E</span></div>
+        <div><i style="background:#f2b65a;border-color:#f2b65a"></i><b>Needs approval</b><span>#F2B65A</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">Type<span>Geist + Geist Mono</span></div>
+      <div class="ty">
+        <div><span style="font-family:var(--sans);font-size:22px;font-weight:600;color:var(--text);letter-spacing:-.02em">Screen title</span><span>22 / 600</span></div>
+        <div><span style="font-family:var(--sans);font-size:15px;font-weight:600;color:var(--text)">Card heading</span><span>15 / 600</span></div>
+        <div><span style="font-family:var(--sans);font-size:14px;color:var(--text)">Agent messages and body copy</span><span>14 / 400</span></div>
+        <div style="border:none"><span style="font-size:12px;color:var(--mute)">src/store/favs.ts · <span class="add">+48</span> <span class="del">−6</span></span><span>12 mono</span></div>
+      </div>
+      <div class="demo">
+        <span class="btn lime"><svg class="i"><use href="#check"/></svg>Approve</span>
+        <span class="btn">Edit command</span>
+        <span class="badge b-lime">diving</span><span class="badge b-green">passed</span><span class="badge b-amber">needs you</span><span class="badge b-red">stopped</span>
+      </div>
+    </div>
+    <div class="prin">
+      <div class="lc"><b>Glanceable autonomy</b><p>A running dive always shows its current step, progress and elapsed time. Check in for two seconds, then put the phone away.</p></div>
+      <div class="lc"><b>Trust by default, verify on risk</b><p>Reads and edits run without stopping. Installs, deletes and network calls pause and show the exact command in mono.</p></div>
+      <div class="lc"><b>Private by design</b><p>BYOK, keychain storage, a locked workspace and no relay servers. Each promise appears in the UI where it matters.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>Space Diver · mobile UI concept</span><span>Concept design · Nov 2026</span></footer>
+</div>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>

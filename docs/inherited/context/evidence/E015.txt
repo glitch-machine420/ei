@@ -1,0 +1,38 @@
+=== JSON files containing usage/input_tokens/prompt_tokens (excl node_modules/vendor) ===
+docs/tools/cost_policy.json
+
+=== files named recorded/fixture/response ===
+app/src-intel/fixtures.js
+app/scripts/testing/preview-response-validation.mjs
+docs/canopy/evidence/c0/56-outcome-recorded.txt
+evidence/round2-real/device/12-smoke-response.png
+
+=== HarnessMock + fake route usage injection ===
+app/public/matey-agent.js:67:  if (typeof window !== 'undefined' && typeof window.__SD_FAKE_ROUTE === 'function') {
+app/public/matey-agent.js:68:    return window.__SD_FAKE_ROUTE(opts).then(function (res) {
+docs/PHASE5_G5_EVIDENCE.md:78:- **Mock provider:** `start_mock`/`inject_mock` in `docs/phase0/golden_suite.py`; every golden task uses the local HarnessMock SSE server, no live provider.
+docs/MASTER.md:49:- Real provider: Anthropic, model `claude-haiku-5-5`. Test provider: `HarnessMock`. The flag `sd-test-mode` must be ABSENT in normal use.
+docs/reports/2026-11-18-device-ui-audit/audit3.json:2937:      "label": "HarnessMock \u00b7 mock-1",
+docs/PHASE7_G7_EVIDENCE.md:65:- Mock provider: `start_mock`/`inject_mock` (HarnessMock SSE).
+docs/PHASE8_G8_EVIDENCE.md:5:Device: Pixel 8a (`akita`), serial `192.168.1.166:42029`. Provider: mock (`HarnessMock`) for all automated runs; no paid provider calls. Prune on build.
+docs/S4_REVIEW_PACK.md:168:**Status:** NOT RUN — The provider (HarnessMock at localhost:58575) was unreachable after disarming test mode, so the agent could not generate a response. The composeFinalReply fix (fa291b2) already keeps model answer in front of the receipt; the separator issue ("helloDone." with no space/line break) is addressed by `composeFinalReply` returning `answer + '\n\n' + receipt`. No new raw lines this pass.
+docs/phase4/legacy_approval_noinput.py:67:           "window.__SD_FAKE_ROUTE=async function(opts){"
+docs/phase4/verify_phase4.py:33:  window.__SD_FAKE_ROUTE=async function(opts){if(opts.onToken){opts.onToken('a');opts.onToken('b');}return {content:'ab'};};
+docs/phase4/approval_kill.py:58:           "window.__SD_FAKE_ROUTE=async function(opts){"
+docs/PHASE1_G1_EVIDENCE.md:36:`ownerBefore=["Google Gemini"]` → test-mode save `["HarnessMock"]` → `ownerAfter=["Google Gemini"]`; test record lives in `MateyByokDB.test` / `matey-providers.test`.
+docs/PHASE1_G1_EVIDENCE.md:56:`docs/phase1/measure_m10.py` reloads the page, installs a test-only `__SD_FAKE_ROUTE` that waits 50 ms, invokes `opts.onToken('MOCK')`, and measures p50 time from `__SD_COUNTED_ROUTE` to the first token. Telemetry-on is the runtime; telemetry-off is legacy.
+docs/phase1/measure_m10.py:3:Test code only: uses the existing __SD_FAKE_ROUTE seam and __SD_COUNTED_ROUTE; no production changes."""
+docs/phase1/measure_m10.py:12:SETUP = """window.__SD_FAKE_ROUTE = async function(opts){
+docs/phase1/measure_m10.py:15:  return { content: 'MOCK', usage: { prompt_tokens: 10, completion_tokens: 2 } };
+docs/phase1/verify_phase1.py:32:      window.__SD_FAKE_ROUTE=async function(opts){ if(opts.onToken) opts.onToken('MOCK'); return {content:'MOCK',usage:{prompt_tokens:10,completion_tokens:2}}; };
+docs/phase1/verify_phase1.py:47:      await window.MateyProviderRegistry.save([{name:'HarnessMock',baseUrl:'http://127.0.0.1:1/v1',apiKey:'x',model:'mock-1',capabilities:['text'],test:true}]);
+docs/phase1/performance_harness.py:11:FAKE = """window.__SD_FAKE_ROUTE = async function(opts){
+docs/phase1/performance_harness.py:13:  return { content: 'MOCK', usage: { prompt_tokens: 10, completion_tokens: 2 } };
+
+=== official count_tokens / countTokens endpoint in shipped code ===
+app/public/matey-plugin-deepthought.js:17: *    the locally-built sd-kernel.wasm (count_tokens), proving the telemetry is
+app/public/spacediver-debugger-kernel.js:3: *   count_tokens(ptr, len) -> whitespace-separated token count
+app/public/spacediver-debugger-kernel.js:21:      line('c-status', 'kernel online — exports: memory, fnv1a, count_tokens');
+app/public/spacediver-debugger-kernel.js:47:    const count = exports.count_tokens(0, n);
+app/public/spacediver-debugger-kernel.js:48:    line('c-accent', `count_tokens("${truncate(text)}") = ${count}`);
+(empty = no official token-count endpoint called)

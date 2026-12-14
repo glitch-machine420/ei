@@ -1,0 +1,15 @@
+----------------------------------------------------------------
+R-CTX-1/2 PREFIX STABILITY PROBE (real adapter serialization)
+module: /tmp/kilo/p0-prefix-probe/app/public/matey-api-router.js
+----------------------------------------------------------------
+legacy_openai    A=81ab058589907785…  B=81ab058589907785…  equal=true
+legacy_anthropic A=57ede1bbabaabf65…  B=57ede1bbabaabf65…  equal=true
+negctl_openai    A=64996a321320fa78…  B=0e9983b7ba770b93…  equal=false
+negctl_anthropic A=c3bdfec6eb0585ec…  B=f754019b72da4827…  equal=false
+graph_openai     A=cee4ee1c3a035bf8…  B=26e41daa7c09dc57…  equal=false
+graph_anthropic  A=5b9fb8ef4de3c1c4…  B=7daaa198efe17c2e…  equal=false
+----------------------------------------------------------------
+legacy order prefix stable (expect equal=true): PASS
+negative control detects leak (expect differ): PASS
+graph order dynamic datum before [3] (differ=true => violation): LEAK
+----------------------------------------------------------------

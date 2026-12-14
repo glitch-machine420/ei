@@ -1,0 +1,37 @@
+RECONSTRUCTED 2026-11-25
+Baseline dirty state of the working tree BEFORE any P0 file creation.
+Source: recon session (read-only turn) `git status` / `git status --short`,
+captured before think_tank/ and docs/think_tank/ existed.
+Branch: main @ 04ca59d ; 993 behind origin/main (0 ahead).
+
+TRACKED FILES MODIFIED (10) — owner's uncommitted work, NOT touched by the agent:
+ M app/public/index.html
+ M app/public/matey-design.css
+ M app/public/matey-design.js
+ M app/public/matey-porthole.css
+ M app/public/matey-porthole.js
+ M app/public/matey-round2.css
+ M app/public/preview.html
+ M scripts/capture-parity.py
+ M scripts/verify-home-parity.mjs
+ M scripts/verify-transplant.mjs
+
+UNTRACKED AT BASELINE (owner's, representative — full set ~190 paths):
+ ?? Forge Phase 2 Agent Handoff.md
+ ?? SCHOOL_AND_THINK_TANK_SPEC.md
+ ?? app/public/matey-sd.css
+ ?? app/public/matey-sd.js
+ ?? docs/audit/
+ ?? docs/canopy/   (C2_OWNER_TASKS.md, STAGE_REPORT_*, backup-canopy-*.bundle, evidence/c1..c6, ...)
+ ?? docs/ui-evidence/
+ ?? harness/tracks/c2_owner_acceptance.py
+
+NOT PRESENT AT BASELINE (added by P0):
+ ?? think_tank/
+ ?? docs/think_tank/
+
+STASHES AT BASELINE (6): stash@{0..5} (pass2-wip / no-branch WIP entries).
+
+NOTE: Reconstructed after the fact because the pre-P0 dirty state was not
+snapshotted to disk at the time. The tracked-modified set (10) is exact and
+remains unchanged after P0 (verified: git status --short | grep -cE "^ M" = 10).

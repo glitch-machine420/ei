@@ -1,0 +1,12 @@
+diff --git a/app/public/matey-agent.js b/app/public/matey-agent.js
+index dfc9bf2..4b590b5 100644
+--- a/app/public/matey-agent.js
++++ b/app/public/matey-agent.js
+@@ -47,6 +47,7 @@ function dispatchWithApprovalTimeout(dispatchPromise, timeoutMs) {
+ }
+ 
+ function countedRouteRequest(opts) {
++  try { window.SDContextV2.shadow(opts); } catch (_) {}
+   __sdRunRequestCount++;
+   if (__sdRunRequestCount > __sdMaxRunRequests) {
+     return Promise.reject(new Error('Run aborted: provider request budget exceeded (' + __sdMaxRunRequests + ').'));

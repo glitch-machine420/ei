@@ -1,0 +1,68 @@
+=== routeRequest definition (matey-api-router.js) ===
+1324:export async function routeRequest(opts) {
+
+=== converter definitions (same file) ===
+453:function convertMessages(messages) {
+664:function toAnthropicTools(tools) {
+689:function _anthBlocks(content) {
+696:function convertMessagesAnthropic(messages) {
+1577:export { migrateLegacyProviders, routableProviders, maskKey, classifyTask, getHealthScore, getProviderLatency, getProvider, getProvider as getProviderByCapability, resolveModelCached as resolveModel, nativeFetch, load, save, buildApiUrl, resetMaskStore, getTemperatureForTask };
+
+=== ALL routeRequest / countedRouteRequest call sites (excl bundles) ===
+app/public/matey-agent.js:88:    return routeRequest(opts).catch(function (e) {
+app/public/test-api-router.js:31:      await routeRequest({
+app/public/test-api-router.js:69:      await routeRequest({
+app/public/matey-shadow-twin.js:166:      const choice = await routeRequest({
+
+=== countedRouteRequest definition ===
+49:function countedRouteRequest(opts) {
+136:if (typeof window !== 'undefined') window.__SD_COUNTED_ROUTE = countedRouteRequest;
+2704:      countedRouteRequest({
+3800:             countedRouteRequest({
+4790:           countedRouteRequest({
+
+=== matey-agent-runtime.js 330-345 (dated continuum memory injection) ===
+         where the legacy path opens the telemetry run. Open it here so both
+         runtimes record requests and token usage through the same instance. */
+      var _telRun = window.SDTelemetry;
+      if (_telRun && _telRun.isEnabled && _telRun.isEnabled() && _telRun.startRun && !_telRun.currentRun()) {
+        try { _telRun.startRun({ runId: runId, mode: mode, model: (window.__SD_ACTIVE_MODEL && window.__SD_ACTIVE_MODEL.model) || '', prompt: prompt }); } catch (_) {}
+      }
+      try {
+        if (req.continuumContext) {
+          var _memMsg = 'Memory from prior sessions in this workspace:\n' + req.continuumContext;
+          if (!messages.some(function (m) { return m && m.role === 'system' && String(m.content || '').indexOf('Memory from prior sessions') === 0; })) {
+            messages.unshift({ role: 'system', content: _memMsg });
+          }
+        }
+      } catch (_) {}
+      if (req.cacheAnswer) {
+        var _cachedG = { reply: String(req.cacheAnswer), steps: [], stepLog: [], runtime: 'graph', messages: [{ role: 'assistant', content: String(req.cacheAnswer) }], summary: 'cache hit', fromCache: true };
+
+=== matey-agent-runtime.js 500-525 (_route call) ===
+           * vendored graph's 60 s race from counting human approval time. */
+          toolTimeoutMs: 200000,
+          checkpoint: (s) => {
+            if (s && Array.isArray(s.messages)) messagesRef = s.messages.slice();
+            if (s && typeof s.step === 'number') step = s.step;
+            persist();
+          },
+          model: async (msgs) => {
+            const _route = window.__SD_ROUTE_REQUEST || window.MateyByok.routeRequest;
+            const _call = async () => {
+              var _tel = window.SDTelemetry;
+              var _counts = { inputTokens: 0, toolDefTokens: 0 };
+              var _t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+              if (_tel && _tel.isEnabled && _tel.isEnabled() && _tel.requestStart) {
+                try { _counts = _tel.requestStart({ messages: msgs, tools: req.tools || [] }) || _counts; }
+                catch (e) { if (e && (e.code === 'TOKEN_CAP_EXCEEDED' || e.code === 'DAILY_TOKEN_CAP_EXCEEDED')) throw e; }
+              }
+              emit('thinking.started', {});
+              const routeP = _route({
+                capability: 'text-gen', messages: msgs, tools: req.tools || [],
+                toolChoice: 'auto', timeoutMs: 60000, signal: controller.signal,
+                onToken: (t) => { emit('thinking.delta', { content: String(t == null ? '' : t) }); if (req.onToken) req.onToken(t); }
+              });
+              /* Android's native HTTP path may not honour the AbortSignal. Race
+               * the route against the run's cancel signal so cancel is effective
+               * even when the provider request is still in flight. */

@@ -1,0 +1,4 @@
+app/public/matey-agent.js:50:  try { window.SDContextV2.shadow(opts); } catch (_) {}
+app/public/matey-agent-runtime.js:20:    window.SDContextV2 = window.SDContextV2 || {};
+app/public/matey-agent-runtime.js:39:    window.SDContextV2.shadow = function (payload) {
+app/public/matey-agent-runtime.js:562:            try { window.SDContextV2.shadow({ messages: msgs, tools: req.tools || [], model: req.model, provider: req.provider, mode: req.mode, runtimeGraph: true }); } catch (_) {}

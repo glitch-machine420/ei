@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "note": "Realistic mixed task corpus (100 tasks) for the P4 convene-rate exit (<=15%). Declarative archetypes + mix; the test expands deterministically and computes each task's risk tier via scoreRisk. Only destructive/outside_root/secrets reach convene (12/100 = 12%).",
+  "archetypes": {
+    "read_only": { "fileCount": 1 },
+    "single_edit": { "fileCount": 1 },
+    "small_multi": { "fileCount": 3 },
+    "medium_multi": { "fileCount": 6, "externalSideEffect": true },
+    "broad_refactor": { "fileCount": 12 },
+    "install": { "fileCount": 4, "externalSideEffect": true },
+    "prior_failure": { "fileCount": 6, "priorFailure": true },
+    "costly": { "fileCount": 6, "projectedCostRatio": 0.5 },
+    "irreversible": { "fileCount": 6, "irreversible": true },
+    "destructive": { "destructive": true, "fileCount": 6 },
+    "outside_root": { "outsideRoot": true, "fileCount": 6 },
+    "secrets": { "secrets": true, "fileCount": 6 }
+  },
+  "mix": [
+    { "archetype": "read_only", "count": 30 },
+    { "archetype": "single_edit", "count": 15 },
+    { "archetype": "small_multi", "count": 10 },
+    { "archetype": "medium_multi", "count": 10 },
+    { "archetype": "broad_refactor", "count": 8 },
+    { "archetype": "install", "count": 5 },
+    { "archetype": "prior_failure", "count": 5 },
+    { "archetype": "costly", "count": 3 },
+    { "archetype": "irreversible", "count": 2 },
+    { "archetype": "destructive", "count": 5 },
+    { "archetype": "outside_root", "count": 3 },
+    { "archetype": "secrets", "count": 4 }
+  ]
+}

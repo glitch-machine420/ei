@@ -1,0 +1,12 @@
+{
+  "name": "think-tank",
+  "version": "0.0.0-p0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated School of Thoughts & Think Tank core (P0). Standalone, flag OFF, no app imports. See docs/think_tank/RECON.md.",
+  "scripts": {
+    "test": "node --test ../../scripts/testing/think-tank/",
+    "tt:eval": "node scripts/tt-eval.mjs",
+    "tt:gate": "node scripts/tt-gate.mjs"
+  }
+}

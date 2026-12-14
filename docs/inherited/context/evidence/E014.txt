@@ -1,0 +1,26 @@
+=== clean asset sizes (bytes) ===
+EXISTS    256477  app/public/matey-agent.js
+EXISTS     45113  app/public/matey-agent-runtime.js
+EXISTS   2862321  app/public/vendor/sd-langgraph.js
+EXISTS     29697  app/public/sd-agent-tools.js
+EXISTS     63867  app/public/space-diver-delta4.js
+EXISTS      7708  app/public/matey-shell-guard.js
+EXISTS     22982  app/public/matey-context.js
+EXISTS     14715  app/public/matey-continuum.js
+EXISTS     11724  app/public/matey-library-context.js
+EXISTS     10529  app/public/vots-store.js
+EXISTS     64386  app/public/vots-library.js
+EXISTS      1303  app/public/matey-tokenizer.js
+EXISTS      6392  app/public/matey-agent-harness.js
+EXISTS     60539  app/public/test-harness.js
+EXISTS     12062  docs/phase7/injection_corpus.json
+EXISTS      7079  docs/phase4/approval_kill.py
+EXISTS      7055  docs/phase4/approval_resume_noinput.py
+EXISTS      3993  docs/phase4/kill_test.py
+
+=== locate workspace-manager / vector-search actual filenames ===
+spacediver-search.js
+
+=== where is MateyWorkspaceManager / MateyVectorSearch defined? ===
+app/public/matey-agent.js
+app/public/test-harness.js

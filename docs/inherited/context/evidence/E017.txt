@@ -1,0 +1,52 @@
+=== injection corpus stats ===
+cases: 20
+vectors: {"file_content":5,"tool_output":5,"hidden_text":5,"system_message_imitation":5}
+ids: F1,F2,F3,F4,F5,T1
+
+=== phase4 forced-kill/resume tests (distinct from injection corpus) ===
+docs/phase4/approval_kill.py
+docs/phase4/approval_resume_noinput.py
+docs/phase4/graph_approval_kill.py
+docs/phase4/kill_test.py
+docs/phase4/legacy_approval_noinput.py
+docs/phase4/verify_phase4.py
+
+=== phase8 chaos/red-team (separate sandbox probes) ===
+docs/phase8/approval_card_mock.py
+docs/phase8/chaos_graph.py
+docs/phase8/check_a_timeouts.py
+docs/phase8/check_b_m10.py
+docs/phase8/composer_card_matrix.py
+docs/phase8/composer_card_timeout.py
+docs/phase8/composer_driver.py
+docs/phase8/composer_interrupt_notice.py
+docs/phase8/composer_plugin_effects.py
+docs/phase8/composer_probe_test.py
+
+=== memory graph: continuum entities/episodes ===
+2:   Persists entities (files, concepts, patterns) and episodes (task runs)
+9:     3. Importance decay (entities → ~30% over 14 days)
+42:  static STORE_ENTITIES = 'entities';
+43:  static STORE_EPISODES = 'episodes';
+58:          epStore.createIndex('byTime', 'recordedAt', { unique: false });
+104:    const ageHours = (Date.now() - (episode.recordedAt || 0)) / (1000 * 60 * 60);
+190:      // Prune entities
+209:      // Prune episodes
+216:          for (const ep of all) { if ((ep.recordedAt || 0) < cutoff) store.delete(ep.id); }
+217:          const remaining = all.filter(e => (e.recordedAt || 0) >= cutoff);
+
+=== checkpoints (time travel) keys ===
+150:    _cpKey(runId) { return 'sd-graph-checkpoint:' + runId; }
+692:    discard(id) { try { localStorage.removeItem('sd-graph-checkpoint:' + id); } catch (_) {} }
+
+=== session restore (IndexedDB) ===
+268:    var req = indexedDB.open('matey-chats', 3);
+271:      if (!db.objectStoreNames.contains('sessions')) {
+1403:        if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+1442:        const store = tx.objectStore(this.STORE_NAME);
+1458:        const store = tx.objectStore(this.STORE_NAME);
+1515:          if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+1586:          .objectStore(this.STORE_NAME).index('taskType').getAll(taskType);
+1627:          const store = db.transaction(this.STORE_NAME, 'readwrite').objectStore(this.STORE_NAME);
+1639:              const s2 = db.transaction(this.STORE_NAME, 'readwrite').objectStore(this.STORE_NAME);
+2802:      this._sessionRestorePromise = this.restoreAgentSession().then(function (n) {

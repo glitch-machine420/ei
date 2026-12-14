@@ -1,0 +1,82 @@
+=== runtime selection / kill switch ===
+app/public/matey-agent-runtime.js:648:        /* SDMemory endRun moved to SDAgentRuntime.afterRun (both runtimes). */
+app/public/matey-agent-runtime.js:740:      /* R-RO-1 kill switch: graph is unavailable when runtime.graph is false. */
+app/public/matey-agent-runtime.js:741:      if (n === 'graph' && window.SDFlags && window.SDFlags.enabled('runtime.graph') === false) n = 'legacy';
+app/public/matey-agent-runtime.js:753:      if (name === 'graph' && window.SDFlags && window.SDFlags.enabled('runtime.graph') === false) return false;
+app/public/matey-agent-runtime.js:810:  window.SDAgentRuntime = api;
+app/public/preview.html:2606:          var runtime = (window.SDAgentRuntime && window.SDAgentRuntime.name) ? window.SDAgentRuntime.name() : 'legacy';
+app/public/preview.html:2608:          try { await window.SDAgentRuntime.run({ runId: 'retry-' + Date.now(), prompt: prompt, mode: mode, tier: tier, tools: window.mateyAgent.dispatcher.getSchemas() }); } catch (e) {}
+app/public/preview.html:2763:              if (window.SDAgentRuntime && typeof window.SDAgentRuntime.run === 'function') {
+app/public/preview.html:2764:                runPromise = window.SDAgentRuntime.run({
+app/public/preview.html:3304:                try { if (window.SDAgentRuntime && SDAgentRuntime.run) SDAgentRuntime.run({ runId: 'again-' + Date.now(), prompt: pr, mode: m, tools: (a.dispatcher && a.dispatcher.getSchemas) ? a.dispatcher.getSchemas() : [] }); } catch (e) {}
+
+=== asset file existence (EXISTS/ABSENT + bytes) ===
+bash: line 1: "app/public/matey-agent.js": No such file or directory
+EXISTS  app/public/matey-agent.js                      bytes
+bash: line 1: "app/public/matey-agent-runtime.js": No such file or directory
+EXISTS  app/public/matey-agent-runtime.js              bytes
+bash: line 1: "app/public/vendor/sd-langgraph.js": No such file or directory
+EXISTS  app/public/vendor/sd-langgraph.js              bytes
+bash: line 1: "app/public/sd-agent-tools.js": No such file or directory
+EXISTS  app/public/sd-agent-tools.js                   bytes
+bash: line 1: "app/public/space-diver-delta4.js": No such file or directory
+EXISTS  app/public/space-diver-delta4.js               bytes
+bash: line 1: "app/public/matey-shell-guard.js": No such file or directory
+EXISTS  app/public/matey-shell-guard.js                bytes
+bash: line 1: "app/public/matey-context.js": No such file or directory
+EXISTS  app/public/matey-context.js                    bytes
+bash: line 1: "app/public/matey-continuum.js": No such file or directory
+EXISTS  app/public/matey-continuum.js                  bytes
+ABSENT  app/public/matey-workspace-manager.js
+bash: line 1: "app/public/matey-library-context.js": No such file or directory
+EXISTS  app/public/matey-library-context.js            bytes
+ABSENT  app/public/matey-vector-search.js
+bash: line 1: "app/public/vots-store.js": No such file or directory
+EXISTS  app/public/vots-store.js                       bytes
+bash: line 1: "app/public/vots-library.js": No such file or directory
+EXISTS  app/public/vots-library.js                     bytes
+bash: line 1: "app/public/matey-tokenizer.js": No such file or directory
+EXISTS  app/public/matey-tokenizer.js                  bytes
+bash: line 1: "app/public/matey-agent-harness.js": No such file or directory
+EXISTS  app/public/matey-agent-harness.js              bytes
+bash: line 1: "app/public/test-harness.js": No such file or directory
+EXISTS  app/public/test-harness.js                     bytes
+bash: line 1: "docs/phase7/injection_corpus.json": No such file or directory
+EXISTS  docs/phase7/injection_corpus.json              bytes
+bash: line 1: "docs/phase7/verify_security.py": No such file or directory
+EXISTS  docs/phase7/verify_security.py                 bytes
+bash: line 1: "docs/phase4/approval_kill.py": No such file or directory
+EXISTS  docs/phase4/approval_kill.py                   bytes
+bash: line 1: "docs/phase4/approval_resume_noinput.py": No such file or directory
+EXISTS  docs/phase4/approval_resume_noinput.py         bytes
+bash: line 1: "docs/phase4/kill_test.py": No such file or directory
+EXISTS  docs/phase4/kill_test.py                       bytes
+
+=== PROJECT.md / brief / rules injection in shipped code ===
+app/public/matey-agent.js:1288:    if (!s || (s.tool !== 'write_file' && s.tool !== 'append_file' && s.tool !== 'edit_file' && s.tool !== 'project_docs')) return;
+app/public/matey-agent.js:1846:           content against the static incident rules before it lands. Advisory
+app/public/matey-agent.js:2335:      schema: { name: 'playbook_apply', description: 'Apply a playbook template to create a new project folder with preset plan, structure, and rules.',
+app/public/matey-agent.js:3522:      /* Auto task-folder/project_docs generation disabled: files land at workspace root. */
+app/public/matey-agent.js:3726:        this.lastStepLog.push({ tool: 'project_docs',
+app/public/matey-agent.js:4466:                  this.lastStepLog.push({ tool: 'project_docs', target: pg.path || 'PROGRESS.md',
+app/public/matey-agent.js:4794:               { role: 'user', content: `The task "${userPrompt}" was not completed within the step limit. Here is what was attempted:\n${actionSummary}\n\nProvide a brief 2-3 sentence summary of what was accomplished and what remains undone.` }
+app/public/matey-agent-runtime.js:35:      var brief = p.brief || {};
+app/public/matey-agent-runtime.js:36:      var path = p.path || brief.path || '';
+app/public/matey-agent-runtime.js:38:      var original = brief.original == null ? '' : String(brief.original);
+(empty above = no PROJECT.md/brief/rules injection)
+
+=== tool risk tags (TOOL_RISK map) ===
+const TOOL_RISK = {
+  read_file: 'read', list_workspace_files: 'read', search_codebase: 'read',
+  preview_file: 'read', library_search: 'read', playbook_list: 'read', playbook_get: 'read',
+  twin_recall: 'read', lint: 'read', lint_code: 'read', test: 'read',
+  write_file: 'write', append_file: 'write', edit_file: 'write', create_folder: 'write',
+  scaffold_micro_app: 'write', bundle_project: 'write', export_project: 'write',
+  fork_task: 'write', import_project: 'write', playbook_apply: 'write',
+  build_project: 'destructive', test_project: 'destructive',
+  run_js: 'destructive', run_terminal_command: 'destructive'
+};
+
+function toolRisk(name) { return TOOL_RISK[name] || 'write'; }
+
+function entrySchemaFor(dispatcher, name) {

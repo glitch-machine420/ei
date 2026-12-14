@@ -1,0 +1,260 @@
+TAP version 13
+# R-CTX-2 clean  A=5c70d41cc2891080… B=5c70d41cc2891080… equal=true
+# R-CTX-2 leaky   A=e04fa3d098125ed2… B=24e9fe95a689f0d7… equal=false
+# LEAKY-BUILDER EQUALITY ASSERTION FAILED AS EXPECTED (leak detected)
+# Subtest: R-CTX-2 perturbation: dynamic inputs mutated, [1]-[3] hash strictly equal
+ok 1 - R-CTX-2 perturbation: dynamic inputs mutated, [1]-[3] hash strictly equal
+  ---
+  duration_ms: 60.134823
+  ...
+# Subtest: R-CTX-2 negative control: leaky builder injecting a timestamp into [1] is DETECTED
+ok 2 - R-CTX-2 negative control: leaky builder injecting a timestamp into [1] is DETECTED
+  ---
+  duration_ms: 9.895485
+  ...
+# Subtest: anthropic stub knownBugs contains the graph-runtime prefix-corruption entry
+ok 3 - anthropic stub knownBugs contains the graph-runtime prefix-corruption entry
+  ---
+  duration_ms: 5.172088
+  ...
+# Subtest: stub declares UNVERIFIED window size and required contract fields
+ok 4 - stub declares UNVERIFIED window size and required contract fields
+  ---
+  duration_ms: 1.518176
+  ...
+# Subtest: cacheReport 476+68 scenario: Anthropic floor met; OpenAI/Gemini gap computed
+ok 5 - cacheReport 476+68 scenario: Anthropic floor met; OpenAI/Gemini gap computed
+  ---
+  duration_ms: 3.174431
+  ...
+# Subtest: anthropicAdapter.epochHash uses REAL convertMessagesAnthropic (not a mirror)
+ok 6 - anthropicAdapter.epochHash uses REAL convertMessagesAnthropic (not a mirror)
+  ---
+  duration_ms: 56.16602
+  ...
+# Subtest: assemble runtimeGraph=false produces a valid NeutralMessage
+ok 7 - assemble runtimeGraph=false produces a valid NeutralMessage
+  ---
+  duration_ms: 114.806864
+  ...
+# Subtest: runtimeGraph=true AND contextV2=true strips dated memory; stripped=true
+ok 8 - runtimeGraph=true AND contextV2=true strips dated memory; stripped=true
+  ---
+  duration_ms: 1.639486
+  ...
+# Subtest: runtimeGraph=true AND contextV2=false keeps dated memory; knownPrefixBugs has graph entry
+ok 9 - runtimeGraph=true AND contextV2=false keeps dated memory; knownPrefixBugs has graph entry
+  ---
+  duration_ms: 1.589411
+  ...
+# Subtest: Ask mode: tools layer is empty; validate passes
+ok 10 - Ask mode: tools layer is empty; validate passes
+  ---
+  duration_ms: 19.067722
+  ...
+# Subtest: [3] slot populated when projectMd provided; empty when null
+ok 11 - [3] slot populated when projectMd provided; empty when null
+  ---
+  duration_ms: 7.116399
+  ...
+# R-CTX-13 REPORT: canary present in NON-PREFIX serialized position(s) — redaction deferred to P3+ (documented current behaviour)
+# Subtest: R-CTX-13 canary: a planted fake key never enters the stable prefix layers
+ok 12 - R-CTX-13 canary: a planted fake key never enters the stable prefix layers
+  ---
+  duration_ms: 19.126393
+  ...
+# Subtest: identical consecutive calls: same epoch hash, epochCause=null
+ok 13 - identical consecutive calls: same epoch hash, epochCause=null
+  ---
+  duration_ms: 63.72604
+  ...
+# Subtest: mode switch: detected, cause=(1) mode-switch
+ok 14 - mode switch: detected, cause=(1) mode-switch
+  ---
+  duration_ms: 8.297285
+  ...
+# Subtest: provider switch: detected, cause=(2) provider-or-model-switch
+ok 15 - provider switch: detected, cause=(2) provider-or-model-switch
+  ---
+  duration_ms: 5.099823
+  ...
+# Subtest: context.v2 toggle: detected, cause=(3) tool-set-toggle
+ok 16 - context.v2 toggle: detected, cause=(3) tool-set-toggle
+  ---
+  duration_ms: 5.979108
+  ...
+# Subtest: PROJECT.md content change: detected, cause=(4) project-md-edit
+ok 17 - PROJECT.md content change: detected, cause=(4) project-md-edit
+  ---
+  duration_ms: 7.892297
+  ...
+# Subtest: timestamp in system layer: assembler throws via validate before epochHash
+ok 18 - timestamp in system layer: assembler throws via validate before epochHash
+  ---
+  duration_ms: 6.144224
+  ...
+# Subtest: negative control: leaky builder injecting dynamic datum -> BUG-UNATTRIBUTED
+ok 19 - negative control: leaky builder injecting dynamic datum -> BUG-UNATTRIBUTED
+  ---
+  duration_ms: 9.962919
+  ...
+# Subtest: shadowFieldsMissing: all fields present => no missing fields
+ok 20 - shadowFieldsMissing: all fields present => no missing fields
+  ---
+  duration_ms: 5.711155
+  ...
+# Subtest: shadowFieldsMissing: provider undefined => logs missing-field:provider
+ok 21 - shadowFieldsMissing: provider undefined => logs missing-field:provider
+  ---
+  duration_ms: 10.415452
+  ...
+# Subtest: shadowFieldsMissing: model undefined => logs missing-field:model
+ok 22 - shadowFieldsMissing: model undefined => logs missing-field:model
+  ---
+  duration_ms: 2.440982
+  ...
+# Subtest: shadowFieldsMissing: mode undefined => logs missing-field:mode
+ok 23 - shadowFieldsMissing: mode undefined => logs missing-field:mode
+  ---
+  duration_ms: 1.847354
+  ...
+# Subtest: shadowFieldsMissing: multiple undefined => logs each missing-field
+ok 24 - shadowFieldsMissing: multiple undefined => logs each missing-field
+  ---
+  duration_ms: 3.506888
+  ...
+# Subtest: shadowFieldsMissing: null fields => treats as missing (undefined access safe)
+ok 25 - shadowFieldsMissing: null fields => treats as missing (undefined access safe)
+  ---
+  duration_ms: 5.355766
+  ...
+# Subtest: buildNeutralMessage produces a valid 9-layer structure
+ok 26 - buildNeutralMessage produces a valid 9-layer structure
+  ---
+  duration_ms: 5.227821
+  ...
+# Subtest: validate rejects a timestamp in layers.system content (R-CTX-2)
+ok 27 - validate rejects a timestamp in layers.system content (R-CTX-2)
+  ---
+  duration_ms: 1.765488
+  ...
+# Subtest: validate rejects isTrusted=true on a retrieved chunk (R-CTX-5)
+ok 28 - validate rejects isTrusted=true on a retrieved chunk (R-CTX-5)
+  ---
+  duration_ms: 1.13737
+  ...
+# Subtest: knownPrefixBugs is populated when the runtime.graph flag is passed
+ok 29 - knownPrefixBugs is populated when the runtime.graph flag is passed
+  ---
+  duration_ms: 2.514758
+  ...
+# Subtest: project-md embedded string is byte-equal to PROJECT.md
+ok 30 - project-md embedded string is byte-equal to PROJECT.md
+  ---
+  duration_ms: 7.597044
+  ...
+# Subtest: loadProjectMd returns the embedded content on success
+ok 31 - loadProjectMd returns the embedded content on success
+  ---
+  duration_ms: 0.503769
+  ...
+# Subtest: loadProjectMd never throws and returns a string
+ok 32 - loadProjectMd never throws and returns a string
+  ---
+  duration_ms: 1.217567
+  ...
+# Subtest: sandbox: stub window.SDContextV2 present after evaluating real runtime source
+ok 33 - sandbox: stub window.SDContextV2 present after evaluating real runtime source
+  ---
+  duration_ms: 21.455247
+  ...
+# Subtest: sandbox: flag OFF => no import() attempt
+ok 34 - sandbox: flag OFF => no import() attempt
+  ---
+  duration_ms: 6.289852
+  ...
+# Subtest: sandbox: flag ON => import() attempted and error swallowed (no throw)
+not ok 35 - sandbox: flag ON => import() attempted and error swallowed (no throw)
+  ---
+  duration_ms: 9.809028
+  location: '/home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: 'flag ON must attempt import and swallow/log the rejection: []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:45:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: context.v2=true: routeRequest gets legacy payload only; shadow diff logged
+ok 36 - context.v2=true: routeRequest gets legacy payload only; shadow diff logged
+  ---
+  duration_ms: 141.493731
+  ...
+# Subtest: context.v2=false: routeRequest called; no shadow entry
+ok 37 - context.v2=false: routeRequest called; no shadow entry
+  ---
+  duration_ms: 26.989732
+  ...
+# Subtest: shadow exception is caught; legacy call completes; error logged
+ok 38 - shadow exception is caught; legacy call completes; error logged
+  ---
+  duration_ms: 27.275456
+  ...
+# Subtest: R-CTX-8: no v2 layer tokens (NeutralMessage) in routeRequest arguments
+ok 39 - R-CTX-8: no v2 layer tokens (NeutralMessage) in routeRequest arguments
+  ---
+  duration_ms: 27.98494
+  ...
+# Subtest: Condition 4 / R-CTX-13: planted fake key never appears in any shadow log entry
+ok 40 - Condition 4 / R-CTX-13: planted fake key never appears in any shadow log entry
+  ---
+  duration_ms: 29.684731
+  ...
+# Subtest: flag set after module evaluation: shadow still activates at call time
+ok 41 - flag set after module evaluation: shadow still activates at call time
+  ---
+  duration_ms: 30.087984
+  ...
+# Subtest: estimate returns a number (ESTIMATED; JSDoc contract, not a runtime label)
+ok 42 - estimate returns a number (ESTIMATED; JSDoc contract, not a runtime label)
+  ---
+  duration_ms: 28.538717
+  ...
+# Subtest: check refuses when the ceiling is exceeded (R-CTX-7)
+ok 43 - check refuses when the ceiling is exceeded (R-CTX-7)
+  ---
+  duration_ms: 2.701276
+  ...
+# Subtest: check returns UNVERIFIED-WINDOW reason when windowSize is UNVERIFIED
+ok 44 - check returns UNVERIFIED-WINDOW reason when windowSize is UNVERIFIED
+  ---
+  duration_ms: 0.998565
+  ...
+# Subtest: calibrate sets driftBlocking after >10% drift over 20 samples (R-CTX-6)
+ok 45 - calibrate sets driftBlocking after >10% drift over 20 samples (R-CTX-6)
+  ---
+  duration_ms: 5.093706
+  ...
+# Subtest: cacheReport computes gap for Anthropic profile (min 512, prefix 312)
+ok 46 - cacheReport computes gap for Anthropic profile (min 512, prefix 312)
+  ---
+  duration_ms: 0.692467
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 45
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6968.291877

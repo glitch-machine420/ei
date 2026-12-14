@@ -1,0 +1,14 @@
+# ATT-3.1 parity run (flag OFF, read-only)
+## verify-home-parity.mjs
+
+== real Home census ==
+Error: ready timeout /preview.html
+    at Page.goto (file:///home/prp/Documents/Matey/scripts/verify-home-parity.mjs:115:11)
+    at async main (file:///home/prp/Documents/Matey/scripts/verify-home-parity.mjs:221:5)
+
+## verify-transplant.mjs
+
+== real app · boot ==
+Error: Ready condition not met for /preview.html
+    at Page.goto (file:///home/prp/Documents/Matey/scripts/verify-transplant.mjs:121:20)
+    at async main (file:///home/prp/Documents/Matey/scripts/verify-transplant.mjs:201:5)

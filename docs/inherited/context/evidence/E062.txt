@@ -1,0 +1,112 @@
+branch=context/p2-assembly
+HEAD=77cd3813f5e21be3cf4ac729fdae9b57eed9ff5e
+p0_audit_tip=20c68ee732db20cbf2cc8432482698b88c42d23f
+p1_interfaces_tip=77cd3813f5e21be3cf4ac729fdae9b57eed9ff5e
+canopy_c2_tip=437cf2bf1555ab8b849a80775a8dbde5f7f9446f
+stash_count=6
+--- current stash list ---
+stash@{0}: On pass2-wip: local-tweaks-pre-merge
+stash@{1}: On (no branch): temp
+stash@{2}: WIP on (no branch): dfe37ad feat(delta4-amend): PiP portrait tabs + phone-viewport preview + composer fix (Delta 4 §B-§C)
+stash@{3}: WIP on (no branch): d51f694 feat(delta5): §2 PiP live-view — approval in chat, waiting marker, single source of truth, empty preview, log dedupe, throttle, chip default, chat mode note
+stash@{4}: WIP on (no branch): d7a7622 docs: Delta 4 amendment evidence block (composer fix + PiP portrait/preview §B-§D)
+stash@{5}: WIP on pass2-wip: d51f694 feat(delta5): §2 PiP live-view — approval in chat, waiting marker, single source of truth, empty preview, log dedupe, throttle, chip default, chat mode note
+--- stash diff E002 vs current ---
+STASH_IDENTICAL_E002
+--- stash diff E019 vs current ---
+STASH_IDENTICAL_E019
+--- dirty paths OUTSIDE allowlist (path-prefix checked) ---
+app/public/context-v2/PROJECT.md
+app/public/context-v2/adapters/anthropic.js
+app/public/context-v2/adapters/gemini.js
+app/public/context-v2/adapters/openai.js
+app/public/context-v2/assembler.js
+app/public/context-v2/epoch-logger.js
+app/public/context-v2/index.js
+app/public/context-v2/project-md.js
+app/scripts/testing/context-v2/adapter-contract.test.mjs
+app/scripts/testing/context-v2/assembler.test.mjs
+app/scripts/testing/context-v2/epoch-logger.test.mjs
+app/scripts/testing/context-v2/project-md.test.mjs
+app/scripts/testing/context-v2/shadow.test.mjs
+docs/context/AUDIT.md
+docs/context/LAYER3-MAP.md
+docs/context/SHADOW-HOOK-PROPOSAL.md
+docs/context/evidence/E025.txt
+docs/context/evidence/E026.txt
+docs/context/evidence/E027.txt
+docs/context/evidence/E028.txt
+docs/context/evidence/E029.txt
+docs/context/evidence/E030.txt
+docs/context/evidence/E031.txt
+docs/context/evidence/E032.txt
+docs/context/evidence/E033.txt
+docs/context/evidence/E034.txt
+docs/context/evidence/E048.txt
+docs/context/evidence/E049.txt
+docs/context/evidence/E050.txt
+docs/context/evidence/E051.txt
+docs/context/evidence/E052.txt
+docs/context/evidence/E053.txt
+docs/context/evidence/E054.txt
+docs/context/evidence/E055.txt
+docs/context/evidence/E056.txt
+docs/context/evidence/E057.txt
+docs/context/evidence/E058.txt
+docs/context/evidence/E059.txt
+docs/context/evidence/E060.txt
+docs/context/evidence/LEDGER.md
+docs/context/tools/golden_shadow.mjs
+docs/context/tools/prefix_real.mjs
+docs/context/evidence/E061.txt
+docs/context/evidence/E062.txt
+--- dirty count OUTSIDE allowlist (expect 0) ---
+44
+--- full porcelain ---
+A  app/public/context-v2/PROJECT.md
+A  app/public/context-v2/adapters/anthropic.js
+A  app/public/context-v2/adapters/gemini.js
+A  app/public/context-v2/adapters/openai.js
+A  app/public/context-v2/assembler.js
+A  app/public/context-v2/epoch-logger.js
+M  app/public/context-v2/index.js
+A  app/public/context-v2/project-md.js
+M  app/public/matey-agent-runtime.js
+M  app/public/matey-agent.js
+M  app/public/matey-api-router.js
+M  app/scripts/testing/context-v2/adapter-contract.test.mjs
+A  app/scripts/testing/context-v2/assembler.test.mjs
+A  app/scripts/testing/context-v2/epoch-logger.test.mjs
+A  app/scripts/testing/context-v2/project-md.test.mjs
+A  app/scripts/testing/context-v2/shadow.test.mjs
+M  docs/context/AUDIT.md
+M  docs/context/LAYER3-MAP.md
+A  docs/context/SHADOW-HOOK-PROPOSAL.md
+A  docs/context/evidence/E025.txt
+A  docs/context/evidence/E026.txt
+A  docs/context/evidence/E027.txt
+A  docs/context/evidence/E028.txt
+A  docs/context/evidence/E029.txt
+A  docs/context/evidence/E030.txt
+A  docs/context/evidence/E031.txt
+A  docs/context/evidence/E032.txt
+A  docs/context/evidence/E033.txt
+A  docs/context/evidence/E034.txt
+A  docs/context/evidence/E048.txt
+A  docs/context/evidence/E049.txt
+A  docs/context/evidence/E050.txt
+A  docs/context/evidence/E051.txt
+A  docs/context/evidence/E052.txt
+A  docs/context/evidence/E053.txt
+A  docs/context/evidence/E054.txt
+A  docs/context/evidence/E055.txt
+A  docs/context/evidence/E056.txt
+A  docs/context/evidence/E057.txt
+A  docs/context/evidence/E058.txt
+A  docs/context/evidence/E059.txt
+A  docs/context/evidence/E060.txt
+MM docs/context/evidence/LEDGER.md
+A  docs/context/tools/golden_shadow.mjs
+A  docs/context/tools/prefix_real.mjs
+?? docs/context/evidence/E061.txt
+?? docs/context/evidence/E062.txt

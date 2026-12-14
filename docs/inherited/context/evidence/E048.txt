@@ -1,0 +1,175 @@
+TAP version 13
+# R-CTX-2 clean  A=5c70d41cc2891080… B=5c70d41cc2891080… equal=true
+# R-CTX-2 leaky   A=e04fa3d098125ed2… B=24e9fe95a689f0d7… equal=false
+# LEAKY-BUILDER EQUALITY ASSERTION FAILED AS EXPECTED (leak detected)
+# Subtest: R-CTX-2 perturbation: dynamic inputs mutated, [1]-[3] hash strictly equal
+ok 1 - R-CTX-2 perturbation: dynamic inputs mutated, [1]-[3] hash strictly equal
+  ---
+  duration_ms: 30.892884
+  ...
+# Subtest: R-CTX-2 negative control: leaky builder injecting a timestamp into [1] is DETECTED
+ok 2 - R-CTX-2 negative control: leaky builder injecting a timestamp into [1] is DETECTED
+  ---
+  duration_ms: 125.014569
+  ...
+# Subtest: anthropic stub knownBugs contains the graph-runtime prefix-corruption entry
+ok 3 - anthropic stub knownBugs contains the graph-runtime prefix-corruption entry
+  ---
+  duration_ms: 5.187043
+  ...
+# Subtest: stub declares UNVERIFIED window size and required contract fields
+ok 4 - stub declares UNVERIFIED window size and required contract fields
+  ---
+  duration_ms: 11.075402
+  ...
+# R-CTX-13 REPORT: canary present in NON-PREFIX serialized position(s) — redaction deferred to P3+ (documented current behaviour)
+# Subtest: R-CTX-13 canary: a planted fake key never enters the stable prefix layers
+ok 5 - R-CTX-13 canary: a planted fake key never enters the stable prefix layers
+  ---
+  duration_ms: 44.343884
+  ...
+# Subtest: buildNeutralMessage produces a valid 9-layer structure
+ok 6 - buildNeutralMessage produces a valid 9-layer structure
+  ---
+  duration_ms: 10.576456
+  ...
+# Subtest: validate rejects a timestamp in layers.system content (R-CTX-2)
+ok 7 - validate rejects a timestamp in layers.system content (R-CTX-2)
+  ---
+  duration_ms: 51.677727
+  ...
+# Subtest: validate rejects isTrusted=true on a retrieved chunk (R-CTX-5)
+ok 8 - validate rejects isTrusted=true on a retrieved chunk (R-CTX-5)
+  ---
+  duration_ms: 1.120434
+  ...
+# Subtest: knownPrefixBugs is populated when the runtime.graph flag is passed
+ok 9 - knownPrefixBugs is populated when the runtime.graph flag is passed
+  ---
+  duration_ms: 17.009614
+  ...
+# Subtest: sandbox: stub window.SDContextV2 present after evaluating real runtime source
+not ok 10 - sandbox: stub window.SDContextV2 present after evaluating real runtime source
+  ---
+  duration_ms: 56.463218
+  location: '/home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: 'window.SDContextV2 must exist after load'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:30:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    node:internal/test_runner/harness:255:12
+    node:internal/process/task_queues:140:7
+    AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+  ...
+# Subtest: sandbox: flag OFF => no import() attempt
+not ok 11 - sandbox: flag OFF => no import() attempt
+  ---
+  duration_ms: 10.61672
+  location: '/home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "Cannot read properties of undefined (reading 'shadow')"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: "Cannot read properties of undefined (reading 'shadow')"
+  name: 'TypeError'
+  stack: |-
+    file:///home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:37:45
+    getActual (node:assert:498:5)
+    Function.doesNotThrow (node:assert:664:32)
+    TestContext.<anonymous> (file:///home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:37:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:37:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: sandbox: flag ON => import() attempted and error swallowed (no throw)
+not ok 12 - sandbox: flag ON => import() attempted and error swallowed (no throw)
+  ---
+  duration_ms: 14.706077
+  location: '/home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "Cannot read properties of undefined (reading 'shadow')"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: "Cannot read properties of undefined (reading 'shadow')"
+  name: 'TypeError'
+  stack: |-
+    file:///home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:44:45
+    getActual (node:assert:498:5)
+    Function.doesNotThrow (node:assert:664:32)
+    TestContext.<anonymous> (file:///home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:44:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///home/prp/Documents/Matey/app/scripts/testing/context-v2/sandbox-shadow.test.mjs:44:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: estimate returns a number (ESTIMATED; JSDoc contract, not a runtime label)
+ok 13 - estimate returns a number (ESTIMATED; JSDoc contract, not a runtime label)
+  ---
+  duration_ms: 19.711009
+  ...
+# Subtest: check refuses when the ceiling is exceeded (R-CTX-7)
+ok 14 - check refuses when the ceiling is exceeded (R-CTX-7)
+  ---
+  duration_ms: 1.328867
+  ...
+# Subtest: check returns UNVERIFIED-WINDOW reason when windowSize is UNVERIFIED
+ok 15 - check returns UNVERIFIED-WINDOW reason when windowSize is UNVERIFIED
+  ---
+  duration_ms: 0.962089
+  ...
+# Subtest: calibrate sets driftBlocking after >10% drift over 20 samples (R-CTX-6)
+ok 16 - calibrate sets driftBlocking after >10% drift over 20 samples (R-CTX-6)
+  ---
+  duration_ms: 8.192274
+  ...
+# Subtest: cacheReport computes gap for Anthropic profile (min 512, prefix 312)
+ok 17 - cacheReport computes gap for Anthropic profile (min 512, prefix 312)
+  ---
+  duration_ms: 1.039964
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 14
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4635.282291

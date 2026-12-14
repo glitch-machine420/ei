@@ -1,0 +1,12 @@
+=== node --check (test .mjs) ===
+OK app/scripts/testing/context-v2/adapter-contract.test.mjs
+OK app/scripts/testing/context-v2/canary.test.mjs
+OK app/scripts/testing/context-v2/neutral-message.test.mjs
+OK app/scripts/testing/context-v2/token-budget.test.mjs
+
+=== real ESM import (context-v2 .js modules) ===
+OK import neutral-message.js
+OK import token-budget.js
+OK import adapter-contract.js
+OK import index.js
+ALL_IMPORTS_OK

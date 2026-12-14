@@ -1,0 +1,75 @@
+diff --git a/app/public/matey-agent-runtime.js b/app/public/matey-agent-runtime.js
+index 8b36857..b328762 100644
+--- a/app/public/matey-agent-runtime.js
++++ b/app/public/matey-agent-runtime.js
+@@ -1,8 +1,62 @@
++/* context.v2 shadow module: zero static imports of context-v2 remain in this
++ * file. The context.v2 flag is read at call time (lazy), so a SDFlags that is
++ * undefined or toggled after module evaluation still lets the import fire on
++ * first use at the hook. The runtime.graph kill switch is read the same way at
++ * line 744. Flag OFF => no import() executes; import() rejection => swallowed,
++ * app path unchanged. */
+ /* Space Diver Agent — runtime interface (R-RT-1).
+  * One interface, two implementations, one active instance. Default: legacy. */
+ (function () {
+   'use strict';
+ 
++  /* Always-present, import-free context.v2 shadow stub. Zero static imports of
++   * context-v2 remain in this file. Reads the context.v2 flag at call time so a
++   * SDFlags that is undefined or toggled after module evaluation still takes
++   * effect on first use. Flag OFF => no import(); flag ON => lazy import once
++   * (promise cached), then forward; while the import is pending, drop the call
++   * and log 'module-loading'; any error is swallowed and logged. */
++  (function () {
++    if (typeof window === 'undefined') return;
++    window.SDContextV2 = window.SDContextV2 || {};
++    var _loadPromise = null;
++    var _module = null;
++    var _loading = false;
++    function _enabled() {
++      try { if (window.SDFlags && typeof window.SDFlags.enabled === 'function') return !!window.SDFlags.enabled('context.v2'); } catch (_) { return false; }
++      return false;
++    }
++    function _forward(payload, mod) {
++      try {
++        if (mod && typeof mod.shadowFieldsMissing === 'function' && mod.shadowFieldsMissing(payload).length > 0) {
++          /* missing-field:<name> logged inside shadowFieldsMissing; skip hashing undefined. */
++          return;
++        }
++        if (mod && typeof mod.shadow === 'function') mod.shadow(payload);
++      } catch (e) {
++        try { if (typeof console !== 'undefined') console.log('shadow-forward-error:' + String(e && e.message ? e.message : e)); } catch (_) {}
++      }
++    }
++    window.SDContextV2.shadow = function (payload) {
++      try {
++        if (!_enabled()) return;                      // flag OFF => no import()
++        if (_module) { _forward(payload, _module); return; }
++        if (_loading) {                               // import in flight => drop
++          try { if (typeof console !== 'undefined') console.log('module-loading'); } catch (_) {}
++          return;
++        }
++        _loading = true;
++        _loadPromise = import('./context-v2/index.js').then(function (mod) {
++          _module = mod; _loading = false; _forward(payload, mod);
++        }).catch(function (e) {
++          _loading = false;
++          try { if (typeof console !== 'undefined') console.log('shadow-import-error:' + String(e && e.message ? e.message : e)); } catch (_) {}
++        });
++      } catch (e) {
++        try { if (typeof console !== 'undefined') console.log('shadow-error:' + String(e && e.message ? e.message : e)); } catch (_) {}
++      }
++    };
++  })();
++
+   class BaseRuntime {
+     constructor(name) { this.name = name; }
+     async run() { throw new Error('not implemented'); }
+@@ -505,6 +559,7 @@
+             persist();
+           },
+           model: async (msgs) => {
++            try { window.SDContextV2.shadow({ messages: msgs, tools: req.tools || [], model: req.model, provider: req.provider, mode: req.mode, runtimeGraph: true }); } catch (_) {}
+             const _route = window.__SD_ROUTE_REQUEST || window.MateyByok.routeRequest;
+             const _call = async () => {
+               var _tel = window.SDTelemetry;

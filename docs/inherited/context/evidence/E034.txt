@@ -1,0 +1,24 @@
+=== tracked (source) vs generated (bundle) ===
+app/public/matey-api-router.js           TRACKED_SOURCE
+app/public/matey-byok-module.js          TRACKED_SOURCE
+app/public/matey-agent.js                TRACKED_SOURCE
+app/public/matey-agent-runtime.js        TRACKED_SOURCE
+app/public/matey-agent-bundle.js         UNTRACKED_GENERATED
+app/public/web.BhNbvLBj.js               UNTRACKED_GENERATED
+
+=== preview.html: how modules are loaded ===
+2199:    <script src="./matey-byok.js?v=2711f4ce"></script>
+2439:    <script type="module" src="./matey-agent-bundle.js?v=279783b1"></script>
+2488:    <script type="module" src="./matey-agent-init.js?v=d30aa5ec"></script>
+2490:    <script type="module" src="./matey-agent-runtime.js?v=df22d57c"></script>
+
+=== build pipeline (regeneration = build only) ===
+8:    "build": "npm run build:runtime && npm run build:ide && npm run build:intel && vite build && node scripts/prune-web-chunks.mjs && node scripts/validate-tool-cards.mjs && npm run build:stamp",
+10:    "build:ide": "node bundle-ide.mjs",
+12:    "build:stamp": "node scripts/stamp-bundles.mjs",
+
+=== export-line import safety (patched module loads; additive export) ===
+IMPORT_OK convertMessages=function convertMessagesAnthropic=function toAnthropicTools=function routeRequest=function
+
+=== Condition 6: layers [4]-[6] empty in shadow (from E031 per-layer diff) ===
+summary +0, scratchpad +0, ledger (not a layer) absent — legacy payload carries no separate scratchpad/ledger/summary; diff shows layout+prefix only; no token-saving claim.

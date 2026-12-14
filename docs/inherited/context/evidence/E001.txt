@@ -1,0 +1,10 @@
+REPO_ROOT=/home/prp/Documents/Matey
+BRANCH=context/p0-audit
+HEAD=437cf2bf1555ab8b849a80775a8dbde5f7f9446f
+HEAD_SHORT=437cf2b
+HEAD_DATE=2026-11-19T19:17:32+04:00
+HEAD_SUBJECT=feat(ui): unify typography on IBM Plex Sans + IBM Plex Mono
+NODE=v20.20.2
+BASH=GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+SHA256SUM=sha256sum (GNU coreutils) 9.4
+UTC_NOW=2026-11-19T15:26:52Z

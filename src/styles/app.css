@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--ei-bg);
+  color: var(--ei-fg);
+  font-family: var(--ei-font-ui);
+  overscroll-behavior: none;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--ei-bg);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------- splash ---------- */
+.ei-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--ei-bg);
+  display: grid;
+  place-items: center;
+  transition: opacity 260ms ease;
+}
+.ei-splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.ei-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ei-space-5);
+}
+.ei-splash .ei-wordmark {
+  width: 168px;
+  height: auto;
+  color: var(--ei-fg);
+}
+.ei-splash-tag {
+  color: var(--ei-fg-faint);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+}
+
+/* ---------- shell ---------- */
+.ei-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--ei-safe-top);
+  padding-bottom: calc(var(--ei-dock-h) + var(--ei-safe-bottom));
+}
+
+.ei-header {
+  height: var(--ei-header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--ei-space-3);
+  padding: 0 var(--ei-space-4);
+  border-bottom: 1px solid var(--ei-line);
+  background: var(--ei-bg);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.ei-header .ei-wordmark {
+  width: 44px;
+  height: auto;
+  color: var(--ei-fg);
+}
+.ei-header-title {
+  font-size: 13px;
+  color: var(--ei-fg-muted);
+  letter-spacing: 0.02em;
+}
+.ei-header-spacer {
+  flex: 1;
+}
+.ei-chip {
+  font-size: 11px;
+  color: var(--ei-fg-muted);
+  border: 1px solid var(--ei-line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.ei-chip.is-ok {
+  color: var(--ei-ok);
+  border-color: #22301f;
+}
+
+.ei-main {
+  flex: 1;
+  padding: var(--ei-space-5) var(--ei-space-4);
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- empty / placeholder states ---------- */
+.ei-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ei-space-3);
+  padding: var(--ei-space-6) 0;
+}
+.ei-empty .ei-wordmark {
+  width: 96px;
+  height: auto;
+  color: var(--ei-fg);
+}
+.ei-empty h1 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.ei-empty p {
+  color: var(--ei-fg-muted);
+  margin: 0;
+  max-width: 46ch;
+}
+.ei-note {
+  border: 1px solid var(--ei-line);
+  border-radius: var(--ei-radius-m);
+  padding: var(--ei-space-3) var(--ei-space-4);
+  color: var(--ei-fg-muted);
+  font-size: 13px;
+  background: var(--ei-bg-raised);
+}
+.ei-note b {
+  color: var(--ei-fg);
+  font-weight: 500;
+}
+.ei-status-row {
+  display: flex;
+  gap: var(--ei-space-2);
+  flex-wrap: wrap;
+  margin-top: var(--ei-space-4);
+}
+
+/* ---------- dock ---------- */
+.ei-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--ei-dock-h) + var(--ei-safe-bottom));
+  padding-bottom: var(--ei-safe-bottom);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  background: color-mix(in srgb, var(--ei-bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--ei-line);
+  z-index: 10;
+}
+.ei-dock-item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--ei-fg-faint);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+.ei-dock-item svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ei-dock-item.is-active {
+  color: var(--ei-fg);
+}
+.ei-dock-item.is-spark {
+  color: var(--ei-accent);
+}
+.ei-dock-item:disabled {
+  opacity: 0.45;
+}
+.ei-dock-item .ei-dock-label {
+  text-transform: lowercase;
+}
+
+/* ---------- build stamp ---------- */
+.ei-stamp {
+  margin-top: var(--ei-space-6);
+  padding-top: var(--ei-space-3);
+  border-top: 1px solid var(--ei-line);
+  color: var(--ei-fg-faint);
+  font-family: var(--ei-font-mono);
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  word-break: break-all;
+}
+
+/* ---------- generic ---------- */
+.ei-screen-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 var(--ei-space-2);
+}
+.ei-muted {
+  color: var(--ei-fg-muted);
+}
+.ei-mono {
+  font-family: var(--ei-font-mono);
+  font-size: 12px;
+}
+a {
+  color: var(--ei-accent);
+}

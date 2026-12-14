@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="ei">
+  <path d="M 30 74 C 30 47, 74 33, 87 55 C 97 72, 68 88, 43 79 C 61 92, 94 89, 112 72 C 120 63, 127 47, 134 30 C 136 50, 136 65, 135 77 C 134 86, 141 90, 151 84"
+        fill="none" stroke="#EDEDED" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="137" cy="17" r="6.5" fill="#EDEDED"/>
+</svg>

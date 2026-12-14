@@ -1,0 +1,93 @@
+32a33,119
+> | E049 | P2 repair Tier-A test suite (all context-v2 tests incl sandbox-shadow) | `node --test app/scripts/testing/context-v2/*.mjs 2>&1` | 1 | `0c8b745c4f07d4e3a1e561c0c9d73902bf8a9321d93eb5d54108940af776db2e` | 9904 | 2026-11-20T07:31:04Z |
+> | E050 | P2 repair Tier-A test suite (all context-v2 tests) | `node --test app/scripts/testing/context-v2/assembler.test.mjs app/scripts/testing/context-v2/epoch-logger.test.mjs app/scripts/testing/context-v2/shadow.test.mjs app/scripts/testing/context-v2/adapter-contract.test.mjs app/scripts/testing/context-v2/neutral-message.test.mjs app/scripts/testing/context-v2/token-budget.test.mjs app/scripts/testing/context-v2/project-md.test.mjs 2>&1` | 0 | `5fc6df0ce5d39bbf7ef24f0524544951b242ca78393d249f6356a6d3258a4981` | 8216 | 2026-11-20T07:32:22Z |
+> | E051 | P2 repair golden-set shadow run (25 calls, from docs/context/tools) | `node docs/context/tools/golden_shadow.mjs 2>&1` | 0 | `10d77bc99aca01e0466d895531d300a98e111346fe453ad49112b4ecdec1bb99` | 863 | 2026-11-20T07:32:40Z |
+> | E052 | P2 repair per-mode prefix script run (from docs/context/tools; fixture-based inputs) | `node docs/context/tools/prefix_real.mjs 2>&1` | 0 | `66350b6ca3476aac767452d2a2b1d8d9ae4c109030e5aff9d0c9379e98df6c44` | 689 | 2026-11-20T07:33:00Z |
+> | E053 | Q2 grep all window.SDContextV2 assignments and reads in final tree | `grep -RIn "SDContextV2" app/public --include=*.js \| grep -vE "matey-agent-bundle\|web\."` | 0 | `0ba5a7b44f66d9d2c2f85187359bbf65d5929fd6ae0aec2b5e1de4184cb02272` | 483 | 2026-11-20T07:33:09Z |
+> | E054 | Q1/R5 git diff --cached --numstat after all P2 repair edits | `git diff --cached --numstat` | 0 | `155cb56995d2e1a9bd099ffac21628c5f6cdd31d329f68abfea40d957a33079a` | 1526 | 2026-11-20T07:34:26Z |
+> | E055 | Q1 git status --porcelain after all P2 repair edits | `git status --porcelain` | 0 | `699f842c2f55a95909d1974d0846d8beb7d2c24403fe7dec1a283966a98f3ed4` | 1516 | 2026-11-20T07:34:35Z |
+> | E056 | P2 repair Tier-A test suite final (all context-v2 tests) | `node --test app/scripts/testing/context-v2/assembler.test.mjs app/scripts/testing/context-v2/epoch-logger.test.mjs app/scripts/testing/context-v2/shadow.test.mjs app/scripts/testing/context-v2/adapter-contract.test.mjs app/scripts/testing/context-v2/neutral-message.test.mjs app/scripts/testing/context-v2/token-budget.test.mjs app/scripts/testing/context-v2/project-md.test.mjs 2>&1` | 0 | `b4a1ab88aeb6f5c461d189afe23e619472cc0267cba6d6afc4439bf709ccede0` | 8258 | 2026-11-20T07:35:24Z |
+> | E057 | Q1/R5 git diff --cached --numstat final after all edits (incl Q4 relabel) | `git diff --cached --numstat` | 0 | `131b8f7846bfff2ead40e3b5c4356fd7ec60a0f5f4d52bc6cf05689372248fe5` | 1635 | 2026-11-20T07:35:44Z |
+> | E058 | Q1 git status --porcelain final after all edits | `git status --porcelain` | 0 | `585da14807e6bcdbeeb69f05882f682847f42f58750d3d7e55779f6d2cde148c` | 1618 | 2026-11-20T07:35:53Z |
+> | E059 | Q1/R5 git diff --cached --numstat final after Q2 note added to AUDIT.md | `git diff --cached --numstat` | 0 | `d7be2d8a799cf1edff93e0f4cef325d87612dbb22e5e692f9e9c2187c857923b` | 1708 | 2026-11-20T07:36:37Z |
+> | E060 | Q1 git status --porcelain final after all edits | `git status --porcelain` | 0 | `76686a2df56614cf58d8e8ac097cd60f2ef3af869925c7181c6194838d43c4fa` | 1686 | 2026-11-20T07:36:58Z |
+> | E061 | A1 P2 tripwire re-check (branch, HEAD, tips, stash vs E002/E019, dirty outside allowlist) | `echo "branch=$(git rev-parse --abbrev-ref HEAD)"
+> echo "HEAD=$(git rev-parse HEAD)"
+> echo "HEAD_SHORT=$(git rev-parse --short HEAD)"
+> echo "p0_audit_tip=$(git rev-parse context/p0-audit)"
+> echo "p1_interfaces_tip=$(git rev-parse context/p1-interfaces)"
+> echo "canopy_c2_tip=$(git rev-parse canopy/c2)"
+> echo "stash_count=$(git stash list \| wc -l)"
+> echo "--- current stash list ---"
+> git stash list
+> echo "--- E002 stash list ---"
+> awk "/^--- stash list ---/{f=1;next} /^---/{f=0} f" docs/context/evidence/E002.txt
+> echo "--- E019 stash list ---"
+> awk "/^--- stash list ---/{f=1;next} /^---/{f=0} f" docs/context/evidence/E019.txt
+> echo "--- stash diff E002 vs current ---"
+> diff <(awk "/^--- stash list ---/{f=1;next} /^---/{f=0} f" docs/context/evidence/E002.txt) <(git stash list) && echo "STASH_IDENTICAL_E002"
+> echo "--- stash diff E019 vs current ---"
+> diff <(awk "/^--- stash list ---/{f=1;next} /^---/{f=0} f" docs/context/evidence/E019.txt) <(git stash list) && echo "STASH_IDENTICAL_E019"
+> echo "--- dirty count OUTSIDE allowlist ---"
+> git status --porcelain \| grep -vE "^(A\|M\|MM\|\?\?) (docs/context/\|app/public/context-v2/\|app/scripts/testing/context-v2/\|app/public/matey-agent-runtime.js\|app/public/matey-agent.js\|app/public/matey-api-router.js)$" \| wc -l
+> echo "--- dirty paths outside allowlist (should be none) ---"
+> git status --porcelain \| grep -vE "^(A\|M\|MM\|\?\?) (docs/context/\|app/public/context-v2/\|app/scripts/testing/context-v2/\|app/public/matey-agent-runtime.js\|app/public/matey-agent.js\|app/public/matey-api-router.js)$"
+> echo "--- full porcelain ---"
+> git status --porcelain` | 0 | `fc058bd8386c76df6bdaac04c1126383ad503f26b5dbaadbef8b422a0efa6f1c` | 6225 | 2026-11-20T07:45:31Z |
+> | E062 | A1-recheck P2 tripwire (correct path-prefix dirty check) | `echo "branch=$(git rev-parse --abbrev-ref HEAD)"
+> echo "HEAD=$(git rev-parse HEAD)"
+> echo "p0_audit_tip=$(git rev-parse context/p0-audit)"
+> echo "p1_interfaces_tip=$(git rev-parse context/p1-interfaces)"
+> echo "canopy_c2_tip=$(git rev-parse canopy/c2)"
+> echo "stash_count=$(git stash list \| wc -l)"
+> echo "--- current stash list ---"
+> git stash list
+> echo "--- stash diff E002 vs current ---"
+> diff <(awk "/^--- stash list ---/{f=1;next} /^---/{f=0} f" docs/context/evidence/E002.txt) <(git stash list) && echo "STASH_IDENTICAL_E002"
+> echo "--- stash diff E019 vs current ---"
+> diff <(awk "/^--- stash list ---/{f=1;next} /^---/{f=0} f" docs/context/evidence/E019.txt) <(git stash list) && echo "STASH_IDENTICAL_E019"
+> echo "--- dirty paths OUTSIDE allowlist (path-prefix checked) ---"
+> ALLOW="docs/context/\|app/public/context-v2/\|app/scripts/testing/context-v2/\|app/public/matey-agent-runtime.js\|app/public/matey-agent.js\|app/public/matey-api-router.js"
+> git status --porcelain \| cut -c4- \| grep -vE "^($ALLOW)$" \|\| true
+> echo "--- dirty count OUTSIDE allowlist (expect 0) ---"
+> git status --porcelain \| cut -c4- \| grep -vEc "^($ALLOW)$" \|\| true
+> echo "--- full porcelain ---"
+> git status --porcelain` | 0 | `5595e97257fd3c6ce0ce57e82800c391f0587ddac3c9a9bd8c4533948d4f6929` | 4540 | 2026-11-20T07:46:23Z |
+> | E063 | A1-final P2 tripwire (fixed dirty-outside-allowlist exclusion) | `echo "branch=$(git rev-parse --abbrev-ref HEAD)"
+> echo "HEAD=$(git rev-parse HEAD)"
+> echo "p0_audit_tip=$(git rev-parse context/p0-audit)"
+> echo "p1_interfaces_tip=$(git rev-parse context/p1-interfaces)"
+> echo "canopy_c2_tip=$(git rev-parse canopy/c2)"
+> echo "stash_count=$(git stash list \| wc -l)"
+> diff <(awk "/^--- stash list ---/{f=1;next} /^---/{f=0} f" docs/context/evidence/E002.txt) <(git stash list) && echo "STASH_IDENTICAL_E002"
+> diff <(awk "/^--- stash list ---/{f=1;next} /^---/{f=0} f" docs/context/evidence/E019.txt) <(git stash list) && echo "STASH_IDENTICAL_E019"
+> echo "--- dirty paths OUTSIDE allowlist (expect none) ---"
+> git status --porcelain \| cut -c4- \| grep -vE "^(docs/context/\|app/public/context-v2/\|app/scripts/testing/context-v2/)" \| grep -vE "^(app/public/matey-agent-runtime.js\|app/public/matey-agent.js\|app/public/matey-api-router.js)$"
+> echo "--- dirty count OUTSIDE allowlist (expect 0) ---"
+> git status --porcelain \| cut -c4- \| grep -vE "^(docs/context/\|app/public/context-v2/\|app/scripts/testing/context-v2/)" \| grep -vEc "^(app/public/matey-agent-runtime.js\|app/public/matey-agent.js\|app/public/matey-api-router.js)$" \|\| true` | 0 | `8326b6e98334335028650d8693cbdc53fe228a8127863aceb1c89446736df844` | 400 | 2026-11-20T07:46:45Z |
+> | E064 | A2 P2 nothing unstaged (worktree vs index empty, stage new evidence, porcelain) | `echo "=== git diff worktree vs index (expect empty) ==="
+> git diff
+> echo "DIFF_EXIT=$? lines=$(git diff \| wc -l)"
+> echo "=== untracked paths ==="
+> git status --porcelain \| grep "^??" \|\| echo "none"
+> echo "=== git status --porcelain ==="
+> git status --porcelain` | 0 | `886543e404c490e4558503209639aabcf86d33cc1476c5b859185d791ab67a54` | 1981 | 2026-11-20T07:47:21Z |
+> | E065 | A3 P2 numstat reconciliation (current cached numstat vs E054; E039 deleted in incident) | `echo "=== CURRENT git diff --cached --numstat ==="
+> git diff --cached --numstat
+> echo "=== diff vs E054.txt (files common to both) ==="
+> diff <(git diff --cached --numstat) docs/context/evidence/E054.txt \|\| true
+> echo "=== files in current numstat not in E054 (new evidence) ==="
+> comm -13 <(awk "{print \$3}" docs/context/evidence/E054.txt \| sort) <(git diff --cached --numstat \| awk "{print \$3}" \| sort)` | 0 | `a2a0ccc5a2a1496b80b06fac7c79617ef26c33d573db70eac63d523672b2a479` | 3031 | 2026-11-20T07:47:35Z |
+> | E066 | A5 P2 ledger append-only vs HEAD (E001-E034 byte-identical, additions only) | `echo "=== LEDGER.md vs HEAD (E001-E024 rows present in HEAD) ==="
+> diff <(git show HEAD:docs/context/evidence/LEDGER.md) docs/context/evidence/LEDGER.md \|\| true
+> echo "=== E001-E024 row count in HEAD ==="
+> git show HEAD:docs/context/evidence/LEDGER.md \| grep -c "^\| E"
+> echo "=== E001-E024 row count in worktree ==="
+> grep -c "^\| E" docs/context/evidence/LEDGER.md
+> echo "=== worktree rows E001-E034 IDs ==="
+> grep "^\| E" docs/context/evidence/LEDGER.md \| awk -F` | 2 | `bbf34fdb8c87598ca1e7ed58888dfaf3c6a43cc697d68da61eb735caa87b8e29` | 9297 | 2026-11-20T07:48:21Z |
+HEAD_E_rows=24
+worktree_E_rows=42
+worktree_E_ids=E001 E001 E001 E001 E002 E002 E002 E003 E003 E004 E004 E005 E005 E006 E006 E007 E007 E008 E008 E009 E009 E010 E010 E011 E011 E012 E012 E013 E013 E014 E014 E015 E015 E016 E016 E017 E017 E018 E018 E019 E019 E019 E020 E020 E021 E021 E022 E022 E023 E023 E024 E024 E024 E034 E039 E049 E050 E051 E052 E053 E054 E054 E055 E056 E057 E058 E059 E060 E061 E062 E063 E064 E065 E066 
+missing_E025-E048:
+ E25 E26 E27 E28 E29 E30 E31 E32 E33 E34 E35 E36 E37 E38 E39 E40 E41 E42 E43 E44 E45 E46 E47 E48

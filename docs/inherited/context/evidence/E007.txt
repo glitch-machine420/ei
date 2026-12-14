@@ -1,0 +1,12 @@
+Preparing worktree (detached HEAD 437cf2b)
+Updating files:  66% (839/1269)Updating files:  67% (851/1269)Updating files:  68% (863/1269)Updating files:  69% (876/1269)Updating files:  70% (889/1269)Updating files:  71% (901/1269)Updating files:  72% (914/1269)Updating files:  73% (927/1269)Updating files:  74% (940/1269)Updating files:  75% (952/1269)Updating files:  76% (965/1269)Updating files:  77% (978/1269)Updating files:  78% (990/1269)Updating files:  79% (1003/1269)Updating files:  80% (1016/1269)Updating files:  81% (1028/1269)Updating files:  82% (1041/1269)Updating files:  83% (1054/1269)Updating files:  84% (1066/1269)Updating files:  85% (1079/1269)Updating files:  86% (1092/1269)Updating files:  87% (1105/1269)Updating files:  88% (1117/1269)Updating files:  89% (1130/1269)Updating files:  90% (1143/1269)Updating files:  91% (1155/1269)Updating files:  92% (1168/1269)Updating files:  93% (1181/1269)Updating files:  94% (1193/1269)Updating files:  95% (1206/1269)Updating files:  96% (1219/1269)Updating files:  97% (1231/1269)Updating files:  98% (1244/1269)Updating files:  98% (1251/1269)Updating files:  99% (1257/1269)Updating files: 100% (1269/1269)Updating files: 100% (1269/1269), done.
+HEAD is now at 437cf2b feat(ui): unify typography on IBM Plex Sans + IBM Plex Mono
+EXIT=0
+--- worktree list ---
+/tmp/kilo/wt-routefinal                         63e28eb [roadmap-final] prunable
+/tmp/kilo/wt-ux1                                569f6d0 [ux1-redesign] prunable
+/tmp/kilo/wt_8ea543f                            8ea543f (detached HEAD) prunable
+/tmp/kilo/wt_d0366fd                            d0366fd (detached HEAD) prunable
+/tmp/matey-my-audit                             01faa26 (detached HEAD) prunable
+--- verify api-router present ---
+-rw-rw-r-- 1 prp prp 67981 Nov 19 20:02 /tmp/kilo/p0-prefix-probe/app/public/matey-api-router.js

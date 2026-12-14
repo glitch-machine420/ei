@@ -1,0 +1,29 @@
+### linked worktrees of current repo ###
+/home/prp/Documents/Matey                       437cf2b [context/p0-audit]
+/home/prp/Documents/Scratch/matey-build-s2      381f56d [stage/s2-layout] prunable
+/home/prp/Documents/Scratch/matey-build-s3      1d30c86 [stage/s3-verify] prunable
+/home/prp/Documents/Scratch/matey-build-s3m     0d92a3f [stage/s3-merge] prunable
+/home/prp/Documents/Scratch/matey-build-s4      0ea4223 [stage/s4-build] prunable
+/home/prp/Documents/Scratch/matey-s2-header-v2  dfb3407 [stage/s2-header-v2] prunable
+/home/prp/Documents/Scratch/matey-s2-header-v3  1a4a2a9 [stage/s2-header-v8] prunable
+/tmp/kilo/base                                  56499ef (detached HEAD) prunable
+/tmp/kilo/clean                                 56499ef (detached HEAD) prunable
+/tmp/kilo/g83-worktree                          7ace5a6 [g83-approval-ui] prunable
+/tmp/kilo/matey-audit-20261115                  01faa26 (detached HEAD) prunable
+/tmp/kilo/sd-build                              c0a2662 (detached HEAD) prunable
+/tmp/kilo/wt-d0366fd                            d0366fd (detached HEAD) prunable
+/tmp/kilo/wt-fix                                c67e505 [g83-parity-fix] prunable
+/tmp/kilo/wt-merged                             d913924 [g83-merged] prunable
+/tmp/kilo/wt-parity                             f0a62f5 [g83-parity] prunable
+/tmp/kilo/wt-routefinal                         63e28eb [roadmap-final] prunable
+/tmp/kilo/wt-ux1                                569f6d0 [ux1-redesign] prunable
+/tmp/kilo/wt_8ea543f                            8ea543f (detached HEAD) prunable
+/tmp/kilo/wt_d0366fd                            d0366fd (detached HEAD) prunable
+/tmp/matey-my-audit                             01faa26 (detached HEAD) prunable
+
+### git dirs with origin remote matching Matey/spacediver/zerocopies ###
+/home/prp/Documents/Matey | origin=https://github.com/zerocopies/Matey.git | head=437cf2b | branch=context/p0-audit
+/home/prp/Documents/Matey-test-harness | origin= | head=9d5330f | branch=master
+/home/prp/Documents/SpaceDiver_Archive | origin= | head=cf4cd08 | branch=master
+/home/prp/Documents/Default Project | origin=https://github.com/zerocopies/Bleed-Sports.git | head=3e778b9 | branch=main
+/home/prp/matey-fresh-clone | origin=https://github.com/zerocopies/Matey.git | head=4625776 | branch=main

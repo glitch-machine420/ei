@@ -1,0 +1,10 @@
+diff --git a/app/public/matey-api-router.js b/app/public/matey-api-router.js
+index f03c5f9..e6afb84 100644
+--- a/app/public/matey-api-router.js
++++ b/app/public/matey-api-router.js
+@@ -1575,3 +1575,5 @@ function maskKey(key) {
+ }
+ 
+ export { migrateLegacyProviders, routableProviders, maskKey, classifyTask, getHealthScore, getProviderLatency, getProvider, getProvider as getProviderByCapability, resolveModelCached as resolveModel, nativeFetch, load, save, buildApiUrl, resetMaskStore, getTemperatureForTask };
++
++export { convertMessages, convertMessagesAnthropic, toAnthropicTools };

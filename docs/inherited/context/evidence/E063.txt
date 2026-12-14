@@ -1,0 +1,11 @@
+branch=context/p2-assembly
+HEAD=77cd3813f5e21be3cf4ac729fdae9b57eed9ff5e
+p0_audit_tip=20c68ee732db20cbf2cc8432482698b88c42d23f
+p1_interfaces_tip=77cd3813f5e21be3cf4ac729fdae9b57eed9ff5e
+canopy_c2_tip=437cf2bf1555ab8b849a80775a8dbde5f7f9446f
+stash_count=6
+STASH_IDENTICAL_E002
+STASH_IDENTICAL_E019
+--- dirty paths OUTSIDE allowlist (expect none) ---
+--- dirty count OUTSIDE allowlist (expect 0) ---
+0

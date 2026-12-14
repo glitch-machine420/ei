@@ -1,0 +1,5 @@
+WORKTREE_REMOVED
+p0 worktrees remaining:
+0
+main dirty OUTSIDE docs/context:
+0

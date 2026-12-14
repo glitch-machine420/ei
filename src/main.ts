@@ -1,0 +1,54 @@
+import './styles/tokens.css';
+import './styles/app.css';
+import { wordmarkSvg } from './identity/wordmark';
+import { renderDock, renderHeader, renderScreen, type TabId, TABS } from './ui/shell';
+import { APP } from './core/config';
+
+const app = document.querySelector<HTMLDivElement>('#app');
+if (!app) throw new Error('missing #app');
+
+function currentTab(): TabId {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const found = TABS.find((t) => t.id === raw);
+  return found ? found.id : 'home';
+}
+
+function titleFor(tab: TabId): string {
+  return tab === 'home' ? APP.tagline : tab;
+}
+
+function render(): void {
+  const tab = currentTab();
+  app!.innerHTML = `<div class="ei-shell">
+    ${renderHeader(titleFor(tab))}
+    <main class="ei-main" id="ei-main">${renderScreen(tab)}</main>
+  </div>
+  ${renderDock(tab)}`;
+  document.querySelectorAll<HTMLButtonElement>('.ei-dock-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.tab;
+      if (id) location.hash = `#/${id}`;
+    });
+  });
+}
+
+function showSplash(): void {
+  const splash = document.createElement('div');
+  splash.className = 'ei-splash';
+  splash.setAttribute('data-testid', 'splash');
+  splash.innerHTML = `<div class="ei-splash-inner">
+    ${wordmarkSvg()}
+    <div class="ei-splash-tag">${APP.tagline}</div>
+  </div>`;
+  document.body.appendChild(splash);
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const hold = reduced ? 250 : 850;
+  window.setTimeout(() => {
+    splash.classList.add('is-leaving');
+    window.setTimeout(() => splash.remove(), 300);
+  }, hold);
+}
+
+window.addEventListener('hashchange', render);
+showSplash();
+render();
