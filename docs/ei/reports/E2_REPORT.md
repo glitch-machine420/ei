@@ -2,7 +2,9 @@
 
 **Date:** 2026-12-14
 **Branch:** `phase/e2-workspace`
-**Gate build commit:** see `artifacts/build-info.json` (E2-011)
+**Gate build commit:** `857d853d97bae3a97165e54c631e97e5727560a1` · APK sha256
+`0664406566af366124f0b1a7afc43072228afa096c97c8ea01cb0494b0ab7478` (built E2-011;
+evidence committed in the child commit tagged `gate-e2`, per D-015)
 **Gate tag:** `gate-e2`
 **Result:** PASS on the gate criteria for internal storage. USB is UNVERIFIED (no drive
 attached). The file manager is partial (see §5).
