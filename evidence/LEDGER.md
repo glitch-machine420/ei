@@ -108,3 +108,4 @@
 | E3-003 | `bash scripts/recon.sh` | 0 | `f65841308b6b402cc4f2d200cd61f8caababd8f60b82037bab05bae32826bc73` |
 | E3-004 | `bash scripts/checks/release-apk-audit.sh` | 0 | `f5c4ce2d9d7870fba402458f446ad1c97c50918c0527559caf13f255bb6ddb7b` |
 | E3-005 | `npm test` | 0 | `7758ee3829cffc695ea390e75e2d8b5dc9696c0d30af72b0b0cee29a07bf4c99` |
+| E3-006 | `bash -c echo\ \'hold-out\ file\ sealed\ before\ measurement\'\;\ sha256sum\ src/brain/holdout.ts\;\ wc\ -l\ src/brain/holdout.ts\;\ grep\ -c\ \"id:\ \'h\"\ src/brain/holdout.ts` | 0 | `59f9efba54cee834b43df5e5c6f44b4c3ae02c2c7ed39d3c0eed9a470d75ae78` |

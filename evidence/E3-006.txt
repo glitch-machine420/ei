@@ -1,0 +1,12 @@
+# E3-006
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ \'hold-out\ file\ sealed\ before\ measurement\'\;\ sha256sum\ src/brain/holdout.ts\;\ wc\ -l\ src/brain/holdout.ts\;\ grep\ -c\ \"id:\ \'h\"\ src/brain/holdout.ts
+# started: 2026-12-14T20:33:44Z
+# --- output ---
+hold-out file sealed before measurement
+c555994f35409364e9b430fb62ebe57396410cde6df4ba04f3fc12d2a4963edf  src/brain/holdout.ts
+20 src/brain/holdout.ts
+10
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T20:33:45Z
