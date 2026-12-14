@@ -14,7 +14,7 @@ mkdir -p "evidence/device"
 
 # The same phone can appear twice (USB and wireless adb). Pin one transport:
 # prefer a wired device, otherwise the first available one.
-SERIAL="${EI_DEVICE:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | grep -v '_adb-tls-connect' | head -1)}"
+SERIAL="${EI_DEVICE:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | grep -v '_adb-tls-connect' | head -1 || true)}"
 SERIAL="${SERIAL:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | head -1)}"
 [ -n "$SERIAL" ] || { echo "no device attached" >&2; exit 2; }
 A() { adb -s "$SERIAL" "$@"; }

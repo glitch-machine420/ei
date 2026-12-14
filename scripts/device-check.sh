@@ -11,7 +11,7 @@ CHECK="${1:?usage: device-check.sh <check.js>}"
 PKG="${EI_PKG:-com.ei.agent.test}"
 PORT="${EI_CDP_PORT:-9222}"
 
-SERIAL="${EI_DEVICE:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | grep -v '_adb-tls-connect' | head -1)}"
+SERIAL="${EI_DEVICE:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | grep -v '_adb-tls-connect' | head -1 || true)}"
 SERIAL="${SERIAL:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | head -1)}"
 [ -n "$SERIAL" ] || { echo "no device attached" >&2; exit 2; }
 echo "device: $SERIAL"

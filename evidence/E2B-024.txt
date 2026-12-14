@@ -1,0 +1,8 @@
+# E2B-024
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh e2b-t4b
+# started: 2026-12-14T09:16:55Z
+# --- output ---
+# --- end ---
+# exit: 1
+# ended: 2026-12-14T09:16:55Z
