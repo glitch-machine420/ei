@@ -279,6 +279,89 @@
 .ei-file-del:hover {
   color: var(--ei-danger);
 }
+
+/* file operations live beside the row so copy/move/trash are all visible */
+.ei-file-ops {
+  display: flex;
+  align-items: stretch;
+  border-left: 1px solid var(--ei-line);
+}
+.ei-file-op {
+  padding: 0 10px;
+  font-size: 11.5px;
+  color: var(--ei-fg-faint);
+  border-left: 1px solid var(--ei-line);
+}
+.ei-file-op:first-child {
+  border-left: 0;
+}
+.ei-file-op:hover,
+.ei-file-op:focus-visible {
+  color: var(--ei-fg);
+  background: var(--ei-surface);
+}
+
+/* ---------- root breadth warning ---------- */
+.ei-warn {
+  border-color: var(--ei-accent-dim);
+}
+.ei-warn .ei-card-kicker {
+  color: var(--ei-warn);
+}
+.ei-why {
+  margin: 0 0 var(--ei-space-2);
+  padding-left: 18px;
+  color: var(--ei-fg-muted);
+  font-size: 13px;
+}
+.ei-status.is-warn {
+  color: var(--ei-warn);
+  border-color: var(--ei-accent-dim);
+}
+
+/* ---------- transfer progress ---------- */
+.ei-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ei-surface);
+  overflow: hidden;
+  margin: var(--ei-space-3) 0 var(--ei-space-2);
+}
+.ei-progress-bar {
+  height: 100%;
+  background: var(--ei-accent);
+  transition: width 160ms linear;
+}
+
+/* ---------- modal sheet (destination browser, conflict, confirm) ---------- */
+.ei-sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--ei-space-3);
+}
+.ei-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 78vh;
+  overflow: auto;
+  background: var(--ei-bg-raised);
+  border: 1px solid var(--ei-line);
+  border-radius: var(--ei-radius-l);
+  padding: var(--ei-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ei-space-2);
+  padding-bottom: calc(var(--ei-space-4) + var(--ei-safe-bottom));
+}
+.ei-btn-danger {
+  color: var(--ei-danger);
+  border-color: var(--ei-danger);
+}
 .ei-preview {
   margin: 0;
   white-space: pre-wrap;

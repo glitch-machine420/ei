@@ -1,0 +1,58 @@
+# E2B-002
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'\nB=/home/prp/Documents/Backups/ei/2026-12-14\necho "== backup dir =="\nls -l "$B"\necho "== git bundle verify (newest) =="\ngit bundle verify "$B/ei-repo-1c8ae8c.bundle" 2>&1 | tail -5\necho "== recorded sha256 =="\ncat "$B/SHA256SUMS.txt"\necho "== re-check =="\n(cd "$B" && sha256sum -c SHA256SUMS.txt)\n'
+# started: 2026-12-14T08:19:02Z
+# --- output ---
+== backup dir ==
+total 50384
+-rw-rw-r-- 1 prp prp     300 Dec 14 11:43 build-info.json
+-rw-rw-r-- 1 prp prp 1233317 Dec 14 10:51 ei-gate-e0.bundle
+-rw-rw-r-- 1 prp prp 2780766 Dec 14 11:25 ei-gate-e1.bundle
+-rw-rw-r-- 1 prp prp 3238215 Dec 14 11:48 ei-gate-e2.bundle
+-rw-rw-r-- 1 prp prp 3243010 Dec 14 12:18 ei-repo-1c8ae8c.bundle
+-rw-rw-r-- 1 prp prp 3954718 Dec 14 10:48 ei-twin-0ba3a7c5fe3d.apk
+-rw-rw-r-- 1 prp prp 3956599 Dec 14 10:41 ei-twin-2d56ffab874f.apk
+-rw-rw-r-- 1 prp prp 3933268 Dec 14 10:38 ei-twin-77eb96b6a755.apk
+-rw-rw-r-- 1 prp prp 7099785 Dec 14 11:43 ei-twin-857d853d97ba.apk
+-rw-rw-r-- 1 prp prp 3944463 Dec 14 11:16 ei-twin-9c500a85f77f.apk
+-rw-rw-r-- 1 prp prp 7099785 Dec 14 11:33 ei-twin-9cf14c895b22.apk
+-rw-rw-r-- 1 prp prp 7099785 Dec 14 11:35 ei-twin-c61d7d366648.apk
+-rw-rw-r-- 1 prp prp 3974669 Dec 14 11:22 ei-twin-fc4c80d039e4.apk
+-rw-rw-r-- 1 prp prp    1151 Dec 14 12:18 SHA256SUMS.txt
+== git bundle verify (newest) ==
+4bbf7f15422495d97fe1a45d025a80525acc35e2 refs/tags/gate-e1
+7c35d5db8386a76b00a8b44f417274d90c9f29d5 refs/tags/gate-e2
+1c8ae8c13f87e7f52882c36c4996145cd22e3c83 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+== recorded sha256 ==
+3b53b7e110a032b74ce461b79c3f9e6cc8ee5842ff40b6fd37ed37c15c0ccdaa  build-info.json
+fdc5a0df7a17b49a5418a3377b3666c4faae1db921a1a03a2644ffcd68effb34  ei-gate-e0.bundle
+4021b015a9faf18111ecc6f9e0a63b806682bbfab8a89e3130293a890f56a4af  ei-gate-e1.bundle
+2a0425b769f1fb415363008968f63d067c78ba1536f4e0e5e3e4ce262686163a  ei-gate-e2.bundle
+6ff7ed416787049cad4ee8e5496b40adf55d04406e9adafabf5001c468ff747c  ei-repo-1c8ae8c.bundle
+e107ab2baad582f9177d265780350eccdab71218dbba52eddd35081f1729a080  ei-twin-0ba3a7c5fe3d.apk
+20687bbb28e58f395ea8fe9884fea87f202579453b67b0af18b4da35b582031a  ei-twin-2d56ffab874f.apk
+d8407c46d5a0f2dd62f37e3ed0e29a43c293f151a77235f9f6d56f7120a1a884  ei-twin-77eb96b6a755.apk
+0664406566af366124f0b1a7afc43072228afa096c97c8ea01cb0494b0ab7478  ei-twin-857d853d97ba.apk
+c976d9577cd17520f0e7dfd233a4097e0c6ad0ba86de6970856c09ccdd223977  ei-twin-9c500a85f77f.apk
+cde2ab6695aac53b54eaa4d092d7acb389a98711a0b2907af0b2817c6672611e  ei-twin-9cf14c895b22.apk
+979168430e685a72e5c15ac75e04ff70fe51b6cbd24d1427741cd169741a4b8d  ei-twin-c61d7d366648.apk
+84982523b32fad8378e27e26aecbcccdd4ebaa627b3f92aab07f7624f47c89f7  ei-twin-fc4c80d039e4.apk
+== re-check ==
+build-info.json: OK
+ei-gate-e0.bundle: OK
+ei-gate-e1.bundle: OK
+ei-gate-e2.bundle: OK
+ei-repo-1c8ae8c.bundle: OK
+ei-twin-0ba3a7c5fe3d.apk: OK
+ei-twin-2d56ffab874f.apk: OK
+ei-twin-77eb96b6a755.apk: OK
+ei-twin-857d853d97ba.apk: OK
+ei-twin-9c500a85f77f.apk: OK
+ei-twin-9cf14c895b22.apk: OK
+ei-twin-c61d7d366648.apk: OK
+ei-twin-fc4c80d039e4.apk: OK
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T08:19:02Z

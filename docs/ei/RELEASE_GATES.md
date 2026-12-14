@@ -1,0 +1,40 @@
+# ei — release gates
+
+Things that exist only so tests can reach inside the app, and the checks that stop
+them reaching a release. Every new hook must be added to this table in the same
+commit that adds it; `tests/release-hooks.test.ts` reads this file, so a hook that
+is listed here and still present in a release bundle fails the suite.
+
+## Build flag
+
+`__EI_DEBUG__` is a compile-time constant (see `vite.config.ts`, `src/core/debug.ts`).
+
+| build | command | `__EI_DEBUG__` | hooks |
+|---|---|---|---|
+| twin / debug | `bash scripts/android-build.sh` | `true` | present |
+| release bundle | `EI_RELEASE=1 npm run build` | `false` | removed by dead-code elimination |
+
+A hook is only ever registered inside `if (EI_DEBUG) { … }`, so with
+`__EI_DEBUG__ === false` the registration is unreachable and the minifier drops it.
+The names therefore do not appear anywhere in a release bundle.
+
+## Hooks
+
+| hook | where | why it exists | proof it is absent from release |
+|---|---|---|---|
+| `__eiWorkspace` | `src/workspace/native.ts` | the device harness has no other way to call the SAF bridge directly, which is what proves native path rejection, trash round trips and the pause path | `tests/release-hooks.test.ts` builds `EI_RELEASE=1` and greps the bundle |
+
+## Native seams
+
+| seam | where | gate | note |
+|---|---|---|---|
+| `debugSimulateUnavailable` | `EiWorkspacePlugin.java` | rejects unless `BuildConfig.DEBUG` | makes the root look unavailable for N seconds so the pause/resume path can be proven on the twin without unplugging a real drive. The Java class is still compiled into a release APK (Capacitor has no per-class flavour split in this project), so the guard — not the absence of the symbol — is what protects release. |
+
+## Checks run at every gate
+
+1. `npm test` — includes the release-hook test, which fails if a listed hook name is
+   found in a release bundle, and also fails if a listed hook has vanished from the
+   debug bundle (so the check cannot pass by the hook simply being deleted).
+2. `npm run typecheck`.
+3. APK built from a clean committed tree; sha256 recorded; installed APK pulled and
+   sha-compared; build stamp equal to HEAD.
