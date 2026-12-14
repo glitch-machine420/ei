@@ -16,6 +16,11 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    buildFeatures {
+        // BuildConfig.DEBUG gates the native debug seam (see docs/ei/RELEASE_GATES.md).
+        // AGP 8 stops generating BuildConfig unless asked explicitly.
+        buildConfig true
+    }
     buildTypes {
         release {
             minifyEnabled false
