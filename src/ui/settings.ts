@@ -281,6 +281,7 @@ function wire(el: HTMLElement): void {
     state.view = 'brain';
     render();
   });
+  click('[data-brain-refresh]', () => render());
   click('[data-brain-consent]', (b) => {
     setBrainConsentFromUi(b.dataset.brainConsent === 'granted' ? 'granted' : 'denied');
     render();

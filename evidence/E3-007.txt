@@ -1,0 +1,31 @@
+# E3-007
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e3-brain-device.js
+# started: 2026-12-14T20:58:23Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "settingsOpened": true,
+ "brainOpened": true,
+ "consentBefore": "recording: unset · turn recording on",
+ "consentAfter": "recording: granted · turn recording off",
+ "seed": {
+  "decision": "dec-0001",
+  "failure": "fail-0002"
+ },
+ "counts": "active 0 · proposed 0 · deleted 0 · log 0",
+ "dna": "DNA lines 0",
+ "rows": [],
+ "recordText": null,
+ "provenance": null,
+ "exportNotice": "recording on",
+ "importNotice": "imported 4 events from ei-home/brain/snapshot-1797281910748.jsonl",
+ "countsAfterImport": "active 2 · proposed 0 · deleted 0 · log 4",
+ "deleteNotice": "deleted dec-0001",
+ "countsAfterDelete": "active 1 · proposed 0 · deleted 1 · log 5",
+ "bodyHasKeyShapedText": false,
+ "bodyHasCanary": false
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T20:58:34Z

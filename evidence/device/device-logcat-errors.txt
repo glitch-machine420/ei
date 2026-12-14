@@ -1,0 +1,8 @@
+--------- beginning of main
+12-15 00:58:12.898  1526  1628 E WifiHAL : Setting APF program, halHandle = 0xb40000762b8545d0
+12-15 00:58:12.898  1526  1628 E WifiHAL : Set apf filter for iface = wlan0
+12-15 00:58:12.905  1526  1628 E WifiHAL : Setting APF program, halHandle = 0xb40000762b8545d0
+12-15 00:58:12.905  1526  1628 E WifiHAL : Set apf filter for iface = wlan0
+12-15 00:58:13.028  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-15 00:58:13.069  3595  3671 E IwlanNetworkStatusTracker: Could not get Wifi SSID
+12-15 00:58:13.627  3173  3414 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null

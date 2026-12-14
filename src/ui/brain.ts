@@ -63,6 +63,7 @@ export function renderBrain(): string {
       ? '<div class="ei-note" data-testid="brain-empty">Nothing recorded yet. Memory records decisions and failures only after you confirm them.</div>'
       : `<ul class="ei-files" data-testid="brain-list">${rows}</ul>`}
     <div class="ei-actions">
+      <button class="ei-btn" data-brain-refresh="1">refresh</button>
       <button class="ei-btn" data-brain-export="1">export snapshot</button>
       <button class="ei-btn" data-brain-import="1">import latest</button>
       <button class="ei-btn" data-close="1">close</button>

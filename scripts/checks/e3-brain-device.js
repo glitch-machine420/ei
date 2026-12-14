@@ -31,8 +31,7 @@
 
   const seeded = window.__eiBrain?.seedDemo();
   out.seed = seeded;
-  document.querySelector('[data-brain-back]')?.click();
-  document.querySelector('[data-view="brain"]')?.click();
+  document.querySelector('[data-brain-refresh]')?.click();
   await wait(300);
 
   out.counts = text('[data-testid="brain-counts"]');
@@ -49,13 +48,20 @@
   await wait(200);
 
   // Snapshot export through the scoped file layer.
+  out.noticeBeforeExport = text('[data-testid="brain-notice"]');
   document.querySelector('[data-brain-export]')?.click();
-  const exportNotice = await until(() => text('[data-testid="brain-notice"]'), 15000);
+  const exportNotice = await until(() => {
+    const t = text('[data-testid="brain-notice"]');
+    return t && t !== out.noticeBeforeExport && /export/.test(t) ? t : null;
+  }, 15000);
   out.exportNotice = exportNotice;
 
   // Import the newest snapshot back.
   document.querySelector('[data-brain-import]')?.click();
-  const importNotice = await until(() => text('[data-testid="brain-notice"]')?.match(/import/) ? text('[data-testid="brain-notice"]') : null, 15000);
+  const importNotice = await until(() => {
+    const t = text('[data-testid="brain-notice"]');
+    return t && /import/.test(t) ? t : null;
+  }, 15000);
   out.importNotice = importNotice;
   out.countsAfterImport = text('[data-testid="brain-counts"]');
 
