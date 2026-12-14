@@ -40,3 +40,7 @@ The names therefore do not appear anywhere in a release bundle.
 2. `npm run typecheck`.
 3. APK built from a clean committed tree; sha256 recorded; installed APK pulled and
    sha-compared; build stamp equal to HEAD.
+4. Canary scan when provider work is in scope: the canary key must appear nowhere in `dist/`,
+   `artifacts/`, the installed app's data directory or `adb logcat`. `android.loggingBehavior`
+   stays `none` (Capacitor's bridge otherwise prints every plugin payload), and
+   `tests/provider-logs.test.ts` enforces both.

@@ -1,0 +1,12 @@
+--------- beginning of main
+12-14 19:50:38.116  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 19:50:40.942  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 19:50:40.942  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 19:50:40.944  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 19:50:40.998  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 19:50:40.999  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 19:50:41.000  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 19:50:41.186  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 19:50:42.503 31436 31436 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 19:50:44.271  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 19:50:44.350  3595  3671 E IwlanNetworkStatusTracker: Could not get Wifi SSID

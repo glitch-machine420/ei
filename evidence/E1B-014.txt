@@ -1,0 +1,57 @@
+# E1B-014
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'\nset -uo pipefail\necho "== repo (tracked files) =="\ngit grep -n "sk-ei-CANARY" -- . | sed "s/^/  /" || echo "  (no hits)"\necho "== evidence dir =="\ngrep -rn "sk-ei-CANARY" evidence/ 2>/dev/null | grep -v "CANARY-0000 is the canary" | sed "s/^/  /" || echo "  (no hits)"\necho "== dist / artifacts =="\ngrep -rl "sk-ei-CANARY" dist artifacts 2>/dev/null || echo "  (no hits)"\necho "== logcat =="\nadb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp logcat -d 2>/dev/null | grep -c "sk-ei-CANARY" || true\necho "== device app data (run-as) =="\nadb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell run-as com.ei.agent.test ls -R . 2>/dev/null | head -30\necho "== plaintext canary in app data =="\nadb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell "run-as com.ei.agent.test sh -c \\"grep -rl sk-ei-CANARY . 2>/dev/null\\"" || echo "  (none)"\n'
+# started: 2026-12-14T15:59:12Z
+# --- output ---
+== repo (tracked files) ==
+  scripts/checks/e1b-matrix.js:6:  const CANARY = 'sk-ei-CANARY-0000';
+  scripts/checks/e1b-ui.js:3:  const CANARY = 'sk-ei-CANARY-0000';
+  tests/provider-validate.test.ts:58:      body: JSON.stringify({ error: { message: 'Incorrect API key provided: sk-ei-CANARY-0000' } }),
+  tests/provider-validate.test.ts:65:    expect(JSON.stringify(out)).not.toContain('sk-ei-CANARY-0000');
+  tests/providers.test.ts:34:const CANARY = 'sk-ei-CANARY-0000';
+== evidence dir ==
+  evidence/E1B-014.txt:7:  scripts/checks/e1b-matrix.js:6:  const CANARY = 'sk-ei-CANARY-0000';
+  evidence/E1B-014.txt:8:  scripts/checks/e1b-ui.js:3:  const CANARY = 'sk-ei-CANARY-0000';
+  evidence/E1B-014.txt:9:  tests/provider-validate.test.ts:58:      body: JSON.stringify({ error: { message: 'Incorrect API key provided: sk-ei-CANARY-0000' } }),
+  evidence/E1B-014.txt:10:  tests/provider-validate.test.ts:65:    expect(JSON.stringify(out)).not.toContain('sk-ei-CANARY-0000');
+  evidence/E1B-014.txt:11:  tests/providers.test.ts:34:const CANARY = 'sk-ei-CANARY-0000';
+== dist / artifacts ==
+  (no hits)
+== logcat ==
+16
+== device app data (run-as) ==
+.:
+app_textures
+app_webview
+cache
+code_cache
+files
+no_backup
+shared_prefs
+
+./app_textures:
+
+./app_webview:
+Default
+last-exit-info
+pref_store
+variations_seed
+variations_seed_new
+variations_stamp
+webview_data.lock
+
+./app_webview/Default:
+Cookies
+Cookies-journal
+Local Storage
+Network Persistent State
+PersistentOriginTrials
+Session Storage
+Shared Dictionary
+blob_storage
+declarative_performance_observer.db
+== plaintext canary in app data ==
+  (none)
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T15:59:16Z

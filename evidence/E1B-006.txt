@@ -1,0 +1,154 @@
+# E1B-006
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e1b-matrix.js
+# started: 2026-12-14T15:51:14Z
+# --- output ---
+device: 43161JEKB05998
+{
+ "scenarios": {
+  "valid": {
+   "state": "valid",
+   "statusClass": "2xx",
+   "providerErrorType": "",
+   "httpStatus": 200,
+   "message": "3 models available",
+   "modelCount": 3,
+   "models": [
+    "gpt-4o",
+    "gpt-4o-mini",
+    "whisper-1"
+   ],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "badKey401": {
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "providerErrorType": "invalid_api_key",
+   "httpStatus": 401,
+   "message": "Incorrect API key provided",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "forbidden403": {
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "providerErrorType": "permission_error",
+   "httpStatus": 403,
+   "message": "This key lacks access",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "rateLimited429": {
+   "state": "rate-limited",
+   "statusClass": "4xx",
+   "providerErrorType": "rate_limit_error",
+   "httpStatus": 429,
+   "message": "Rate limit reached",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "server500": {
+   "state": "provider-error",
+   "statusClass": "5xx",
+   "providerErrorType": "server_error",
+   "httpStatus": 500,
+   "message": "Upstream exploded",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "malformedHtml": {
+   "state": "malformed",
+   "statusClass": "2xx",
+   "providerErrorType": "",
+   "httpStatus": 200,
+   "message": "the provider answered with something that is not JSON",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "emptyModels": {
+   "state": "malformed",
+   "statusClass": "2xx",
+   "providerErrorType": "",
+   "httpStatus": 200,
+   "message": "the key works but the provider listed no usable models",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "timeout": {
+   "state": "network",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "the provider did not answer in time",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "slowButOk": {
+   "state": "valid",
+   "statusClass": "2xx",
+   "providerErrorType": "",
+   "httpStatus": 200,
+   "message": "3 models available",
+   "modelCount": 3,
+   "models": [
+    "gpt-4o",
+    "gpt-4o-mini",
+    "whisper-1"
+   ],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "anthropic": {
+   "state": "valid",
+   "statusClass": "2xx",
+   "providerErrorType": "",
+   "httpStatus": 200,
+   "message": "3 models available",
+   "modelCount": 3,
+   "models": [
+    "gpt-4o",
+    "gpt-4o-mini",
+    "whisper-1"
+   ],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "gemini": {
+   "state": "valid",
+   "statusClass": "2xx",
+   "providerErrorType": "",
+   "httpStatus": 200,
+   "message": "1 models available",
+   "modelCount": 1,
+   "models": [
+    "gemini-2.5-flash"
+   ],
+   "keySaved": true,
+   "last4": "0000"
+  }
+ },
+ "keyInfo": {
+  "saved": true,
+  "last4": "0000"
+ },
+ "canaryInResults": false,
+ "keyNeverReturned": true
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T15:51:20Z

@@ -1,0 +1,28 @@
+# E1B-012
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e1b-ui.js
+# started: 2026-12-14T15:57:20Z
+# --- output ---
+device: 43161JEKB05998
+{
+ "settingsOpened": true,
+ "kindSelect": true,
+ "validateResult": "valid · 2xx · 3 models available",
+ "keyStatus": "saved ····0000",
+ "defaultModel": "gpt-4o",
+ "modelCount": 3,
+ "headerChip": "gpt-4o",
+ "providersChip": "providers: 1",
+ "keyFieldOnScreen": false,
+ "micVisible": false,
+ "noMicShown": true,
+ "canaryOnScreen": false,
+ "afterDelete": "empty",
+ "notice": "provider deleted",
+ "providersChipAfterDelete": "providers: none",
+ "canaryAfterDelete": false,
+ "settingsClosed": true
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T15:57:23Z
