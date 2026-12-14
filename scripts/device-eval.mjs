@@ -21,7 +21,8 @@ await new Promise((res, rej) => {
   ws.onerror = rej;
 });
 const value = await new Promise((resolve, reject) => {
-  const timer = setTimeout(() => reject(new Error('timeout')), 10000);
+  // Checks that exercise a pause/cancel path legitimately run for tens of seconds.
+  const timer = setTimeout(() => reject(new Error('timeout')), Number(process.env.EI_EVAL_TIMEOUT_MS ?? 90000));
   ws.onmessage = (ev) => {
     const msg = JSON.parse(ev.data);
     if (msg.id === 1) {
