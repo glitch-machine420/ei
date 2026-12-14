@@ -23,7 +23,6 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.net.ssl.SSLException;
-import org.json.JSONObject;
 
 /**
  * Provider keys and provider HTTP.
@@ -164,7 +163,7 @@ public class EiKeysPlugin extends Plugin {
         final String headerPrefix = call.getString("keyHeaderPrefix", "");
         Integer timeoutArg = call.getInt("timeoutMs", DEFAULT_TIMEOUT_MS);
         final int timeoutMs = timeoutArg != null ? timeoutArg : DEFAULT_TIMEOUT_MS;
-        final JSONObject extra = call.getObject("headers", new JSONObject());
+        final JSObject extra = call.getObject("headers", new JSObject());
         final JSObject result = new JSObject();
 
         if (url == null || url.isEmpty()) {
