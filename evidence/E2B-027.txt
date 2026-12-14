@@ -1,0 +1,26 @@
+# E2B-027
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'\nS=$(adb devices | awk "NR>1 && \\$2==\\"device\\"{print \\$1; exit}")\necho "serial=$S"\n( sleep 14; adb -s "$S" shell screencap -p /sdcard/e2b-pause.png; adb -s "$S" pull /sdcard/e2b-pause.png evidence/device/e2b-pause-ui.png; ls -l evidence/device/e2b-pause-ui.png ) &\nSHOT=$!\nbash scripts/device-check.sh scripts/checks/e2b-pause-ui.js\nwait $SHOT\n'
+# started: 2026-12-14T09:19:21Z
+# --- output ---
+serial=adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+/sdcard/e2b-pause.png: 1 file pulled, 0 skipped. 0.7 MB/s (180447 bytes in 0.239s)
+-rw-r--r-- 1 prp prp 180447 Dec 14 13:19 evidence/device/e2b-pause-ui.png
+{
+ "rowFound": true,
+ "destSheet": true,
+ "destFolderVisible": true,
+ "pausedText": true,
+ "transferState": "External drive disconnected. Operation paused.",
+ "percentWhilePaused": "0",
+ "cancelVisible": true,
+ "summary": "copied 2.0 MB to e2b-ui-dst/e2b-ui-src.bin in 22s",
+ "pausedTextGone": true,
+ "destNames": [
+  "e2b-ui-src.bin"
+ ]
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:19:54Z

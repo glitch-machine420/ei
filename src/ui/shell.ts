@@ -69,8 +69,10 @@ function homeScreen(): string {
     <h1>evolving intelligence</h1>
     <p>ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.</p>
     <div class="ei-note">
-      <b>Foundation only.</b> This build is E0: identity, shell, tokens and the evidence pipeline.
-      The dock is structure, not function — every tab says honestly what it does not do yet.
+      <b>Workspace release.</b> This build is E2b: a scoped workspace you pick once, files you can
+      copy, move and trash safely, and a copy that pauses instead of half-writing when a drive
+      disappears. The brain, library, build sandbox and evolution engine are not here yet — each
+      tab says honestly what it does not do.
     </div>
     <div class="ei-status-row">
       <span class="ei-chip">evolution: baseline</span>

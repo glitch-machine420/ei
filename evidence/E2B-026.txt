@@ -1,0 +1,25 @@
+# E2B-026
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'\n( sleep 12; adb -s 43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell screencap -p /sdcard/e2b-pause.png; adb -s 43161JEKB05998-gdQbKt._adb-tls-connect._tcp pull /sdcard/e2b-pause.png evidence/device/e2b-pause-ui.png >/dev/null 2>&1 ) &\nSHOT=$!\nbash scripts/device-check.sh scripts/checks/e2b-pause-ui.js\nwait $SHOT\nls -l evidence/device/e2b-pause-ui.png 2>&1 || true\n'
+# started: 2026-12-14T09:18:11Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+adb: device '43161JEKB05998-gdQbKt._adb-tls-connect._tcp' not found
+{
+ "rowFound": true,
+ "destSheet": true,
+ "destFolderVisible": true,
+ "pausedText": true,
+ "transferState": "External drive disconnected. Operation paused.",
+ "percentWhilePaused": "0",
+ "cancelVisible": true,
+ "summary": "copied 2.0 MB to e2b-ui-dst/e2b-ui-src.bin in 22s",
+ "pausedTextGone": true,
+ "destNames": [
+  "e2b-ui-src.bin"
+ ]
+}
+-rw-r--r-- 1 prp prp 170217 Dec 14 13:14 evidence/device/e2b-pause-ui.png
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:18:46Z
