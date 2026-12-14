@@ -37,6 +37,7 @@ export interface EiWorkspacePluginApi {
   copy(options: { from: string; to: string; copyId?: string }): Promise<{ cancelled: boolean; bytes: number }>;
   cancelCopy(): Promise<void>;
   delete(options: { path: string }): Promise<{ deleted: boolean; path: string }>;
+  trash(options: { path: string }): Promise<{ trashed: boolean; to?: string; path: string }>;
   addListener(
     event: 'copyProgress',
     cb: (p: CopyProgress) => void,
@@ -44,6 +45,12 @@ export interface EiWorkspacePluginApi {
 }
 
 export const EiWorkspace = registerPlugin<EiWorkspacePluginApi>('EiWorkspace');
+
+// Test hook: lets the verified device harness call the same bridge the UI uses
+// (there is no other way to prove native path rejection from the outside).
+if (typeof window !== 'undefined') {
+  (window as unknown as Record<string, unknown>).__eiWorkspace = EiWorkspace;
+}
 
 /**
  * Client-side guard, mirroring the native segment check. Defence in depth: a

@@ -1,0 +1,22 @@
+# E2-008
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c node\ scripts/device-tap-text.mjs\ 43161JEKB05998\ \"\^Download\$\"\ 8000\;\ sleep\ 2\;\ node\ scripts/device-tap-text.mjs\ 43161JEKB05998\ \"\^Use\ this\ folder\$\"\ 8000\;\ sleep\ 2\;\ adb\ -s\ 43161JEKB05998\ shell\ uiautomator\ dump\ /sdcard/after.xml\ \>/dev/null\;\ adb\ -s\ 43161JEKB05998\ exec-out\ cat\ /sdcard/after.xml\ \|\ grep\ -o\ \"text=\\\"\[\^\\\"\]\*\\\"\"\ \|\ sort\ -u\ \|\ tail\ -12
+# started: 2026-12-14T07:38:16Z
+# --- output ---
+tapped "Download" at 714,2049
+tapped "Use this folder" at 540,2294
+text="DOC-20251217-WA0007"
+text="DOC-20251228-WA0009"
+text="DOC-20260128-WA0006"
+text="DOC-20260603-WA0010"
+text="Download"
+text="Files in Download"
+text=".neko_thumbs"
+text="pxl"
+text=".Seal"
+text=".td137b00_6E4FE4820BF06A77EB664C96F6F7FB63833460A8ECB6FE6EE7B367092E0195CD24C626D0FAAEAB05C62D12CB6756F85C"
+text="To protect your privacy, choose another folder"
+text="Use this folder"
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:38:30Z

@@ -450,6 +450,55 @@ public class EiWorkspacePlugin extends Plugin {
         }).start();
     }
 
+    /** Moves a file into ei-home/trash with a timestamped name, then deletes it. */
+    @PluginMethod
+    public void trash(PluginCall call) {
+        String rel = call.getString("path");
+        try {
+            DocumentFile src = resolve(rel);
+            if (src == null || !src.isFile()) {
+                call.reject("only files can be trashed right now", "EUNSUPPORTED");
+                return;
+            }
+            DocumentFile root = root();
+            DocumentFile home = root.findFile("ei-home");
+            if (home == null) home = root.createDirectory("ei-home");
+            DocumentFile trash = home != null ? home.findFile("trash") : null;
+            if (trash == null && home != null) trash = home.createDirectory("trash");
+            if (trash == null) {
+                call.reject("cannot create trash", "EIO");
+                return;
+            }
+            String name = src.getName() != null ? src.getName() : "file";
+            String safeName = name.replace("/", "_");
+            String destName = System.currentTimeMillis() + "-" + safeName;
+            DocumentFile dest = trash.createFile("application/octet-stream", destName);
+            if (dest == null) {
+                call.reject("cannot create trash copy", "EIO");
+                return;
+            }
+            try (
+                InputStream in = getContext().getContentResolver().openInputStream(src.getUri());
+                OutputStream out = getContext().getContentResolver().openOutputStream(dest.getUri(), "wt")
+            ) {
+                if (in == null || out == null) throw new SecurityException("stream unavailable");
+                byte[] buf = new byte[65536];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            }
+            boolean deleted = src.delete();
+            JSObject ret = new JSObject();
+            ret.put("trashed", deleted);
+            ret.put("to", "ei-home/trash/" + destName);
+            ret.put("path", rel);
+            call.resolve(ret);
+        } catch (SecurityException e) {
+            call.reject("SECURITY_VIOLATION: " + e.getMessage(), "SECURITY_VIOLATION");
+        } catch (Exception e) {
+            call.reject("trash failed: " + e.getMessage(), "EIO");
+        }
+    }
+
     @PluginMethod
     public void delete(PluginCall call) {
         String rel = call.getString("path");
@@ -460,6 +509,13 @@ public class EiWorkspacePlugin extends Plugin {
                 return;
             }
             boolean ok = f.delete();
+            if (ok) {
+                JSObject retOk = new JSObject();
+                retOk.put("deleted", true);
+                retOk.put("path", rel);
+                call.resolve(retOk);
+                return;
+            }
             JSObject ret = new JSObject();
             ret.put("deleted", ok);
             ret.put("path", rel);

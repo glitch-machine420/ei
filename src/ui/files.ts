@@ -159,7 +159,7 @@ async function act(action: string): Promise<void> {
 
 async function trash(path: string): Promise<void> {
   try {
-    await EiWorkspace.delete({ path: assertWorkspaceRelative(path) });
+    await EiWorkspace.trash({ path: assertWorkspaceRelative(path) });
     await openDir(cwd);
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
