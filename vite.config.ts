@@ -16,14 +16,20 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 
 const head = git('git rev-parse --short HEAD', 'no-git');
 const fullHead = git('git rev-parse HEAD', 'no-git');
-const dirty = git('git status --porcelain', '').length > 0;
+// Generated outputs and the evidence ledger are rebuilt/appended after every
+// build; they must not make a source-clean build look dirty.
+const dirty =
+  git(
+    'git status --porcelain -- . ":(exclude)evidence" ":(exclude)artifacts" ":(exclude)dist"',
+    '',
+  ).length > 0;
 const stamp = {
   version: pkg.version,
   head,
   fullHead,
   dirty,
   builtAt: new Date().toISOString(),
-  appId: 'com.ei.agent',
+  appId: process.env.EI_APP_ID ?? 'com.ei.agent',
 };
 
 export default defineConfig({

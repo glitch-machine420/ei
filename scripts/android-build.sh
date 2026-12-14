@@ -19,7 +19,7 @@ if [ "${1:-}" != "--allow-dirty" ] && [ -n "$(git status --porcelain -- . ':!evi
 fi
 
 echo "== web build =="
-npm run build
+EI_APP_ID="com.ei.agent.test" npm run build
 
 echo "== cap sync =="
 npx cap sync android

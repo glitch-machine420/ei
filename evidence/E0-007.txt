@@ -1,0 +1,25 @@
+# E0-007
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh e0-launch
+# started: 2026-12-14T06:39:14Z
+# --- output ---
+device: 43161JEKB05998
+== install ==
+Performing Streamed Install
+Success
+package:com.ei.agent.test
+== installed apk sha256 ==
+/data/app/~~LQCXSmzU9LYoaR0fJRyHPQ==/com.ei.agent.test-Jf4_ak22ZmY3nEE-8ZO9wQ==/base.apk: 1 file pulled, 0 skipped. 35.0 MB/s (3933268 bytes in 0.107s)
+built:     d8407c46d5a0f2dd62f37e3ed0e29a43c293f151a77235f9f6d56f7120a1a884
+installed: d8407c46d5a0f2dd62f37e3ed0e29a43c293f151a77235f9f6d56f7120a1a884
+== launch ==
+Starting: Intent { cmp=com.ei.agent.test/com.ei.agent.MainActivity }
+== ui dump ==
+/sdcard/ei-ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (2649 bytes in 0.045s)
+UI TEXT: 
+== screenshot ==
+/sdcard/ei-shot.png: 1 file pulled, 0 skipped. 12.6 MB/s (126581 bytes in 0.010s)
+expected build head: 77eb96b6a755ee7a394ed4090b1379b798f48c63
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T06:39:24Z

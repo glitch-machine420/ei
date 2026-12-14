@@ -1,0 +1,43 @@
+# E0-005
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/android-build.sh
+# started: 2026-12-14T06:35:52Z
+# --- output ---
+== web build ==
+
+> ei@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 9 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 0.51 kB │ gzip: 0.31 kB
+dist/assets/index-1qzJ_oIO.css  4.57 kB │ gzip: 1.51 kB
+dist/assets/index-TQDMjRNJ.js   5.69 kB │ gzip: 2.71 kB
+✓ built in 189ms
+== cap sync ==
+✔ Copying web assets from dist to android/app/src/main/assets/public in 8.94ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 4.10ms
+✔ copy android in 29.03ms
+✔ Updating Android plugins in 1.32ms
+✔ update android in 26.34ms
+[info] Sync finished in 0.078s
+== gradle assembleDebug ==
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Checking the license for package Android SDK Build-Tools 34 in /home/prp/Android/Sdk/licenses
+License for package Android SDK Build-Tools 34 accepted.
+Preparing "Install Android SDK Build-Tools 34 v.34.0.0".
+"Install Android SDK Build-Tools 34 v.34.0.0" ready.
+Installing Android SDK Build-Tools 34 in /home/prp/Android/Sdk/build-tools/34.0.0
+"Install Android SDK Build-Tools 34 v.34.0.0" complete.
+"Install Android SDK Build-Tools 34 v.34.0.0" finished.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+apk: /home/prp/Downloads/ei/artifacts/ei-twin-77eb96b6a755.apk
+sha256: d8407c46d5a0f2dd62f37e3ed0e29a43c293f151a77235f9f6d56f7120a1a884
+gitHead: 77eb96b6a755ee7a394ed4090b1379b798f48c63
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T06:38:23Z

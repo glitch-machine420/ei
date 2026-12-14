@@ -6,3 +6,6 @@
 | E0-002 | `npm run build` | 1 | `4389c93fcf5c6b2aae3bb521a0f4b66f14c416ca1b2fdf73e7817161637e9e7d` |
 | E0-003 | `npm run build` | 0 | `5d7de5dea7fe8a670e6ed0e7a6bfdb81ab0f007ecf44ec7bb1e7937db4ffff5c` |
 | E0-004 | `npm test` | 0 | `3c88cd4b5a532eb0fc81f59caa04c3ae9fae3b52af3f2068eb6bc076a3dbabf3` |
+| E0-005 | `bash scripts/android-build.sh` | 0 | `eabc44d02910d8d95cc62dd35536fa8d4ad25b8dfd699d87e0d5a84e7d9b95c0` |
+| E0-006 | `bash scripts/device-install.sh e0-launch` | 1 | `e7de78b231067b1bb716915829b73a06ca13c83445c418f14d0c442f14b4b01e` |
+| E0-007 | `bash scripts/device-install.sh e0-launch` | 0 | `e9e17bc7de3423b9dc1aa08994162a753aa8b1e229f16777e93428e7e6a4f5ab` |

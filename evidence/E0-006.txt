@@ -1,0 +1,9 @@
+# E0-006
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh e0-launch
+# started: 2026-12-14T06:38:47Z
+# --- output ---
+error: more than one device/emulator
+# --- end ---
+# exit: 1
+# ended: 2026-12-14T06:38:47Z
