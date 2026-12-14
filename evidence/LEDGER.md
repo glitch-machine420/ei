@@ -54,3 +54,9 @@
 | E2B-005 | `bash scripts/device-check.sh scripts/checks/e2b-probe-root.js` | 0 | `3d752872312daecf54a38a4fc9beb53bb510947b2c2302845b09bbd780455c24` |
 | E2B-006 | `bash scripts/device-check.sh scripts/checks/e2b-reset-ack.js` | 0 | `325647c69b50fe2de15304475015c29c6b759e78e5ddeb9be6e8d8df7c4c062c` |
 | E2B-007 | `bash scripts/device-check.sh scripts/checks/e2b-root-warning.js` | 0 | `bc693ded0ff74df13d53f25c956a88f5a34eba50c4c336ac7f5c91b2cbfaf0c4` |
+| E2B-008 | `bash scripts/device-install.sh e2b-t1b` | 0 | `35c13f6a6f2f41337ed3db61f56131a59b2eb29ea5a2d9318e50572b085e2593` |
+| E2B-009 | `bash scripts/device-check.sh scripts/checks/e2b-reset-ack.js` | 0 | `bc2f6dba1a5df050a6f713c2c96b73ad75a20eb2c10e3bf6c50a10c95a4eceaa` |
+| E2B-010 | `bash scripts/device-check.sh scripts/checks/e2b-root-warning.js` | 0 | `b757894e5dbc36222eeaa61f6eec662041f9a745b353f9efb58d94bab1b422b5` |
+| E2B-011 | `bash scripts/device-check.sh scripts/checks/e2b-copy-device.js` | 1 | `79105924169d655b65af8ffe53adc1aefb399458e194cd12616bde55273d768c` |
+| E2B-012 | `bash scripts/device-check.sh scripts/checks/e2b-copy-device.js` | 0 | `396a516ad5e1ead0ee4d9c6a22bb5d1ce87cda7e46b1ab9b14c41db7b0a9eac3` |
+| E2B-013 | `bash scripts/device-check.sh scripts/checks/e2b-trash-device.js` | 0 | `8d870609b4cac7a9cad86253f3b10b81a41c44dc219e0b40ec40b202cd1c8348` |

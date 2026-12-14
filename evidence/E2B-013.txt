@@ -1,0 +1,53 @@
+# E2B-013
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-trash-device.js
+# started: 2026-12-14T08:56:04Z
+# --- output ---
+device: 43161JEKB05998
+{
+ "trashed": {
+  "trashed": true,
+  "id": "1797238567238-e2b-trash-dir",
+  "kind": "file",
+  "to": "ei-home/trash/1797238567238-e2b-trash-dir",
+  "path": "e2b-trash-dir"
+ },
+ "goneFromRoot": true,
+ "indexEntry": {
+  "id": "1797238567238-e2b-trash-dir",
+  "kind": "directory",
+  "bytes": 3452,
+  "name": "1797238567238-e2b-trash-dir",
+  "originalPath": "e2b-trash-dir",
+  "trashedAt": 1797238568772,
+  "indexed": true
+ },
+ "restore": {
+  "restored": true,
+  "id": "1797238567238-e2b-trash-dir",
+  "to": "e2b-trash-dir"
+ },
+ "restoredNames": [
+  "sub",
+  "a.txt"
+ ],
+ "restoredNestedContent": "",
+ "goneFromTrash": true,
+ "secondTrashId": "1797238574783-e2b-trash-dir",
+ "purgeWithoutConfirm": "purge requires explicit confirmation",
+ "purgeTraversal": "SECURITY_VIOLATION: bad trash id",
+ "purgeIndex": "SECURITY_VIOLATION: bad trash id",
+ "trashHome": "SECURITY_VIOLATION: cannot trash ei's own home",
+ "purge": {
+  "purged": true,
+  "id": "1797238574783-e2b-trash-dir"
+ },
+ "stillListed": false,
+ "trashCount": 1,
+ "trashIds": [
+  "1797234330564-ei-trash-proof.txt"
+ ]
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T08:56:17Z

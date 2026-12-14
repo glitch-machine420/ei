@@ -1,0 +1,25 @@
+# E2B-010
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-root-warning.js
+# started: 2026-12-14T08:54:56Z
+# --- output ---
+device: 43161JEKB05998
+{
+ "warningShown": true,
+ "warningText": "CHECK THIS FOLDER this folder looks broad: \"Documents\" is a top-level folder shared with other apps. ei can still use it, but a dedicated \"ei\" folder keeps everything ei makes in one place. \"Documents\" is a top-level folder shared with othe",
+ "listWithheld": true,
+ "hasAckButton": true,
+ "ackNotice": true,
+ "listAfterAck": true,
+ "warningGoneAfterAck": true,
+ "chips": [
+  "gen 0",
+  "internal",
+  "Documents",
+  "read/write",
+  "14 entries"
+ ]
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T08:54:59Z

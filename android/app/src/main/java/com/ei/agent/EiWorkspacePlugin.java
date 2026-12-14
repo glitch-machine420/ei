@@ -742,15 +742,25 @@ public class EiWorkspacePlugin extends Plugin {
             }
             DocumentFile trash = ensureTrash();
             String id = trashIdFor(src);
-            DocumentFile dest = createDocument(trash, id, src.isDirectory());
-            long bytes;
-            if (src.isDirectory()) {
-                bytes = sizeOf(src);
-                copyIntoOnce(src, dest, "trash", bytes, new long[] { 0 });
+            // Trash and restore are not cancellable operations: clear the flag so a
+            // cancel from an earlier copy can never silently truncate this one.
+            copyCancelled = false;
+            boolean isDir = src.isDirectory();
+            DocumentFile dest = createDocument(trash, id, isDir);
+            long total = sizeOf(src);
+            long[] moved = new long[] { 0 };
+            if (isDir) {
+                copyIntoOnce(src, dest, "trash", total, moved);
             } else {
-                bytes = src.length();
                 copyFile(src, dest);
+                moved[0] = src.length();
             }
+            if (copyCancelled || moved[0] == 0 && total > 0) {
+                deleteTree(dest, true);
+                call.reject("the copy into trash was incomplete", "EIO");
+                return;
+            }
+            long bytes = moved[0];
             boolean deleted = deleteTreeConfirmed(src);
             if (!deleted) {
                 deleteTree(dest, true);
@@ -761,7 +771,7 @@ public class EiWorkspacePlugin extends Plugin {
             JSONObject entry = new JSONObject();
             entry.put("id", id);
             entry.put("name", src.getName());
-            entry.put("kind", src.isDirectory() ? "directory" : "file");
+            entry.put("kind", isDir ? "directory" : "file");
             entry.put("originalPath", norm);
             entry.put("trashedAt", System.currentTimeMillis());
             entry.put("bytes", bytes);
@@ -770,7 +780,7 @@ public class EiWorkspacePlugin extends Plugin {
             JSObject ret = new JSObject();
             ret.put("trashed", true);
             ret.put("id", id);
-            ret.put("kind", src.isDirectory() ? "directory" : "file");
+            ret.put("kind", isDir ? "directory" : "file");
             ret.put("to", TRASH + "/" + id);
             ret.put("path", norm);
             call.resolve(ret);
@@ -897,8 +907,17 @@ public class EiWorkspacePlugin extends Plugin {
                 call.reject("something already exists at " + destRel, "ECONFLICT");
                 return;
             }
-            DocumentFile dest = createDocument(parent, destName, item.isDirectory());
-            copyIntoOnce(item, dest, "restore", sizeOf(item), new long[] { 0 });
+            copyCancelled = false;
+            boolean isDir = item.isDirectory();
+            long total = sizeOf(item);
+            long[] moved = new long[] { 0 };
+            DocumentFile dest = createDocument(parent, destName, isDir);
+            copyIntoOnce(item, dest, "restore", total, moved);
+            if (copyCancelled || moved[0] == 0 && total > 0) {
+                deleteTree(dest, true);
+                call.reject("the restore was incomplete, nothing was removed from the trash", "EIO");
+                return;
+            }
             deleteTree(item, true);
             JSONArray next = new JSONArray();
             for (int i = 0; i < index.length(); i++) {
@@ -910,6 +929,7 @@ public class EiWorkspacePlugin extends Plugin {
             ret.put("restored", true);
             ret.put("id", id);
             ret.put("to", destRel);
+            ret.put("bytes", moved[0]);
             call.resolve(ret);
         } catch (SecurityException e) {
             call.reject("SECURITY_VIOLATION: " + e.getMessage(), "SECURITY_VIOLATION");

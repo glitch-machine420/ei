@@ -1,0 +1,19 @@
+# E2B-011
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-copy-device.js
+# started: 2026-12-14T08:55:08Z
+# --- output ---
+device: 43161JEKB05998
+file:///home/prp/Downloads/ei/scripts/device-eval.mjs:24
+  const timer = setTimeout(() => reject(new Error('timeout')), 10000);
+                                        ^
+
+Error: timeout
+    at Timeout._onTimeout (file:///home/prp/Downloads/ei/scripts/device-eval.mjs:24:41)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+
+Node.js v22.23.2
+# --- end ---
+# exit: 1
+# ended: 2026-12-14T08:55:19Z
