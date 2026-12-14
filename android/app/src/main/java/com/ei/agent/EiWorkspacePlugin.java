@@ -502,17 +502,14 @@ public class EiWorkspacePlugin extends Plugin {
             }
             long total = sizeOf(src);
             long[] done = new long[] { 0 };
-            // Fresh copy into a hidden temp document, then rename into place.
+            // Fresh copy into a hidden temp document, then rename into place. The
+            // holder lets the pause path delete and recreate the temp document so
+            // no partial file ever sits in the destination folder.
             String tempName = TEMP_PREFIX + System.currentTimeMillis() + "-" + destName;
-            DocumentFile temp = null;
+            DocumentFile[] temp = new DocumentFile[] { createDocument(parent, tempName, src.isDirectory()) };
             try {
-                temp = createDocument(parent, tempName, src.isDirectory());
-                if (temp == null) {
-                    call.reject("cannot create destination", "EIO");
-                    return;
-                }
-                if (!copyInto(src, temp, copyId, total, done)) {
-                    deleteTree(temp, true);
+                if (!copyInto(src, parent, tempName, temp, copyId, total, done)) {
+                    if (temp[0] != null) deleteTree(temp[0], true);
                     emitState(copyId, "cancelled", done[0], total);
                     JSObject cancelled = new JSObject();
                     cancelled.put("cancelled", true);
@@ -521,7 +518,7 @@ public class EiWorkspacePlugin extends Plugin {
                     return;
                 }
                 if (existing != null) deleteTree(existing, true);
-                if (!temp.renameTo(destName)) {
+                if (!temp[0].renameTo(destName)) {
                     call.reject("could not finalise the copy", "EIO");
                     return;
                 }
@@ -536,7 +533,7 @@ public class EiWorkspacePlugin extends Plugin {
                 ret.put("moved", move);
                 call.resolve(ret);
             } catch (Exception e) {
-                if (temp != null) deleteTree(temp, true);
+                if (temp[0] != null) deleteTree(temp[0], true);
                 throw e;
             }
         } catch (SecurityException e) {
@@ -570,27 +567,36 @@ public class EiWorkspacePlugin extends Plugin {
      * Returns false only when cancelled. Throws UnavailableException when the
      * volume stays gone past the pause window, and IOException otherwise.
      */
-    private boolean copyInto(DocumentFile src, DocumentFile dest, String copyId, long total, long[] done)
-        throws Exception {
+    private boolean copyInto(
+        DocumentFile src,
+        DocumentFile parent,
+        String tempName,
+        DocumentFile[] temp,
+        String copyId,
+        long total,
+        long[] done
+    ) throws Exception {
         int restarts = 0;
         while (true) {
             try {
-                copyIntoOnce(src, dest, copyId, total, done);
+                copyIntoOnce(src, temp[0], copyId, total, done);
                 return !copyCancelled;
             } catch (IOException e) {
                 if (copyCancelled) return false;
                 if (rootIsAvailable()) throw e;
                 if (restarts++ >= COPY_RESTARTS) throw new UnavailableException();
+                // Remove the partial temp document entirely: while paused there is
+                // no ei file at all, partial or complete, under any name.
+                if (temp[0] != null) deleteTree(temp[0], true);
+                temp[0] = null;
                 emitState(copyId, "paused", done[0], total);
                 if (!waitForRoot()) {
                     if (copyCancelled) return false;
                     throw new UnavailableException();
                 }
-                emitState(copyId, "resumed", done[0], total);
-                // Restart from the beginning: the temp document is truncated and
-                // rewritten, so nothing half-written ever appears under the name.
+                temp[0] = createDocument(parent, tempName, src.isDirectory());
                 done[0] = 0;
-                deleteChildren(dest);
+                emitState(copyId, "resumed", done[0], total);
             }
         }
     }
@@ -616,6 +622,9 @@ public class EiWorkspacePlugin extends Plugin {
             int n;
             while ((n = in.read(buf)) > 0) {
                 if (copyCancelled) return;
+                if (System.currentTimeMillis() < simulateUnavailableUntilMs) {
+                    throw new IOException("simulated unavailable root");
+                }
                 out.write(buf, 0, n);
                 done[0] += n;
                 emitProgress(copyId, done[0], total);

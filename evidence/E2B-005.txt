@@ -1,0 +1,18 @@
+# E2B-005
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-probe-root.js
+# started: 2026-12-14T08:46:04Z
+# --- output ---
+device: 43161JEKB05998
+{
+ "selected": true,
+ "name": "Documents",
+ "kind": "internal",
+ "entryCount": 14,
+ "volumeRoot": false,
+ "writable": true,
+ "available": true
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T08:46:04Z

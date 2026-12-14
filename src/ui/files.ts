@@ -252,7 +252,10 @@ function render(): void {
              <span class="ei-chip">${root.writable ? 'read/write' : 'read only'}</span>
              ${typeof root.entryCount === 'number' && root.entryCount >= 0 ? `<span class="ei-chip">${root.entryCount} entries</span>` : ''}
            </div>
-           ${renderCrumbs()}
+           ${
+             breadth?.broad && !acked
+               ? ''
+               : `${renderCrumbs()}
            <div class="ei-actions">
              <button class="ei-btn" data-action="new-folder" ${busy ? 'disabled' : ''}>new folder</button>
              <button class="ei-btn" data-action="init-home" ${busy ? 'disabled' : ''}>create ei-home</button>
@@ -270,6 +273,7 @@ function render(): void {
                     <pre class="ei-preview">${esc(preview.text.slice(0, 4000))}</pre>
                   </section>`
                : ''
+           }`
            }`
            }${renderSheet()}
   </div>`;
