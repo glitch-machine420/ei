@@ -53,7 +53,7 @@ function renderPlan(state: RunState): string {
       actionable
         ? `<div class="ei-actions"><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button>
            <button class="ei-btn" data-action="reject-plan">reject</button></div>`
-        : `<div class="ei-chip">${state.phase === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
+        : `<div class="ei-chip">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
     }
   </section>`;
 }

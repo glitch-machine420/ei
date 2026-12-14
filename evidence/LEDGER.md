@@ -22,3 +22,10 @@
 | E1-004 | `npm test` | 1 | `0e84cd415db687a9382df6a44afb2801cfb3a4093b36cca5b738094ba1ce7224` |
 | E1-005 | `npm test` | 0 | `968b8bda6f7dca837e5f0904d667faad1a059eec95f21a56f056da1eae8a61a9` |
 | E1-006 | `npm run build` | 0 | `d4dcd2e7d2dd47abf3fa11f5da987e8e31156d01a39ccdaad8c5ead643526847` |
+| E1-007 | `bash scripts/android-build.sh` | 0 | `d19ea76b99d4de8fc45ddc7a3ec4a93f15637945e0558d686ba12c65fde227cf` |
+| E1-008 | `bash scripts/device-install.sh e1-launch` | 0 | `898c087d1cc35561cf6683c6a901d54ba1443547749a2c5e8dddb32ead802e81` |
+| E1-009 | `bash -c PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ echo\ \"pid=\$PID\"\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-drive.mjs\ 9222\ evidence/device\;\ rc=\$\?\;\ adb\ -s\ 43161JEKB05998\ forward\ --remove\ tcp:9222\ \>/dev/null\;\ exit\ \$rc` | 1 | `646eaa1c38ee16ad70fca2ddf2db7e9c59e46f7cb009cb5a9bab5b6fca0786d9` |
+| E1-010 | `bash -c PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ echo\ \"pid=\$PID\"\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-drive.mjs\ 9222\ evidence/device\ 43161JEKB05998\;\ rc=\$\?\;\ adb\ -s\ 43161JEKB05998\ forward\ --remove\ tcp:9222\ \>/dev/null\;\ exit\ \$rc` | 0 | `91ce81f59a45b77c51e7fec0a02d58972824eff7e60b5f5149dcf7bd6dffbc2d` |
+| E1-011 | `npm test` | 0 | `092853bdc3285539cbc053f4426d1ed55d70062c4097386528b5d794ebfb414b` |
+| E1-012 | `npm run build` | 0 | `5b1ec9aff9039886e7c79ea816987179c4139788fad307165a1fb37a6f786f13` |
+| E1-013 | `npm test` | 0 | `c3ee7bcfdc0bc2b9f2927910c5d8b513fceec10a889f62ba0de5d3b4cb9f7768` |

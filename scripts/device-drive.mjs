@@ -7,9 +7,11 @@
  * Usage: node scripts/device-drive.mjs <port> <outDir>
  */
 import { writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 const port = process.argv[2] ?? '9222';
 const outDir = process.argv[3] ?? 'evidence/device';
+const serial = process.argv[4] ?? '';
 
 const list = await fetch(`http://127.0.0.1:${port}/json/list`).then((r) => r.json());
 const page = list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
@@ -67,9 +69,14 @@ async function waitFor(expr, label, timeout = 12000) {
   throw new Error(`timed out waiting for ${label}`);
 }
 
+// Use adb screencap rather than Page.captureScreenshot: the latter hangs on
+// this WebView when the renderer is mid-frame.
 async function shot(name) {
-  const { data } = await send('Page.captureScreenshot', { format: 'png' });
-  writeFileSync(`${outDir}/${name}.png`, Buffer.from(data, 'base64'));
+  const args = serial ? ['-s', serial] : [];
+  const png = execFileSync('adb', [...args, 'exec-out', 'screencap', '-p'], {
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  writeFileSync(`${outDir}/${name}.png`, png);
   console.log(`shot: ${outDir}/${name}.png`);
 }
 

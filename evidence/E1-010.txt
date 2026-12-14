@@ -1,0 +1,53 @@
+# E1-010
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ echo\ \"pid=\$PID\"\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-drive.mjs\ 9222\ evidence/device\ 43161JEKB05998\;\ rc=\$\?\;\ adb\ -s\ 43161JEKB05998\ forward\ --remove\ tcp:9222\ \>/dev/null\;\ exit\ \$rc
+# started: 2026-12-14T07:18:45Z
+# --- output ---
+pid=27839
+shot: evidence/device/e1-1-plan.png
+shot: evidence/device/e1-2-write-gate.png
+== e1-3-approved ==
+approved
+DEFINITION OF DONE
+Plan approved by owner
+pass
+Change applied from an approved diff
+pass
+Change verified by a machine check
+pass
+Machine check: 1 file(s) present (hello.txt).
+home
+files
+spark
+library
+build
+shot: evidence/device/e1-4-approved.png
+== e1-5-rejected ==
+DEFINITION OF DONE
+Plan approved by owner
+pass
+Change applied from an approved diff
+fail
+The change was rejected, so nothing was applied.
+Change verified by a machine check
+unverified
+No machine verification has run.
+home
+files
+spark
+library
+build
+shot: evidence/device/e1-6-rejected.png
+DOD AFTER REJECT:
+DEFINITION OF DONE
+Plan approved by owner
+pass
+Change applied from an approved diff
+fail
+The change was rejected, so nothing was applied.
+Change verified by a machine check
+unverified
+No machine verification has run.
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:19:03Z
