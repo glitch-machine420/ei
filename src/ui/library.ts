@@ -284,8 +284,8 @@ function render(): void {
         <button class="ei-lib-icon" data-lib-settings-toggle="1" aria-label="library settings">⚙</button>
       </header>
       ${state.searchOpen ? `<input id="lib-search" class="ei-input" type="search" placeholder="search the library" value="${esc(state.search)}" data-testid="library-search" />` : ''}
+      ${state.notice ? `<div class="ei-status is-ok" data-testid="library-notice">${esc(state.notice)}</div>` : ''}
       ${state.panel === 'settings' ? renderSettings() : `${renderChips()}
-        ${state.notice ? `<div class="ei-status is-ok" data-testid="library-notice">${esc(state.notice)}</div>` : ''}
         ${renderSelectionBar()}
         ${renderList()}`}
       ${renderComposer()}

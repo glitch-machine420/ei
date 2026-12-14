@@ -16,6 +16,7 @@ import {
   saveLink,
 } from './runtime';
 import { writeLibrarySnapshot } from './snapshot';
+import { EiLibrary } from './native';
 import { EiWorkspace } from '../workspace/native';
 import type { FetchHopResult } from './pipeline';
 import type { Tier } from './types';
@@ -37,6 +38,8 @@ export interface LibraryDebugApi {
   setLastFolder(id: string): void;
   deleteItem(id: string): boolean;
   addFolder(name: string): string;
+  /** Raw native one-hop fetch, used to prove the device-side SSRF guard. */
+  fetchHop(url: string): Promise<unknown>;
 }
 
 if (EI_DEBUG && typeof window !== 'undefined') {
@@ -127,6 +130,14 @@ if (EI_DEBUG && typeof window !== 'undefined') {
     addFolder(name) {
       const res = library().addFolder(name);
       return res.ok ? res.folder.id : '';
+    },
+    async fetchHop(url) {
+      try {
+        const r = await EiLibrary.fetchOnce({ url, maxBytes: 4096, timeoutMs: 3000 });
+        return { ok: true, status: r.status, contentType: r.contentType, bytes: r.bytes, body: String(r.body ?? '').slice(0, 80) };
+      } catch (err) {
+        return { ok: false, message: String((err as Error)?.message ?? err) };
+      }
     },
   };
   (window as unknown as Record<string, unknown>).__eiLibrary = api;

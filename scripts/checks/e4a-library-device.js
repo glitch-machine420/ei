@@ -30,8 +30,8 @@
   const folderId = window.__eiLibrary?.addFolder('Reading');
   window.__eiLibrary?.seed([
     { url: 'https://example.com/a?utm_source=x#frag', take: 'my take on A', folderId },
-    { url: 'https://news.example.org/b', take: 'take B' },
-    { url: 'https://blog.example.net/c?api_key=abc' },
+    { url: 'https://news.example.org/b', take: 'take B', folderId: 'fold-0001' },
+    { url: 'https://blog.example.net/c?api_key=abc', folderId: 'fold-0001' },
   ]);
   const seeded = window.__eiLibrary?.items() ?? [];
   out.seeded = seeded.map((i) => ({
@@ -89,7 +89,7 @@
     tier: text(`[data-lib-tier="${id}"]`),
     status: document.querySelector(`[data-lib-card="${id}"] [data-lib-dot]`)?.getAttribute('data-lib-status'),
   }));
-  out.aTitleIsFetchedNotTake = out.cards[0]?.title === 'Fetched Title A';
+  out.aTitleIsFetchedNotTake = out.cards.find((c) => c.id === a?.id)?.title === 'Fetched Title A';
   out.bStatusIsPrivate = out.cards.find((c) => c.id === b?.id)?.status === 'private';
 
   // Tier map edit: set example.com to Established and re-render.
@@ -98,7 +98,7 @@
   await wait(100);
   location.hash = '#/library';
   await until(() => document.querySelector('[data-testid="library-page"]'), 5000);
-  out.tierAfterSet = text(`[data-lib-tier="${a?.id}"]`);
+  out.tierAfterSet = (text(`[data-lib-tier="${a?.id}"]`) ?? '').toLowerCase();
 
   // Search filter.
   document.querySelector('[data-lib-search-toggle]')?.click();
@@ -233,6 +233,16 @@
     out.tamperCounts = window.__eiLibrary?.counts();
   } catch (e) {
     out.tamperError = String(e);
+  }
+
+  // Native SSRF guard proof on the device (no network needed for blocked URLs).
+  try {
+    out.guardLoopback = await window.__eiLibrary.fetchHop('http://127.0.0.1:8080/');
+    out.guardMetadata = await window.__eiLibrary.fetchHop('http://169.254.169.254/latest/meta-data/');
+    out.guardPrivate = await window.__eiLibrary.fetchHop('http://192.168.1.1/');
+    out.guardFileScheme = await window.__eiLibrary.fetchHop('file:///etc/hosts');
+  } catch (e) {
+    out.guardError = String(e);
   }
 
   out.bodyHasKeyShaped = /api_key=|token=/.test(document.body.innerText);
