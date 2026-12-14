@@ -6,6 +6,7 @@ import type { EvidenceEvent, Mode, RunState } from './types';
 import { WriteGate } from './writegate';
 import { SecurityViolation } from './pathscope';
 import type { Workspace } from './workspace';
+import { shadowForRun } from '../context/runtime';
 
 export interface RunDeps {
   provider: ProviderAdapter;
@@ -56,6 +57,8 @@ export class AgentRun {
   }
 
   async start(): Promise<RunState> {
+    // Shadow mode is additive: it may log a v2 payload, never change what is sent.
+    shadowForRun(this.state, { workspace: this.deps.workspace, traces: this.deps.traces });
     this.state.phase = 'running';
     this.state.statusLine = 'asking the provider for a plan…';
     this.deps.traces.record('provider.request', 'agent', {

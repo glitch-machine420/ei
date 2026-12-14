@@ -1,0 +1,21 @@
+# E3-015
+# cwd: /home/prp/Downloads/ei
+# cmd: npx vitest run tests/context-shadow.test.ts
+# started: 2026-12-14T21:40:10Z
+# --- output ---
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+stdout | tests/context-shadow.test.ts > shadow mode proof: 30 turns, flag off vs on > reports the latency overhead of building the shadow payload
+shadow overhead: 0.098 ms/turn (off-run total 0.00 ms, on-run 2.94 ms)
+
+ ✓ tests/context-shadow.test.ts (14 tests) 84ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  01:40:11
+   Duration  855ms (transform 240ms, setup 0ms, collect 302ms, tests 84ms, environment 0ms, prepare 124ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T21:40:12Z

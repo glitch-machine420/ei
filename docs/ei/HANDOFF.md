@@ -1,61 +1,81 @@
 # ei — Handoff
 
-Updated: 2026-12-14. Read this first when resuming; then `PROGRESS.md`, `DECISIONS.md`,
+Updated: 2026-12-15. Read this first when resuming; then `PROGRESS.md`, `DECISIONS.md`,
 `BLUEPRINT.md`, `STANDING_RULES.md`.
 
 ## State
 
-- `gate-e0`, `gate-e1`, `gate-e2`, `gate-e2b`, `gate-e1b` have passed with evidence.
-- PROGRESS total: 38% (E2 holds 11 of 12 points for the USB hardware proof; E1 holds 17 of 18
+- Gates passed with evidence: `gate-e0`, `gate-e1`, `gate-e2`, `gate-e2b`, `gate-e1b`,
+  `gate-e3a`, `gate-e3b`.
+- PROGRESS total: 52% (E2 holds 11 of 12 points for the USB hardware proof; E1 holds 17 of 18
   until a real provider key validates a real endpoint).
-- Gate APK at E1b: `artifacts/ei-twin-eeb3c2042084.apk`,
-  sha256 `3f3aff101759632e6c7e604982e326d1f1f36f70314e9c64e463726a4392d6b0`,
-  built from `eeb3c2042084aed3c469a72ab32d0c08f763ced2`.
-- Tests: 150 across 9 files, green. Typecheck clean.
-- Branch: `phase/e1b-providers`.
+- Gate APK at E3a: `artifacts/ei-twin-435fb178e9f8.apk`,
+  sha256 `73bd78390d49463d26444f088ea54484b44036fc94b42b24c6305715eb6ff104`,
+  built from `435fb178e9f8eae28eda563e3da256312357d05b`.
+- Tests: 275 passed, 2 skipped (the skip is `tests/snapshot-file.test.ts`, needs `EI_SNAPSHOT`),
+  across 20 files. Typecheck clean.
+- Branch: `phase/e3-brain`.
 
-## Done in E1b
+## Done in E3
 
-- `EiKeysPlugin.java`: AES-256-GCM key inside the Android Keystore, per-provider alias,
-  `saveKey` / `keyInfo` (saved + last4) / `deleteKey`, and a native `httpGet` that attaches the
-  key header itself. https-only except loopback in a debug build; a URL carrying `key=` is refused.
-- `network_security_config.xml`: cleartext allowed for loopback only.
-- `registry.ts` (specs, model parsing, error classification, redaction, capability sources),
-  `store.ts` (sanitised records, model cache with 30-minute TTL, active model label),
-  `validate.ts`, `keys.ts`, `debug.ts` (`__eiProviders`).
-- `ui/settings.ts`: providers list, add, validate, model search/refresh/pick, capability badges,
-  mic gating, delete-with-confirm; header model chip; home `providers: N` chip.
-- `scripts/fake-provider.mjs`, `scripts/checks/e1b-matrix.js`, `scripts/checks/e1b-ui.js`.
-- `capacitor.config.json`: bridge logging disabled so plugin payloads never reach logcat.
-- `tests/provider-logs.test.ts`: fails if bridge logging returns or the native plugin logs.
+Task 0 (release hygiene):
+- Cleartext moved to `android/app/src/debug/res/xml/network_security_config.xml`; the shipping
+  config permits none. `webContentsDebuggingEnabled` removed from `capacitor.config.json` so
+  Capacitor derives it from "is this APK debuggable".
+- `tests/release-gates.test.ts` (static) and `scripts/checks/release-apk-audit.sh` (builds the
+  release APK and audits debuggable/cleartext/logging/hooks). `docs/ei/RELEASE_GATES.md` has a
+  native-gates table.
+- `scripts/recon.sh` for phase-start state.
+
+E3a (memory, recording only):
+- `src/brain/types.ts`, `store.ts` (append-only event log, derived view, migrations, consent,
+  forget cascade), `gate.ts` (G1–G6 + `mayPromote`), `retrieve.ts` (BM25, filters, stemming,
+  title weighting, relative cut-off), `graph.ts`, `dna.ts`, `snapshot.ts` (hash chain),
+  `hash.ts` (sync sha256), `instance.ts` (singleton + stored consent), `debug.ts` (`__eiBrain`).
+- `src/agent/dod.ts`: `gateFinalMessage` wires the gate into the Definition of Done.
+- `src/ui/brain.ts` + Settings → Brain (counts, list, record view with provenance, delete with
+  confirm, export/import, refresh). `src/ui/shell.ts` home note now says memory is here.
+- Measurement: `src/brain/seed.ts` (26 real records + 18 tune cases), `src/brain/holdout.ts`
+  (10 sealed cases, sha256 `c555994f35409364e9b430fb62ebe57396410cde6df4ba04f3fc12d2a4963edf`),
+  `src/brain/eval.ts`, `tests/brain-eval.test.ts`.
+- `tests/snapshot-file.test.ts` verifies a snapshot pulled off the device.
+
+E3b (shadow assembler):
+- `docs/ei/CONTEXT_SPEC.md` (SPEC-MISSING flagged, minimal C1–C10 + budgets for owner approval).
+- `src/context/{budget,assembler,flags,legacy,shadow,runtime}.ts`; one hook at the top of
+  `AgentRun.start()`; new trace type `context.shadow`.
+- `tests/context-shadow.test.ts`: 30-turn proof, invariants, kill switch, fail-open.
 
 ## Next task
 
-E3 — brain v1 (memory, DNA, world graph, evidence gate, context assembler shadow). Not started.
-Re-read BLUEPRINT/PROGRESS/DECISIONS/HANDOFF before starting, and re-derive the task list rather
-than trusting this file.
+E4 (library/VOTS) is **not started and must not start** without the owner's GO. If resumed instead
+with a provider key or a USB drive, close those two carry-forward proofs first and record them as
+ledger rows, then update PROGRESS credit (E1 17→18, E2 11→12).
 
 ## Open owner asks (one batched message)
 
-1. If you have a USB drive, plug it into the phone (pause until asked): the E2/T5 checks are the
-   only unverified items and they need the physical unplug/replug event.
-2. Enter a real key for any one provider in Settings → Providers, tap Validate, and report what it
-   shows (do not send the key). This is what would move E1 from 17 back to 18 and prove a live
-   model list.
+1. **Confirm the context spec.** `docs/ei/CONTEXT_SPEC.md` is SPEC-MISSING: the R-CTX invariants
+   are named but never defined in the inherited docs, so I defined C1–C10 and the budget numbers
+   (D-027). Please confirm or amend before context.v2 can ever be switched on.
+2. **A GO decision, later:** turning memory injection or `context.v2` on in real prompts. Both are
+   built and proven in shadow; neither is on.
+3. If you want the last two E1/E2 points: type one real provider key in Settings → Providers and
+   tap Validate (report the verdict text only), and do one USB drive round trip.
 
 ## Device state
 
 - Pixel 8a `43161JEKB05998`. The wired transport drops and returns with the cable; the wireless
-  transport (`adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp`) has been stable and holds
-  `adb reverse` through a whole run — prefer it for provider checks:
-  `W=adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp; adb -s $W reverse tcp:8787 tcp:8787`.
-- The app is left with **no providers configured** and no test key on the phone (E1B-013).
-- Root is `/Documents` (internal) and is acknowledged as a broad root.
+  transport (`adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp`) is stable — use
+  `EI_DEVICE=$W` for every device script.
+- Installed twin build: head `435fb178`, sha matches the artifact above.
+- Brain on the phone currently holds the two demo records `dec-0001` / `fail-0002` from the device
+  proof, consent `granted`, and snapshots under `ei-home/brain/`.
+- The app is left with **no providers configured** and no test key on the phone.
+- Root is `/Documents` (internal), acknowledged as a broad root.
 
 ## Gotchas worth knowing
 
+- `scripts/android-build.sh` refuses a dirty tree; build after committing, not before.
 - `scripts/device-check.sh` picks a wired device first; pass `EI_DEVICE=$W` to force wireless.
-- The fake provider server must be running (`node scripts/fake-provider.mjs 8787`) and the reverse
-  tunnel re-created whenever the USB transport flaps; a missing tunnel shows up as a `network`
-  verdict, not as a script error.
-- `bash scripts/android-build.sh` refuses a dirty tree; build after committing, not before.
+- The fake provider server plus `adb reverse tcp:8787 tcp:8787` is only needed for provider checks.
+- `tests/brain-eval.test.ts` runs the sealed hold-out on every `npm test`; it was never edited.

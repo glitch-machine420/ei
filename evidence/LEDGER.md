@@ -117,3 +117,4 @@
 | E3-012 | `bash -c adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ dumpsys\ window\ \|\ grep\ mCurrentFocus\ \|\ head\ -1\;\ adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ exec-out\ screencap\ -p\ \>\ evidence/device/e3a-brain-inspector.png\;\ sha256sum\ evidence/device/e3a-brain-inspector.png\;\ ls\ -l\ evidence/device/e3a-brain-inspector.png` | 0 | `902d7f1cf883569f84be5897e4287bb8aab9d9763fa090781173392b0a06b5f6` |
 | E3-013 | `npm run typecheck` | 0 | `dff82b5b393e1033a945333ac9908da0248aabc6ac075b4a859cde4a4a6653c5` |
 | E3-014 | `npm test` | 0 | `e14a68d8d918dd47676e97d5b5a270a037b8c94cd9191517ec812fdacff6aa17` |
+| E3-015 | `npx vitest run tests/context-shadow.test.ts` | 0 | `68e7b4349214fdb14760ad2dc31990fe2a61a4e7683e950de429a62bb996ecfe` |

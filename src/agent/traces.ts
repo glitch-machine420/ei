@@ -13,6 +13,7 @@ export type TraceType =
   | 'approval'
   | 'rollback'
   | 'consent.change'
+  | 'context.shadow'
   | 'evolution.promote';
 
 export interface TraceRecord {
