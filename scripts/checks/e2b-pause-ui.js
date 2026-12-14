@@ -18,11 +18,21 @@
   await ws.mkdir({ path: 'e2b-ui-dst' });
   await ws.writeText({ path: 'e2b-ui-src.bin', content: 'w'.repeat(2 * 1024 * 1024) });
 
+  // Force a fresh mount of the Files screen even when it is already showing.
+  location.hash = '#/home';
+  await wait(350);
   location.hash = '#/files';
   // Wait until the Files screen has rendered the row we need.
-  const row = await until(() =>
+  let row = await until(() =>
     [...document.querySelectorAll('[data-copy]')].find((b) => b.dataset.copy === 'e2b-ui-src.bin'),
   );
+  if (!row) {
+    // Same-tab re-entry does not re-mount, so ask the screen to refresh.
+    document.querySelector('[data-action="refresh"]')?.click();
+    row = await until(() =>
+      [...document.querySelectorAll('[data-copy]')].find((b) => b.dataset.copy === 'e2b-ui-src.bin'),
+    );
+  }
   if (!row) {
     const ack = document.querySelector('[data-action="ack-root"]');
     out.blockedByWarning = Boolean(ack);

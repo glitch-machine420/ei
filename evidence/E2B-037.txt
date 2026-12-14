@@ -1,0 +1,23 @@
+# E2B-037
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-pause-ui.js
+# started: 2026-12-14T09:27:54Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "rowFound": true,
+ "destSheet": true,
+ "destFolderVisible": true,
+ "pausedText": true,
+ "transferState": "External drive disconnected. Operation paused.",
+ "percentWhilePaused": "0",
+ "cancelVisible": true,
+ "summary": "copied 2.0 MB to e2b-ui-dst/e2b-ui-src.bin in 23s",
+ "pausedTextGone": true,
+ "destNames": [
+  "e2b-ui-src.bin"
+ ]
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:28:29Z

@@ -1,0 +1,43 @@
+# E2B-033
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-copy-device.js
+# started: 2026-12-14T09:24:57Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "copy": {
+  "bytes": 14000,
+  "to": "e2b-copy-dst/src.txt",
+  "cancelled": false
+ },
+ "progressEvents": 1,
+ "progressFinishedAt": 100,
+ "identical": true,
+ "conflict": "destination already exists | code=ECONFLICT",
+ "destIntactAfterConflict": true,
+ "overwrite": {
+  "bytes": 14000,
+  "cancelled": false
+ },
+ "move": {
+  "bytes": 14000,
+  "moved": true
+ },
+ "moveRemovedSource": true,
+ "destNames": [
+  "moved.txt",
+  "src.txt"
+ ],
+ "cancel": {
+  "cancelled": true,
+  "bytes": 0
+ },
+ "destAfterCancel": [
+  "moved.txt",
+  "src.txt"
+ ],
+ "noPartialLeft": true
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:25:08Z

@@ -1,0 +1,28 @@
+# E2B-029
+# cwd: /home/prp/Downloads/ei
+# cmd: npm test
+# started: 2026-12-14T09:24:20Z
+# --- output ---
+
+> ei@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/workspace-transfer.test.ts (20 tests) 53ms
+ ✓ tests/agent.test.ts (31 tests) 92ms
+ ✓ tests/workspace-security.test.ts (22 tests) 32ms
+ ✓ tests/identity.test.ts (4 tests) 14ms
+ ✓ tests/workspace-rootguard.test.ts (19 tests) 16ms
+ ✓ tests/release-hooks.test.ts (2 tests) 3295ms
+   ✓ release gate: test hooks never ship > keeps every listed hook out of the release bundle, and in the debug bundle  3284ms
+
+ Test Files  6 passed (6)
+      Tests  98 passed (98)
+   Start at  13:24:20
+   Duration  4.00s (transform 668ms, setup 0ms, collect 1.14s, tests 3.50s, environment 2ms, prepare 1.15s)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:24:24Z

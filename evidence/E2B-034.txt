@@ -1,0 +1,54 @@
+# E2B-034
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-trash-device.js
+# started: 2026-12-14T09:25:08Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "trashed": {
+  "trashed": true,
+  "id": "1797240311410-e2b-trash-dir",
+  "kind": "directory",
+  "to": "ei-home/trash/1797240311410-e2b-trash-dir",
+  "path": "e2b-trash-dir"
+ },
+ "goneFromRoot": true,
+ "indexEntry": {
+  "id": "1797240311410-e2b-trash-dir",
+  "kind": "directory",
+  "bytes": 11,
+  "name": "1797240311410-e2b-trash-dir",
+  "originalPath": "e2b-trash-dir",
+  "trashedAt": 1797240313014,
+  "indexed": true
+ },
+ "restore": {
+  "restored": true,
+  "id": "1797240311410-e2b-trash-dir",
+  "to": "e2b-trash-dir",
+  "bytes": 11
+ },
+ "restoredNames": [
+  "sub",
+  "a.txt"
+ ],
+ "restoredNestedContent": "beta",
+ "goneFromTrash": true,
+ "secondTrashId": "1797240319018-e2b-trash-dir",
+ "purgeWithoutConfirm": "purge requires explicit confirmation",
+ "purgeTraversal": "SECURITY_VIOLATION: bad trash id",
+ "purgeIndex": "SECURITY_VIOLATION: bad trash id",
+ "trashHome": "SECURITY_VIOLATION: cannot trash ei's own home",
+ "purge": {
+  "purged": true,
+  "id": "1797240319018-e2b-trash-dir"
+ },
+ "stillListed": false,
+ "trashCount": 1,
+ "trashIds": [
+  "1797234330564-ei-trash-proof.txt"
+ ]
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:25:21Z

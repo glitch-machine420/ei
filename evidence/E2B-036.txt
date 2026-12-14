@@ -1,0 +1,14 @@
+# E2B-036
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-pause-ui.js
+# started: 2026-12-14T09:25:42Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "blockedByWarning": false,
+ "rowFound": false,
+ "domText": "files gen 0 broad root in use — ei keeps its own files in ei-home internal Documents read/write 14 entries Documents new folder create ei-home refresh trash ▸ ei-home folder copy move ✕ ▸ ImageToolbox folder copy move ✕ ▸ markor folder copy move ✕ ▸ MateyWSTest folder copy move ✕ ▸ sd-g-test folder "
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:26:08Z

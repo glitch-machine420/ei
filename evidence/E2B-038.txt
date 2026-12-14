@@ -1,0 +1,20 @@
+# E2B-038
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'\nS=$(adb devices | awk "NR>1 && \\$2==\\"device\\"{print \\$1; exit}")\necho "serial=$S"\necho "== volumes =="\nadb -s "$S" shell sm list-volumes all\necho "== /storage =="\nadb -s "$S" shell ls -la /storage\necho "== conclusion =="\nif adb -s "$S" shell sm list-volumes all | grep -qE "public"; then echo "a public volume is attached"; else echo "NO public/removable volume attached -> USB proof UNVERIFIED"; fi\n'
+# started: 2026-12-14T09:30:50Z
+# --- output ---
+serial=adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+== volumes ==
+private mounted null
+emulated;0 mounted null
+== /storage ==
+total 7
+drwx--x---  4 shell    everybody   80 2026-12-10 10:10 .
+drwxr-xr-x 28 root     root      4096 2009-01-01 04:00 ..
+dr-xr-x---  4 media_rw media_rw  3452 2026-12-01 07:40 emulated
+drwxr-xr-x  2 root     root        60 2026-12-10 10:11 self
+== conclusion ==
+NO public/removable volume attached -> USB proof UNVERIFIED
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:30:51Z
