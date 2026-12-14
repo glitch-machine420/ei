@@ -547,16 +547,21 @@ function wireBridgeEvents(): void {
   });
 }
 
+let refreshing = false;
 export async function mountFiles(): Promise<void> {
   wireBridgeEvents();
-  if (!loaded) {
-    loaded = true;
+  // Every visit re-reads the folder: coming back to Files must never show a
+  // listing from before another screen (or the agent) changed something.
+  if (!refreshing) {
+    refreshing = true;
     try {
       await refreshRoot();
-      if (root.selected) await openDir('');
+      if (root.selected) await openDir(loaded ? cwd : '');
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     }
+    loaded = true;
+    refreshing = false;
   }
   render();
 }
