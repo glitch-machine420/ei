@@ -5,7 +5,8 @@
   "android": {
     "allowMixedContent": false,
     "captureInput": true,
-    "webContentsDebuggingEnabled": true
+    "webContentsDebuggingEnabled": true,
+    "loggingBehavior": "none"
   },
   "server": {
     "androidScheme": "https"
