@@ -1,25 +1,41 @@
-# ei — digest for review (E2)
+# ei — digest (paste to reviewer)
 
-**Phase E2 (workspace) — gate PASS on internal storage.** Branch `phase/e2-workspace`,
-tag `gate-e2`.
+**Where the build is.** E0, E1, E2 and E2b gates passed with evidence; PROGRESS says 39%.
+Working tree clean at tag `gate-e2b`; gate APK sha `ae8a837d…acdc` built from clean tree
+`6b2bd4a`, installed APK pulled and sha-compared, stamp == HEAD. 98 tests, 6 files, green.
 
-Built: native Storage Access Framework plugin (one persisted root, internal or external);
-segment-by-segment native path guard rejecting `..`, absolute paths, backslashes, NUL and
-percent-encoded traversal; 20-vector client red-team suite; `ei-home/` with brain, library,
-traces, canopy, trash; files screen with root chips, breadcrumbs, preview, new folder and
-delete-to-trash; native copy with 64 KiB progress events and cancel (no UI yet).
+**What E2b actually fixed** (all device-proven unless noted):
+1. *Root safety.* Choosing all of `Documents` now produces a named warning (top-level folder,
+   N entries — threshold 60 — or a volume root), the file list is withheld, and "use this folder
+   anyway" is required once per root uri. It warns, it never blocks.
+2. *Copy/move UI.* Destination browser, progress, cancel, result summary, conflict sheet that
+   refuses to overwrite silently. Copies are byte-identical; a conflict leaves the destination
+   untouched; move removes the source only after the new file is complete.
+3. *Folder trash.* Folders go to `ei-home/trash/<millis>-<name>` with an index entry, restore
+   brings the tree back with contents, purge needs an explicit confirm and rejects traversal
+   ids, `index.json` and `ei-home` itself.
+4. *Disappearing drive.* Copy writes a `.ei-part` document and renames it on completion. When
+   the root stops answering, the partial temp is deleted, the UI says "External drive
+   disconnected. Operation paused.", and on reconnect the copy restarts and completes (2 MiB
+   verified identical). A real USB unplug is **still UNVERIFIED** — no drive was attached; the
+   pause path was exercised with a twin-only seam that fails the streams.
+5. *Test hooks.* `__eiWorkspace` sits behind a compile-time flag; `RELEASE_GATES.md` lists it;
+   a test builds both variants and fails if the hook is in the release bundle *or missing from
+   debug*; the unsigned release APK's packaged bundle was searched — no hook names.
 
-On-device proof (Pixel 8a, internal storage / Documents):
-- root chosen through the real SAF picker (DocumentsUI driven by adb taps; Download is
-  blocked by Android as protected), `ei-home` created, 14 entries listed (E2-009, e2-root).
-- 8/8 escape attempts through the real native bridge rejected with SECURITY_VIOLATION
-  (E2-014); empty path allowed only as the root listing.
-- file → trash round trip: created, trashed, gone from root, present in `ei-home/trash`
-  (E2-015).
-- 57/57 tests, APK built from a committed tree, install sha matches.
+**Bugs this phase found in its own work** (fixed, not explained away): a cancelled copy left a
+stale cancel flag that made the next trash/restore write empty files; AGP 8 stopped generating
+`BuildConfig` so the debug seam did not compile; trash listings showed SAF's bogus directory
+size; the Files screen kept a stale listing on re-entry; "copy here" allowed the source's own
+folder; the device script aborted silently when only wireless adb was present.
 
-UNVERIFIED: USB drive (none attached — same SAF path, but no hardware proof); move/copy
-UI; trash for folders; USB-disconnect pause; adversarial provider/symlink behaviour.
+**Honest gaps.** (a) Physical USB round trip + real unplug/replug — the only E2 item still
+unverified, one of twelve points withheld. (b) The brief said the ledger had 43 rows; it has 45
+(14+16+15), all unique and sequential — reported, not "fixed". (c) Two files outside the stated
+allowed paths were touched (`android/app/build.gradle`, `scripts/*`) and are recorded in D-021.
 
-Next: E3 brain v1 — decision/failure memory, Project DNA, minimal world graph, evidence gate
-and the context assembler in shadow mode with R-CTX invariants.
+**Next.** E1b (provider settings): keys typed on the phone only, Keystore-backed, never returned
+to JS; native HTTP so the key is attached natively and CORS is irrelevant; validation via the
+models-list GET only (never an empty POST — the Space Diver 400-EOF bug); honest error classes;
+live model lists with a 30-minute cache; capability badges that never treat "unknown" as
+supported; a canary key that must appear nowhere but the encrypted store.
