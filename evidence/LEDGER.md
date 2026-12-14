@@ -110,3 +110,6 @@
 | E3-005 | `npm test` | 0 | `7758ee3829cffc695ea390e75e2d8b5dc9696c0d30af72b0b0cee29a07bf4c99` |
 | E3-006 | `bash -c echo\ \'hold-out\ file\ sealed\ before\ measurement\'\;\ sha256sum\ src/brain/holdout.ts\;\ wc\ -l\ src/brain/holdout.ts\;\ grep\ -c\ \"id:\ \'h\"\ src/brain/holdout.ts` | 0 | `59f9efba54cee834b43df5e5c6f44b4c3ae02c2c7ed39d3c0eed9a470d75ae78` |
 | E3-007 | `bash scripts/device-check.sh scripts/checks/e3-brain-device.js` | 0 | `3fedecc1bf810beb04a008400aefd09dfd552fae359abf1d939a8861de6b3646` |
+| E3-008 | `bash scripts/device-check.sh scripts/checks/e3-brain-device.js` | 0 | `b49b86f53ce45a9067c3a9af359553b3d97dfa49065e63ac05d895a069ff2c39` |
+| E3-009 | `bash scripts/device-check.sh scripts/checks/e3-brain-device.js` | 0 | `9bac76212676428b6067d4a062dfce2d4930d13c5cc3896ea37883545bad6b7f` |
+| E3-010 | `npx vitest run tests/snapshot-file.test.ts` | 0 | `2a8f13b57b8cc5e0f79793a5b3aad75b593e73f0051290618e4dead485ed232c` |

@@ -9,6 +9,7 @@
  */
 
 import { EI_DEBUG } from '../core/debug';
+import { brainUi } from '../ui/brain';
 import { brain } from './instance';
 
 export interface BrainDebugApi {
@@ -60,6 +61,9 @@ if (EI_DEBUG && typeof window !== 'undefined') {
     },
     reset() {
       brain().replaceEvents([]);
+      // The inspector keeps its last notice outside the store; clear it so a
+      // screenshot cannot show a stale "deleted" line beside a live record.
+      brainUi.notice = '';
     },
   };
   (window as unknown as Record<string, unknown>).__eiBrain = api;

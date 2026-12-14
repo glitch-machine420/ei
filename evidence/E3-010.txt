@@ -1,0 +1,18 @@
+# E3-010
+# cwd: /home/prp/Downloads/ei
+# cmd: npx vitest run tests/snapshot-file.test.ts
+# started: 2026-12-14T21:02:06Z
+# --- output ---
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/snapshot-file.test.ts (2 tests) 8ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:02:07
+   Duration  545ms (transform 84ms, setup 0ms, collect 82ms, tests 8ms, environment 0ms, prepare 111ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T21:02:08Z

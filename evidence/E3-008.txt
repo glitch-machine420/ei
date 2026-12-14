@@ -1,0 +1,33 @@
+# E3-008
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e3-brain-device.js
+# started: 2026-12-14T21:00:26Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "settingsOpened": true,
+ "brainOpened": true,
+ "consentBefore": "recording: granted · turn recording off",
+ "consentAfter": "recording: denied · turn recording on",
+ "seed": {
+  "error": "memory consent is not granted; nothing was recorded"
+ },
+ "counts": "active 1 · proposed 0 · deleted 1 · log 5",
+ "dna": "DNA lines 0",
+ "rows": [
+  "fail-0002"
+ ],
+ "recordText": "The bridge printed the saveKey payload until logging was turned off.",
+ "provenance": "traces: tr-device-2\nevidence: test:provider-logs",
+ "noticeBeforeExport": "recording off",
+ "exportNotice": "exported 5 events to ei-home/brain/snapshot-1797282029921.jsonl",
+ "importNotice": "imported 5 events from ei-home/brain/snapshot-1797282029921.jsonl",
+ "countsAfterImport": "active 1 · proposed 0 · deleted 1 · log 5",
+ "deleteNotice": "deleted fail-0002",
+ "countsAfterDelete": "active 0 · proposed 0 · deleted 2 · log 6",
+ "bodyHasKeyShapedText": false,
+ "bodyHasCanary": false
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T21:00:30Z

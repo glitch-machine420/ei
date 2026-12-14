@@ -24,9 +24,19 @@
   out.brainOpened = Boolean(document.querySelector('[data-testid="brain-counts"]'));
   out.consentBefore = text('[data-testid="brain-consent"]');
 
-  // Consent starts unset on a fresh install: turn recording on, then seed.
-  document.querySelector('[data-brain-consent]')?.click();
+  // Start from a clean store so the counts in this proof mean what they say.
+  window.__eiBrain?.reset();
+  document.querySelector('[data-brain-refresh]')?.click();
   await wait(200);
+
+  // Recording must be granted before anything can be stored. The toggle reflects
+  // what is stored, so only click it when it is off.
+  if (/recording: granted/.test(out.consentBefore ?? '')) {
+    out.consentWasAlreadyOn = true;
+  } else {
+    document.querySelector('[data-brain-consent]')?.click();
+    await wait(200);
+  }
   out.consentAfter = text('[data-testid="brain-consent"]');
 
   const seeded = window.__eiBrain?.seedDemo();

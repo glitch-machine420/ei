@@ -73,10 +73,10 @@ function homeScreen(): string {
     <h1>evolving intelligence</h1>
     <p>ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.</p>
     <div class="ei-note">
-      <b>Providers release.</b> This build is E1b: a scoped workspace you pick once, files you can
-      copy, move and trash safely, and provider keys you type on the phone — kept in the Keystore,
-      never shown back to the page, checked with a real model-list request so a bad key says so.
-      The brain, library, build sandbox and evolution engine are not here yet — each tab says
+      <b>Memory release.</b> This build is E3a: a scoped workspace, safe file copy/move/trash,
+      provider keys kept in the Keystore, and a brain that records confirmed decisions and failures
+      with their evidence. Memory records and measures only — it is not injected into prompts yet,
+      and the library, build sandbox and evolution engine are still not here. Each tab says
       honestly what it does not do.
     </div>
     <div class="ei-status-row">
