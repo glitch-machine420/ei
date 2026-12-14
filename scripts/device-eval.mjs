@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /** Evaluate one JS expression in the ei WebView and print the result. */
+import { readFileSync } from 'node:fs';
+
 const port = process.argv[2] ?? '9222';
-const expression = process.argv[3];
+let expression = process.argv[3];
+if (expression?.startsWith('@')) expression = readFileSync(expression.slice(1), 'utf8');
 if (!expression) {
   console.error('usage: device-eval.mjs <port> <expression>');
   process.exit(2);

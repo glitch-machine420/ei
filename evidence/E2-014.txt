@@ -1,0 +1,23 @@
+# E2-014
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-eval.mjs\ 9222\ @scripts/checks/traversal-device.js
+# started: 2026-12-14T07:44:39Z
+# --- output ---
+{
+ "../etc": "SECURITY_VIOLATION: escapes root",
+ "/etc/passwd": "SECURITY_VIOLATION: absolute path",
+ "a/../../b": "SECURITY_VIOLATION: escapes root",
+ "..%2f..": "SECURITY_VIOLATION: encoded traversal",
+ "\\\\x": "SECURITY_VIOLATION: backslash separator",
+ "(empty)": "ALLOWED",
+ "..": "SECURITY_VIOLATION: escapes root",
+ "writeEscape": "SECURITY_VIOLATION: escapes root",
+ "mkdirEscape": "SECURITY_VIOLATION: escapes root",
+ "root": "Documents/internal",
+ "entries": 14,
+ "blocked": 8,
+ "attempts": 9
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:44:43Z

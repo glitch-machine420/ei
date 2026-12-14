@@ -1,0 +1,16 @@
+# E2-015
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-eval.mjs\ 9222\ @scripts/checks/trash-device.js
+# started: 2026-12-14T07:45:26Z
+# --- output ---
+{
+ "createdVisible": true,
+ "trashed": true,
+ "movedTo": "ei-home/trash/1797234330564-ei-trash-proof.txt",
+ "stillVisible": false,
+ "inTrash": true,
+ "trashCount": 1
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:45:31Z

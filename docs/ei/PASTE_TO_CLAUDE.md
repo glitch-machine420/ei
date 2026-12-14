@@ -1,25 +1,25 @@
-# ei — digest for review (E1)
+# ei — digest for review (E2)
 
-**Phase E1 (agent core) — gate PASS.** Branch `phase/e1-agent-core`, gate build `fc4c80d`,
-tag `gate-e1`.
+**Phase E2 (workspace) — gate PASS on internal storage.** Branch `phase/e2-workspace`,
+tag `gate-e2`.
 
-Built: provider interface + deterministic offline mock + request builders for OpenAI,
-Anthropic, Gemini, OpenRouter; run loop with graph runtime and legacy fallback
-(`runtime.graph=false`); Ask/Debug/Build policies; plan card with its own decision state;
-exact hunk-diff write gate (apply only what was shown, drift detection, reject writes
-nothing, scope check before proposal); Definition-of-Done computed only from evidence;
-deterministic T0–T3 effort tiers; versioned session persistence; record-only, consent-gated
-trace recorder with deep redaction and `trainable:false`; interactive spark screen.
+Built: native Storage Access Framework plugin (one persisted root, internal or external);
+segment-by-segment native path guard rejecting `..`, absolute paths, backslashes, NUL and
+percent-encoded traversal; 20-vector client red-team suite; `ei-home/` with brain, library,
+traces, canopy, trash; files screen with root chips, breadcrumbs, preview, new folder and
+delete-to-trash; native copy with 64 KiB progress events and cancel (no UI yet).
 
-Proven on the Pixel 8a via CDP-driven taps and screenshots:
-- approve flow → file applied, all three checklist items `pass`, status "done — every
-  checklist item has evidence" (E1-016, e1-3/e1-4).
-- reject flow → workspace unchanged, plan remains `plan approved`, write `fail`, verify
-  `unverified`, status "change rejected — the workspace is unchanged" (e1-5/e1-6).
-- built APK sha256 == pulled installed APK; on-device stamp == HEAD; 35/35 tests.
+On-device proof (Pixel 8a, internal storage / Documents):
+- root chosen through the real SAF picker (DocumentsUI driven by adb taps; Download is
+  blocked by Android as protected), `ei-home` created, 14 entries listed (E2-009, e2-root).
+- 8/8 escape attempts through the real native bridge rejected with SECURITY_VIOLATION
+  (E2-014); empty path allowed only as the root listing.
+- file → trash round trip: created, trashed, gone from root, present in `ei-home/trash`
+  (E2-015).
+- 57/57 tests, APK built from a committed tree, install sha matches.
 
-UNVERIFIED: live provider calls and model lists (no key, zero paid calls); Keystore key
-storage not built; Debug-mode tool set not yet separate from Build.
+UNVERIFIED: USB drive (none attached — same SAF path, but no hardware proof); move/copy
+UI; trash for folders; USB-disconnect pause; adversarial provider/symlink behaviour.
 
-Next: E2 workspace — one root folder (internal or USB via SAF), scoped file layer, file
-manager with trash/move/copy and progress/cancel, `ei-home/`, traversal red-team.
+Next: E3 brain v1 — decision/failure memory, Project DNA, minimal world graph, evidence gate
+and the context assembler in shadow mode with R-CTX invariants.
