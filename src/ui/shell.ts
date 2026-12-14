@@ -73,15 +73,16 @@ function homeScreen(): string {
     <h1>evolving intelligence</h1>
     <p>ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.</p>
     <div class="ei-note">
-      <b>Workspace release.</b> This build is E2b: a scoped workspace you pick once, files you can
-      copy, move and trash safely, and a copy that pauses instead of half-writing when a drive
-      disappears. The brain, library, build sandbox and evolution engine are not here yet — each
-      tab says honestly what it does not do.
+      <b>Providers release.</b> This build is E1b: a scoped workspace you pick once, files you can
+      copy, move and trash safely, and provider keys you type on the phone — kept in the Keystore,
+      never shown back to the page, checked with a real model-list request so a bad key says so.
+      The brain, library, build sandbox and evolution engine are not here yet — each tab says
+      honestly what it does not do.
     </div>
     <div class="ei-status-row">
       <span class="ei-chip">evolution: baseline</span>
       <span class="ei-chip">memory: off</span>
-      <span class="ei-chip">providers: none</span>
+      <span class="ei-chip" id="ei-providers-chip" data-testid="providers-chip">providers: none</span>
     </div>
     <div class="ei-stamp" aria-label="build stamp">
       <span>build ${stampLine()}</span>

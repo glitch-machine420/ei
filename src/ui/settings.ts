@@ -208,6 +208,7 @@ function render(): void {
   </div>`;
   wire(el);
   updateModelChip();
+  updateProviderChip();
 }
 
 function wire(el: HTMLElement): void {
@@ -383,6 +384,24 @@ async function deleteProvider(id: string): Promise<void> {
   state.view = 'list';
   state.notice = 'provider deleted';
   render();
+}
+
+/** Keeps the home chip honest about what is actually configured. */
+export function updateProviderChip(): void {
+  const chip = document.getElementById('ei-providers-chip');
+  if (!chip) return;
+  const providers = loadProviders();
+  if (providers.length === 0) {
+    chip.textContent = 'providers: none';
+    chip.setAttribute('title', 'no provider configured');
+    return;
+  }
+  const active = activeProvider(providers);
+  chip.textContent = `providers: ${providers.length}`;
+  chip.setAttribute(
+    'title',
+    providers.map((p) => `${p.name}${p.id === active?.id ? ' (active)' : ''}`).join(', '),
+  );
 }
 
 /** Writes the model that will actually run into the header chip. */

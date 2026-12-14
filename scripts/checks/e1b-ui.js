@@ -40,6 +40,7 @@
   out.defaultModel = document.querySelector('[data-testid="default-model"]')?.innerText.trim() ?? null;
   out.modelCount = document.querySelectorAll('[data-testid="model-list"] [data-pick]').length;
   out.headerChip = document.getElementById('ei-model-chip')?.innerText.trim() ?? null;
+  out.providersChip = document.getElementById('ei-providers-chip')?.innerText.trim() ?? null;
   out.keyFieldOnScreen = Boolean(document.querySelector('[data-testid="key-input"]'));
   out.micVisible = Boolean(document.querySelector('[data-testid="mic"]'));
   out.noMicShown = Boolean(document.querySelector('[data-testid="no-mic"]'));
@@ -52,6 +53,8 @@
   await wait(800);
   out.afterDelete = document.querySelector('[data-testid="provider-list"]') ? 'list' : 'empty';
   out.notice = document.querySelector('[data-testid="settings-notice"]')?.innerText.trim() ?? null;
+  out.providersChipAfterDelete =
+    document.getElementById('ei-providers-chip')?.innerText.trim() ?? null;
   out.canaryAfterDelete = document.body.innerText.includes(CANARY);
   document.querySelector('[data-close]')?.click();
   await wait(300);
