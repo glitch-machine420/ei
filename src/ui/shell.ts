@@ -54,12 +54,7 @@ export function renderHeader(title: string): string {
   </header>`;
 }
 
-const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark' | 'files'>, { title: string; body: string; phase: string }> = {
-  library: {
-    title: 'library',
-    body: 'No sources yet. E4 adds share-sheet intake, dedupe, readable excerpts, BM25 search and citations. Fetched page text is always treated as data, never instructions.',
-    phase: 'lands in E4 · library',
-  },
+const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark' | 'files' | 'library'>, { title: string; body: string; phase: string }> = {
   build: {
     title: 'build',
     body: 'No preview runtime yet. E5 bundles esbuild-wasm and a sandboxed, CSP-locked preview with last-good-render and an error overlay.',
@@ -82,6 +77,7 @@ function homeScreen(): string {
     <div class="ei-status-row">
       <span class="ei-chip">evolution: baseline</span>
       <span class="ei-chip">memory: off</span>
+      <span class="ei-chip">library: local</span>
       <span class="ei-chip" id="ei-providers-chip" data-testid="providers-chip">providers: none</span>
     </div>
     <div class="ei-stamp" aria-label="build stamp">
@@ -95,6 +91,7 @@ export function renderScreen(tab: TabId): string {
   if (tab === 'home') return homeScreen();
   if (tab === 'spark') return '<div id="ei-spark"></div>';
   if (tab === 'files') return '<div id="ei-files"></div>';
+  if (tab === 'library') return '<div id="ei-library"></div>';
   const p = PLACEHOLDERS[tab];
   return `<section class="ei-empty">
     ${wordmarkSvg()}

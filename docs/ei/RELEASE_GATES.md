@@ -26,6 +26,7 @@ The names therefore do not appear anywhere in a release bundle.
 | `__eiKeys` | `src/agent/providers/keys.ts` | proves the Keystore store never returns a key, and drives the native HTTP path with the fake provider server | same test |
 | `__eiProviders` | `src/agent/providers/debug.ts` | runs the real validation pipeline against every error state without a real provider | same test |
 | `__eiBrain` | `src/brain/debug.ts` | proposes and confirms two memory records so the Brain inspector, snapshot export/import and delete cascade can be proven on device | `tests/release-hooks.test.ts` |
+| `__eiLibrary` | `src/library/debug.ts` | seeds the library, applies fake fetch outcomes and drives snapshot export/import so the Library page, dedupe and tamper path can be proven on device | `tests/release-hooks.test.ts` |
 
 ## Native seams
 
