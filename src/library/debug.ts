@@ -36,6 +36,7 @@ export interface LibraryDebugApi {
   importLatestSnapshot(): Promise<string>;
   setLastFolder(id: string): void;
   deleteItem(id: string): boolean;
+  addFolder(name: string): string;
 }
 
 if (EI_DEBUG && typeof window !== 'undefined') {
@@ -122,6 +123,10 @@ if (EI_DEBUG && typeof window !== 'undefined') {
     },
     deleteItem(id) {
       return Boolean(library().deleteItem(id));
+    },
+    addFolder(name) {
+      const res = library().addFolder(name);
+      return res.ok ? res.folder.id : '';
     },
   };
   (window as unknown as Record<string, unknown>).__eiLibrary = api;
