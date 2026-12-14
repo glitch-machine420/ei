@@ -86,3 +86,4 @@
 | E2B-037 | `bash scripts/device-check.sh scripts/checks/e2b-pause-ui.js` | 0 | `8c89adb9f99136cbd9bfd8ca4d8da4a36082bf98cf3f9edc9794e57561a56d23` |
 | E2B-038 | `bash -c $'\nS=$(adb devices | awk "NR>1 && \\$2==\\"device\\"{print \\$1; exit}")\necho "serial=$S"\necho "== volumes =="\nadb -s "$S" shell sm list-volumes all\necho "== /storage =="\nadb -s "$S" shell ls -la /storage\necho "== conclusion =="\nif adb -s "$S" shell sm list-volumes all | grep -qE "public"; then echo "a public volume is attached"; else echo "NO public/removable volume attached -> USB proof UNVERIFIED"; fi\n'` | 0 | `b4950f6984fffa52599305fddb061eb0fd81ca06effb9f7a047d09a85f41533b` |
 | E1B-001 | `bash scripts/device-install.sh e1b-start` | 0 | `72d2b2b6444c7cbdd1c56951b4119673dca6b35a23d05b21521f5849abc11902` |
+| E1B-003 | `bash scripts/device-check.sh scripts/checks/e1b-matrix.js` | 0 | `af0fcc81c6c8690b56e12ee7187b43c06d8ab72713440a314c909cb0848ca90f` |

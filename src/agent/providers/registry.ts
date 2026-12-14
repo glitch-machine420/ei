@@ -12,6 +12,8 @@
  * Android Keystore.
  */
 
+import { EI_DEBUG } from '../../core/debug';
+
 export type ProviderKind = 'openai' | 'anthropic' | 'gemini' | 'openrouter' | 'custom';
 
 export const PROVIDER_KINDS: { kind: ProviderKind; label: string; defaultBase: string }[] = [
@@ -53,7 +55,12 @@ export function normalizeBase(baseUrl: string): string {
 export function modelsRequest(kind: ProviderKind, baseUrl: string): RequestSpec {
   const base = normalizeBase(baseUrl) || defaultBaseFor(kind);
   if (!base) throw new Error('a base URL is required for a custom provider');
-  if (!/^https:\/\//i.test(base)) throw new Error('base URL must use https');
+  // https is the rule. The one exception mirrors the native plugin exactly: a
+  // twin build may talk to a fake provider on loopback over `adb reverse`.
+  const loopback = /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(base);
+  if (!/^https:\/\//i.test(base) && !(EI_DEBUG && loopback)) {
+    throw new Error('base URL must use https');
+  }
 
   switch (kind) {
     case 'openai':

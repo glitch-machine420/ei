@@ -1,0 +1,140 @@
+# E1B-003
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e1b-matrix.js
+# started: 2026-12-14T10:02:36Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "scenarios": {
+  "valid": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "badKey401": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "forbidden403": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "rateLimited429": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "server500": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "malformedHtml": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "emptyModels": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "timeout": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "slowButOk": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "anthropic": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  },
+  "gemini": {
+   "state": "refused",
+   "statusClass": "none",
+   "providerErrorType": "",
+   "httpStatus": null,
+   "message": "base URL must use https",
+   "modelCount": 0,
+   "models": [],
+   "keySaved": true,
+   "last4": "0000"
+  }
+ },
+ "keyInfo": {
+  "saved": true,
+  "last4": "0000"
+ },
+ "canaryInResults": false,
+ "keyNeverReturned": true
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T10:02:37Z

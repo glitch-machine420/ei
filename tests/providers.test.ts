@@ -96,6 +96,15 @@ describe('models request contract', () => {
 
   it('refuses a plaintext base URL', () => {
     expect(() => modelsRequest('custom', 'http://llm.internal/v1')).toThrow(/https/);
+    expect(() => modelsRequest('custom', 'http://127.0.0.1.evil.test/v1')).toThrow(/https/);
+  });
+
+  it('allows loopback http only for the twin build (fake provider server)', () => {
+    // The test run is a debug build, so the loopback exception applies here just
+    // as it does on the phone. Release builds fail this guard (see the native
+    // plugin's matching check and RELEASE_GATES.md).
+    const spec = modelsRequest('custom', 'http://127.0.0.1:8787/ok/v1');
+    expect(spec.url).toBe('http://127.0.0.1:8787/ok/v1/models');
   });
 
   it('normalises trailing slashes and whitespace', () => {
