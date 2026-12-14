@@ -5,7 +5,6 @@
   "android": {
     "allowMixedContent": false,
     "captureInput": true,
-    "webContentsDebuggingEnabled": true,
     "loggingBehavior": "none"
   },
   "server": {

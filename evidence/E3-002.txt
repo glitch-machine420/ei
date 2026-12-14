@@ -1,0 +1,16 @@
+# E3-002
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e3-recon-providers.js
+# started: 2026-12-14T16:31:09Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "providers": [],
+ "headerChip": "mock",
+ "providersChip": "providers: none",
+ "settingsOpened": true,
+ "bodyHasKeyShapedText": false
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T16:31:10Z

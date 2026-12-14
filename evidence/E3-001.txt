@@ -1,0 +1,17 @@
+# E3-001
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'echo HEAD=$(git rev-parse --short HEAD); echo dirty=$(git status --porcelain | wc -l); echo tags:\n$(git tag --list \'gate-*\'); echo installed_sha=$(adb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell pm path com.ei.agent.test | tr -d \'\\r\' | sed \'s/^package://\'); echo expected_sha=3f3aff101759632e6c7e604982e326d1f1f36f70314e9c64e463726a4392d6b0; echo volumes:; adb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell sm list-volumes all'
+# started: 2026-12-14T16:31:36Z
+# --- output ---
+HEAD=29ace51
+dirty=4
+tags:
+bash: line 2: gate-e0: command not found
+installed_sha=/data/app/~~bC7VROuwEJtwAt47f9oLgQ==/com.ei.agent.test--A-bS75I0pzXyvcqUbt7Vw==/base.apk
+expected_sha=3f3aff101759632e6c7e604982e326d1f1f36f70314e9c64e463726a4392d6b0
+volumes:
+private mounted null
+emulated;0 mounted null
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T16:31:36Z

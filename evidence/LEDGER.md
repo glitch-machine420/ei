@@ -103,3 +103,8 @@
 | E1B-018 | `bash scripts/device-check.sh scripts/checks/e1b-ui.js` | 0 | `64c2e9050d8c632ff94d5daad629f9690317c5dcf5e7ce1f41a589fed038c13a` |
 | E1B-019 | `npm run typecheck` | 0 | `227b504a368b54f3ae00f2f69743a6576c47f67608194b337f7935aa353b7562` |
 | E1B-020 | `npm test` | 0 | `b4dc0ce1028a03ee066528ca3be7756d8f0f0326fda1fc2e15af72a56196c6be` |
+| E3-002 | `bash scripts/device-check.sh scripts/checks/e3-recon-providers.js` | 0 | `631dc5cfbb9772edc32986f1e7be1c8f83f405b352925d69901e994fe460aae6` |
+| E3-001 | `bash -c $'echo HEAD=$(git rev-parse --short HEAD); echo dirty=$(git status --porcelain | wc -l); echo tags:\n$(git tag --list \'gate-*\'); echo installed_sha=$(adb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell pm path com.ei.agent.test | tr -d \'\\r\' | sed \'s/^package://\'); echo expected_sha=3f3aff101759632e6c7e604982e326d1f1f36f70314e9c64e463726a4392d6b0; echo volumes:; adb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell sm list-volumes all'` | 0 | `b33be2cc940090e757eefc7c7c29f1e15755d6e88cbbcd07142490da16b696c0` |
+| E3-003 | `bash scripts/recon.sh` | 0 | `f65841308b6b402cc4f2d200cd61f8caababd8f60b82037bab05bae32826bc73` |
+| E3-004 | `bash scripts/checks/release-apk-audit.sh` | 0 | `f5c4ce2d9d7870fba402458f446ad1c97c50918c0527559caf13f255bb6ddb7b` |
+| E3-005 | `npm test` | 0 | `7758ee3829cffc695ea390e75e2d8b5dc9696c0d30af72b0b0cee29a07bf4c99` |
