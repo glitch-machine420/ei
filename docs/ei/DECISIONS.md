@@ -134,6 +134,18 @@ meaningful — a shadow test that depends on a live model is not reproducible.
 **Reverse.** Tests select providers through one factory; adding a recorded-response
 provider is additive.
 
+## D-015 — Gate APK commit vs evidence commit
+
+**Decision.** A phase gate has two commits: `A`, a clean source tree from which the APK is
+built (stamp == `A`), and its immediate child `B`, which adds the literal evidence of that
+build/install. The gate tag points at `B`; both shas and the APK sha256 are recorded in the
+report and in `artifacts/build-info.json`.
+**Reason.** Writing evidence necessarily dirties the tree, so an APK can never be built from
+a tree that already contains its own proof. Pretending otherwise would make "stamp == HEAD"
+untrue. Making the gap explicit is the honest option.
+**Reverse.** Move evidence outside the repo or make the ledger append-only in a separate
+branch; the scripts do not depend on the tag layout.
+
 ## D-014 — SPEC files copied, never modified
 
 **Decision.** The inherited specs live under `docs/inherited/` as read-only copies. ei's own

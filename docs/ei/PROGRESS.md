@@ -6,7 +6,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 
 | Phase | Scope | Weight | Status | Credit |
 |---|---|---|---|---|
-| E0 | Foundation: specs, blueprint, decisions, evidence tooling, identity, Android shell | 10% | IN PROGRESS | 0% |
+| E0 | Foundation: specs, blueprint, decisions, evidence tooling, identity, Android shell | 10% | GATE PASSED | 10% |
 | E1 | Agent core: providers, run loop, modes, plan, write gate, DoD, traces | 18% | NOT STARTED | 0% |
 | E2 | Workspace: root selection, scoped files, file manager, ei-home | 12% | NOT STARTED | 0% |
 | E3 | Brain v1: memory, DNA, world graph, evidence gate, context assembler shadow | 14% | NOT STARTED | 0% |
@@ -16,13 +16,13 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | E7 | Canopy + shared brain across workspaces | 6% | NOT STARTED | 0% |
 | E8 | Surfaces: Time Travel, Neural Constellation, themes, UI audit | 4% | NOT STARTED | 0% |
 | E9 | Hardening + release candidate | 2% | NOT STARTED | 0% |
-| **Total** | | **100%** | | **0%** |
+| **Total** | | **100%** | | **10%** |
 
 ## Gate log
 
 | Gate | Date | Result | Evidence |
 |---|---|---|---|
-| gate-e0 | — | pending | — |
+| gate-e0 | 2026-12-14 | PASS (2 process deviations, 4 UNVERIFIED) | E0-001…E0-013, `docs/ei/reports/E0_REPORT.md` |
 
 ## Phase detail
 
@@ -32,8 +32,8 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - [x] Evidence runner + ledger
 - [x] Identity: hand-built wordmark, icon, splash, pitch-black tokens
 - [x] Vite + TS + Capacitor shell with dock and honest placeholders
-- [ ] Clean-tree APK install + launch on Pixel 8a, stamp == HEAD
-- [ ] E0 report + PASTE_TO_CLAUDE
+- [x] Clean-tree APK install + launch on Pixel 8a, stamp == HEAD
+- [x] E0 report + PASTE_TO_CLAUDE
 
 ## UNVERIFIED / carry-forward
 - USB drive behaviour (E2) — no drive attached at E0; will be listed for the owner if still

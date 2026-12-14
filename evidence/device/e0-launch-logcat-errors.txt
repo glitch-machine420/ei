@@ -1,5 +1,60 @@
 --------- beginning of main
-12-14 10:41:53.030  1526  2825 E WifiHAL : Creating message to get cached scan results
-12-14 10:41:55.382 20278 20278 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
-12-14 10:41:56.125  1526  1526 E WifiHAL : Creating message to get cached scan results
-12-14 10:41:57.465  1493  1554 E CHRE    : @ 347503.062: [AV] Client 3 is not found.
+12-14 10:44:03.732  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 10:44:04.151  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 10:44:04.151  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 10:44:04.152  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 10:44:04.170  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 10:44:04.170  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 10:44:04.170  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: withGoogleBattery: failed to run action
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: android.os.ServiceSpecificException: Not supported (code 1)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3390)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at android.os.Parcel.createException(Parcel.java:3360)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at android.os.Parcel.readException(Parcel.java:3343)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at android.os.Parcel.readException(Parcel.java:3287)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.data.repository.BatteryChargingRepository$$ExternalSyntheticLambda2.invoke(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:34)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.data.repository.BatteryChargingRepository$withGoogleBattery$2.invokeSuspend(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:39)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:7)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at kotlinx.coroutines.DispatchedTask.run(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:111)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-14 10:44:04.200  2832  3284 E BatteryChargingRepository: 	at java.lang.Thread.run(Thread.java:1571)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: withGoogleBattery: failed to run action
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: android.os.ServiceSpecificException: Not supported (code 1)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3390)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at android.os.Parcel.createException(Parcel.java:3360)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at android.os.Parcel.readException(Parcel.java:3343)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at android.os.Parcel.readException(Parcel.java:3287)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.data.repository.BatteryChargingRepository$$ExternalSyntheticLambda2.invoke(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:34)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.data.repository.BatteryChargingRepository$withGoogleBattery$2.invokeSuspend(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:39)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.data.repository.BatteryChargingRepository$withGoogleBattery$2.invoke(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:12)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:15)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:123)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.domain.interactor.BatteryChargingInteractorImpl.checkHalEligibility(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:66)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.domain.interactor.BatteryChargingInteractorImpl$isEligible$2$1.invokeSuspend(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:47)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.domain.interactor.BatteryChargingInteractorImpl$isEligible$2$1.invoke(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:12)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.flow.SafeFlow.collect(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:79)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.flow.FlowKt__CollectKt.emitAll(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:3)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.domain.interactor.BatteryChargingInteractorImpl$special$$inlined$flatMapLatest$1.invokeSuspend(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:60)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at com.google.android.systemui.power.batterycharging.domain.interactor.BatteryChargingInteractorImpl$special$$inlined$flatMapLatest$1.invoke(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:17)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$2.invokeSuspend(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:34)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$2.invoke(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:12)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.AbstractCoroutine.start(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:38)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:30)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch$default(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:12)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1.emit(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:107)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$1$2.invokeSuspend(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:91)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$1$2.invoke(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:19)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.flow.internal.CombineKt$combineInternal$2.invokeSuspend(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:326)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:7)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at kotlinx.coroutines.DispatchedTask.run(go/retraceme db4577dc4139797d7e478bfcd1d5dd35cf77c670c6e525744889942338063164:111)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-14 10:44:04.202  2832  3298 E BatteryChargingRepository: 	at java.lang.Thread.run(Thread.java:1571)
+12-14 10:44:06.307  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 10:44:06.536 21184 21184 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 10:44:06.810  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 10:44:08.835  1526  1526 E WifiHAL : Setting APF program, halHandle = 0xb40000762b853dd0
+12-14 10:44:08.835  1526  1526 E WifiHAL : Set apf filter for iface = wlan0
+12-14 10:44:08.853  1526  2825 E WifiHAL : Setting APF program, halHandle = 0xb40000762b853dd0
+12-14 10:44:08.853  1526  2825 E WifiHAL : Set apf filter for iface = wlan0

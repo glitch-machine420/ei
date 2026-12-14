@@ -11,3 +11,5 @@
 | E0-007 | `bash scripts/device-install.sh e0-launch` | 0 | `e9e17bc7de3423b9dc1aa08994162a753aa8b1e229f16777e93428e7e6a4f5ab` |
 | E0-008 | `bash scripts/android-build.sh` | 0 | `eb18e031e9ca4dddae4feab9d992a2a921163478011eccd0889ef8116871e16e` |
 | E0-009 | `bash scripts/device-install.sh e0-launch` | 0 | `d5a69f62cb91657537c91f021adb6821e2365a96a96c68d8c128ace2362b01db` |
+| E0-010 | `bash scripts/device-install.sh e0-launch` | 0 | `bff9f81dca07242d4508ead9d842d7d5408e7e92a01df486752d5c88b490635c` |
+| E0-011 | `bash -c \$ANDROID_HOME/build-tools/36.0.0/aapt\ dump\ badging\ artifacts/ei-twin-\*.apk\ \|\ grep\ -E\ \"\^\(package\|application-label\|application-icon-160\|sdkVersion\|targetSdkVersion\|native-code\|launchable-activity\)\"\ \;\ ls\ -l\ artifacts/\*.apk` | 0 | `9482db8ad0fec02c3b5436bfd94895a505da3963c5e67226e88330333bab8635` |
