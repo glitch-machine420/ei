@@ -22,7 +22,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 
 | Gate | Date | Result | Evidence |
 |---|---|---|---|
-| gate-e0 | 2026-12-14 | PASS (2 process deviations, 4 UNVERIFIED) | E0-001…E0-013, `docs/ei/reports/E0_REPORT.md` |
+| gate-e0 | 2026-12-14 | PASS (1 process deviation, 4 UNVERIFIED) | E0-001…E0-014, `docs/ei/reports/E0_REPORT.md` |
 
 ## Phase detail
 

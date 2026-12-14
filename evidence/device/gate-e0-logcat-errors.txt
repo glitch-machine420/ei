@@ -1,0 +1,5 @@
+--------- beginning of main
+12-14 10:50:02.082  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 10:50:04.487 23621 23621 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 10:50:05.154  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 10:50:08.245  1526  2825 E WifiHAL : Creating message to get cached scan results

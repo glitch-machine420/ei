@@ -1,0 +1,23 @@
+# E0-013
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh gate-e0
+# started: 2026-12-14T06:48:56Z
+# --- output ---
+device: 43161JEKB05998
+== install ==
+Performing Streamed Install
+Success
+package:com.ei.agent.test
+== installed apk sha256 ==
+/data/app/~~Tjuh8y1vDgaL4JvF4echhA==/com.ei.agent.test-J3Nqogvpkz65kRfHz6P6bw==/base.apk: 1 file pulled, 0 skipped. 40.9 MB/s (3954718 bytes in 0.092s)
+built:     e107ab2baad582f9177d265780350eccdab71218dbba52eddd35081f1729a080
+installed: e107ab2baad582f9177d265780350eccdab71218dbba52eddd35081f1729a080
+== launch ==
+Stopping: com.ei.agent.test
+Starting: Intent { cmp=com.ei.agent.test/com.ei.agent.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+/sdcard/ei-splash.png: 1 file pulled, 0 skipped. 20.9 MB/s (126990 bytes in 0.006s)
+== ui dump ==
+# --- end ---
+# exit: 137
+# ended: 2026-12-14T06:49:06Z

@@ -36,32 +36,39 @@ build-vs-evidence commit ordering). No hard limit crossed.
 | E0-009 | install + launch, splash, UI dump, logcat | 0 |
 | E0-010 | install with CDP DOM dump proving the stamp on device | 0 |
 | E0-011 | `aapt badging`: package, label, icon, SDK levels | 0 |
-| E0-012 | **gate build** from the committed tree | 0 |
-| E0-013 | **gate install**: sha == built, stamp == HEAD, splash + home captured | 0 |
+| E0-012 | **gate build** at `0ba3a7c`, sha256 `e107ab2b…a080` | 0 |
+| E0-013 | gate install — install + sha match OK, then the run was SIGKILLed by a hanging uiautomator dump | 137 |
+| E0-014 | **gate install** retry with cold start + dump timeout: sha == built, stamp == HEAD, splash + home captured | 0 |
 
-Failed attempts stay in the ledger by design.
+Failed attempts stay in the ledger by design. E0-013 is the honest record of the hang.
 
 ## 3. Gate criteria
 
 | Criterion | Result | Proof |
 |---|---|---|
 | Clean-tree APK builds | PASS | E0-012 (`artifacts/build-info.json`, `gitHead` == build commit) |
-| Installs on the phone as the twin | PASS | E0-013: `package:com.ei.agent.test`, built sha == pulled installed sha |
-| Launches | PASS | E0-013 screenshot + CDP DOM; no `FATAL EXCEPTION` in 400 error log lines |
-| Splash shows the ei wordmark | PASS | `evidence/device/e0-launch-splash.png` |
-| Build stamp equals HEAD | PASS | `evidence/device/e0-launch-dom.txt`: `build 0.1.0 · <head> · … · com.ei.agent.test` |
+| Installs on the phone as the twin | PASS | E0-014: `package:com.ei.agent.test`, built sha == pulled installed sha |
+| Launches | PASS | E0-014 screenshot + CDP DOM; no `FATAL EXCEPTION` in 400 error log lines |
+| Splash shows the ei wordmark | PASS | `evidence/device/gate-e0-splash.png` |
+| Build stamp equals HEAD | PASS | `evidence/device/gate-e0-dom.txt`: `build 0.1.0 · 0ba3a7c · … · com.ei.agent.test` |
 | Launcher label is lowercase `ei` | PASS | E0-011: `application-label:'ei'` |
 | No inherited names/ids in shipped code | PASS | E0-004 test, plus zero hits in APK label/package |
 | Tests green | PASS | E0-004 |
 
 ## 4. Device proof
 
-- `evidence/device/e0-launch-splash.png` — splash: wordmark + "evolving intelligence".
-- `evidence/device/e0-launch-screen.png` — Home: header wordmark, `gen 0`, honest
+- `evidence/device/gate-e0-splash.png` — splash: wordmark + "evolving intelligence".
+- `evidence/device/gate-e0-screen.png` — Home: header wordmark, `gen 0`, honest
   foundation note, build stamp, five-item dock.
-- `evidence/device/e0-launch-dom.txt` — rendered DOM text from the WebView via CDP.
-- `evidence/device/e0-launch-logcat-errors.txt` — no ei/AndroidRuntime fatal errors.
-- `evidence/device/e0-launch-installed.apk` — the binary pulled back from the device.
+- `evidence/device/gate-e0-dom.txt` — rendered DOM text from the WebView via CDP:
+  `build 0.1.0 · 0ba3a7c · 2026-12-14 06:48Z · com.ei.agent.test`.
+- `evidence/device/gate-e0-logcat-errors.txt` — no ei/AndroidRuntime fatal errors.
+- `evidence/device/gate-e0-installed.apk` — the binary pulled back from the device,
+  sha256 `e107ab2baad582f9177d265780350eccdab71218dbba52eddd35081f1729a080`, equal to
+  `artifacts/build-info.json`.
+
+Build commit `0ba3a7c5fe3dc19913073945ba06c8a1a5b81e19`; APK
+`artifacts/ei-twin-0ba3a7c5fe3d.apk`, 3,954,718 bytes.
 
 ## 5. UNVERIFIED
 

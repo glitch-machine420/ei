@@ -35,7 +35,8 @@ echo "installed: $SHA_INSTALLED"
 
 echo "== launch =="
 A shell am force-stop com.ei.agent.test || true
-A shell am start -S -n com.ei.agent.test/com.ei.agent.MainActivity
+sleep 1
+A shell am start -n com.ei.agent.test/com.ei.agent.MainActivity
 
 # Splash proof: the in-app splash holds ~850ms after first paint, so capture
 # at 0.9s (0.5s catches the native black launch frame instead).
@@ -45,8 +46,9 @@ A pull /sdcard/ei-splash.png "evidence/device/${TAG}-splash.png" >/dev/null
 sleep 3.5
 
 echo "== ui dump =="
-A shell uiautomator dump /sdcard/ei-ui.xml >/dev/null
-A pull /sdcard/ei-ui.xml "evidence/device/${TAG}-ui.xml" >/dev/null
+# uiautomator occasionally hangs on a WebView; never let it kill the run.
+timeout 15 adb -s "$SERIAL" shell uiautomator dump /sdcard/ei-ui.xml >/dev/null 2>&1 || echo "uiautomator dump timed out (WebView text comes from the CDP dump)"
+A pull /sdcard/ei-ui.xml "evidence/device/${TAG}-ui.xml" >/dev/null 2>&1 || true
 python3 - "evidence/device/${TAG}-ui.xml" <<'PY'
 import sys, xml.etree.ElementTree as ET
 root = ET.parse(sys.argv[1]).getroot()
