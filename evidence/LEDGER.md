@@ -209,3 +209,5 @@
 | G7-6 | build tab arriving-soon surface (calm copy, no jargon); suite 414 | 0 | `177e3b9be06dbe6c343aba96851e2126d232f0f0a571073c42e7e08e2a37ff3f` |
 | G7-7 | copy pass: plain tier labels, demo-workspace wording, lab terms gone from user copy; suite 414 | 0 | `52d8134d94c9508c7dc82b6d79999f5453d971687d18966b60b44d43def47343` |
 | G7-8 | control scale 40/48/56 + 4 variants + pressed/disabled/focus states, CONTROLS.md doc; suite 414 | 0 | `5cffa0c260796d5ae4fdc4e113151a43294a31ab01f098576b6c8fd874e1315a` |
+| G7-9 | theme engine: data-theme overrides, alabaster/obsidian/coastal/midnight all-AA (coastal CTA 4.74, accent-text >=4.51); suite 414 | 0 | `8aba435fb7e07843310b78a5fb9eef477f883023c70958cf9db70d9d7db75949` |
+| G7-10 | theme switcher: 5 swatches, instant+persisted (device-proven incl. relaunch), coastal spot-captures x4; suite 414 | 0 | `fec6f268530345d272da22af55be2763c44637fb633bd0ff6c814e3e25d646c9` |

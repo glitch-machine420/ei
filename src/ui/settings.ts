@@ -25,6 +25,7 @@ import { EI_DEBUG } from '../core/debug';
 import { esc } from '../core/escape';
 import { stampLine } from '../stamp';
 import { advancedVisible, setAdvancedVisible } from '../core/prefs';
+import { THEME_IDS, currentTheme, setTheme, type ThemeId } from '../core/prefs';
 import { closeSheet, openSheet, sheetOpen } from '../core/sheet';
 import { brain as brainStore } from '../brain/instance';
 import {
@@ -116,6 +117,10 @@ function renderList(): string {
     ${state.providers.length === 0
       ? `<div class="ei-note">No providers yet. Add one and paste its key — the key is typed here on the phone and stored in Android Keystore, never sent back to the app.</div>`
       : `<ul class="ei-files" data-testid="provider-list">${rows}</ul>`}
+    <div class="ei-card-head" style="margin-top:var(--ei-space-4)"><span class="ei-card-kicker">theme</span></div>
+    <div class="ei-theme-swatches" data-testid="theme-swatches">
+      ${THEME_IDS.map((id) => `<button class="ei-theme-swatch ${currentTheme() === id ? 'is-active' : ''}" data-theme-set="${id}" aria-label="${id}" title="${id}"></button>`).join('')}
+    </div>
     <div class="ei-card-head" style="margin-top:var(--ei-space-4)"><span class="ei-card-kicker">about ei</span></div>
     <div class="ei-note" data-testid="about-ei">
       ei is an agent that gets measurably better from your use of it — memory, behaviour and
@@ -254,6 +259,10 @@ function wire(el: HTMLElement): void {
     el.querySelectorAll<HTMLButtonElement>(sel).forEach((b) => b.addEventListener('click', () => fn(b)));
 
   click('[data-close]', () => closeSettings());
+  click('[data-theme-set]', (b) => {
+    setTheme(b.dataset.themeSet as ThemeId);
+    render();
+  });
   click('[data-toggle-advanced]', () => {
     setAdvancedVisible(!advancedVisible());
     updateModelChip();

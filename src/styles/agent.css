@@ -572,3 +572,27 @@
   font-size: 11.5px;
   text-transform: lowercase;
 }
+
+/* G7 item 10: theme swatches (bg/accent/fg sampled per active theme). */
+.ei-theme-swatches {
+  display: flex;
+  gap: var(--ei-space-3);
+}
+.ei-theme-swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--ei-radius-m);
+  border: 2px solid var(--ei-line);
+  background: var(--ei-bg);
+  position: relative;
+}
+.ei-theme-swatch::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--ei-accent);
+}
+.ei-theme-swatch.is-active {
+  border-color: var(--ei-accent);
+}

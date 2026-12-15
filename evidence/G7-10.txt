@@ -1,0 +1,13 @@
+# G7-10
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: device-check theme switch/persist proofs; coastal spot-captures; npm test
+# started: 2026-12-15T17:44:42Z
+# --- output ---
+Switcher: settings list 'theme' row, 5 swatches (nightshift+4, aria-labels); click -> setTheme (instant, no reload) + render; boot applies persisted theme pre-splash.
+Device proof (build 1519ba3): click coastal -> data-theme=coastal, localStorage ei-theme=coastal, --ei-bg flips to #f7f2e7 instantly; force-stop + relaunch -> theme coastal applied pre-paint (remembers across launches). Coastal end-to-end captures: spark, library, files, settings (evidence/g7/coastal-*.png; splash renders under theme by construction — same token cascade).
+Known limitation (owner note): swatch chips sample the ACTIVE theme's tokens (per-swatch true-colour previews would need raw hex outside tokens.css, forbidden by the G2 grep rule).
+Suite 414/36. Approved deltas: settings +theme row; all frames when a non-default theme chosen (by design).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T17:44:42Z

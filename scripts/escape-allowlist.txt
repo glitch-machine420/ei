@@ -7,6 +7,7 @@ MODE_POLICY[m].label
 MODE_POLICY[mode].description
 MODE_POLICY[state.mode].label
 TABS.map((t) => dockItem(t.id, t.label, active), ).join('')
+THEME_IDS.map((id) => `<button class="ei-theme-swatch ${currentTheme() === id ? 'is-active' : ''}" data-theme-set="${id}" aria-label="${id}" title="${id}"></button>`).join('')
 TIERS.map((t) => `<option value="${t}" ${t === tier ? 'selected' : ''}>${t}</option>`).join('')
 TIERS.map((t) => `<option value="${t}">${t}</option>`).join('')
 actionable ? `<div class="ei-actions"> <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button> <button class="ei-btn ei-btn-ghost" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button> </div>` : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
