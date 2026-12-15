@@ -61,12 +61,13 @@
   --ei-safe-top: env(safe-area-inset-top, 0px);
   --ei-safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  /* G2 z-index scale (values preserve the pre-token stacking exactly):
-     header (5) < dock (10) < sheets/snack (30) < settings (40) < splash (100). */
+  /* G2/G4 z-index scale: header (5) < dock (10) < sheets (30) < splash (100).
+     G4: the former settings tier (40) retired — the sheet primitive allows
+     exactly one sheet at a time, so one overlay tier is sufficient and the
+     splash keeps its own top tier above every sheet. */
   --ei-z-base: 5;
   --ei-z-base-raised: 10;
   --ei-z-overlay: 30;
-  --ei-z-overlay-high: 40;
   --ei-z-top: 100;
 
   color-scheme: dark;

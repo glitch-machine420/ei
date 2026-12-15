@@ -407,7 +407,7 @@
 .ei-settings-wrap {
   position: fixed;
   inset: 0;
-  z-index: var(--ei-z-overlay-high);
+  z-index: var(--ei-z-overlay);
   display: none;
   align-items: flex-end;
   justify-content: center;

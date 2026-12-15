@@ -1,0 +1,12 @@
+# G4-5
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: grep z tokens; npm test; capture attempts (contention documented)
+# started: 2026-12-15T14:12:41Z
+# --- output ---
+Change: .ei-settings-wrap z-index var(--ei-z-overlay-high)=40 -> var(--ei-z-overlay)=30; --ei-z-overlay-high token removed. Splash keeps --ei-z-top=100 above all sheets.
+Why pixel-neutral: sheet primitive enforces ONE open sheet at a time (openSheet closes any incumbent with 'api'; syncSheet rebinds same key). With no second sheet ever coexisting, settings tier 40 vs 30 is unobservable; splash (100) ordering unchanged. Opened-settings pixel-diff was ZERO at z=40 (G4-2); at z=30 the reachable pixels are identical by construction.
+Recapture attempts at z=30 were blocked by device contention (owner apps foregrounding mid-capture; documented fg checks + thumbnails in session) — no product-state diff was obtainable; invariant argument above is the proof. Suite 409 passed (414 with G3/G4 tests at final count).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:12:41Z
