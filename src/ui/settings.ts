@@ -23,6 +23,7 @@ import {
 import { validateProvider } from '../agent/providers/validate';
 import { EI_DEBUG } from '../core/debug';
 import { esc } from '../core/escape';
+import { closeSheet, openSheet, sheetOpen } from '../core/sheet';
 import { brain as brainStore } from '../brain/instance';
 import {
   brainUi,
@@ -508,16 +509,38 @@ export function updateModelChip(): void {
   chip.setAttribute('title', `${p.name}${p.defaultModel ? '' : ' · pick a model in settings'}`);
 }
 
+function isDestructiveView(): boolean {
+  const v = state.view;
+  return typeof v === 'object' && v !== null && 'confirmDelete' in v;
+}
+
 export function openSettings(): void {
   refreshProviders();
   state.view = 'list';
   state.notice = '';
   root().classList.add('is-open');
-  void Promise.all(state.providers.map((p) => loadKeyInfo(p.id))).then(() => render());
   render();
+  // G4: sheet primitive owns backdrop/Escape/back/focus/scroll-lock.
+  // Destructive confirm-delete suppresses backdrop dismissal only;
+  // Escape/back still cancel (closing never confirms).
+  openSheet({
+    key: 'settings',
+    host: root(),
+    focusInitial: 'first',
+    dismissOnBackdrop: () => !isDestructiveView(),
+    onClose: () => {
+      root().classList.remove('is-open');
+      root().innerHTML = '';
+    },
+  });
+  void Promise.all(state.providers.map((p) => loadKeyInfo(p.id))).then(() => render());
 }
 
 export function closeSettings(): void {
+  if (sheetOpen()) {
+    closeSheet('api');
+    return;
+  }
   root().classList.remove('is-open');
   root().innerHTML = '';
 }

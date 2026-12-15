@@ -1,0 +1,15 @@
+# G4-2
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: pixel-diff settings opened pre/post; device-check g4-settings-interact.js; back-nav probe; npm test
+# started: 2026-12-15T13:46:11Z
+# --- output ---
+Settings migrated: openSettings -> openSheet(key=settings, host=#ei-settings wrap, dismissOnBackdrop=()=>!confirmDeleteView, onClose=legacy cleanup); closeSettings routes through closeSheet.
+Pixel-diff opened sheet vs pre-migration (pre-warn set, masked settings incl stamp): ZERO.
+CDP interactions (g4-settings-interact.js): opened, scrollLockedOnOpen, focusTrapped, backdropCloses, scrollLockedOff, focusRestored, escapeCloses, backCloses, hashUnchangedByBack, destructiveBackdropIgnored (confirm-delete), destructiveEscapeCancels — all true.
+Decision (brief item 3): destructive confirms ignore BACKDROP only; Escape/back still cancel — closing never confirms, cancel is the safe direction.
+Back-nav regression (probe): open on #/library -> back closes (hash unchanged) -> second back navigates #/library->#/home normally (no leftover sheet states).
+Suite 414 at migration commit.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:46:11Z
