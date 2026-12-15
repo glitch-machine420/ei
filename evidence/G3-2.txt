@@ -1,0 +1,11 @@
+# G3-2
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npx vitest run tests/store-subscribe.test.ts; npm test; tsc
+# started: 2026-12-15T13:32:24Z
+# --- output ---
+BrainStore.subscribe(fn)->unsubscribe; notify() at end of persist() (every append persists once; supersede = 2 appends = 2 notifications, documented per-write semantics). Subscriber errors isolated.
+Tests: propose=1, confirm=1, supersede=2, retract=1, remove=1, failed writes=0, throwing listener isolated. Full suite 413 passed, tsc clean.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:32:24Z

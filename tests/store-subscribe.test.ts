@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LibraryStore, type LibraryStorage } from '../src/library/store';
+import { BrainStore, type BrainStorage } from '../src/brain/store';
 
 /**
  * G3: subscribe/notify on the library store — fires once per mutation,
@@ -85,6 +86,53 @@ describe('library store subscribe (G3)', () => {
     off();
     store.addFolder('Y');
     expect(seen).toEqual(['second']);
+  });
+
+  it('brain store: fires per append (propose/confirm/retract/remove), isolated', () => {
+    const mem = new Map<string, string>();
+    const storage: BrainStorage = {
+      get: (k) => mem.get(k) ?? null,
+      set: (k, v) => void mem.set(k, v),
+      remove: (k) => void mem.delete(k),
+    };
+    const brain = new BrainStore({ storage, consent: () => 'granted' });
+    let count = 0;
+    brain.subscribe(() => {
+      count += 1;
+    });
+    brain.subscribe(() => {
+      throw new Error('boom');
+    });
+
+    const made = brain.propose({
+      kind: 'decision',
+      title: 'T',
+      text: 'body',
+      provenance: { traceIds: ['trace-1'] },
+    });
+    expect(made.ok).toBe(true);
+    expect(count).toBe(1);
+    const id = made.ok ? made.value.id : '';
+
+    const confirmed = brain.confirm(id, { confidence: 'low' });
+    expect(confirmed.ok).toBe(true);
+    expect(count).toBe(2);
+
+    // supersede = propose append + supersede append = 2 persisted writes.
+    const sup = brain.supersede(id, { kind: 'decision', title: 'T2', text: 'body2' });
+    expect(sup.ok).toBe(true);
+    expect(count).toBe(4);
+
+    const newId = sup.ok ? sup.value.id : '';
+    expect(brain.retract(newId).ok).toBe(true);
+    expect(count).toBe(5);
+
+    expect(brain.remove(newId).ok).toBe(true);
+    expect(count).toBe(6);
+
+    // Failed writes (no such record) must not notify.
+    expect(brain.retract('dec-9999').ok).toBe(false);
+    expect(count).toBe(6);
   });
 
   it('chained actions notify linearly (no loop amplification)', () => {

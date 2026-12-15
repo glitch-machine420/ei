@@ -185,3 +185,4 @@
 | G2-6 | warn #e3b25c->#d97742 (hue21, 6.67/6.00 AA): pixel-colour proof 1862 transitions in files ack bbox; item3 spots settings/brain localized, files-dest invalid (drift); suite 409 | 0 | `0543faa48da86b6f410a807943342cb7c19c472c873134277c17c5226f9c074e` |
 | G2-8 | motion inventory Part 1I appended to EI_BLUEPRINT.md (5 sites; only ei-pulse reduced-motion-guarded); read-only | 0 | `d8164aa76c15985e81596521b479617ab3654aea6a9d60b93d471b93e8553ada` |
 | G3-1 | library store subscribe/notify (persist-anchored, error-isolated); tests prove per-mutation fire, isolation, no loops; suite 412 | 0 | `0425b4f4d959d6b26f8d6948007dba1e94172257f398dec3a41fdba8b1b9f29a` |
+| G3-2 | brain store subscribe/notify (per-append persist); propose/confirm/supersede/retract/remove counts proven; suite 413 | 0 | `83130a2353a35defd3db4269aecf812c209f7dc8b690800bb2cebdd81460f01e` |

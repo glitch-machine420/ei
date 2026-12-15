@@ -123,6 +123,30 @@ export class BrainStore {
   private readonly consent: () => ConsentState;
   private readonly evidenceExists?: (ref: string) => boolean;
   private deleteListeners: ((id: string) => void)[] = [];
+  private readonly listeners = new Set<() => void>();
+
+  /**
+   * G3: synchronous change notification, fired once per persisted write
+   * (every append ends in persist()). Subscriber errors are isolated.
+   * (supersede() appends twice — propose + supersede events — so it
+   * notifies twice; that is per-write, by design.)
+   */
+  subscribe(fn: () => void): () => void {
+    this.listeners.add(fn);
+    return () => {
+      this.listeners.delete(fn);
+    };
+  }
+
+  private notify(): void {
+    for (const fn of [...this.listeners]) {
+      try {
+        fn();
+      } catch {
+        /* isolate subscriber errors from the store */
+      }
+    }
+  }
 
   constructor(opts: BrainStoreOptions = {}) {
     this.storage = opts.storage ?? defaultBrainStorage();
@@ -173,6 +197,7 @@ export class BrainStore {
       BRAIN_STORAGE_KEY,
       JSON.stringify({ version: BRAIN_SCHEMA_VERSION, events: this.events }),
     );
+    this.notify();
   }
 
   private nextSeq(): number {
