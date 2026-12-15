@@ -46,6 +46,8 @@ installed on device before this audit).
 - evidence/G6-LEDGER.md (G7-A row), evidence/LEDGER.md
 
 ## 4. Sign-off verdict: PASS
+
+- **Sign-off**: `OWNER-PASS` — Verified on device (`8c96bb6` / APK `c795f066`) across all 5 surfaces × 5 themes; `414/36` suite green.
 Remaining non-blocking notes: (1) .ei-icon-btn is a 48dp circular control —
 CONTROLS.md should mention circular icon controls as a sanctioned shape;
 (2) theme swatches sample active-theme tokens (per-swatch previews would need
