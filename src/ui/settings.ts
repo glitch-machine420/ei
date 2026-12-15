@@ -17,6 +17,7 @@ import {
   putCachedModels,
   saveProviders,
   setActiveProviderId,
+  subscribeProviders,
   type ProviderRecord,
 } from '../agent/providers/store';
 import { validateProvider } from '../agent/providers/validate';
@@ -465,7 +466,36 @@ export function updateProviderChip(): void {
 }
 
 /** Writes the model that will actually run into the header chip. */
+let bindingsBound = false;
+
+/**
+ * G3.4: additive freshness bindings (bound once, lazily, on first chip
+ * update). Provider-store writes refresh chips and — while the sheet is
+ * open — the settings list; brain-store writes refresh brain views.
+ * Re-renders only read state, so subscription → render cannot loop.
+ */
+function ensureBindings(): void {
+  if (bindingsBound) return;
+  bindingsBound = true;
+  subscribeProviders(() => {
+    updateModelChip();
+    updateProviderChip();
+    if (settingsOpen()) {
+      refreshProviders();
+      render();
+    }
+  });
+  brainStore().subscribe(() => {
+    if (!settingsOpen()) return;
+    const v = state.view;
+    if (v === 'brain' || (typeof v === 'object' && v !== null && ('brainRecord' in v || 'brainDelete' in v))) {
+      render();
+    }
+  });
+}
+
 export function updateModelChip(): void {
+  ensureBindings();
   const chip = document.getElementById('ei-model-chip');
   if (!chip) return;
   const p = activeProvider(state.providers.length ? state.providers : loadProviders());

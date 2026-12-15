@@ -794,7 +794,19 @@ function wire(mount: HTMLElement): void {
   });
 }
 
+let libraryBound = false;
+
 export function mountLibrary(): void {
   startIntake();
+  // G3.4: additive freshness — background fetch completions (store writes)
+  // re-render the list without waiting for visibility timers. Explicit
+  // renders stay; subscription render only reads (no store mutation), so
+  // it cannot loop.
+  if (!libraryBound) {
+    libraryBound = true;
+    library().subscribe(() => {
+      if (document.getElementById('ei-library')) render();
+    });
+  }
   render();
 }

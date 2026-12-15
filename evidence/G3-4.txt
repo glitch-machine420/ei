@@ -1,0 +1,14 @@
+# G3-4
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npm test; tsc
+# started: 2026-12-15T13:34:30Z
+# --- output ---
+Bindings (additive; explicit renders unchanged):
+- library.ts mountLibrary: one-time library().subscribe -> render() when #ei-library mounted (background fetch completions now refresh without visibility timers; timers kept).
+- settings.ts ensureBindings (lazy, once, via updateModelChip): subscribeProviders -> chips + (open ? refreshProviders+render); brainStore().subscribe -> render only for brain views while open.
+Loop safety: render paths only read stores (no persist/mutation calls in render* functions); store-level loop test (25 chained actions = 25 notifications) from G3-1 applies.
+Evidence (c): full suite 414 passed incl. all pre-existing manual-render path tests; tsc clean. CSS untouched.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:34:30Z
