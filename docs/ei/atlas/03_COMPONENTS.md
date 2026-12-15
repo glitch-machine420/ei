@@ -148,3 +148,88 @@ Inline `.ei-note` empties elsewhere (library/brain/models). No shared
 
 Library undo + share snack: card row with Undo chip; auto-dismiss timing
 UNKNOWN from UI code (set in library.ts handlers — designer: define).
+
+
+## Appendix: every `data-testid` in code → screen file (completeness)
+
+| testid | documented in |
+|---|---|
+| `build-soon` | shell_chrome.md / build_soon.md |
+| `model-chip` | shell_chrome.md / build_soon.md |
+| `open-settings` | shell_chrome.md / build_soon.md |
+| `providers-chip` | shell_chrome.md / build_soon.md |
+| `attach-from-library` | spark.md |
+| `attach-picker` | spark.md |
+| `composer-scope` | spark.md |
+| `dod` | spark.md |
+| `first-run-note` | spark.md |
+| `plan-card` | spark.md |
+| `provider-hint` | spark.md |
+| `spark-error` | spark.md |
+| `status` | spark.md |
+| `write-card` | spark.md |
+| `about-ei` | settings_*.md / provider_*.md / brain_*.md |
+| `default-model` | settings_*.md / provider_*.md / brain_*.md |
+| `key-input` | settings_*.md / provider_*.md / brain_*.md |
+| `key-status` | settings_*.md / provider_*.md / brain_*.md |
+| `kind-select` | settings_*.md / provider_*.md / brain_*.md |
+| `mic` | settings_*.md / provider_*.md / brain_*.md |
+| `model-list` | settings_*.md / provider_*.md / brain_*.md |
+| `models-empty` | settings_*.md / provider_*.md / brain_*.md |
+| `no-mic` | settings_*.md / provider_*.md / brain_*.md |
+| `provider-list` | settings_*.md / provider_*.md / brain_*.md |
+| `settings` | settings_*.md / provider_*.md / brain_*.md |
+| `settings-notice` | settings_*.md / provider_*.md / brain_*.md |
+| `theme-swatches` | settings_*.md / provider_*.md / brain_*.md |
+| `validate-result` | settings_*.md / provider_*.md / brain_*.md |
+| `confirm-sheet` | files*.md |
+| `conflict-sheet` | files*.md |
+| `dest-sheet` | files*.md |
+| `file-list` | files*.md |
+| `file-preview` | files*.md |
+| `files-error` | files*.md |
+| `root-broad-ack` | files*.md |
+| `root-warning` | files*.md |
+| `row-menu` | files*.md |
+| `row-menu-wrap` | files*.md |
+| `transfer-active` | files*.md |
+| `transfer-percent` | files*.md |
+| `transfer-state` | files*.md |
+| `transfer-summary` | files*.md |
+| `trash-list` | files*.md |
+| `trash-view` | files*.md |
+| `ask-with-selection` | library*.md |
+| `library-composer` | library*.md |
+| `library-composer-open` | library*.md |
+| `library-empty` | library*.md |
+| `library-item-detail` | library*.md |
+| `library-move-sheet` | library*.md |
+| `library-notice` | library*.md |
+| `library-open-missing` | library*.md |
+| `library-page` | library*.md |
+| `library-search` | library*.md |
+| `library-selection` | library*.md |
+| `library-settings` | library*.md |
+| `library-undo` | library*.md |
+| `library-url-input` | library*.md |
+| `share-preview` | library*.md |
+| `share-sheet` | library*.md |
+| `share-snack` | library*.md |
+| `share-take` | library*.md |
+| `brain-consent` | brain_*.md / settings sheet |
+| `brain-corrupt` | brain_*.md / settings sheet |
+| `brain-counts` | brain_*.md / settings sheet |
+| `brain-dna` | brain_*.md / settings sheet |
+| `brain-empty` | brain_*.md / settings sheet |
+| `brain-list` | brain_*.md / settings sheet |
+| `brain-notice` | brain_*.md / settings sheet |
+| `brain-provenance` | brain_*.md / settings sheet |
+| `brain-text` | brain_*.md / settings sheet |
+
+Control classes (docs/design/CONTROLS.md) and where their states are
+specified: `.ei-btn` / `.ei-btn-primary` / `.ei-btn-ghost` /
+`.ei-btn-danger` / `.ei-btn-lg` / `.ei-btn-sm` (above + every Actions
+table), `.ei-file-op` (files.md, files_row_menu.md), `.ei-lib-op`
+(library.md), `.ei-crumb` (files.md), `.ei-icon-btn` (above, sanctioned
+circles), `.ei-dock-item` (shell_chrome.md), `.ei-chip` / `.ei-cap`
+(above), `.ei-theme-swatch` (settings_providers_list.md).

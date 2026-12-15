@@ -131,3 +131,20 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
   (3 real pages indexed; example.com honest `tls-chain-untrusted`). Real browser share still not
   automated. Sealed v1 was consumed by a harness bug before evaluation; fresh sealed v2 n=10 ran
   once. Future set n=10 clears recall/precision but is below D-030 n≥30, so injection stays OFF.
+
+## AT — Product Atlas (2026-12-16, docs only, no app code changed)
+- [x] Completeness walk-through done first: route table from code + two device
+  walks (twin build, all dock tabs/header/sheets/settings pages tapped).
+  Reachable-but-unshot states listed honestly in screenshots/INDEX.md.
+- [x] docs/ei/atlas/: 00_PRODUCT, 01_JOURNEYS (15 journeys), 02_SCREENS (22
+  screens, exact template), 03_COMPONENTS, 04_DATA, 05_MESSAGES,
+  06_FEATURES, 07_DESIGN_CONSTRAINTS, 08_GLOSSARY, screenshots/INDEX +
+  seeded twin captures (portrait 12, landscape 5), ATLAS_SUMMARY,
+  ATLAS_FULL, DESIGN_AI_PROMPT + SHORT (404 words), PASTE_TO_CLAUDE.
+- [x] Checks: 71 data-testids + all CONTROLS.md classes indexed in atlas
+  (script-verified 0 missing); fresh-eyes 20 questions answered (gaps
+  flagged, not guessed); secrets/IP/serial scan clean (one false hit:
+  "task-stripped").
+- [ ] NOT done: deterministic EI_CAPTURE captures (spec PLANNED, unbuilt —
+  seeded-twin protocol used instead); first-run/splash/share-intent/
+  budget/offline states shot (code-proven only). No app code touched.
