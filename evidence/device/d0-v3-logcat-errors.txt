@@ -1,0 +1,18 @@
+--------- beginning of main
+12-15 15:50:22.733  2806  3078 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-15 15:50:22.774 13701 13701 E oadcastreceiver: Resource 7f030012 is a complex map type.
+12-15 15:50:22.791  2806  2806 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-15 15:50:23.352  2806  3078 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-15 15:50:23.352  2806  3078 E SatelliteController: notifyNtnEligibility: mSatellitePhone is null
+12-15 15:50:23.375  2806  3078 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-15 15:50:23.388  2806  2806 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-15 15:50:23.396 13701 13701 E oadcastreceiver: Resource 7f030012 is a complex map type.
+12-15 15:50:23.467  2806  2806 E SatelliteController: unregisterForModemStateChanged: mSatelliteSessionController is not initialized yet
+12-15 15:50:24.416  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 15:50:24.955  2902  5653 E NearbyMediums: MEDIUM_ERROR [SYSTEM][WIFI_LAN][START_ADVERTISING][START_ADVERTISING_FAILED][TIMEOUT], service-id=NearbySharing
+12-15 15:50:25.000  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 15:50:25.000  1155  1155 E WifiHAL : Set apf filter for iface = wlan0
+12-15 15:50:25.013  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 15:50:25.013  1155  1155 E WifiHAL : Set apf filter for iface = wlan0
+12-15 15:50:25.026  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 15:50:25.026  1155  1155 E WifiHAL : Set apf filter for iface = wlan0

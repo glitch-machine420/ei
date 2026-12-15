@@ -68,14 +68,19 @@ Task 4 (tokens) — DONE (uncommitted refactor was present; now committed):
 - Design Program started (D-041): R5/R6 CANCELLED, weight moved to DP (4%).
   U0 DONE (gate-u0): REQUIREMENTS/TRUTH_AUDIT/RESEARCH/FEATURE_MATRIX/PATTERNS/
   PROVIDERS_RESEARCH/FEATURES in docs/ei/design/; REMOTE_AND_STAMP.md (R4).
-  Key truth: chat brain is MockProvider in all builds; no real chat sender.
+- V-track DONE except V6 impl (deferred V6b): remote main promoted (V-002);
+  mock twin-only + release gate (V2); RealProvider SSE transport proven vs
+  fake server on device (V-003); catalogue snapshot+loader (V-004); specs +
+  local/LAN design in docs/ei/design/specs/ (V-005). 399 tests green.
 - Verification (D0-008): installed == eef6c75 artifact; 373 tests pass; tsc clean.
   Mismatches vs older docs: test count 373 not 367; latest build eef6c75 not ba32d5a.
 
 ## Next task
 
-U1 (owner mockups from PASTE_TO_CLAUDE digest; no UI code until approved).
-Open owner questions Q1–Q8 in docs/ei/PASTE_TO_CLAUDE.md.
+U1 (owner mockups from PASTE_TO_CLAUDE digest; no UI code until approved),
+then V6b local/LAN implementation if approved. Open owner steps in
+docs/ei/PASTE_TO_CLAUDE.md (real-key proof is owner-run by tapping Send test
+message after typing the key in-app).
 
 ## Open owner asks
 

@@ -1,0 +1,13 @@
+# V-004
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: authored/verified V4 catalogue: dated models.dev snapshot (330 providers, 2.4MB subset), catalogue.ts loader with D-042 tiers/sources, MIT notice, tests 6/6
+# started: 2026-12-15T11:54:15Z
+# V4 catalogue: dated models.dev snapshot (330 providers, 2.4MB subset), catalogue.ts loader with D-042 tiers/sources, MIT notice, tests 6/6
+src/catalogue/catalogue.ts sha256=278819e57bb00376df978ea7e13ae3136f2af54a3ac96c4d4a4825847b6c85a9
+src/catalogue/snapshot.json sha256=f6c6672f36bd87705216063cd90c9e7df44784fce802a014e84a117416b976ab
+src/catalogue/LICENSE-models.dev.txt sha256=dc2dc41c9fea2fd3c41c21c6f484844cab367800b88ff24781f980ad3a9d160a
+tests/catalogue.test.ts sha256=6212f62dc0fda19e5b4dd8f0d5144bf6fbd0bf2b7ced30772f81e40d8d495199
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:54:15Z

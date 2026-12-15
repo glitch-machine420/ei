@@ -1,0 +1,15 @@
+# V-005
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: authored/verified V5 specs (provider system, feature registry, UI ports, capture mode, design lint) + V6 local/LAN design (raw-socket gated path; Android 17 ACCESS_LOCAL_NETWORK verified; implementation deferred as V6b)
+# started: 2026-12-15T11:54:15Z
+# V5 specs (provider system, feature registry, UI ports, capture mode, design lint) + V6 local/LAN design (raw-socket gated path; Android 17 ACCESS_LOCAL_NETWORK verified; implementation deferred as V6b)
+docs/ei/design/specs/PROVIDER_SYSTEM_SPEC.md sha256=c0944a8a051aba1d681fd7c5d8a58a150fd0183d6d19a045a474d19aa70d9cb7
+docs/ei/design/specs/FEATURE_REGISTRY_SPEC.md sha256=7531c696a38831d2bd89319af8e49df0f3757e04b5d2cc7f5d6483eef738eec4
+docs/ei/design/specs/UI_PORTS_SPEC.md sha256=76f4d52b8416deb0eae03c7e2f5be0f29e5cb81542773f4a84fa3b4f37001b88
+docs/ei/design/specs/CAPTURE_MODE_SPEC.md sha256=ac37dcd4ff5fab879c8bc17f4475131f45feb7b698e11a442152aa723de13301
+docs/ei/design/specs/DESIGN_LINT_SPEC.md sha256=0826fe4a26eefeda25159b38d818341be65ba310c8e60fa38523e84159b4b635
+docs/ei/design/specs/LOCAL_LAN_SPEC.md sha256=62810db3f31ac82d2a0038f67456d7b378b3edebffda2850cf6fe6681063ef12
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:54:15Z

@@ -169,3 +169,5 @@
 | V-001 | model meta/muse-ember-1.1:free (context not exposed); owner rulings recorded D-042 | 0 | `bc2799ff2bebe94c33d4b38ca159978e7ba31d350583cb65c85c1dbd62f2880e` |
 | V-002 | remote: stub main renamed to archive/stub-main (preserved), main now gate line 7268de4 + default; phase branches kept; no force | 0 | `28d4693816ca6aa538bbcb423fc337c19398e55b36eba184fc40fd40903f3b8d` |
 | V-003 | V3 device proof: native SSE transport (openai-chat/tool/anthropic/gemini/bigstream) vs fake server all ok; host real-provider tests 12/12 | 0 | `914c46ca502acc8e346b61c22e35cc6910e8c8e9a6271a469b032567d38a2925` |
+| V-004 | V4 catalogue: dated models.dev snapshot (330 providers), loader with D-042 tiers/sources separate, MIT notice; tests 6/6 | 0 | `4c1c518be46755578d3c41458657c4a652d4f28ab331a61c7eb92074d038e19c` |
+| V-005 | V5 specs + V6 design: provider system, feature registry, UI ports, capture mode, design lint; local/LAN raw-socket design, Android 17 permission verified, impl. deferred (V6b) | 0 | `8e9ae0a2ea7e1bf5ee2fe7f430934eaae2693c584aa2e166a3a807786e18d1d4` |
