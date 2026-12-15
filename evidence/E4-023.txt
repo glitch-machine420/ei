@@ -1,0 +1,19 @@
+# E4-023
+# cwd: /home/prp/Downloads/ei
+# cmd: npx vitest run tests/library-bridge.test.ts tests/library-injection.test.ts
+# started: 2026-12-15T02:27:01Z
+# --- output ---
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/library-bridge.test.ts (14 tests) 27ms
+ ✓ tests/library-injection.test.ts (22 tests) 55ms
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  06:27:02
+   Duration  984ms (transform 442ms, setup 0ms, collect 828ms, tests 82ms, environment 1ms, prepare 386ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:27:03Z

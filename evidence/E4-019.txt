@@ -1,0 +1,22 @@
+# E4-019
+# cwd: /home/prp/Downloads/ei
+# cmd: npx vitest run --config vitest.library.config.ts holdout/library-measure.test.ts
+# started: 2026-12-15T02:23:33Z
+# --- output ---
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+stdout | holdout/library-measure.test.ts > library retrieval measurement (explicit, once) > serves the fixture library from the local fake server and reports n for tune and sealed
+library tune n=18: recall@3=1.000 precision@3=0.333 maxTokens=255 takeLeaks=0 untrusted=true misses=none
+library sealed n=10: recall@3=1.000 precision@3=0.333 maxTokens=259 takeLeaks=0 untrusted=true misses=none
+
+ ✓ holdout/library-measure.test.ts (1 test) 218ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  06:23:34
+   Duration  853ms (transform 146ms, setup 0ms, collect 172ms, tests 218ms, environment 0ms, prepare 129ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:23:35Z

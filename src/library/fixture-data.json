@@ -1,0 +1,112 @@
+{
+  "folders": [
+    { "id": "fold-0002", "name": "Reading" },
+    { "id": "fold-0003", "name": "Home" }
+  ],
+  "docs": [
+    {
+      "slug": "android-battery",
+      "title": "Android battery drain checklist",
+      "folder": "fold-0002",
+      "take": "owner thinks this checklist saved the trip",
+      "body": "Start with wakelocks and doze mode. A foreground service must show a notification. Use WorkManager for deferred work with charging and unmetered constraints. Check battery drain after every release."
+    },
+    {
+      "slug": "kotlin-coroutines",
+      "title": "Kotlin coroutines cancellation",
+      "folder": "fold-0002",
+      "take": "try supervisorScope before blaming the library",
+      "body": "Structured concurrency keeps cancellation predictable. supervisorScope lets siblings survive a failure. Use withTimeout around network calls and cancel the scope on screen close."
+    },
+    {
+      "slug": "ssh-keys",
+      "title": "SSH keys and agent forwarding",
+      "folder": "fold-0002",
+      "take": "never forward the agent to a shared host",
+      "body": "Generate an ed25519 key with a passphrase. Put the public key in authorized_keys. Agent forwarding is convenient but risky on untrusted servers."
+    },
+    {
+      "slug": "espresso-tests",
+      "title": "Espresso UI tests on device",
+      "folder": "fold-0002",
+      "take": "animations off made everything stable",
+      "body": "Idling resources tell Espresso when async work finishes. Flaky animations cause timeouts. Use the test orchestrator so each UI test gets a clean process."
+    },
+    {
+      "slug": "backup-restore",
+      "title": "Hash-chained backup restore",
+      "folder": "fold-0002",
+      "take": "always keep the good prefix when a line is bad",
+      "body": "Each JSONL snapshot line stores prev and hash, starting from genesis. On restore verify the hash chain; a tampered line is quarantined and the good prefix loads. Keep the snapshot in app storage."
+    },
+    {
+      "slug": "sqlite-wal",
+      "title": "SQLite WAL checkpointing",
+      "folder": "fold-0002",
+      "take": "do not let the WAL grow forever",
+      "body": "Write-ahead logging with journal mode WAL improves concurrency. Set a busy timeout, run a checkpoint, and occasionally vacuum to reclaim space."
+    },
+    {
+      "slug": "tls-pinning",
+      "title": "Certificate pinning and trust anchors",
+      "folder": "fold-0002",
+      "take": "cleartext stays off in release builds",
+      "body": "Network security config controls certificate trust anchors and cleartext traffic. Keep provider keys in the Keystore and reject cleartext in release."
+    },
+    {
+      "slug": "image-compression",
+      "title": "WebP image compression",
+      "folder": "fold-0002",
+      "take": "strip metadata before sharing photos",
+      "body": "Choose WebP quality carefully, resize before encoding, and strip EXIF metadata. Compare visual quality at the same file size."
+    },
+    {
+      "slug": "recipes-bread",
+      "title": "Sourdough bread schedule",
+      "folder": "fold-0003",
+      "take": "cold retard overnight makes the crust better",
+      "body": "Feed the starter, mix dough, and finish bulk fermentation at room temperature. Shape the loaf and use a cold retard overnight before baking."
+    },
+    {
+      "slug": "travel-packing",
+      "title": "Lightweight travel packing list",
+      "folder": "fold-0003",
+      "take": "merino shirts are worth the price",
+      "body": "Pack merino base layers, one spare outfit, and a carry-on bag. Plan for laundry instead of more clothes."
+    },
+    {
+      "slug": "finance-budget",
+      "title": "Monthly budget envelope method",
+      "folder": "fold-0003",
+      "take": "emergency fund comes before new gadgets",
+      "body": "Track fixed costs, assign every dollar to an envelope, and measure savings rate. Build an emergency fund before investing."
+    },
+    {
+      "slug": "hiking-safety",
+      "title": "Mountain hiking safety plan",
+      "folder": "fold-0003",
+      "take": "tell someone the route before leaving",
+      "body": "Check the weather forecast, plan elevation gain, and carry a map and compass. Share an emergency contact and return time with someone at home."
+    }
+  ],
+  "tune": [
+    { "id": "t01", "query": "android battery wakelock doze", "expect": "android-battery" },
+    { "id": "t02", "query": "WorkManager charging unmetered constraints", "expect": "android-battery" },
+    { "id": "t03", "query": "kotlin coroutines supervisorScope cancellation", "expect": "kotlin-coroutines" },
+    { "id": "t04", "query": "structured concurrency timeout coroutine", "expect": "kotlin-coroutines" },
+    { "id": "t05", "query": "ssh ed25519 authorized_keys passphrase", "expect": "ssh-keys" },
+    { "id": "t06", "query": "ssh agent forwarding keys", "expect": "ssh-keys" },
+    { "id": "t07", "query": "espresso idling resources flaky animations", "expect": "espresso-tests" },
+    { "id": "t08", "query": "test orchestrator device UI tests", "expect": "espresso-tests" },
+    { "id": "t09", "query": "hash chained snapshot quarantine tamper", "expect": "backup-restore" },
+    { "id": "t10", "query": "JSONL backup genesis prev hash", "expect": "backup-restore" },
+    { "id": "t11", "query": "sqlite WAL checkpoint busy timeout", "expect": "sqlite-wal" },
+    { "id": "t12", "query": "sqlite journal mode vacuum", "expect": "sqlite-wal" },
+    { "id": "t13", "query": "certificate pinning trust anchors", "expect": "tls-pinning" },
+    { "id": "t14", "query": "cleartext keystore network security config", "expect": "tls-pinning" },
+    { "id": "t15", "query": "WebP compression quality resize", "expect": "image-compression" },
+    { "id": "t16", "query": "sourdough starter bulk fermentation", "expect": "recipes-bread" },
+    { "id": "t17", "query": "lightweight packing merino carry-on", "expect": "travel-packing" },
+    { "id": "t18", "query": "budget envelope savings rate emergency fund", "expect": "finance-budget" }
+  ]
+}

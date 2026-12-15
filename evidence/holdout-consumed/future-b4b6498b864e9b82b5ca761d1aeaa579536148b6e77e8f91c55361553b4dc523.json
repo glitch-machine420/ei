@@ -1,0 +1,8 @@
+{
+  "set": "future",
+  "file": "src/brain/future.ts",
+  "sha256": "b4b6498b864e9b82b5ca761d1aeaa579536148b6e77e8f91c55361553b4dc523",
+  "consumedAt": "2026-12-15T02:23:50Z",
+  "ledgerId": "E4-021",
+  "contaminated": false
+}

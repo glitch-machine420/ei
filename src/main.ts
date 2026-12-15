@@ -1,13 +1,16 @@
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/agent.css';
+import './styles/library.css';
 import { wordmarkSvg } from './identity/wordmark';
 import { renderDock, renderHeader, renderScreen, type TabId, TABS } from './ui/shell';
 import { mountSpark } from './ui/spark';
 import { mountFiles } from './ui/files';
+import { initLibraryIntake, mountLibrary } from './ui/library';
 import { openSettings, updateModelChip, updateProviderChip } from './ui/settings';
 import { installProviderDebugHook } from './agent/providers/debug';
 import './brain/debug';
+import './library/debug';
 import { APP } from './core/config';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -38,6 +41,7 @@ function render(): void {
   });
   if (tab === 'spark') mountSpark();
   if (tab === 'files') void mountFiles();
+  if (tab === 'library') mountLibrary();
   document.querySelectorAll<HTMLButtonElement>('[data-open-settings]').forEach((b) =>
     b.addEventListener('click', () => openSettings()),
   );
@@ -65,5 +69,6 @@ function showSplash(): void {
 
 window.addEventListener('hashchange', render);
 installProviderDebugHook();
+initLibraryIntake();
 showSplash();
 render();

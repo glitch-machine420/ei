@@ -1,0 +1,21 @@
+# E4-018
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ \"v1\ sealed\ consumed\ by\ harness\ bug\ \(no\ query\ evaluated\):\"\;\ cat\ evidence/library-consumed/sealed-6a58a5f7b9f5cccbe267cd3c45226aed05c2268e7d40ba8718a0fda51a27bf61.json\;\ echo\ \"fresh\ sealed\ v2\ file\ +\ sha256\ +\ n:\"\;\ ls\ -l\ src/library/sealed2-data.json\;\ sha256sum\ src/library/sealed2-data.json\;\ node\ -e\ \"const\ s=require\(\\\"./src/library/sealed2-data.json\\\"\)\;\ console.log\(\\\"sealed2\ n=\\\"+s.sealed.length\)\"
+# started: 2026-12-15T02:23:33Z
+# --- output ---
+v1 sealed consumed by harness bug (no query evaluated):
+{
+  "set": "library-sealed",
+  "file": "src/library/sealed-data.json",
+  "sha256": "6a58a5f7b9f5cccbe267cd3c45226aed05c2268e7d40ba8718a0fda51a27bf61",
+  "consumedAt": "2026-12-15T02:18:39Z",
+  "ledgerId": "E4-017",
+  "contaminated": false
+}
+fresh sealed v2 file + sha256 + n:
+-rw-rw-r-- 1 prp prp 1078 Dec 15 06:21 src/library/sealed2-data.json
+b7c54fc3a589a725fdc770d2f716af745a5859117c3170bf17a46e7011f9f0fe  src/library/sealed2-data.json
+sealed2 n=10
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:23:33Z

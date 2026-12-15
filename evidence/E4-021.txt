@@ -1,0 +1,21 @@
+# E4-021
+# cwd: /home/prp/Downloads/ei
+# cmd: env EI_HOLDOUT_SET=future npx vitest run --config vitest.holdout.config.ts holdout/holdout.test.ts
+# started: 2026-12-15T02:23:50Z
+# --- output ---
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+stdout | holdout/holdout.test.ts > sealed set (explicit, once) > runs the requested sealed set exactly as invoked and reports n
+sealed future n=10: recall@3=1.000 precision@3=0.950 wrong=0.000 anyExtra=0.100 tokens/turn=100 misses=none
+
+ ✓ holdout/holdout.test.ts (1 test) 35ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  06:23:50
+   Duration  739ms (transform 197ms, setup 0ms, collect 228ms, tests 35ms, environment 0ms, prepare 127ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:23:51Z

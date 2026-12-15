@@ -1,0 +1,14 @@
+{
+  "sealed": [
+    { "id": "v2-01", "query": "sourdough crust cold retard overnight", "expect": "recipes-bread" },
+    { "id": "v2-02", "query": "merino base layers laundry carry-on", "expect": "travel-packing" },
+    { "id": "v2-03", "query": "envelope method fixed costs savings rate", "expect": "finance-budget" },
+    { "id": "v2-04", "query": "map compass weather forecast elevation gain", "expect": "hiking-safety" },
+    { "id": "v2-05", "query": "EXIF metadata strip WebP encode resize", "expect": "image-compression" },
+    { "id": "v2-06", "query": "busy timeout journal mode WAL vacuum", "expect": "sqlite-wal" },
+    { "id": "v2-07", "query": "idling resources test orchestrator clean process", "expect": "espresso-tests" },
+    { "id": "v2-08", "query": "ed25519 public key authorized_keys forwarding", "expect": "ssh-keys" },
+    { "id": "v2-09", "query": "supervisorScope siblings withTimeout cancellation", "expect": "kotlin-coroutines" },
+    { "id": "v2-10", "query": "doze mode wakelocks foreground service notification", "expect": "android-battery" }
+  ]
+}

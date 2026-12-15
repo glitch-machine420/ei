@@ -78,6 +78,10 @@ export interface RunState {
   /** Human-readable status. Never claims more than the state proves. */
   statusLine: string;
   error?: string;
+  /** Tool results for this turn, always marked untrusted when from the Library. */
+  toolResults?: { tool: string; untrusted: boolean; text: string; itemIds?: string[] }[];
+  /** Library item ids returned by library_search in this turn (for citations). */
+  retrievedIds?: string[];
 }
 
 export interface EvidenceEvent {

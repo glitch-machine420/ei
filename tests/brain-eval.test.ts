@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { runBaseline, runHoldout, runTune, seedStore } from '../src/brain/eval';
+import { runBaseline, runTune, seedStore } from '../src/brain/eval';
 import { BrainStore, type BrainStorage } from '../src/brain/store';
 
 /**
@@ -20,7 +20,13 @@ import { BrainStore, type BrainStorage } from '../src/brain/store';
  * numbers (precision 0.361, any-extra 1.000) are kept in the E3a report next to
  * the corrected ones; `anyExtraRate` still reports the stricter reading.
  *
- * Baseline is "no memory": it must score zero recall and inject nothing.
+ * E3 hold-out execution has been moved OUT of this normal test run: it is
+ * CONTAMINATED (used as repeated feedback in E3) and must not be quoted as a
+ * generalisation estimate. Sealed sets run only through scripts/holdout.sh,
+ * which refuses a second run for the same set hash. Size n is always shown.
+ *
+ * Baseline is "no memory": it must score zero recall and inject nothing. It is
+ * measured on the tune set only, so the hold-out is not touched by npm test.
  */
 
 const THRESHOLDS = { recallAt3: 0.85, precisionAt3: 0.3, wrongInjectionRate: 0.15, tokensPerTurn: 600 };
@@ -37,23 +43,23 @@ function fresh() {
 }
 
 describe('memory measurement: baseline', () => {
-  it('retrieves nothing and injects nothing with no memory', () => {
+  it('retrieves nothing and injects nothing with no memory (n=18 tune cases)', () => {
     const { keys } = fresh();
     const report = runBaseline(keys);
     expect(report.recallAt3).toBe(0);
     expect(report.tokensInjected).toBe(0);
-    expect(report.cases).toHaveLength(28);
+    expect(report.cases).toHaveLength(18);
   });
 });
 
 describe('memory measurement: tune set', () => {
-  it('meets the thresholds written before the run', () => {
+  it('meets the thresholds written before the run (n=18)', () => {
     const { store, keys } = fresh();
     const report = runTune(store, keys);
     const perTurn = report.tokensInjected / report.cases.length;
     // eslint-disable-next-line no-console
     console.log(
-      `tune: recall@3=${report.recallAt3.toFixed(3)} precision@3=${report.precisionAt3.toFixed(3)} ` +
+      `tune (n=${report.cases.length}): recall@3=${report.recallAt3.toFixed(3)} precision@3=${report.precisionAt3.toFixed(3)} ` +
         `wrong=${report.wrongInjectionRate.toFixed(3)} anyExtra=${report.anyExtraRate.toFixed(3)} ` +
         `tokens/turn=${perTurn.toFixed(0)} misses=${report.misses.join(',') || 'none'}`,
     );
@@ -71,22 +77,5 @@ describe('memory measurement: tune set', () => {
       for (const key of c.retrieved) expect(ids.has(keys.get(key) ?? '')).toBe(true);
     }
     expect(store.active().every((r) => r.status === 'active')).toBe(true);
-  });
-});
-
-describe('memory measurement: sealed hold-out (run once)', () => {
-  it('reports the hold-out result without tuning to it', () => {
-    const { store, keys } = fresh();
-    const report = runHoldout(store, keys);
-    const perTurn = report.tokensInjected / report.cases.length;
-    // eslint-disable-next-line no-console
-    console.log(
-      `holdout: recall@3=${report.recallAt3.toFixed(3)} precision@3=${report.precisionAt3.toFixed(3)} ` +
-        `wrong=${report.wrongInjectionRate.toFixed(3)} anyExtra=${report.anyExtraRate.toFixed(3)} ` +
-        `tokens/turn=${perTurn.toFixed(0)} misses=${report.misses.join(',') || 'none'}`,
-    );
-    expect(report.cases).toHaveLength(10);
-    // The hold-out is reported, not gated: a miss is a finding, not a failure to hide.
-    expect(report.recallAt3).toBeGreaterThanOrEqual(0);
   });
 });

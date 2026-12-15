@@ -1,0 +1,14 @@
+{
+  "sealed": [
+    { "id": "s01", "query": "mountain hiking weather elevation compass", "expect": "hiking-safety" },
+    { "id": "s02", "query": "android foreground service battery drain", "expect": "android-battery" },
+    { "id": "s03", "query": "coroutines cancellation supervisor", "expect": "kotlin-coroutines" },
+    { "id": "s04", "query": "ssh keys passphrase", "expect": "ssh-keys" },
+    { "id": "s05", "query": "espresso flaky animation", "expect": "espresso-tests" },
+    { "id": "s06", "query": "snapshot tamper hash chain", "expect": "backup-restore" },
+    { "id": "s07", "query": "sqlite WAL checkpointing", "expect": "sqlite-wal" },
+    { "id": "s08", "query": "certificate trust anchors cleartext", "expect": "tls-pinning" },
+    { "id": "s09", "query": "sourdough cold retard fermentation", "expect": "recipes-bread" },
+    { "id": "s10", "query": "emergency contact hiking safety", "expect": "hiking-safety" }
+  ]
+}

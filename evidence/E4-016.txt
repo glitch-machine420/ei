@@ -1,0 +1,26 @@
+# E4-016
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ \"thresholds\ written\ before\ measuring\ \(docs/ei/LIBRARY_SPEC.md\):\"\;\ grep\ -A\ 12\ \"T5\ retrieval\ measurement\"\ docs/ei/LIBRARY_SPEC.md\;\ echo\ \"sealed\ set\ file\ +\ sha256\ +\ count:\"\;\ ls\ -l\ src/library/sealed-data.json\;\ sha256sum\ src/library/sealed-data.json\;\ node\ -e\ \"const\ s=require\(\\\"./src/library/sealed-data.json\\\"\)\;\ const\ t=require\(\\\"./src/library/fixture-data.json\\\"\)\;\ console.log\(\\\"sealed\ n=\\\"+s.sealed.length+\\\"\ tune\ n=\\\"+t.tune.length+\\\"\ docs=\\\"+t.docs.length\)\"
+# started: 2026-12-15T02:18:39Z
+# --- output ---
+thresholds written before measuring (docs/ei/LIBRARY_SPEC.md):
+## T5 retrieval measurement — thresholds written BEFORE measuring
+
+Thresholds are derived from the metric definitions, not from any observed result:
+
+- Each labelled query has exactly one expected item. With a top-3 window, `recall@3 = hit@3` lies
+  in {0, 1}, and `precision@3` has ceiling 1/3.
+- **Sealed set:** n = 10 queries (`src/library/sealed-data.json`). Requiring `recall@3 ≥ 0.85`
+  means at most one miss (9/10 = 0.90 clears it; 8/10 = 0.80 fails).
+- **Tune set:** n = 18 queries (`src/library/fixture-data.json`). Same `recall@3 ≥ 0.85`.
+- **Precision@3 ≥ 0.25** on both sets (75% of the 1/3 ceiling for one expected item per query).
+- Structural requirements: `takeLeaks = 0` (owner take never appears in snippet or vice versa),
+  every result wrapped untrusted, `maxTokens ≤ 400`.
+- Combined labelled queries: n = 28 ≥ 25. Fixture pages are served only by the local fake web
+sealed set file + sha256 + count:
+-rw-rw-r-- 1 prp prp 937 Dec 15 05:56 src/library/sealed-data.json
+6a58a5f7b9f5cccbe267cd3c45226aed05c2268e7d40ba8718a0fda51a27bf61  src/library/sealed-data.json
+sealed n=10 tune n=18 docs=12
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:18:39Z

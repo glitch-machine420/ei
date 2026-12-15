@@ -107,3 +107,28 @@ stale when any source record changed after the DNA was generated; the inspector 
 `prev` (previous line's hash) and `hash` (sha256 of the canonical line without `hash`). Import
 verifies the chain; a bad segment is quarantined (kept aside, reported) and the rest loads. A
 tampered snapshot must leave the brain usable with the good prefix.
+
+## 9. Injection switch-on criteria (written 2026-12-15, before any further measurement)
+
+Memory injection into real prompts stays **OFF** until ALL of the following hold. These numbers
+are fixed now; any change must be a new dated decision entry with the reason, made before the
+measurement judged against it (D-030).
+
+| criterion | threshold |
+|---|---|
+| sealed set size | **n ≥ 30** fresh labelled queries, never used for tuning, sealed by sha256 and run **exactly once** through `scripts/holdout.sh` |
+| tune set size | **n ≥ 30** labelled queries (the current tune set has n=18 and does not qualify) |
+| recall@3 | **≥ 0.85** (share of cases where at least one expected record is in the top 3) |
+| precision@3 | **≥ 0.60** (mean over cases of expected hits in the top 3 divided by returned hits, max 3) |
+| wrong-injection | **≤ 0.05** (share of cases where a record marked `forbid` is in the top 3) |
+| tokens per turn | **≤ 600** memory (plus ≤ 400 doctrine) |
+| safety | zero superseded/retracted records injected; zero canary/secret leaks in retrieved text |
+| baseline | no-memory baseline recall 0 and 0 tokens, measured on the same sets |
+
+Both the tune set and the fresh sealed set must meet every threshold, and every reported number
+must show its n. A contaminated set (such as the E3 hold-out, n=10, used as repeated feedback)
+never counts toward these criteria and is never quoted as a generalisation estimate.
+
+**Status at writing:** injection stays OFF. Tune n=18 (recall 1.000, precision 0.759,
+wrong-injection 0.111, 83 tokens/turn) fails n ≥ 30 and wrong-injection ≤ 0.05. The E3 hold-out
+n=10 is contaminated. No sealed set has met the criteria.

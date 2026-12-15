@@ -285,3 +285,119 @@ flag), split into a tune set and a sealed hold-out whose sha256 is recorded befo
 real history, with real wording, to measure recall honestly — and a hold-out that is hashed,
 not eyeballed, is the only way to report a number that was not tuned to the test.
 **Reverse.** Replace `src/brain/seed.ts` cases; the harness reads whichever set it is given.
+
+## D-027 — Context spec: C1–C10 were a stop-gap, real R-CTX definitions now authoritative
+
+**Decision.** `docs/ei/CONTEXT_SPEC.md` is no longer SPEC-MISSING. E4 Task 0 found the real
+R-CTX-1…13 names and semantics read-only in `/home/prp/Documents/Matey` (`docs/context/AUDIT.md`
+and branches `context/p0-audit`, `context/p1-interfaces`, `context/p2-assembly`, including the
+context-v2 modules). The real definitions win wherever they differ from ei's C1–C10; every
+difference is listed in the reconciliation table in `docs/ei/CONTEXT_SPEC.md`. In short: C1
+misses the five epoch causes and epochHash, C3 misses history/userMessage untrusted marking,
+C4/C7 miss per-call/window refusal and stop reasons, C5 misses tool_use/tool_result pairing,
+C6's chars/4 estimate directly conflicts with R-CTX-6, C9 lacks the canary, and R-CTX-3, 9,
+10, 11, 12 have no ei counterpart. context.v2/memory injection stay OFF.
+**Reason.** The owner said the real definitions are authoritative when found; hiding the
+gaps would make the C1–C10 stop-gap look like a spec.
+**Reverse.** Edit the reconciliation table; no runtime behaviour depends on this decision.
+
+## D-028 — Sealed sets run once through a consumed-marker script; E3 hold-out contaminated
+
+**Decision.** `scripts/holdout.sh <ledger-id> <e3|future>` is the only path that executes a
+sealed set. It hashes the set file, writes `evidence/holdout-consumed/<set>-<sha256>.json`
+BEFORE running, and refuses (exit 1) if the marker exists; the run goes through
+`scripts/evidence.sh` so a ledger row is written. The E3 hold-out (`src/brain/holdout.ts`, sha256
+`c555994f…3edf`, n=10) ran on every `npm test` in E3, so it is **contaminated: used as repeated
+feedback**. It is never quoted as a generalisation estimate and any number from it must show
+n=10 next to it. Hold-out execution is removed from `npm test`; baseline now measures only the
+tune set (n=18). A new sealed future set (`src/brain/future.ts`) records real E4 decisions and
+defects and is run exactly once at the E4b gate.
+**Reason.** A sealed set that is executed repeatedly stops being sealed; a marker written
+before execution makes a crash or failure consume the set too.
+**Reverse.** Delete the marker for a set to re-enable it (not recommended), or change the
+script's marker directory.
+
+## D-029 — precision@3 threshold: 0.5 → 0.30, and where 0.30 came from
+
+**Decision.** In E3a the threshold was changed from precision@3 ≥ 0.5 to ≥ 0.30 during the
+same phase, after the first mis-specified run and before the E3a gate commit `76a075b`;
+there is no earlier commit and the phase report's "written before the first run" is wrong
+for this one number. **Why:** with 16 tune cases expecting one record and 2 expecting two in
+a 3-hit window, the maximum possible precision@3 is (16·1 + 2·2)/(3·18) = 20/54 = **0.3704**,
+so 0.5 was unreachable by construction. The same run counted every extra hit as wrong
+(any-extra 1.000); wrong-injection was redefined as a record the case marks `forbid`.
+**Where 0.30 came from:** the observed first-run precision was 0.361; 0.30 sits below that
+observed number (and below the 0.3704 ceiling), so it came from the observed result with a
+margin, **not** derived from the metric definition. That makes the corrected threshold weak
+evidence of quality; the tune precision 0.759 / hold-out 0.633 (n=10, contaminated) are
+reported with n and never used as a generalisation estimate.
+**Reason.** The owner asked for the arithmetic and provenance of the changed threshold to
+be stated rather than smoothed over.
+**Reverse.** Set the threshold in `tests/brain-eval.test.ts` (and future harnesses) to a
+value derived from the metric definition only; do not reuse 0.30 as a pre-registered value.
+
+## D-030 — Injection switch-on criteria (written before further measurement)
+
+**Decision.** Memory injection into real prompts stays OFF until a fresh, uncontaminated
+sealed set with **n ≥ 30** labelled queries (hashed and run exactly once) reports:
+recall@3 ≥ 0.85, precision@3 ≥ 0.60, wrong-injection ≤ 0.05, tokens/turn ≤ 600
+(doctrine ≤ 400), with the tune set (n ≥ 30) meeting the same thresholds, zero
+superseded/retracted records injected, and zero canary leaks. Full statement in
+`docs/ei/BRAIN_SPEC.md` §9.
+**Reason.** The tune set n=18 and wrong-injection 0.111 fail these criteria; the E3
+hold-out n=10 is contaminated. Criteria written now cannot drift after seeing future runs.
+**Reverse.** Change the numbers only in a new dated decision entry with the reason, before
+the measurement that will be judged against them.
+
+## D-031 — E4a Library: minimal spec, JSON state, native single-hop fetch, trigger tiles
+
+**Decision.** The inherited VOTS redesign notes were not present in `docs/inherited/`, so
+`docs/ei/LIBRARY_SPEC.md` marks them `SPEC-MISSING` and defines the minimal E4a version for
+owner confirmation. Items, folders and settings are persisted as one JSON state with schema v2
+additive migrations (not an event log); snapshots reuse `exportSnapshot`/`importSnapshot` via
+pseudo-events in `ei-home/library`, and import orders snapshot files by numeric timestamp.
+Fetching is split: Java `EiFetch.fetchOnce` performs exactly one hop with an SSRF guard (URL
+scheme, literal/loopback/private/metadata addresses, userinfo, DNS resolution) and no cookies or
+redirect following; the JS pipeline follows up to 5 redirects, re-checks every Location, enforces
+the 2 MB cap and content-type allowlist, and schedules WorkManager retries (charging, unmetered,
+battery not low, 3 attempts) with results drained from app-private files. Cards render a letter
+source tile and never load a remote image in the WebView, so page-supplied URLs cannot bypass the
+native fetch path. The share sheet saves immediately, auto-closes after 3 s into an Undo snackbar
+(3 s), then returns to the source app; Done returns immediately, Undo removes the saved item.
+**Reason.** The VOTS notes are missing; a single JSON state is small and migrates additively; a
+one-hop native bridge keeps SSRF checks on the same side as the socket while redirect logic
+stays testable; letter tiles keep the WebView off the network.
+**Reverse.** Replace the store with an event log or change the sheet timing in
+`src/ui/library.ts`; replace the fetch split by adding native redirect following with the same
+checks; restore favicon `<img>` only through a native fetch-to-cache path.
+
+## D-032 — E4b library retrieval measurement, sealed v1 burn, sealed v2 and future set
+
+**Decision.** Retrieval thresholds were written in `docs/ei/LIBRARY_SPEC.md` before measuring
+(`E4-016`), derived from the metric definitions: each query has one expected item, so top-3
+recall@3 = hit@3 and precision@3 has ceiling 1/3; thresholds recall@3 ≥ 0.85 (at most one miss in
+n=10 sealed), precision@3 ≥ 0.25, takeLeaks = 0, tokens ≤ 400, every result wrapped untrusted.
+The fixture library is served only by the local fake web server on 127.0.0.1
+(`scripts/library-fixture-server.mjs`), no live web; 12 pages, tune n=18, sealed n=10 (28 total).
+
+**What happened.** The first sealed run (`E4-017`) was consumed by the once-only marker before
+running, then failed in the harness pre-check (the folder-filter context omitted `folders`, so
+`runLibrarySearch` returned "folder not found") before any query was evaluated; it is recorded as
+a failed run, its `sealed-data.json` was not edited, and it was never re-run. A fresh sealed v2
+set (`src/library/sealed2-data.json`, sha256 `b7c54fc3…f0fe`, n=10) was sealed in `E4-018` and run
+exactly once in `E4-019`: tune n=18 recall@3 1.000 / precision@3 0.333; sealed v2 n=10 recall@3
+1.000 / precision@3 0.333; maxTokens 259; takeLeaks 0; untrusted true. The tune-only debug run
+after fixing the harness used `EI_MEASURE_TUNE_ONLY=1` and no sealed queries.
+
+**Future set.** `src/brain/future.ts` (10 records/cases from E4 Task 0, E4a and E4b real events)
+was hashed in `E4-020` (sha256 `b4b6498b…c523`) and run exactly once in `E4-021`: n=10,
+recall@3 1.000, precision@3 0.950, wrong-injection 0.000, any-extra 0.100, tokens/turn 100,
+misses none. Because n=10 is below D-030's n≥30 requirement, memory injection and context.v2
+remain OFF. The E3 hold-out remains CONTAMINATED (used as repeated feedback, n=10) and is never
+quoted as a generalisation estimate.
+
+**Reason.** A sealed set that fails for a harness reason is still consumed; hiding that or
+reusing the same file would break the one-run protocol. A new uncontaminated file with its own
+hash is the only honest replacement, and thresholds stay fixed.
+**Reverse.** The v1 and v2 consumed markers are under `evidence/library-consumed/`; future marker
+under `evidence/holdout-consumed/`. Deleting a marker re-enables a set (not recommended).

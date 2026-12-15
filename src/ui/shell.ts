@@ -54,12 +54,7 @@ export function renderHeader(title: string): string {
   </header>`;
 }
 
-const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark' | 'files'>, { title: string; body: string; phase: string }> = {
-  library: {
-    title: 'library',
-    body: 'No sources yet. E4 adds share-sheet intake, dedupe, readable excerpts, BM25 search and citations. Fetched page text is always treated as data, never instructions.',
-    phase: 'lands in E4 · library',
-  },
+const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark' | 'files' | 'library'>, { title: string; body: string; phase: string }> = {
   build: {
     title: 'build',
     body: 'No preview runtime yet. E5 bundles esbuild-wasm and a sandboxed, CSP-locked preview with last-good-render and an error overlay.',
@@ -73,15 +68,17 @@ function homeScreen(): string {
     <h1>evolving intelligence</h1>
     <p>ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.</p>
     <div class="ei-note">
-      <b>Memory release.</b> This build is E3a: a scoped workspace, safe file copy/move/trash,
-      provider keys kept in the Keystore, and a brain that records confirmed decisions and failures
-      with their evidence. Memory records and measures only — it is not injected into prompts yet,
-      and the library, build sandbox and evolution engine are still not here. Each tab says
+      <b>Library release.</b> This build is E4a: a scoped workspace, safe file copy/move/trash,
+      provider keys kept in the Keystore, a brain that records confirmed decisions and failures,
+      and a Library with share-sheet intake, native fetch, folders and hash-chained snapshots.
+      Memory is recorded but not injected into prompts yet; the Library is not wired to the agent
+      until E4b; the build sandbox and evolution engine are still not here. Each tab says
       honestly what it does not do.
     </div>
     <div class="ei-status-row">
       <span class="ei-chip">evolution: baseline</span>
       <span class="ei-chip">memory: off</span>
+      <span class="ei-chip">library: local</span>
       <span class="ei-chip" id="ei-providers-chip" data-testid="providers-chip">providers: none</span>
     </div>
     <div class="ei-stamp" aria-label="build stamp">
@@ -95,6 +92,7 @@ export function renderScreen(tab: TabId): string {
   if (tab === 'home') return homeScreen();
   if (tab === 'spark') return '<div id="ei-spark"></div>';
   if (tab === 'files') return '<div id="ei-files"></div>';
+  if (tab === 'library') return '<div id="ei-library"></div>';
   const p = PLACEHOLDERS[tab];
   return `<section class="ei-empty">
     ${wordmarkSvg()}

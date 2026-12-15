@@ -5,6 +5,18 @@ import { MemoryWorkspace, type Workspace } from '../agent/workspace';
 import { loadSession, saveSession } from '../agent/session';
 import { MODE_POLICY } from '../agent/modes';
 import type { Mode, RunState } from '../agent/types';
+import { library } from '../library/runtime';
+import { runLibrarySearch } from '../library/tools';
+import { citationChips } from '../library/citations';
+import {
+  attachmentChips,
+  buildScopedTask,
+  getAttachedFromLibrary,
+  parseFolderMentions,
+  setAttachedFromLibrary,
+  takeAskWithSelection,
+} from '../library/composer';
+import { openLibraryItem } from './library';
 
 const workspace = new MemoryWorkspace('/workspace');
 const traces = new TraceRecorder('unset');
@@ -12,6 +24,9 @@ const traces = new TraceRecorder('unset');
 let run: AgentRun | null = null;
 let mode: Mode = 'build';
 let busy = false;
+let attachments: string[] = [];
+let attachOpen = false;
+let mentionedFolders: string[] = [];
 
 function verify(ws: Workspace) {
   const files = ws.list();
@@ -103,6 +118,48 @@ function renderDod(state: RunState): string {
   </section>`;
 }
 
+function renderAssistant(text: string): string {
+  const chips = citationChips(text);
+  if (!chips.length) return `<div class="ei-msg">${escapeHtml(text)}</div>`;
+  let out = '';
+  let at = 0;
+  for (const c of chips) {
+    out += escapeHtml(text.slice(at, c.start));
+    out += `<button class="ei-cite" data-cite-id="${escapeHtml(c.id)}">${escapeHtml(c.id)}</button>`;
+    at = c.end;
+  }
+  out += escapeHtml(text.slice(at));
+  return `<div class="ei-msg">${out}</div>`;
+}
+
+function renderAttachments(): string {
+  const items = library().items();
+  const chips = attachmentChips(items, attachments);
+  const folders = mentionedFolders.map((id) => library().folder(id)?.name ?? id);
+  const picker = attachOpen
+    ? `<div class="ei-attach-picker" data-testid="attach-picker">
+        <div class="ei-card-head"><span class="ei-card-kicker">attach from library</span><button class="ei-chip" data-close-attach="1">close</button></div>
+        ${
+          items.length
+            ? items
+                .map(
+                  (it) => `<label class="ei-attach-row">
+                    <input type="checkbox" data-attach-id="${escapeHtml(it.id)}" ${attachments.includes(it.id) ? 'checked' : ''} />
+                    <span>${escapeHtml(it.title ?? it.domain)} <span class="ei-muted">${escapeHtml(it.domain)}</span></span>
+                  </label>`,
+                )
+                .join('')
+            : '<div class="ei-note">The library is empty. Share a link or save one from the Library tab first.</div>'
+        }
+      </div>`
+    : '';
+  return `<div class="ei-attach-bar" data-testid="composer-scope">
+    <span class="ei-chip is-ok" data-scope-chip="1" ${folders.length ? '' : 'hidden'}>@${escapeHtml(folders.join(' @'))}</span>
+    ${chips.map((c) => `<span class="ei-chip" data-attached-id="${escapeHtml(c.id)}">${escapeHtml(c.label)} <button class="ei-chip-x" data-remove-attach="${escapeHtml(c.id)}">×</button></span>`).join('')}
+    ${picker}
+  </div>`;
+}
+
 function render(): void {
   const mount = document.getElementById('ei-spark');
   if (!mount) return;
@@ -118,20 +175,25 @@ function render(): void {
     <div class="ei-seg-group" role="group" aria-label="mode">${modeButtons}</div>
     <p class="ei-mode-desc">${MODE_POLICY[mode].description}</p>
     <div class="ei-composer">
-      <textarea id="ei-task" rows="3" placeholder="ask ei to do something…">${escapeHtml(state?.task ?? '')}</textarea>
+      <div class="ei-composer-tools">
+        <button class="ei-chip" data-open-attach="1" data-testid="attach-from-library">Attach from Library</button>
+      </div>
+      ${renderAttachments()}
+      <textarea id="ei-task" rows="3" placeholder="ask ei to do something… (@Folder scopes the library)">${escapeHtml(state?.task ?? '')}</textarea>
       <button class="ei-btn ei-btn-primary ei-run" data-action="run" ${busy ? 'disabled' : ''}>${busy ? 'running…' : 'run'}</button>
     </div>
     <div class="ei-chips-row">
       <span class="ei-chip">provider: mock</span>
       <span class="ei-chip">workspace: in-memory (E2)</span>
       <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span>
+      <span class="ei-chip">library: local</span>
     </div>
     ${
       state
         ? `<div class="ei-status ${statusClass(state.phase)}" data-testid="status">${escapeHtml(state.statusLine)}</div>
            <div class="ei-messages">${state.messages
              .filter((m) => m.role === 'assistant')
-             .map((m) => `<div class="ei-msg">${escapeHtml(m.text)}</div>`)
+             .map((m) => renderAssistant(m.text))
              .join('')}</div>
            ${renderPlan(state)}
            ${state.writes.map(renderWrite).join('')}
@@ -149,14 +211,64 @@ function render(): void {
   mount.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((b) =>
     b.addEventListener('click', () => void act(b.dataset.action!, b.dataset.id)),
   );
+  mount.querySelectorAll<HTMLButtonElement>('[data-open-attach]').forEach((b) =>
+    b.addEventListener('click', () => {
+      attachOpen = !attachOpen;
+      render();
+    }),
+  );
+  mount.querySelectorAll<HTMLButtonElement>('[data-close-attach]').forEach((b) =>
+    b.addEventListener('click', () => {
+      attachOpen = false;
+      render();
+    }),
+  );
+  mount.querySelectorAll<HTMLInputElement>('[data-attach-id]').forEach((cb) =>
+    cb.addEventListener('change', () => {
+      const id = cb.dataset.attachId!;
+      if (cb.checked) attachments = [...new Set([...attachments, id])];
+      else attachments = attachments.filter((x) => x !== id);
+      setAttachedFromLibrary(attachments);
+      render();
+    }),
+  );
+  mount.querySelectorAll<HTMLButtonElement>('[data-remove-attach]').forEach((b) =>
+    b.addEventListener('click', () => {
+      attachments = attachments.filter((x) => x !== b.dataset.removeAttach);
+      setAttachedFromLibrary(attachments);
+      render();
+    }),
+  );
+  mount.querySelectorAll<HTMLButtonElement>('[data-cite-id]').forEach((b) =>
+    b.addEventListener('click', () => {
+      openLibraryItem(b.dataset.citeId!);
+      location.hash = '#/library';
+    }),
+  );
+  const taskEl = mount.querySelector<HTMLTextAreaElement>('#ei-task');
+  taskEl?.addEventListener('input', () => {
+    const found = parseFolderMentions(taskEl.value, library().folders()).mentioned.map((f) => f.id);
+    if (found.join(',') !== mentionedFolders.join(',')) {
+      mentionedFolders = found;
+      // Update only the scope strip so typing keeps focus.
+      const scope = mount.querySelector('[data-testid="composer-scope"]');
+      const folderChip = scope?.querySelector<HTMLElement>('[data-scope-chip]');
+      if (folderChip) {
+        folderChip.textContent = found.length ? `@${found.map((id) => library().folder(id)?.name ?? id).join(' @')}` : '';
+        folderChip.hidden = found.length === 0;
+      }
+    }
+  });
 }
 
 async function act(action: string, id?: string): Promise<void> {
   if (busy) return;
   try {
     if (action === 'run') {
-      const task = (document.getElementById('ei-task') as HTMLTextAreaElement | null)?.value?.trim();
-      if (!task) return;
+      const rawTask = (document.getElementById('ei-task') as HTMLTextAreaElement | null)?.value?.trim();
+      if (!rawTask) return;
+      const scoped = parseFolderMentions(rawTask, library().folders()).mentioned.map((f) => f.id);
+      const task = buildScopedTask(rawTask, { folderIds: scoped, attachedIds: attachments });
       busy = true;
       render();
       run = AgentRun.create(task, mode, {
@@ -165,6 +277,11 @@ async function act(action: string, id?: string): Promise<void> {
         traces,
         verify,
         persist: (s) => saveSession(s),
+        librarySearch: (input) =>
+          runLibrarySearch(input, {
+            items: () => library().items(),
+            folders: () => library().folders(),
+          }),
       });
       await run.start();
       lastSaved = run.state;
@@ -198,6 +315,13 @@ function escapeHtml(s: string): string {
 }
 
 export function mountSpark(): void {
+  const ask = takeAskWithSelection();
+  if (ask) {
+    attachments = ask.ids;
+    setAttachedFromLibrary(attachments);
+  } else {
+    attachments = getAttachedFromLibrary();
+  }
   if (!run && !lastSaved) restore();
   render();
 }

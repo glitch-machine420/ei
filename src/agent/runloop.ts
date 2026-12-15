@@ -7,6 +7,13 @@ import { WriteGate } from './writegate';
 import { SecurityViolation } from './pathscope';
 import type { Workspace } from './workspace';
 import { shadowForRun } from '../context/runtime';
+import {
+  isToolFailure,
+  wrapToolResultUntrusted,
+  type LibrarySearchInput,
+  type LibraryToolFailure,
+  type LibraryToolOutput,
+} from '../library/tools';
 
 export interface RunDeps {
   provider: ProviderAdapter;
@@ -17,6 +24,8 @@ export interface RunDeps {
   now?: () => string;
   /** `legacy` is the fallback runtime: no plan card, same write gate. */
   runtime?: 'graph' | 'legacy';
+  /** Flagged E4b hook: read-only library_search tool, if the library is wired. */
+  librarySearch?: (input: LibrarySearchInput) => LibraryToolOutput | LibraryToolFailure;
 }
 
 /**
@@ -74,6 +83,32 @@ export class AgentRun {
     this.state.messages.push({ role: 'assistant', text: reply.message });
     this.state.plan = reply.plan;
     this.state.planWrites = reply.writes ?? [];
+    // E4b flagged tool hook: only provider-declared tool calls are considered,
+    // and only the read-only library_search tool is executed. Untrusted page
+    // text is never parsed as a tool call.
+    if (this.deps.librarySearch && Array.isArray(reply.toolCalls) && reply.toolCalls.length) {
+      const results: NonNullable<RunState['toolResults']> = [];
+      const retrieved = new Set<string>();
+      for (const call of reply.toolCalls) {
+        if (call?.name !== 'library_search') continue;
+        const input = (call.args ?? {}) as unknown as LibrarySearchInput;
+        this.deps.traces.record('tool.call', 'agent', { tool: 'library_search', query: typeof input.query === 'string' ? input.query : null });
+        const out = this.deps.librarySearch(input);
+        if (isToolFailure(out)) {
+          results.push({ tool: 'library_search', untrusted: true, text: `<untrusted source="library_search">${JSON.stringify({ error: out.error })}</untrusted>` });
+          this.deps.traces.record('tool.result', 'agent', { tool: 'library_search', ok: false });
+        } else {
+          const ids = out.results.map((r) => r.id);
+          for (const id of ids) retrieved.add(id);
+          results.push({ tool: 'library_search', untrusted: true, text: wrapToolResultUntrusted(out), itemIds: ids });
+          this.deps.traces.record('tool.result', 'agent', { tool: 'library_search', count: ids.length, tokens: out.tokens });
+        }
+      }
+      if (results.length) {
+        this.state.toolResults = results;
+        this.state.retrievedIds = [...retrieved];
+      }
+    }
     if (!reply.plan) {
       this.state.phase = 'done';
       this.state.statusLine = 'answered — no plan or writes were proposed';

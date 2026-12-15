@@ -1,0 +1,19 @@
+# E4-010
+# cwd: /home/prp/Downloads/ei
+# cmd: npx vitest run tests/library-core.test.ts tests/library-redteam.test.ts
+# started: 2026-12-15T01:32:53Z
+# --- output ---
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/library-redteam.test.ts (36 tests) 83ms
+ ✓ tests/library-core.test.ts (12 tests) 50ms
+
+ Test Files  2 passed (2)
+      Tests  48 passed (48)
+   Start at  05:32:53
+   Duration  838ms (transform 329ms, setup 0ms, collect 494ms, tests 133ms, environment 1ms, prepare 329ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T01:32:55Z

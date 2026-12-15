@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { importSnapshot } from '../src/brain/snapshot';
 
@@ -8,13 +9,16 @@ import { importSnapshot } from '../src/brain/snapshot';
  * the pulled copy, so "the file imports cleanly on the phone" is not taken on
  * the phone's word alone.
  *
- * Skips unless EI_SNAPSHOT points at a file.
+ * Defaults to the snapshot pulled from the Pixel 8a in E3a and committed at
+ * evidence/device/e3a-brain-snapshot.jsonl; EI_SNAPSHOT can point at another.
  */
-const path = process.env.EI_SNAPSHOT;
+const committed = fileURLToPath(new URL('../evidence/device/e3a-brain-snapshot.jsonl', import.meta.url));
+const path = process.env.EI_SNAPSHOT ?? committed;
 
-describe.skipIf(!path || !existsSync(path))('device snapshot file', () => {
+describe('device snapshot file', () => {
   it('verifies its hash chain line by line', () => {
-    const result = importSnapshot(readFileSync(path!, 'utf8'));
+    expect(existsSync(path)).toBe(true);
+    const result = importSnapshot(readFileSync(path, 'utf8'));
     expect(result.ok).toBe(true);
     expect(result.quarantined).toEqual([]);
     expect(result.events.length).toBeGreaterThan(0);
@@ -22,7 +26,8 @@ describe.skipIf(!path || !existsSync(path))('device snapshot file', () => {
   });
 
   it('contains no key-shaped text', () => {
-    const text = readFileSync(path!, 'utf8');
+    expect(existsSync(path)).toBe(true);
+    const text = readFileSync(path, 'utf8');
     expect(text).not.toMatch(/sk-[A-Za-z0-9-]{16,}/);
     expect(text).not.toContain('sk-ei-CANARY-0000');
   });

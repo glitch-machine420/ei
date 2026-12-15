@@ -1,0 +1,17 @@
+# E4-013
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ dumpsys\ window\ \|\ grep\ mCurrentFocus\ \|\ head\ -1\;\ sha256sum\ evidence/device/e4a-share-sheet.png\ evidence/device/e4a-after-autoclose.png\ evidence/device/e4a-library-portrait.png\ evidence/device/e4a-library-landscape.png\;\ ls\ -l\ evidence/device/e4a-share-sheet.png\ evidence/device/e4a-after-autoclose.png\ evidence/device/e4a-library-portrait.png\ evidence/device/e4a-library-landscape.png
+# started: 2026-12-15T01:33:25Z
+# --- output ---
+  mCurrentFocus=Window{2377c26 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+aae37220e85812724ee7216fce73c087e301b8eb324def513be0697bf7ebae9c  evidence/device/e4a-share-sheet.png
+8af1a92b8f578228e17d8eac54756382ec9904ac54066bdfbcb6b4b07ab61307  evidence/device/e4a-after-autoclose.png
+cb361ea7585b0c46fd3e0c2feab2e5c4ad4e2bccb9e3113e882c30235cd0dee3  evidence/device/e4a-library-portrait.png
+dfff6d043a2982b7fbf25c7d95bb12b1dd62c232c235c738444ab4d58c6c1dd3  evidence/device/e4a-library-landscape.png
+-rw-rw-r-- 1 prp prp 619180 Dec 15 05:29 evidence/device/e4a-after-autoclose.png
+-rw-rw-r-- 1 prp prp 108854 Dec 15 05:28 evidence/device/e4a-library-landscape.png
+-rw-rw-r-- 1 prp prp 180090 Dec 15 05:28 evidence/device/e4a-library-portrait.png
+-rw-rw-r-- 1 prp prp 157006 Dec 15 05:27 evidence/device/e4a-share-sheet.png
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T01:33:26Z

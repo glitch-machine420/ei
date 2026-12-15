@@ -1,0 +1,12 @@
+# E4-004
+# cwd: /home/prp/Downloads/ei
+# cmd: node -e const\ cases=\[...Array\(16\).fill\(1\)\,2\,2\]\;\ const\ maxPrecision=cases.reduce\(\(a\,b\)=\>a+Math.min\(3\,b\)\,0\)/3/cases.length\;\ console.log\(\'tune\ cases\ n=\'+cases.length+\'\ single=\'+cases.filter\(x=\>x===1\).length+\'\ double=\'+cases.filter\(x=\>x===2\).length\)\;\ console.log\(\'max\ precision@3\ with\ 3-hit\ window\ =\ \(16\*1\ +\ 2\*2\)/\(3\*18\)\ =\ 20/54\ =\ \'+maxPrecision.toFixed\(4\)\)\;\ console.log\(\'original\ threshold\ 0.5\ reachable\?\'\,\ 0.5\<=maxPrecision\)\;\ console.log\(\'observed\ first-run\ precision\ 0.361\;\ new\ threshold\ 0.30\ sits\ below\ it\'\)\;
+# started: 2026-12-14T22:43:01Z
+# --- output ---
+tune cases n=18 single=16 double=2
+max precision@3 with 3-hit window = (16*1 + 2*2)/(3*18) = 20/54 = 0.3704
+original threshold 0.5 reachable? false
+observed first-run precision 0.361; new threshold 0.30 sits below it
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T22:43:01Z

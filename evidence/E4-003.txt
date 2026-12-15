@@ -1,0 +1,21 @@
+# E4-003
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ \'E3\ holdout\ consumed\ marker:\'\;\ cat\ evidence/holdout-consumed/e3-c555994f35409364e9b430fb62ebe57396410cde6df4ba04f3fc12d2a4963edf.json\;\ echo\ \'future\ set\ files:\'\;\ ls\ -l\ src/brain/future.ts\;\ sha256sum\ src/brain/future.ts
+# started: 2026-12-14T22:43:00Z
+# --- output ---
+E3 holdout consumed marker:
+{
+  "set": "e3",
+  "file": "src/brain/holdout.ts",
+  "sha256": "c555994f35409364e9b430fb62ebe57396410cde6df4ba04f3fc12d2a4963edf",
+  "consumedAt": "2026-12-14T21:28:01Z",
+  "ledgerId": "E3-014",
+  "contaminated": true,
+  "note": "contaminated: used as repeated feedback; ran on every npm test in E3; never a generalisation estimate; n=10"
+}
+future set files:
+-rw-rw-r-- 1 prp prp 4209 Dec 15 02:41 src/brain/future.ts
+a191ca714018fa83f370643cf0919bebe06a405a2bf5db10818ba4e77d198750  src/brain/future.ts
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T22:43:00Z
