@@ -7,12 +7,12 @@
  * which is measured with the same code path so the comparison is honest.
  */
 
-import { estimateTokens, search } from './retrieve';
+import { estimateTokens, search } from '../../../src/brain/retrieve';
 import { HOLDOUT_CASES } from './holdout';
 import { FUTURE_CASES, FUTURE_RECORDS } from './future';
 import { SEED_RECORDS, TUNE_CASES, type SeedCase, type SeedRecord } from './seed';
-import { BrainStore } from './store';
-import type { BrainRecord } from './types';
+import { BrainStore } from '../../../src/brain/store';
+import type { BrainRecord } from '../../../src/brain/types';
 
 export interface CaseResult {
   id: string;

@@ -8,7 +8,7 @@
  * at the final run.
  */
 
-import type { Confidence, RecordKind } from './types';
+import type { Confidence, RecordKind } from '../../../src/brain/types';
 
 export interface SeedRecord {
   key: string;

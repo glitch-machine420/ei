@@ -175,3 +175,4 @@
 | G1-2 | flush pollution reproduced pre-fix (test failed), fixed via fresh seededWorkspace per run + diffAgainstSeed; suite 404 | 0 | `597097fa015ee220dc20c489d1a038f39b08951feb8d19163449a21ea51f6069` |
 | G1-3 | session redaction: task+user text stripped, traces.redact deep, 7-day expiry; suite 407 | 0 | `b6856884cde8e404a592ed8ae2253274744dd7fea61c988065a924038f6bf436` |
 | G1-4 | shadow gate: shadowForRun skipped when flag off (0 assembler calls), flag-on unchanged (1); suite 409 | 0 | `40e7de99dffdf3d29273114435e43d41de15afe34e9341d505b3f2501a519e39` |
+| G1-5 | orphan prune: requests.ts + brain graph/eval/future/seed/holdout moved to tests/fixtures; catalogue pending-UI note; build+suite 409 green | 0 | `7f2fcecfb8c27f8e885f527fc7fc465d71a714463c9b8d6c839ac8c37751f048` |

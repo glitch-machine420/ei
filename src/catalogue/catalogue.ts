@@ -2,7 +2,13 @@ import snapshotJson from './snapshot.json';
 
 /**
  * Provider catalogue (V4, D-042): a dated models.dev snapshot (MIT) used as a
- * HINT LAYER only. Two axes are kept strictly separate:
+ * HINT LAYER only.
+ *
+ * Status: pending UI (G1 item 5) — no app surface consumes this module yet;
+ * it is kept wired to tests only until the provider-preset UI lands. Do not
+ * treat its presence as a shipped feature.
+ *
+ * Two axes are kept strictly separate:
  *
  * - Verification tier (per preset): how much ei trusts the preset's facts.
  *   'fixture' = proven against a real captured response on device;

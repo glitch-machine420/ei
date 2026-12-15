@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { runBaseline, runTune, seedStore } from '../src/brain/eval';
+import { runBaseline, runTune, seedStore } from './fixtures/brain/eval';
 import { BrainStore, type BrainStorage } from '../src/brain/store';
 
 /**

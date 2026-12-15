@@ -11,7 +11,7 @@ import { saveSession, loadSession, type SessionStorage } from '../src/agent/sess
 import { DEFAULT_FLAGS } from '../src/core/config';
 import { selectRuntime } from '../src/agent/runtime';
 import { selectEffort, EFFORT_PROFILES } from '../src/agent/effort';
-import { buildAnthropicRequest, buildGeminiRequest, buildOpenAiRequest, authHeaders } from '../src/agent/providers/requests';
+import { buildAnthropicRequest, buildGeminiRequest, buildOpenAiRequest, authHeaders } from './fixtures/requests';
 import type { VerificationResult } from '../src/agent/dod';
 
 function deps(over: Partial<ConstructorParameters<typeof AgentRun>[1]> = {}) {

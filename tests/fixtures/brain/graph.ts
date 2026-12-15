@@ -4,7 +4,7 @@
  * cycle-safe with hard caps. No visualisation in this phase.
  */
 
-import type { BrainRecord } from './types';
+import type { BrainRecord } from '../../../src/brain/types';
 
 export type EntityKind = 'project' | 'file' | 'module' | 'decision' | 'failure' | 'tool' | 'provider';
 

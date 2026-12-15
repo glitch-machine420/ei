@@ -59,3 +59,9 @@ the brief called out) was performed directly against source.
    REMOTE_AND_STAMP.md) — baseline pixel references are indicative only.
 5. **Injection/context.v2 remain OFF** — memory UX must present recording
    honestly ("recorded, not yet used") until owner GO.
+
+*Correction (G1 item 5, 2026-12-15): the "Real provider chat sending" row
+above predates V3. Real transport now exists (`src/agent/providers/real.ts`,
+device-proven vs fake server, V-003); the old `requests.ts` builders moved
+to `tests/fixtures/requests.ts`, and brain graph/eval/future/seed/holdout
+moved from `src/brain/` to `tests/fixtures/brain/` (test-only modules).

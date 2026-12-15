@@ -1,0 +1,11 @@
+# G1-5
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: grep importers; npx tsc --noEmit; npx vite build; npm test
+# started: 2026-12-15T12:23:56Z
+# --- output ---
+git mv: src/agent/providers/requests.ts -> tests/fixtures/requests.ts (builders kept for agent.test.ts shapes); src/brain/{graph,eval,future,seed,holdout}.ts -> tests/fixtures/brain/ (imports rewired ../../../src/brain/*); catalogue.ts header gains pending-UI note; TRUTH_AUDIT correction footnote added.
+Evidence: grep src for providers/requests|brain/graph|brain/eval = zero; tsc clean; vite build OK; full suite 409 passed.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T12:23:56Z

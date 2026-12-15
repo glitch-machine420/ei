@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { deriveDna, forgetFromDna, isDnaStale } from '../src/brain/dna';
-import { buildGraph, neighbours, removeNode } from '../src/brain/graph';
+import { buildGraph, neighbours, removeNode } from './fixtures/brain/graph';
 import type { BrainRecord } from '../src/brain/types';
 
 function rec(over: Partial<BrainRecord> & { id: string; title: string; text: string }): BrainRecord {
