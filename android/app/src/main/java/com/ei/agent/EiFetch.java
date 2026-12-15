@@ -9,6 +9,7 @@ import java.net.InetAddress;
 import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.net.UnknownHostException;
+import javax.net.ssl.HttpsURLConnection;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -157,6 +158,9 @@ public final class EiFetch {
         HttpURLConnection conn = null;
         try {
             conn = (HttpURLConnection) url.openConnection();
+            if (conn instanceof HttpsURLConnection) {
+                ((HttpsURLConnection) conn).setSSLSocketFactory(EiTls.systemTrustSocketFactory());
+            }
             conn.setInstanceFollowRedirects(false);
             conn.setUseCaches(false);
             conn.setRequestMethod("GET");
@@ -207,6 +211,30 @@ public final class EiFetch {
         } finally {
             if (conn != null) conn.disconnect();
         }
+    }
+
+    /** Exception class plus a redacted message for diagnostics; never includes credentials. */
+    public static String describeError(Throwable e) {
+        if (e == null) return "unknown";
+        Throwable root = e;
+        int guard = 0;
+        while (root.getCause() != null && root.getCause() != root && guard++ < 8) root = root.getCause();
+        String cls = root.getClass().getSimpleName();
+        if (cls.isEmpty()) cls = root.getClass().getName();
+        String outer = e.getClass().getSimpleName();
+        String prefix = outer.equals(cls) ? cls : outer + " (cause " + cls + ")";
+        String msg = redactMessage(root.getMessage());
+        return msg.isEmpty() ? prefix : prefix + ": " + msg;
+    }
+
+    static String redactMessage(String raw) {
+        if (raw == null) return "";
+        String s = raw.replaceAll("(?i)(bearer\\s+)[A-Za-z0-9._~+/=-]+", "$1[redacted]");
+        s = s.replaceAll("(?i)((?:api[_-]?key|key|token|secret|password|authorization)\\s*[=:]\\s*)[^&\\s,;]+", "$1[redacted]");
+        int q = s.indexOf('?');
+        if (q >= 0) s = s.substring(0, q) + "?[redacted]";
+        s = s.replaceAll("[\\p{Cntrl}]", " ").trim();
+        return s.length() > 240 ? s.substring(0, 240) + "..." : s;
     }
 
     /** Writes a worker result JSON into app-private storage for JS to drain. */

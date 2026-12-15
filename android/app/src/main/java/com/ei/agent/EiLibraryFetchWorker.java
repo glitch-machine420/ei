@@ -78,7 +78,7 @@ public class EiLibraryFetchWorker extends Worker {
             writeResult(itemId, 0, null, "", 0, current, "too many redirects");
             return Result.success();
         } catch (Exception e) {
-            return retryOrFail(prefs, itemId, attempts, e.getMessage() != null ? e.getMessage() : "fetch failed");
+            return retryOrFail(prefs, itemId, attempts, EiFetch.describeError(e));
         }
     }
 

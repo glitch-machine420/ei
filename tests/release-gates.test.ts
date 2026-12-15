@@ -41,6 +41,45 @@ describe('release hygiene: native configuration', () => {
     expect(config).toMatch(/<base-config cleartextTrafficPermitted="false"/);
   });
 
+  it('trusts only system CAs in both release and debug network security configs', () => {
+    for (const rel of [
+      'main/res/xml/network_security_config.xml',
+      'debug/res/xml/network_security_config.xml',
+    ]) {
+      const config = read(ANDROID, rel);
+      expect(config, rel).toMatch(/<trust-anchors>/);
+      const sources = [...config.matchAll(/<certificates\s+src="([^"]+)"\s*\/>/g)].map((m) => m[1]);
+      expect(sources, rel).toEqual(['system']);
+      expect(config, rel).not.toMatch(/src="user"/);
+      expect(config, rel).not.toMatch(/@raw/);
+    }
+  });
+
+  it('never trusts all certificates, pins a trust anchor, or disables hostname verification', () => {
+    const javaFiles = [
+      'main/java/com/ei/agent/EiFetch.java',
+      'main/java/com/ei/agent/EiLibraryPlugin.java',
+      'main/java/com/ei/agent/EiLibraryFetchWorker.java',
+      'main/java/com/ei/agent/EiTls.java',
+    ];
+    const sources = javaFiles.map((rel) => [rel, read(ANDROID, rel)] as const);
+    for (const [rel, source] of sources) {
+      expect(source, rel).not.toMatch(/setHostnameVerifier|setDefaultHostnameVerifier/);
+      expect(source, rel).not.toMatch(/HostnameVerifier/);
+      expect(source, rel).not.toMatch(/TrustAll|ALLOW_ALL|trust-all/i);
+      expect(source, rel).not.toMatch(/TrustManager\s*\{\s*\}/);
+    }
+    // Only one custom X509TrustManager exists, and it delegates every check to the platform one.
+    const checking = sources.filter(([, source]) => /checkServerTrusted\s*\(/.test(source));
+    expect(checking.map(([rel]) => rel)).toEqual(['main/java/com/ei/agent/EiTls.java']);
+    const tls = read(ANDROID, 'main/java/com/ei/agent/EiTls.java');
+    expect(tls).toMatch(/startsWith\("system:"\)/);
+    expect(tls).not.toMatch(/startsWith\("user:"\)/);
+    expect(tls).toMatch(/platform\.checkServerTrusted\(chain, authType\)/);
+    expect(tls).toMatch(/platform\.checkServerTrusted\(alt, authType\)/);
+    expect(tls).toMatch(/platform\.checkClientTrusted\(chain, authType\)/);
+  });
+
   it('does not pin WebView debugging on for release builds', () => {
     const config = JSON.parse(read(ROOT, 'capacitor.config.json'));
     // Capacitor defaults this to "is the APK debuggable"; an explicit true would

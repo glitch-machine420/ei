@@ -43,7 +43,7 @@ public class EiLibraryPlugin extends Plugin {
             } catch (EiFetch.BlockedException e) {
                 call.reject(e.getMessage(), "EBLOCKED");
             } catch (Exception e) {
-                call.reject("network: " + e.getMessage(), "ENETWORK");
+                call.reject("network: " + EiFetch.describeError(e), "ENETWORK");
             }
         }).start();
     }

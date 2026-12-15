@@ -49,6 +49,7 @@ non-zero on any failure.
 | bridge logging | `android.loggingBehavior` stays `none`, because Capacitor otherwise prints every plugin payload (this is how a provider key reached logcat once). | `tests/provider-logs.test.ts`, plus the audit on the packaged config |
 | plugin payload logging | no ei plugin logs request or key material (`EiKeysPlugin`, `EiWorkspacePlugin` contain no `Log.*` or `System.out`). | `tests/provider-logs.test.ts` |
 | test hooks | see the hooks table above. | `tests/release-hooks.test.ts`, plus the audit's bundle scan |
+| TLS trust | All variants trust only system CAs: both main and debug `network_security_config.xml` declare `<trust-anchors><certificates src="system" /></trust-anchors>` and no user CA or bundled CA. No trust-all, no pinning, no hostname-verification override. `EiTls.java` only adds a fallback that replaces a server-sent cross-signed root with a system-trusted self-signed anchor having the identical subject and public key, then validates the chain through the platform TrustManager; it never accepts a chain the platform TrustManager would reject. | `tests/release-gates.test.ts` asserts system-only anchors in both configs, no `user`/`@raw` sources, no `HostnameVerifier` override, and only one delegating `X509TrustManager` (`EiTls.java`, AndroidCAStore `system:` aliases only). Device proof in D0 evidence: `https://example.com` plus OpenAI/Anthropic/Gemini/OpenRouter unauthenticated endpoints succeed, wrong-host/self-signed hosts fail. |
 
 ## Checks run at every gate
 
