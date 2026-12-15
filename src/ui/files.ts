@@ -26,7 +26,38 @@ let breadth: RootBreadth | null = null;
 let acked = false;
 let cwd = '';
 let entries: WorkspaceEntry[] = [];
-let preview: { path: string; text: string } | null = null;
+let preview: { path: string; text: string; size: number; lastModified: number } | null = null;
+
+const SYS_FOLDERS: { name: string; glyph: string; label: string }[] = [
+  { name: 'brain', glyph: '\u25cd', label: 'memory records' },
+  { name: 'library', glyph: '\u25a4', label: 'saved pages' },
+  { name: 'traces', glyph: '\u25ce', label: 'run recordings' },
+  { name: 'trash', glyph: '\u2715', label: 'deleted · restorable' },
+];
+
+function calmError(msg: string): string {
+  if (msg.includes('SECURITY_VIOLATION') || msg.includes('escapes') || msg.includes('traversal')) {
+    return 'That name points outside your chosen folder, so it was stopped.';
+  }
+  return msg;
+}
+
+function relWhen(ts: number): string {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const now = new Date();
+  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  if (day(d) === day(now)) return `${hhmm} today`;
+  if (day(now) - day(d) === 86400000) return 'yesterday';
+  return `${d.getDate()} ${d.toLocaleString('en', { month: 'short' })}`;
+}
+
+function typeLabel(path: string): string {
+  const ext = path.split('.').pop()?.toLowerCase() ?? '';
+  if (ext === 'txt' || ext === 'md' || ext === 'log') return 'plain text';
+  return ext ? `${ext} text` : 'plain text';
+}
 let error = '';
 let busy = false;
 let loaded = false;
@@ -82,10 +113,11 @@ function renderCrumbs(): string {
   const parts = cwd ? cwd.split('/') : [];
   const crumbs = [`<button class="ei-crumb" data-nav="">${esc(root.name ?? 'root')}</button>`];
   let acc = '';
-  for (const p of parts) {
+  parts.forEach((p, idx) => {
     acc = acc ? `${acc}/${p}` : p;
-    crumbs.push(`<span class="ei-crumb-sep">/</span><button class="ei-crumb" data-nav="${esc(acc)}">${esc(p)}</button>`);
-  }
+    const cur = idx === parts.length - 1 ? ' is-current' : '';
+    crumbs.push(`<span class="ei-crumb-sep">/</span><button class="ei-crumb${cur}" data-nav="${esc(acc)}" ${cur ? 'aria-current="true"' : ''}>${esc(p)}</button>`);
+  });
   return `<div class="ei-crumbs">${crumbs.join('')}</div>`;
 }
 
@@ -103,6 +135,21 @@ function renderRootWarning(): string {
   </section>`;
 }
 
+function renderSysGrid(): string {
+  const present = SYS_FOLDERS.filter((s) => entries.some((e) => e.isDirectory && e.name === s.name));
+  if (present.length < 3) return '';
+  return `<section class="ei-card" data-testid="ei-home-folders">
+    <div class="ei-card-head"><span class="ei-card-kicker">"e"i's own folders</span></div>
+    <div class="ei-sysgrid">
+      ${present
+        .map(
+          (s) => `<button class="ei-syscard" data-dir="${esc(s.name)}"><span class="ei-sysg" aria-hidden="true">${s.glyph}</span><b>${esc(s.name)}</b><small>${esc(s.label)}</small></button>`,
+        )
+        .join('')}
+    </div>
+  </section>`;
+}
+
 function renderEntries(): string {
   if (!entries.length) return `<div class="ei-note">This folder is empty.</div>`;
   return `<ul class="ei-files" data-testid="file-list">${entries
@@ -110,7 +157,7 @@ function renderEntries(): string {
       (e) => `<li class="ei-file" data-path="${esc(e.path)}">
         <button class="ei-file-main" data-${e.isDirectory ? 'dir' : 'file'}="${esc(e.path)}">
           <span class="ei-file-icon">${e.isDirectory ? '▸' : '·'}</span>
-          <span class="ei-file-name">${esc(e.name)}</span>
+          <span class="ei-file-name">${esc(e.name)}${e.lastModified ? `<span class="ei-file-when">${e.isDirectory ? 'changed ' : ''}${esc(relWhen(e.lastModified))}</span>` : ''}</span>
           <span class="ei-file-meta">${e.isDirectory ? 'folder' : human(e.size)}</span>
         </button>
         <button class="ei-file-op" data-menu="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="actions">···</button>
@@ -147,27 +194,26 @@ function renderTransfer(): string {
 function renderTrash(): string {
   if (!trashOpen) return '';
   return `<section class="ei-card" data-testid="trash-view">
-    <div class="ei-card-head"><span class="ei-card-kicker">trash</span><span class="ei-chip">${trashEntries.length}</span></div>
+    <div class="ei-card-head"><span class="ei-card-kicker">trash · ${trashEntries.length} item${trashEntries.length === 1 ? '' : 's'}</span></div>
     ${
       trashEntries.length === 0
         ? `<div class="ei-note">The trash is empty. Deleted files and folders wait here until you purge them.</div>`
-        : `<ul class="ei-files" data-testid="trash-list">${trashEntries
-            .map(
-              (t) => `<li class="ei-file" data-trash-id="${esc(t.id)}">
-                <span class="ei-file-main">
-                  <span class="ei-file-icon">${t.kind === 'directory' ? '▸' : '·'}</span>
-                  <span class="ei-file-name">${esc(t.name)}</span>
-                  <span class="ei-file-meta">${t.originalPath ? esc(t.originalPath) : 'unknown origin'} · ${human(t.bytes)}</span>
-                </span>
-                <span class="ei-file-ops">
-                  <button class="ei-file-op" data-restore="${esc(t.id)}">restore</button>
-                  <button class="ei-file-op" data-purge="${esc(t.id)}">purge</button>
-                </span>
-              </li>`,
-            )
-            .join('')}</ul>`
+        : trashEntries
+            .map((tr) => {
+              const parent = tr.originalPath?.includes('/')
+                ? `${tr.originalPath.slice(0, tr.originalPath.lastIndexOf('/'))}/`
+                : '';
+              const meta = `${human(tr.bytes)} · ${tr.originalPath ? `from ${esc(parent)}` : 'original place not recorded'}${tr.trashedAt ? ` · ${esc(relWhen(tr.trashedAt))}` : ''}`;
+              return `<div class="ei-trow" data-trash-id="${esc(tr.id)}">
+                <span>${esc(tr.name)}</span>
+                <span class="ei-trow-meta">${meta}</span>
+                <button class="ei-btn ei-btn-ghost ei-btn-sm" data-restore="${esc(tr.id)}">restore</button>
+                <button class="ei-btn ei-btn-danger ei-btn-sm" data-purge="${esc(tr.id)}">purge…</button>
+              </div>`;
+            })
+            .join('')
     }
-    <div class="ei-actions"><button class="ei-btn" data-action="close-trash">close trash</button></div>
+    <div class="ei-actions"><button class="ei-btn ei-btn-ghost" data-action="close-trash">close trash</button></div>
   </section>`;
 }
 
@@ -253,34 +299,37 @@ function render(): void {
         : `${renderRootWarning()}
            ${
              breadth?.broad && acked
-               ? `<div class="ei-status is-warn" data-testid="root-broad-ack">broad root in use — ei keeps its own files in ei-home</div>`
+               ? `<div class="ei-status is-warn" data-testid="root-broad-ack">You're using a wide folder. ei keeps its own files in ei-home.</div>`
                : ''
            }
-           <div class="ei-chips-row">
-             <span class="ei-chip is-ok">${esc(root.kind ?? 'root')}</span>
-             <span class="ei-chip">${esc(root.name ?? '')}</span>
-             <span class="ei-chip">${root.writable ? 'read/write' : 'read only'}</span>
-             ${typeof root.entryCount === 'number' && root.entryCount >= 0 ? `<span class="ei-chip">${root.entryCount} entries</span>` : ''}
-           </div>
+           <section class="ei-card" data-testid="workspace-head">
+             <div class="ei-card-head"><span class="ei-card-kicker">workspace</span></div>
+             <div class="ei-ws-name"><span class="ei-ws-ic" aria-hidden="true">▸</span>${esc(root.name ?? 'root')}</div>
+             <div class="ei-ws-meta">${esc(root.kind ?? 'root')} · ${root.writable ? 'read/write' : 'read only'}${typeof root.entryCount === 'number' && root.entryCount >= 0 ? ` · ${root.entryCount} entries` : ''}</div>
+           </section>
            ${
              breadth?.broad && !acked
                ? ''
                : `${renderCrumbs()}
            <div class="ei-actions">
-             <button class="ei-btn" data-action="new-folder" ${busy ? 'disabled' : ''}>new folder</button>
-             <button class="ei-btn" data-action="init-home" ${busy ? 'disabled' : ''}>create ei-home</button>
-             <button class="ei-btn" data-action="refresh" ${busy ? 'disabled' : ''}>refresh</button>
-             <button class="ei-btn" data-action="toggle-trash" ${busy ? 'disabled' : ''}>trash</button>
+             <button class="ei-btn ei-btn-ghost ei-btn-sm" data-action="new-folder" ${busy ? 'disabled' : ''}>new folder</button>
+             <button class="ei-btn ei-btn-ghost ei-btn-sm" data-action="init-home" ${busy ? 'disabled' : ''}>create ei-home</button>
+             <button class="ei-btn ei-btn-ghost ei-btn-sm" data-action="refresh" ${busy ? 'disabled' : ''}>refresh</button>
+             <button class="ei-btn ei-btn-ghost ei-btn-sm" data-action="toggle-trash" ${busy ? 'disabled' : ''}>trash</button>
            </div>
-           ${error ? `<div class="ei-status is-err" data-testid="files-error">${esc(error)}</div>` : ''}
+           ${error ? `<div class="ei-status is-err" data-testid="files-error">${esc(calmError(error))}</div>` : ''}
            ${renderTransfer()}
            ${renderTrash()}
+           ${renderSysGrid()}
            ${renderEntries()}
            ${
              preview
-               ? `<section class="ei-card" data-testid="file-preview">
-                    <div class="ei-card-head"><span class="ei-card-kicker">preview</span><span class="ei-mono">${esc(preview.path)}</span></div>
+               ? `<section class="ei-card" data-testid="file-preview" aria-label="file preview">
+                    <div class="ei-card-head"><span class="ei-card-kicker">preview</span></div>
+                    <div class="ei-path">${esc(preview.path)}</div>
+                    <div class="ei-reader-meta">${human(preview.size)}${preview.lastModified ? ` · changed ${esc(relWhen(preview.lastModified))}` : ''} · ${esc(typeLabel(preview.path))}</div>
                     <pre class="ei-preview">${esc(preview.text.slice(0, 4000))}</pre>
+                    <p class="ei-note" style="margin-top:10px">read-only — file changes go through the write gate in spark</p>
                   </section>`
                : ''
            }`
@@ -426,12 +475,14 @@ async function openDir(path: string): Promise<void> {
 async function openFile(path: string): Promise<void> {
   try {
     const res = await EiWorkspace.readText({ path: assertWorkspaceRelative(path) });
-    preview = { path: res.path, text: res.text };
+    const entry = entries.find((e) => e.path === path);
+    preview = { path: res.path, text: res.text, size: entry?.size ?? res.text.length, lastModified: entry?.lastModified ?? 0 };
     error = '';
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
   render();
+  document.querySelector<HTMLElement>('[data-testid="file-preview"]')?.scrollIntoView({ block: 'nearest' });
 }
 
 async function act(action: string): Promise<void> {
