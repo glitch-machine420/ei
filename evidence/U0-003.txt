@@ -1,0 +1,10 @@
+# U0-003
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: authored docs/ei/design/PROVIDERS_RESEARCH.md (research accessed 2026-12-15; sources in doc)
+# started: 2026-12-15T11:31:44Z
+# T3 providers: 30-row table (4 LIVE-verified, rest snapshot/DOCS?), models.dev MIT + schema verified live (330 providers), BYOK flows, local/LAN options, multi-key/budget ideas
+# sha256(docs/ei/design/PROVIDERS_RESEARCH.md)=a3a55e4a1b36378e209865a1e2b886d855998eee4634c3724435e449247d0939
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:31:44Z

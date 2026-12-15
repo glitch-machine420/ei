@@ -1,0 +1,10 @@
+# U0-002
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: authored docs/ei/design/RESEARCH.md (research accessed 2026-12-15; sources in doc)
+# started: 2026-12-15T11:31:44Z
+# T2 competitive research (ChatGPT/Claude/Gemini/Grok incl. Grok Bot verified, Perplexity, Manus/Cue, Cursor/Replit/Cline/Bolt/Lovable, BYOK clients, NotebookLM, Material 3 Expressive, Apple HIG) + FEATURE_MATRIX.md + PATTERNS.md
+# sha256(docs/ei/design/RESEARCH.md)=72cd38fc237841ffbcba6e6a6074a49bfa085fd10c37a1ce128c14969f291a6b
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:31:44Z

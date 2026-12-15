@@ -1,0 +1,10 @@
+# U0-001
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: authored docs/ei/design/TRUTH_AUDIT.md (research accessed 2026-12-15; sources in doc)
+# started: 2026-12-15T11:31:44Z
+# T1 truth audit: F1-F10 not provided (attachment empty); REAL vs MOCK by capability from source (spark.ts:275 MockProvider always; MemoryWorkspace spark.ts:21; no real chat sender; injection OFF; evolution absent)
+# sha256(docs/ei/design/TRUTH_AUDIT.md)=59eccecd415f4cf8ad4290097c9cd7141d1547b8ba2275e1dcdfd511cd90f6f1
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:31:44Z

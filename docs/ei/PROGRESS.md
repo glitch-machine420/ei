@@ -12,7 +12,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | E3 | Brain v1: memory, DNA, world graph, evidence gate, context assembler shadow | 14% | GATE PASSED (E3a + E3b); injection still off | 14% |
 | E4 | Library (VOTS): share intake, parsing, BM25, citations | 10% | GATE PASSED (E4a + E4b); one UNVERIFIED live device fetch; sealed v1 burned by harness bug | 9% |
 | D0 | Inserted: real-device HTTPS fix, design safety net (UI inventory, UI contract + facade, tokens/components; no visual change) | 0% | CLOSED (scope reduced per D-041: screen migration + tokens cancelled, replaced by Design Program; gate-d0-final passed C1/C2) | 0% |
-| DP | Design Program: discovery (U0), mockups, new UI build, deterministic capture regression | 4% | IN PROGRESS (U0 discovery) | 0% |
+| DP | Design Program: discovery (U0), mockups, new UI build, deterministic capture regression | 4% | IN PROGRESS (U0 discovery complete, gate-u0; mockups next, no code until approved) | 0% |
 | D1 | Design foundation: apply the chosen look | 6% | NOT STARTED | 0% |
 | E5 | Build & preview: esbuild-wasm, sandbox, repair loop | 8% | NOT STARTED | 0% |
 | E6 | Evolution engine: Think Tank, shadow tests, fitness, ledger, rollback | 11% | NOT STARTED | 0% |
@@ -35,6 +35,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | gate-e4a | 2026-12-15 | PASS (E4a half); share intake, store, native fetch pipeline, Library page, snapshot and 36 red-team cases proven on device; live public fetch UNVERIFIED (OS TLS rejection), real browser share not automated | E4-001…E4-015, `docs/ei/reports/E4a_REPORT.md` |
 | gate-e4b | 2026-12-15 | PASS; BM25 library_search read-only + untrusted wrap, citation gate, composer scoping/attachments, 36 bridge/injection tests, device proof; retrieval tune n=18 / sealed v2 n=10 recall@3 1.000; future n=10 recall@3 1.000 precision@3 0.950; sealed v1 burned by harness bug (declared); injection/context.v2 remain OFF (n=10<30) | E4-016…E4-026, `docs/ei/reports/E4b_REPORT.md` |
 | gate-d0-final | 2026-12-15 | PASS for C1+C2 scope (P1–P4 evidence); supersedes provisional gate-d0 (D-039). D0 phase credit stays 0% until P6 screen migrations + P7 tokens complete (no weight for unproven work) | D0-007…D0-014, `docs/ei/reports/D0_REPORT.md` |
+| gate-u0 | 2026-12-15 | PASS (documents only): truth audit, competitive research, provider research (models.dev MIT verified), features/gaps; no UI code written | U0-001…U0-004, `docs/ei/design/*` |
 
 ## Phase detail
 

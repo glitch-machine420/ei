@@ -66,14 +66,16 @@ Task 4 (tokens) — DONE (uncommitted refactor was present; now committed):
 - R2 DONE: masked pixel-diff tool + masks + self-test PASS; pre-design captures
   in docs/ei/ui/pre-design/; re-diffs explained (D0-017/018).
 - Design Program started (D-041): R5/R6 CANCELLED, weight moved to DP (4%).
-  U0 discovery in progress: REQUIREMENTS.md saved; REMOTE_AND_STAMP.md (R4).
+  U0 DONE (gate-u0): REQUIREMENTS/TRUTH_AUDIT/RESEARCH/FEATURE_MATRIX/PATTERNS/
+  PROVIDERS_RESEARCH/FEATURES in docs/ei/design/; REMOTE_AND_STAMP.md (R4).
+  Key truth: chat brain is MockProvider in all builds; no real chat sender.
 - Verification (D0-008): installed == eef6c75 artifact; 373 tests pass; tsc clean.
   Mismatches vs older docs: test count 373 not 367; latest build eef6c75 not ba32d5a.
 
 ## Next task
 
-U0: T1 truth audit (old audit attachment was empty — see design/TRUTH_AUDIT.md),
-T2 competitive research, T3 provider research, T4 features/gaps, gate-u0.
+U1 (owner mockups from PASTE_TO_CLAUDE digest; no UI code until approved).
+Open owner questions Q1–Q8 in docs/ei/PASTE_TO_CLAUDE.md.
 
 ## Open owner asks
 

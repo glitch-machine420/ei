@@ -1,0 +1,10 @@
+# U0-004
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: authored docs/ei/design/FEATURES.md (research accessed 2026-12-15; sources in doc)
+# started: 2026-12-15T11:31:44Z
+# T4 inventory + gaps: must = real adapter/workspace, budgets, activity feed+undo, risk tiers, seed packets, deterministic capture
+# sha256(docs/ei/design/FEATURES.md)=0e4c2548ebb26cd88c6bd41cfd9a87a3d4d7ef0cb8e6e87168182e773d48b624
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:31:44Z
