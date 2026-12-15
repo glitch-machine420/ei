@@ -1,0 +1,12 @@
+# G6-3
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: pixel-diff home post-home vs post-dock; npm test
+# started: 2026-12-15T14:45:44Z
+# --- output ---
+Dock skin (app.css): Spark item svg becomes raised accent disc (34px + 7px padding, accent-ink icon, translateY -4px); dock labels mono uppercase micro.
+Pixel: home post-dock vs post-home 13533px, bbox x83 y648 w920 h1697 (sparse): dock orb + uppercase label glyphs at bottom strip plus pointer artifacts at other heights (documented capture noise, cf. G2/G4). No layout shift in content above dock.
+Suite 414 at commit.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:45:44Z

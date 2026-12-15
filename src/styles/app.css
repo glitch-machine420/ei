@@ -222,6 +222,23 @@ button {
 .ei-dock-item.is-spark {
   color: var(--ei-accent);
 }
+/* G6 Nightshift orb: Spark is the primary action — raised jewel disc in the
+   thumb zone (centre of the dock), ink icon on accent fill. */
+.ei-dock-item.is-spark svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: var(--ei-accent);
+  color: var(--ei-accent-ink);
+  transform: translateY(-4px);
+}
+.ei-dock-item .ei-dock-label {
+  font-family: var(--ei-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 .ei-dock-item:disabled {
   opacity: 0.45;
 }

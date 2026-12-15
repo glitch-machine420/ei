@@ -195,3 +195,4 @@
 | G4-5 | one overlay z tier: settings 40->30 (.ei-z-overlay), overlay-high token retired; splash keeps z-top; pixel-neutral by single-sheet invariant; suite 414 | 0 | `8b9c1c10bfa5b7bb514e12bd815a73a13106577fa3db11d0597dcbcada7d10ae` |
 | G6-1 | Nightshift token overlay (palette/radius/display font; warn kept AA 5.29-6.39); all pairs AA; palette-only pixel deltas vs PRE; suite 414 | 0 | `14330dfb18ea361f42ac3c8f165ec16811441e379005a47f0f624b16d600f35b` |
 | G6-2 | shell/home skin: status-strip header, serif hero, instrument note; home diff localized; spark-pop chain via PRE (tokens capture blank, documented); suite 414 | 0 | `63fa38fc997156bd41b9b2c07c4033a1f73ba7b506f8e50426559c12ea768ff8` |
+| G6-3 | dock skin: raised Spark orb disc + mono uppercase labels; home diff dock-localized (+pointer artifacts); suite 414 | 0 | `56d054c8b1acde1c69c810ecd72d6eb8a5dd554d714f32fcad9e0b44cc13efbd` |
