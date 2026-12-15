@@ -1,0 +1,14 @@
+# G4-3
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: CDP captures + pixel-diff; device-check g4-library-interact.js + g4-share-*.js; npm test
+# started: 2026-12-15T13:58:20Z
+# --- output ---
+Library migrated: share sheet via syncSheet('library-share', wrap host, backdrop allowed -> closeShare(false) snack transition; snack stays timer toast); item detail inline-mode sheet (Escape/back close, focus trap, scroll-lock; same markup).
+Pixel-diff share sheet opened (CDP capture, seeded+frozen status/timestamp, nomask exact): ZERO (0 differing px). Baseline artefact d149c8e vs migrated b366cc4.
+CDP interactions: detailOpen/scrollLocked/escapeClosesDetail/scrollUnlockedAfterEscape/backClosesDetail all true; share backdrop->snack, Escape->snack, back->snack all true with sheet gone.
+Capture determinism notes: status-dot fetch race frozen via simulateFetch-before-intent; wall-clock timestamps frozen via seed-then-dedupe; scrollbar thumb settled/clipped capture-side only.
+Suite 414 at migration.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:58:20Z

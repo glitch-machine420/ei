@@ -15,6 +15,7 @@ import { setAskWithSelection } from '../library/composer';
 import { TIERS, type LibraryItem, type Tier } from '../library/types';
 import { EiWorkspace } from '../workspace/native';
 import { esc } from '../core/escape';
+import { openSheet, syncSheet } from '../core/sheet';
 
 function humanTime(ms: number): string {
   const d = new Date(ms);
@@ -335,6 +336,24 @@ function render(): void {
       ${renderUndo()}
     </div>`;
     wire(mount);
+    // G4: item detail rides the primitive in inline mode (same markup; no
+    // backdrop element — Escape/back close it, focus traps within).
+    const det = mount.querySelector<HTMLElement>('[data-testid="library-item-detail"]');
+    if (det) {
+      openSheet({
+        key: 'library-detail',
+        host: det,
+        dismissOnBackdrop: false,
+        onClose: () => {
+          if (state.openId) {
+            state.openId = null;
+            render();
+          }
+        },
+      });
+    } else {
+      syncSheet('library-detail', null);
+    }
   }
   renderOverlay();
 }
@@ -389,6 +408,23 @@ function renderOverlay(): void {
     state.share.touched = true;
     library().setTake(state.share.item.id, takeInput.value);
   });
+  // G4: share sheet rides the sheet primitive (backdrop/Escape/back close
+  // into the same snack transition as timer auto-close; the snack itself
+  // stays a timer toast, not a sheet). Rebind per render (wrap recreated).
+  if (state.share && !state.share.snack) {
+    const wrap = root.querySelector<HTMLElement>('.ei-sheet-wrap');
+    if (wrap) {
+      syncSheet('library-share', {
+        host: wrap,
+        dismissOnBackdrop: true,
+        onClose: (reason) => {
+          if (reason !== 'api') closeShare(false);
+        },
+      });
+    }
+  } else {
+    syncSheet('library-share', null);
+  }
 }
 
 function clearShareTimers(): void {
