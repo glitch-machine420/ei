@@ -1,0 +1,11 @@
+# G1-3
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npx vitest run tests/session-redaction.test.ts; npm test; tsc
+# started: 2026-12-15T12:21:00Z
+# --- output ---
+saveSession: task='' + user messages blanked + deep traces.redact before write; loadSession expires >7d (removes key).
+tests/session-redaction.test.ts 3 passed; tests/agent.test.ts round-trip updated to new contract (task absent from stored JSON). Full suite 407 passed, tsc clean.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T12:21:00Z

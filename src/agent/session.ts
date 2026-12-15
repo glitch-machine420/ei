@@ -1,4 +1,5 @@
 import type { RunState } from './types';
+import { redact } from './traces';
 
 const KEY = 'ei-session-v1';
 
@@ -22,9 +23,22 @@ function browserStorage(): SessionStorage | null {
   }
 }
 
+/** Sessions older than this are expired on load (G1 item 3). */
+export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 export function saveSession(state: RunState, storage: SessionStorage | null = browserStorage()): void {
   if (!storage) return;
-  const env: SessionEnvelope = { version: 1, savedAt: new Date().toISOString(), state };
+  // G1 item 3: task text never persists (neither the task field nor the
+  // user-role message echoing it), and the whole state passes through the
+  // same deep redaction as traces/brain records before it touches storage
+  // (blueprint finding 3). Assistant messages/plans/writes are kept.
+  const withoutTask: RunState = {
+    ...state,
+    task: '',
+    messages: state.messages.map((m) => (m.role === 'user' ? { ...m, text: '' } : m)),
+  };
+  const clean = redact(withoutTask).value as RunState;
+  const env: SessionEnvelope = { version: 1, savedAt: new Date().toISOString(), state: clean };
   storage.setItem(KEY, JSON.stringify(env));
 }
 
@@ -35,6 +49,11 @@ export function loadSession(storage: SessionStorage | null = browserStorage()): 
     if (!raw) return null;
     const env = JSON.parse(raw) as SessionEnvelope;
     if (env.version !== 1 || !env.state) return null;
+    const savedAt = Date.parse(env.savedAt);
+    if (!Number.isFinite(savedAt) || Date.now() - savedAt > SESSION_TTL_MS) {
+      storage.removeItem(KEY);
+      return null;
+    }
     return env.state;
   } catch {
     return null;

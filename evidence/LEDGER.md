@@ -173,3 +173,4 @@
 | V-005 | V5 specs + V6 design: provider system, feature registry, UI ports, capture mode, design lint; local/LAN raw-socket design, Android 17 permission verified, impl. deferred (V6b) | 0 | `8e9ae0a2ea7e1bf5ee2fe7f430934eaae2693c584aa2e166a3a807786e18d1d4` |
 | G1-1 | shared esc() in core/escape replaces 5 local copies; check-escape lint pass + planted-interpolation fires; suite 402 | 0 | `a8c9083e485d4205dd2e35b10bbd9f4d7262e04698b17841d80af5beeeeee3c5` |
 | G1-2 | flush pollution reproduced pre-fix (test failed), fixed via fresh seededWorkspace per run + diffAgainstSeed; suite 404 | 0 | `597097fa015ee220dc20c489d1a038f39b08951feb8d19163449a21ea51f6069` |
+| G1-3 | session redaction: task+user text stripped, traces.redact deep, 7-day expiry; suite 407 | 0 | `b6856884cde8e404a592ed8ae2253274744dd7fea61c988065a924038f6bf436` |

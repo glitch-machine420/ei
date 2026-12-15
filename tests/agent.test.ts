@@ -247,7 +247,9 @@ describe('session', () => {
     const run = AgentRun.create('make a greeting', 'build', { ...d, persist: (s) => saveSession(s, storage) });
     await run.start();
     const restored = loadSession(storage);
-    expect(restored?.task).toBe('make a greeting');
+    // G1 item 3: task text never persists (was 'make a greeting' pre-fix).
+    expect(restored?.task).toBe('');
+    expect(mem.get('ei-session-v1')).not.toContain('make a greeting');
     expect(restored?.phase).toBe('awaiting_plan');
   });
 });
