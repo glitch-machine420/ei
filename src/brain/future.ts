@@ -60,6 +60,33 @@ export const FUTURE_RECORDS: SeedRecord[] = [
     confidence: 'high',
     evidenceRefs: ['file:docs/ei/BRAIN_SPEC.md'],
   },
+  {
+    key: 'library-webview-image',
+    kind: 'failure',
+    title: 'Library card rendered a remote favicon in the WebView',
+    text: 'The first Library card rendered the stored favicon in an img tag. That would make the WebView fetch a page-supplied URL directly, bypassing the native-only SSRF-guarded fetch pipeline and potentially sending WebView cookies; it also showed a broken tile. Fixed by using a letter tile so card rendering makes no network request.',
+    tags: ['library', 'security', 'fetch', 'webview', 'repair'],
+    confidence: 'high',
+    evidenceRefs: ['file:src/ui/library.ts'],
+  },
+  {
+    key: 'library-snapshot-order',
+    kind: 'failure',
+    title: 'Snapshot import chose the lexicographically last filename',
+    text: 'Library snapshot import sorted filenames as strings, so snapshot-9999999999999 shadowed a clean export named snapshot-1797297432147. The device proof read the older tampered snapshot for both a clean import and a tamper test. Fixed by ordering snapshot filenames by their numeric timestamp.',
+    tags: ['library', 'snapshot', 'ordering', 'repair'],
+    confidence: 'high',
+    evidenceRefs: ['file:src/ui/library.ts'],
+  },
+  {
+    key: 'library-settings-notice',
+    kind: 'failure',
+    title: 'Library export and import notices were hidden while settings was open',
+    text: 'The Library page rendered the notice only on the list panel, so export, import and tamper results produced while the settings panel was open never appeared, and the device script timed out waiting for them. Fixed by rendering the notice above both panels.',
+    tags: ['library', 'ui', 'notice', 'repair'],
+    confidence: 'high',
+    evidenceRefs: ['file:src/ui/library.ts'],
+  },
 ];
 
 export const FUTURE_CASES: SeedCase[] = [
@@ -68,4 +95,7 @@ export const FUTURE_CASES: SeedCase[] = [
   { id: 'f03', query: 'why are the snapshot tests no longer skipped?', expect: ['snapshot-fixture'] },
   { id: 'f04', query: 'which definitions of the context invariants won?', expect: ['rctx-authoritative'] },
   { id: 'f05', query: 'when can memory injection be turned on?', expect: ['injection-criteria'] },
+  { id: 'f06', query: 'why does a library card not load a remote favicon image?', expect: ['library-webview-image'] },
+  { id: 'f07', query: 'why was a tampered library snapshot imported instead of the new export?', expect: ['library-snapshot-order'] },
+  { id: 'f08', query: 'why did the library export notice not show in settings?', expect: ['library-settings-notice'] },
 ];

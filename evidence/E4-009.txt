@@ -1,0 +1,54 @@
+# E4-009
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c npm\ run\ typecheck\ \&\&\ npm\ test
+# started: 2026-12-15T01:32:42Z
+# --- output ---
+
+> ei@0.1.0 typecheck
+> tsc --noEmit
+
+
+> ei@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+stdout | tests/brain-eval.test.ts > memory measurement: tune set > meets the thresholds written before the run (n=18)
+tune (n=18): recall@3=1.000 precision@3=0.759 wrong=0.111 anyExtra=0.444 tokens/turn=83 misses=none
+
+ ✓ tests/brain-eval.test.ts (3 tests) 127ms
+stdout | tests/context-shadow.test.ts > shadow mode proof: 30 turns, flag off vs on > reports the latency overhead of building the shadow payload
+shadow overhead: 0.524 ms/turn (off-run total 0.00 ms, on-run 15.73 ms)
+
+ ✓ tests/context-shadow.test.ts (14 tests) 144ms
+ ✓ tests/brain-snapshot.test.ts (14 tests) 70ms
+ ✓ tests/library-redteam.test.ts (36 tests) 122ms
+ ✓ tests/brain-redteam.test.ts (47 tests) 48ms
+ ✓ tests/library-core.test.ts (12 tests) 89ms
+ ✓ tests/brain-graph-dna.test.ts (8 tests) 52ms
+ ✓ tests/agent.test.ts (31 tests) 40ms
+ ✓ tests/providers.test.ts (39 tests) 52ms
+ ✓ tests/workspace-transfer.test.ts (20 tests) 24ms
+ ✓ tests/identity.test.ts (4 tests) 28ms
+ ✓ tests/provider-validate.test.ts (10 tests) 21ms
+ ✓ tests/brain-store.test.ts (12 tests) 32ms
+ ✓ tests/brain-gate.test.ts (11 tests) 23ms
+ ✓ tests/workspace-security.test.ts (22 tests) 21ms
+ ✓ tests/brain-retrieval.test.ts (7 tests) 15ms
+ ✓ tests/workspace-rootguard.test.ts (19 tests) 24ms
+ ✓ tests/release-hooks.test.ts (2 tests) 5974ms
+   ✓ release gate: test hooks never ship > keeps every listed hook out of the release bundle, and in the debug bundle  5962ms
+ ✓ tests/snapshot-file.test.ts (2 tests) 9ms
+ ✓ tests/release-gates.test.ts (5 tests) 15ms
+ ✓ tests/brain-dod.test.ts (3 tests) 9ms
+ ✓ tests/provider-logs.test.ts (3 tests) 7ms
+
+ Test Files  22 passed (22)
+      Tests  324 passed (324)
+   Start at  05:32:45
+   Duration  7.25s (transform 1.46s, setup 0ms, collect 2.57s, tests 6.95s, environment 15ms, prepare 4.66s)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T01:32:53Z

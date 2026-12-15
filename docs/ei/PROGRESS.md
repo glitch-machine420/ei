@@ -10,13 +10,13 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | E1 | Agent core: providers, run loop, modes, plan, write gate, DoD, traces | 18% | GATE PASSED (E1b closed the provider gaps; no real provider key yet) | 17% |
 | E2 | Workspace: root selection, scoped files, file manager, ei-home | 12% | GATE PASSED (E2b closed the gaps; USB hardware UNVERIFIED) | 11% |
 | E3 | Brain v1: memory, DNA, world graph, evidence gate, context assembler shadow | 14% | GATE PASSED (E3a + E3b); injection still off | 14% |
-| E4 | Library (VOTS): share intake, parsing, BM25, citations | 10% | NOT STARTED | 0% |
+| E4 | Library (VOTS): share intake, parsing, BM25, citations | 10% | E4a GATE PASSED; E4b pending (one UNVERIFIED live device fetch) | 4% |
 | E5 | Build & preview: esbuild-wasm, sandbox, repair loop | 10% | NOT STARTED | 0% |
 | E6 | Evolution engine: Think Tank, shadow tests, fitness, ledger, rollback | 14% | NOT STARTED | 0% |
 | E7 | Canopy + shared brain across workspaces | 6% | NOT STARTED | 0% |
 | E8 | Surfaces: Time Travel, Neural Constellation, themes, UI audit | 4% | NOT STARTED | 0% |
 | E9 | Hardening + release candidate | 2% | NOT STARTED | 0% |
-| **Total** | | **100%** | | **52%** |
+| **Total** | | **100%** | | **56%** |
 
 ## Gate log
 
@@ -29,6 +29,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | gate-e3a | 2026-12-15 | PASS; memory records, measures and proves itself on device; injection stays off; hold-out run more than once (declared) | E3-001…E3-012, `docs/ei/reports/E3a_REPORT.md` |
 | gate-e3b | 2026-12-15 | PASS; shadow assembler proven byte-identical on 30 turns, 0.177 ms/turn, kill switch tested; R-CTX invariants SPEC-MISSING (minimal set defined, needs owner confirmation) | E3-013…E3-015, `docs/ei/reports/E3b_REPORT.md` |
 | gate-e1b | 2026-12-14 | PASS; provider settings built and device-proven against a fake server, a key leak into logcat found and fixed, no real provider key used yet | E1B-001…E1B-018, `docs/ei/reports/E1b_REPORT.md` |
+| gate-e4a | 2026-12-15 | PASS (E4a half); share intake, store, native fetch pipeline, Library page, snapshot and 36 red-team cases proven on device; live public fetch UNVERIFIED (OS TLS rejection), real browser share not automated | E4-001…E4-015, `docs/ei/reports/E4a_REPORT.md` |
 
 ## Phase detail
 
@@ -71,6 +72,18 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - [x] 47 red-team cases green
 - [ ] Memory injection into real prompts (E3b shadow mode; off by design)
 - [ ] Real `count_tokens` calibration (needs a key)
+
+### E4a — Library store, share intake, fetch, page, snapshot (gated 2026-12-15)
+- [x] Task 0: hold-out protocol, unskipped snapshot tests, R-CTX reconciliation, injection criteria, future set seeded
+- [x] Spec marked SPEC-MISSING; minimal Library version defined for owner confirmation
+- [x] Store: canonical dedupe, credential redaction, folders, migrations, tiers, metadata-only
+- [x] Share sheet SEND intake saving to last-used folder, Done/Undo, ~3 s auto-close + Undo, return to source
+- [x] Native-only fetch with SSRF guard, redirect pipeline, content-type/size caps, WorkManager retry
+- [x] Library page with folder chips, date groups, tiles, takes, tiers, status dots, swipe/long-press, composer
+- [x] Hash-chained snapshot in `ei-home/library/`, tamper quarantine fail-open, internal storage
+- [x] 36 red-team cases green; device proofs and portrait/landscape screenshots
+- [ ] Live public-page fetch on device (OS TLS chain rejected on the twin; pipeline proven fake-transport)
+- [ ] Real browser UI share (adb SEND intents used instead)
 
 ### E3b — context assembler in shadow mode (gated 2026-12-15)
 - [x] CONTEXT_SPEC.md — SPEC-MISSING flagged, minimal C1–C10 defined for the owner to confirm

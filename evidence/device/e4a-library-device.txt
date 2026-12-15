@@ -2,6 +2,23 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
 {
  "sharePersisted": [
   {
+   "id": "lib-0006",
+   "url": "https://example.org/final-share?api_key=%5BREDACTED%5D",
+   "canonicalUrl": "https://example.org/final-share?api_key=%5BREDACTED%5D",
+   "title": null,
+   "domain": "example.org",
+   "favicon": null,
+   "ownerTake": "",
+   "folderId": "fold-0002",
+   "addedAt": 1797298026825,
+   "fetchStatus": "private",
+   "excerpt": "",
+   "tier": "Unrated",
+   "parseAttempts": 0,
+   "privateReason": "credential-looking url",
+   "source": "share"
+  },
+  {
    "id": "lib-0005",
    "url": "https://meta.example/x",
    "canonicalUrl": "https://meta.example/x",
@@ -10,7 +27,7 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
    "favicon": null,
    "ownerTake": "",
    "folderId": "fold-0002",
-   "addedAt": 1797291478245,
+   "addedAt": 1797297714624,
    "fetchStatus": "metadata-only",
    "excerpt": "",
    "tier": "Unrated",
@@ -27,33 +44,15 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
    "favicon": null,
    "ownerTake": "from composer",
    "folderId": "fold-0002",
-   "addedAt": 1797291477660,
+   "addedAt": 1797297714048,
    "fetchStatus": "failed",
    "excerpt": "",
    "tier": "Unrated",
    "parseAttempts": 1,
    "error": "network: network: unknown host: composer.example",
-   "fetchedAt": 1797291477859,
+   "fetchedAt": 1797297714072,
    "source": "paste",
    "retryScheduled": true
-  },
-  {
-   "id": "lib-0003",
-   "url": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
-   "canonicalUrl": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
-   "title": null,
-   "domain": "blog.example.net",
-   "favicon": null,
-   "ownerTake": "",
-   "folderId": "fold-0002",
-   "addedAt": 1797291473994,
-   "fetchStatus": "private",
-   "excerpt": "",
-   "tier": "Unrated",
-   "parseAttempts": 0,
-   "privateReason": "credential-looking url",
-   "source": "share",
-   "retryScheduled": false
   },
   {
    "id": "lib-0002",
@@ -63,14 +62,32 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
    "domain": "news.example.org",
    "favicon": null,
    "ownerTake": "take B",
-   "folderId": "fold-0002",
-   "addedAt": 1797291473993,
+   "folderId": "fold-0001",
+   "addedAt": 1797297710406,
    "fetchStatus": "private",
    "excerpt": "",
    "tier": "Unrated",
    "parseAttempts": 1,
    "privateReason": "login wall (403)",
-   "fetchedAt": 1797291474005,
+   "fetchedAt": 1797297710419,
+   "source": "share",
+   "retryScheduled": false
+  },
+  {
+   "id": "lib-0003",
+   "url": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
+   "canonicalUrl": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
+   "title": null,
+   "domain": "blog.example.net",
+   "favicon": null,
+   "ownerTake": "",
+   "folderId": "fold-0001",
+   "addedAt": 1797297710406,
+   "fetchStatus": "private",
+   "excerpt": "",
+   "tier": "Unrated",
+   "parseAttempts": 0,
+   "privateReason": "credential-looking url",
    "source": "share",
    "retryScheduled": false
   },
@@ -83,12 +100,12 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
    "favicon": "https://example.com/favicon.ico",
    "ownerTake": "my take on A",
    "folderId": "fold-0002",
-   "addedAt": 1797291473993,
+   "addedAt": 1797297710405,
    "fetchStatus": "indexed",
    "excerpt": "Readable paragraph about alpha beta gamma.",
    "tier": "Established",
    "parseAttempts": 1,
-   "fetchedAt": 1797291474004,
+   "fetchedAt": 1797297710418,
    "source": "share",
    "retryScheduled": false
   }
@@ -102,6 +119,13 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
  ],
  "seeded": [
   {
+   "id": "lib-0001",
+   "url": "https://example.com/a",
+   "canonicalUrl": "https://example.com/a",
+   "status": "pending",
+   "folderId": "fold-0002"
+  },
+  {
    "id": "lib-0002",
    "url": "https://news.example.org/b",
    "canonicalUrl": "https://news.example.org/b",
@@ -114,13 +138,6 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
    "canonicalUrl": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
    "status": "private",
    "folderId": "fold-0001"
-  },
-  {
-   "id": "lib-0001",
-   "url": "https://example.com/a",
-   "canonicalUrl": "https://example.com/a",
-   "status": "pending",
-   "folderId": "fold-0002"
   }
  ],
  "itemCountAfter": 3,
@@ -128,6 +145,13 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
   "Today"
  ],
  "cards": [
+  {
+   "id": "lib-0001",
+   "title": "Fetched Title A",
+   "take": "my take on A",
+   "tier": "UNRATED",
+   "status": "indexed"
+  },
   {
    "id": "lib-0002",
    "title": "news.example.org",
@@ -141,13 +165,6 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
    "take": null,
    "tier": "UNRATED",
    "status": "private"
-  },
-  {
-   "id": "lib-0001",
-   "title": "Fetched Title A",
-   "take": "my take on A",
-   "tier": "UNRATED",
-   "status": "indexed"
   }
  ],
  "aTitleIsFetchedNotTake": true,
@@ -165,8 +182,8 @@ device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
  "composerSaved": true,
  "settingsOpened": true,
  "metadataOnlyWorks": true,
- "exportNotice": "exported 5 item(s) to ei-home/library/snapshot-1797297716999.jsonl",
- "importNotice": "imported 5 item(s) from ei-home/library/snapshot-1797297716999.jsonl",
+ "exportNotice": "exported 5 item(s) to ei-home/library/snapshot-1797298040926.jsonl",
+ "importNotice": "imported 5 item(s) from ei-home/library/snapshot-1797298040926.jsonl",
  "countBeforeExport": 5,
  "countAfterImport": 5,
  "tamperNotice": "imported 5 item(s); 1 line(s) quarantined",

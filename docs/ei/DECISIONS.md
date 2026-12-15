@@ -348,3 +348,25 @@ superseded/retracted records injected, and zero canary leaks. Full statement in
 hold-out n=10 is contaminated. Criteria written now cannot drift after seeing future runs.
 **Reverse.** Change the numbers only in a new dated decision entry with the reason, before
 the measurement that will be judged against them.
+
+## D-031 — E4a Library: minimal spec, JSON state, native single-hop fetch, trigger tiles
+
+**Decision.** The inherited VOTS redesign notes were not present in `docs/inherited/`, so
+`docs/ei/LIBRARY_SPEC.md` marks them `SPEC-MISSING` and defines the minimal E4a version for
+owner confirmation. Items, folders and settings are persisted as one JSON state with schema v2
+additive migrations (not an event log); snapshots reuse `exportSnapshot`/`importSnapshot` via
+pseudo-events in `ei-home/library`, and import orders snapshot files by numeric timestamp.
+Fetching is split: Java `EiFetch.fetchOnce` performs exactly one hop with an SSRF guard (URL
+scheme, literal/loopback/private/metadata addresses, userinfo, DNS resolution) and no cookies or
+redirect following; the JS pipeline follows up to 5 redirects, re-checks every Location, enforces
+the 2 MB cap and content-type allowlist, and schedules WorkManager retries (charging, unmetered,
+battery not low, 3 attempts) with results drained from app-private files. Cards render a letter
+source tile and never load a remote image in the WebView, so page-supplied URLs cannot bypass the
+native fetch path. The share sheet saves immediately, auto-closes after 3 s into an Undo snackbar
+(3 s), then returns to the source app; Done returns immediately, Undo removes the saved item.
+**Reason.** The VOTS notes are missing; a single JSON state is small and migrates additively; a
+one-hop native bridge keeps SSRF checks on the same side as the socket while redirect logic
+stays testable; letter tiles keep the WebView off the network.
+**Reverse.** Replace the store with an event log or change the sheet timing in
+`src/ui/library.ts`; replace the fetch split by adding native redirect following with the same
+checks; restore favicon `<img>` only through a native fetch-to-cache path.
