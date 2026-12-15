@@ -82,6 +82,7 @@ renderMovePicker()
 renderSheet()
 renderUndo()
 rows || '<span class="ei-muted">no domains mapped yet</span>'
+runError ? `<div class="ei-status is-err" data-testid="spark-error">${escapeHtml(runError)}</div>` : ''
 s.metadataOnly() ? 'checked' : ''
 selected ? 'is-selected' : ''
 selected ? '✓' : 'select'

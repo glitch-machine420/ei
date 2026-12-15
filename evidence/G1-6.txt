@@ -1,0 +1,19 @@
+# G1-6
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: bash scripts/android-build.sh; bash scripts/device-install.sh d0-g16; node scripts/fake-provider.mjs 8787 + adb reverse; bash scripts/device-check.sh scripts/checks/d0-g16-error-device.js; npm test
+# started: 2026-12-15T12:26:48Z
+# --- output ---
+built ei-twin-868ad268c463.apk sha c6ea15dbf96b55a8fd62ad1b10b7206fbc6a85376d324969222271b0b5f928ea installed sha identical; fake server /miderr via adb reverse; seeded custom provider in-app (probe key, deleted after); run -> mid-stream destroy -> spark-error rendered from state; forced re-render (mode toggle) -> still visible.
+--- device output ---
+device: $DEVICE
+{
+ "errorBeforeRerender": "provider request failed (network)",
+ "errorAfterRerender": "provider request failed (network)",
+ "survivesRerender": true
+}
+
+Full suite 409 passed, tsc clean, escape lint PASS (126 allowlisted).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T12:26:48Z

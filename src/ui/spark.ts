@@ -124,6 +124,8 @@ async function flushNativeWorkspace(): Promise<void> {
 }
 
 let firstRunNotice: string | null = null;
+/** G1 item 6: run errors live in render state (survive re-render), not ad-hoc DOM. */
+let runError: string | null = null;
 
 let workspace = new MemoryWorkspace('/workspace');
 const traces = new TraceRecorder('unset');
@@ -295,6 +297,7 @@ function render(): void {
       <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span>
       <span class="ei-chip">library: local</span>
     </div>
+    ${runError ? `<div class="ei-status is-err" data-testid="spark-error">${escapeHtml(runError)}</div>` : ''}
     ${
       state
         ? `<div class="ei-status ${statusClass(state.phase)}" data-testid="status">${escapeHtml(state.statusLine)}</div>
@@ -388,6 +391,7 @@ async function act(action: string, id?: string): Promise<void> {
         return;
       }
       firstRunNotice = null;
+      runError = null;
       if (provider instanceof RealProvider) {
         const verdict = await governor.check();
         if (!verdict.ok) {
@@ -428,13 +432,8 @@ async function act(action: string, id?: string): Promise<void> {
     render();
   } catch (err) {
     busy = false;
-    const mount = document.getElementById('ei-spark');
-    if (mount) {
-      const note = document.createElement('div');
-      note.className = 'ei-status is-err';
-      note.textContent = err instanceof Error ? err.message : String(err);
-      mount.prepend(note);
-    }
+    runError = err instanceof Error ? err.message : String(err);
+    render();
   }
 }
 
