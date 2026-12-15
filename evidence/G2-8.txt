@@ -1,0 +1,10 @@
+# G2-8
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: grep transition/animation/@keyframes/prefers-reduced-motion src/styles; append Part 1I
+# started: 2026-12-15T13:24:12Z
+# --- output ---
+Part 1I appended to docs/EI_BLUEPRINT.md: 5 motion sites inventoried (agent.css:333 width transition, app.css:46 splash opacity, library.css:51 card transform, library.css:113+127 ei-pulse keyframes); only ei-pulse is prefers-reduced-motion-guarded (library.css:131-132). Read-only item, no code changes.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:24:12Z

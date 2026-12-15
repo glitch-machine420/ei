@@ -430,4 +430,23 @@ honours back or Escape. A skin must first pick ONE overlay idiom
 (Part 3 P8) — theming three idioms triples the work and preserves the
 back-button hole in all of them.
 
+## Part 1I — Motion inventory (G2 item 8, read-only)
+
+Complete `transition`/`animation`/`@keyframes`/`prefers-reduced-motion`
+inventory across `src/styles/` (grep-verified, 2026-12-15):
+
+| # | Site | Selector / keyframes | Values | Reduced-motion guarded? |
+|---|---|---|---|---|
+| 1 | `agent.css:333` | `.ei-progress-bar` transition | `width 160ms linear` | **No** |
+| 2 | `app.css:46` | `.ei-splash` transition | `opacity 260ms ease` | **No** |
+| 3 | `library.css:51` | `.ei-lib-card` transition | `transform 120ms ease, border-color 120ms ease` | **No** |
+| 4 | `library.css:113` | `.ei-lib-dot.is-fetching` animation | `ei-pulse 1.1s ease-in-out infinite` | **Yes** — `@media (prefers-reduced-motion: reduce)` sets `animation: none` (`library.css:131-132`) |
+| 5 | `library.css:127` | `@keyframes ei-pulse` | opacity 1 → 0.25 → 1 | via #4 guard |
+
+Summary: exactly one `prefers-reduced-motion` guard exists in the app,
+covering only the fetching-dot pulse (#4/#5). The progress-bar width
+transition (#1), splash fade (#2) and library-card transform (#3) run
+unconditionally. No other motion (no parallax, no layout animations,
+no `@keyframes` beyond ei-pulse) exists in `src/styles/`.
+
 
