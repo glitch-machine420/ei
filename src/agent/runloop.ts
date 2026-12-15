@@ -45,6 +45,7 @@ export class AgentRun {
         task,
         mode,
         phase: 'idle',
+        planStatus: 'none',
         messages: [{ role: 'user', text: task }],
         writes: [],
         dod: evaluateDod([], null),
@@ -93,6 +94,7 @@ export class AgentRun {
 
   approvePlan(): RunState {
     if (this.state.phase !== 'awaiting_plan') throw new Error('no plan is awaiting approval');
+    this.state.planStatus = 'approved';
     this.addEvent('plan-approved', this.state.plan?.title);
 
     if (canProposeWrites(this.state.mode)) {
@@ -117,6 +119,7 @@ export class AgentRun {
 
   rejectPlan(): RunState {
     if (this.state.phase !== 'awaiting_plan') throw new Error('no plan is awaiting approval');
+    this.state.planStatus = 'rejected';
     this.addEvent('plan-rejected', this.state.plan?.title);
     this.state.phase = 'rejected';
     this.state.statusLine = 'plan rejected — nothing was changed';

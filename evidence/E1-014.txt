@@ -1,0 +1,34 @@
+# E1-014
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/android-build.sh
+# started: 2026-12-14T07:22:21Z
+# --- output ---
+== web build ==
+
+> ei@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 21 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.51 kB │ gzip: 0.31 kB
+dist/assets/index-yvxEeT48.css   8.00 kB │ gzip: 2.16 kB
+dist/assets/index-4q5IgJGX.js   23.15 kB │ gzip: 8.79 kB
+✓ built in 337ms
+== cap sync ==
+✔ Copying web assets from dist to android/app/src/main/assets/public in 7.43ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 896.36μs
+✔ copy android in 17.85ms
+✔ Updating Android plugins in 1.33ms
+✔ update android in 37.54ms
+[info] Sync finished in 0.075s
+== gradle assembleDebug ==
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+apk: /home/prp/Downloads/ei/artifacts/ei-twin-fc4c80d039e4.apk
+sha256: 84982523b32fad8378e27e26aecbcccdd4ebaa627b3f92aab07f7624f47c89f7
+gitHead: fc4c80d039e474202b37ea8dc5635f460ec3c9ec
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:22:52Z

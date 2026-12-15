@@ -1,0 +1,23 @@
+# E1-013
+# cwd: /home/prp/Downloads/ei
+# cmd: npm test
+# started: 2026-12-14T07:22:03Z
+# --- output ---
+
+> ei@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/identity.test.ts (4 tests) 10ms
+ ✓ tests/agent.test.ts (31 tests) 44ms
+
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  11:22:03
+   Duration  868ms (transform 324ms, setup 0ms, collect 495ms, tests 54ms, environment 1ms, prepare 349ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:22:05Z

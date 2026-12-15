@@ -1,0 +1,20 @@
+# E1-009
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ echo\ \"pid=\$PID\"\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-drive.mjs\ 9222\ evidence/device\;\ rc=\$\?\;\ adb\ -s\ 43161JEKB05998\ forward\ --remove\ tcp:9222\ \>/dev/null\;\ exit\ \$rc
+# started: 2026-12-14T07:17:34Z
+# --- output ---
+pid=27839
+shot: evidence/device/e1-1-plan.png
+file:///home/prp/Downloads/ei/scripts/device-drive.mjs:47
+        reject(new Error(`timeout: ${method}`));
+               ^
+
+Error: timeout: Page.captureScreenshot
+    at Timeout._onTimeout (file:///home/prp/Downloads/ei/scripts/device-drive.mjs:47:16)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+
+Node.js v22.23.2
+# --- end ---
+# exit: 1
+# ended: 2026-12-14T07:17:50Z

@@ -10,6 +10,7 @@ import { TraceRecorder, MemoryTraceSink } from '../src/agent/traces';
 import { saveSession, loadSession, type SessionStorage } from '../src/agent/session';
 import { DEFAULT_FLAGS } from '../src/core/config';
 import { selectRuntime } from '../src/agent/runtime';
+import { selectEffort, EFFORT_PROFILES } from '../src/agent/effort';
 import { buildAnthropicRequest, buildGeminiRequest, buildOpenAiRequest, authHeaders } from '../src/agent/providers/requests';
 import type { VerificationResult } from '../src/agent/dod';
 
@@ -165,6 +166,7 @@ describe('agent run', () => {
     run.rejectWrite(run.state.writes[0].id);
     expect(d.workspace.list()).toEqual([]);
     expect(run.state.phase).toBe('rejected');
+    expect(run.state.planStatus).toBe('approved');
     expect(isGreen(run.state.dod)).toBe(false);
     expect(run.state.statusLine).toMatch(/rejected/);
   });
@@ -247,6 +249,22 @@ describe('session', () => {
     const restored = loadSession(storage);
     expect(restored?.task).toBe('make a greeting');
     expect(restored?.phase).toBe('awaiting_plan');
+  });
+});
+
+describe('effort tiers', () => {
+  it('picks T0 for a short ask and T3 for an open investigation', () => {
+    expect(selectEffort('what is a hunk?', 'ask').tier).toBe('T0');
+    expect(selectEffort('investigate why the build fails across modules', 'build').tier).toBe('T3');
+    expect(selectEffort('fix the failing test', 'debug').tier).toBe('T2');
+    expect(selectEffort('add a button', 'build').tier).toBe('T1');
+  });
+
+  it('exposes monotonic step budgets', () => {
+    const t = ['T0', 'T1', 'T2', 'T3'] as const;
+    for (let i = 1; i < t.length; i++) {
+      expect(EFFORT_PROFILES[t[i]].maxSteps).toBeGreaterThan(EFFORT_PROFILES[t[i - 1]].maxSteps);
+    }
   });
 });
 

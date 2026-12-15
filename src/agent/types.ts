@@ -68,6 +68,8 @@ export interface RunState {
   mode: Mode;
   phase: RunPhase;
   plan?: Plan;
+  /** The plan's own decision state, independent of any write decision. */
+  planStatus: 'none' | 'approved' | 'rejected';
   /** Provider writes held between plan approval and the write gate. */
   planWrites?: { path: string; content: string }[];
   messages: ChatMessage[];

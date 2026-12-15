@@ -1,0 +1,43 @@
+spark
+gen 0
+ask
+debug
+build
+
+Full access, still through the plan card and the write gate.
+
+run
+provider: mock
+workspace: in-memory (E2)
+traces: off (no consent)
+change rejected — the workspace is unchanged
+I would add a small file, then verify it. Nothing is written until you approve the diff.
+PLAN
+build
+Demonstrate a rejected write
+
+Show that rejecting a hunk leaves the workspace untouched.
+
+Propose a file write
+Wait for the owner decision
+plan approved
+NEW FILE
+notes/reject-me.txt
+@@ -1,0 +1,2 @@
++this should never be written
++
+rejected
+DEFINITION OF DONE
+Plan approved by owner
+pass
+Change applied from an approved diff
+fail
+The change was rejected, so nothing was applied.
+Change verified by a machine check
+unverified
+No machine verification has run.
+home
+files
+spark
+library
+build

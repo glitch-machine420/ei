@@ -1,0 +1,19 @@
+--------- beginning of main
+12-14 11:23:09.447 28422 28574 E pages.MobileConfigInit: MobileConfigDebug: endToEndConfigLevelConsistencyTests
+12-14 11:23:09.474 28422 28566 E pages.AppState: Returning default for firstRunInfo
+12-14 11:23:09.475 28422 28566 E pages.AppState: Returning default for firstRunInfo
+12-14 11:23:09.715  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 11:23:09.991 28422 28582 E pages.AppState: Returning default for firstRunInfo
+12-14 11:23:10.040 28422 28566 E pages.AppState: Returning default for firstRunInfo
+12-14 11:23:10.046 28422 28566 E pages.AppState: Returning default for firstRunInfo
+12-14 11:23:10.423  8423  8768 E msgr.msys: E[N mns:TigonMNS]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+12-14 11:23:10.426  8423  8768 E msgr.msys: E[N mns:TigonMNS]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+12-14 11:23:10.655 28422 28697 E pages.msys: E[N mns:DGWClient]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+12-14 11:23:10.690 28422 28697 E pages.msys: E[N mns:DGWClient]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+12-14 11:23:10.843 28422 28583 E pages.OneTraceIdSampleRate: No sample rate defined for trace type
+12-14 11:23:10.973 28706 28706 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 11:23:10.982 28422 28586 E pages.GrootExperimentConfig: UNSUPPORTED
+12-14 11:23:11.329 30053 28308 E NearbyMediums: MEDIUM_ERROR [SYSTEM][WIFI_LAN][STOP_ADVERTISING][STOP_ADVERTISING_FAILED][TIMEOUT], service-id=NearbySharing
+12-14 11:23:11.344 28422 28697 E pages.msys: E[N mns:DGWClient]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+12-14 11:23:11.347 28422 28697 E pages.msys: E[N mns:DGWClient]logError(287)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+12-14 11:23:12.811  1526  1526 E WifiHAL : Creating message to get cached scan results

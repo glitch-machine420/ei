@@ -1,0 +1,42 @@
+spark
+gen 0
+ask
+debug
+build
+
+Full access, still through the plan card and the write gate.
+
+run
+provider: mock
+workspace: in-memory (E2)
+traces: off (no consent)
+done — every checklist item has evidence
+I will create one small file and then check it with a machine verification. The write stays proposed until you approve the diff.
+PLAN
+build
+Create a greeting file
+
+A minimal Build-mode task that exercises the plan card, the write gate and the checklist.
+
+Propose hello.txt containing a greeting
+Verify the file content after approval
+plan approved
+NEW FILE
+hello.txt
+@@ -1,0 +1,2 @@
++hello from ei
++
+approved
+DEFINITION OF DONE
+Plan approved by owner
+pass
+Change applied from an approved diff
+pass
+Change verified by a machine check
+pass
+Machine check: 1 file(s) present (hello.txt).
+home
+files
+spark
+library
+build
