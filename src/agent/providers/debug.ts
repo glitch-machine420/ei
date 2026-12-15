@@ -30,6 +30,16 @@ export interface ProviderDebugApi {
   deleteKey(o: { providerId: string }): Promise<{ deleted: boolean }>;
   httpGet(o: Parameters<typeof EiKeys.httpGet>[0]): ReturnType<typeof EiKeys.httpGet>;
   errorCode(e: unknown): string;
+  /** V3 device proof: one real completion through RealProvider (twin only). */
+  runChat(o: {
+    kind: ProviderKind;
+    baseUrl: string;
+    keyRef: string;
+    model: string;
+    task: string;
+    dialect?: 'openai-chat' | 'openai-responses' | 'anthropic-messages' | 'gemini';
+    timeoutMs?: number;
+  }): Promise<unknown>;
 }
 
 export function installProviderDebugHook(): void {
@@ -56,6 +66,29 @@ export function installProviderDebugHook(): void {
     deleteKey: (o) => EiKeys.deleteKey(o),
     httpGet: (o) => EiKeys.httpGet(o),
     errorCode: (e) => nativeErrorCode(e),
+    async runChat(o) {
+      const { RealProvider } = await import('./real');
+      const provider = new RealProvider({
+        kind: o.kind,
+        baseUrl: o.baseUrl,
+        keyRef: o.keyRef,
+        model: o.model,
+        dialect: o.dialect,
+        timeoutMs: o.timeoutMs ?? 30000,
+      });
+      try {
+        const reply = await provider.respond({ task: o.task, mode: 'ask' });
+        return { ok: true, reply, usage: provider.lastUsage };
+      } catch (e) {
+        const anyE = e as { state?: string; code?: string; message?: string };
+        return {
+          ok: false,
+          state: anyE.state ?? null,
+          code: anyE.code ?? nativeErrorCode(e),
+          message: anyE.message ?? String(e),
+        };
+      }
+    },
   };
   (window as unknown as Record<string, unknown>).__eiProviders = api;
 }

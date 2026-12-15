@@ -25,11 +25,40 @@ export interface HttpGetResult {
   truncated?: boolean;
 }
 
+export interface HttpRequestOptions extends HttpGetOptions {
+  method?: string;
+  body?: string;
+}
+
+export interface StreamEvent {
+  streamId: string;
+  type: 'head' | 'line' | 'done' | 'error';
+  status?: number;
+  line?: string;
+  code?: string;
+  message?: string;
+}
+
+export interface BudgetState {
+  dayTokens: number;
+  dayCap: number;
+  taskCap: number;
+}
+
 export interface EiKeysPluginApi {
   saveKey(o: { providerId: string; key: string }): Promise<{ saved: boolean; last4: string }>;
   keyInfo(o: { providerId: string }): Promise<{ saved: boolean; last4: string }>;
   deleteKey(o: { providerId: string }): Promise<{ deleted: boolean }>;
   httpGet(o: HttpGetOptions): Promise<HttpGetResult>;
+  httpRequest(o: HttpRequestOptions): Promise<HttpGetResult>;
+  httpStream(
+    o: HttpRequestOptions & { streamId: string },
+  ): Promise<{ started: boolean; streamId: string }>;
+  httpStreamCancel(o: { streamId: string }): Promise<{ cancelled: boolean }>;
+  budgetGet(): Promise<BudgetState>;
+  budgetSetCaps(o: { dayCap?: number; taskCap?: number }): Promise<{ saved: boolean }>;
+  budgetAddTokens(o: { tokens: number }): Promise<{ dayTokens: number }>;
+  addListener(eventName: 'httpStreamEvent', cb: (e: StreamEvent) => void): Promise<unknown>;
 }
 
 export const EiKeys = registerPlugin<EiKeysPluginApi>('EiKeys');
@@ -43,7 +72,7 @@ export function nativeErrorCode(e: unknown): string {
   const anyE = e as { code?: string; message?: string };
   const code = typeof anyE?.code === 'string' ? anyE.code : '';
   const message = typeof anyE?.message === 'string' ? anyE.message : String(e ?? '');
-  for (const key of ['timeout', 'tls', 'network', 'ENOKEY', 'EKEYSTORE', 'EBADARG']) {
+  for (const key of ['timeout', 'tls', 'network', 'ENOKEY', 'EKEYSTORE', 'EBADARG', 'BUDGET']) {
     if (code === key || message.toLowerCase().includes(key.toLowerCase())) return key;
   }
   return 'network';

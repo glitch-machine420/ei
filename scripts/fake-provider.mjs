@@ -58,6 +58,36 @@ function mask(value) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function sse(res, lines) {
+  res.writeHead(200, { 'content-type': 'text/event-stream' });
+  for (const l of lines) res.write(`data: ${typeof l === 'string' ? l : JSON.stringify(l)}\n\n`);
+  res.end();
+}
+
+const CHAT_OK = [
+  { id: 'chatcmpl-fake', object: 'chat.completion.chunk', choices: [{ index: 0, delta: { role: 'assistant' } }] },
+  { id: 'chatcmpl-fake', object: 'chat.completion.chunk', choices: [{ index: 0, delta: { content: 'Hello ' } }] },
+  { id: 'chatcmpl-fake', object: 'chat.completion.chunk', choices: [{ index: 0, delta: { content: 'from fake streaming' } }] },
+  { id: 'chatcmpl-fake', object: 'chat.completion.chunk', choices: [], usage: { prompt_tokens: 11, completion_tokens: 7 } },
+  '[DONE]',
+];
+
+const CHAT_TOOL = [
+  { id: 'chatcmpl-fake', object: 'chat.completion.chunk', choices: [{ index: 0, delta: { role: 'assistant' } }] },
+  {
+    id: 'chatcmpl-fake', object: 'chat.completion.chunk',
+    choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id: 'call_1', type: 'function', function: { name: 'library_search', arguments: '{"query":"election" ' } }] } }],
+  },
+  {
+    id: 'chatcmpl-fake', object: 'chat.completion.chunk',
+    choices: [{ index: 0, delta: { tool_calls: [{ index: 0, function: { arguments: '}' } }] } }],
+  },
+  { id: 'chatcmpl-fake', object: 'chat.completion.chunk', choices: [], usage: { prompt_tokens: 20, completion_tokens: 9 } },
+  '[DONE]',
+];
+
+let flakyHits = 0;
+
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', `http://127.0.0.1:${port}`);
   const bodyChunks = [];
@@ -82,6 +112,64 @@ const server = createServer(async (req, res) => {
   };
 
   const p = url.pathname;
+  // V3 streaming routes (SSE). /flaky destroys the first connection so the
+  // client's retry path is exercised; /miderr dies after partial content.
+  if (p.startsWith('/stream/chat/completions')) return sse(res, CHAT_OK);
+  if (p.startsWith('/streamtool/chat/completions')) return sse(res, CHAT_TOOL);
+  if (p.startsWith('/streamresp/responses')) {
+    return sse(res, [
+      { type: 'response.output_text.delta', delta: 'Responses ' },
+      { type: 'response.output_text.delta', delta: 'hello' },
+      { type: 'response.completed', response: { usage: { input_tokens: 5, output_tokens: 3 } } },
+    ]);
+  }
+  if (p.startsWith('/streamanthropic/v1/messages')) {
+    return sse(res, [
+      { type: 'message_start', message: { usage: { input_tokens: 13 } } },
+      { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+      { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Anthropic fake reply' } },
+      { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 4 } },
+      { type: 'message_stop' },
+    ]);
+  }
+  if (p.startsWith('/streamgemini/v1beta/models/')) {
+    return sse(res, [
+      { candidates: [{ content: { parts: [{ text: 'Gemini fake reply' }] } }] },
+      { candidates: [{ content: { parts: [] } }], usageMetadata: { promptTokenCount: 9, candidatesTokenCount: 6 } },
+    ]);
+  }
+  if (p.startsWith('/slow/chat/completions')) {
+    res.writeHead(200, { 'content-type': 'text/event-stream' });
+    let i = 0;
+    const tick = () => {
+      if (i >= 6) return res.end();
+      res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: `chunk${i} ` } }] })}\n\n`);
+      i += 1;
+      setTimeout(tick, 250);
+    };
+    tick();
+    return;
+  }
+  if (p.startsWith('/miderr/chat/completions')) {
+    res.writeHead(200, { 'content-type': 'text/event-stream' });
+    res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: 'partial ' } }] })}\n\n`);
+    setTimeout(() => res.socket.destroy(), 60);
+    return;
+  }
+  if (p.startsWith('/flaky/chat/completions')) {
+    flakyHits += 1;
+    if (flakyHits === 1) return res.socket.destroy();
+    return sse(res, CHAT_OK);
+  }
+  if (p.startsWith('/bigstream/chat/completions')) {
+    res.writeHead(200, { 'content-type': 'text/event-stream' });
+    for (let i = 0; i < 2000; i++) {
+      res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: 'x' } }] })}\n\n`);
+    }
+    res.write('data: [DONE]\n\n');
+    res.end();
+    return;
+  }
   if (p.startsWith('/big/')) return send(200, BIG_BODY);
   if (p.startsWith('/ok/')) return send(200, { object: 'list', data: MODELS });
   if (p.startsWith('/gemini/')) {

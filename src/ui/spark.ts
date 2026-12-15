@@ -1,6 +1,10 @@
 import { AgentRun } from '../agent/runloop';
 import { MockProvider } from '../agent/providers/mock';
 import { EI_DEBUG } from '../core/debug';
+import { activeProvider, loadProviders } from '../agent/providers/store';
+import { RealProvider } from '../agent/providers/real';
+import { BudgetGovernor } from '../agent/providers/budget';
+import { EiWorkspace, assertWorkspaceRelative } from '../workspace/native';
 import { TraceRecorder } from '../agent/traces';
 import { MemoryWorkspace, type Workspace } from '../agent/workspace';
 import { loadSession, saveSession } from '../agent/session';
@@ -25,9 +29,95 @@ import { openLibraryItem } from './library';
  * provider configured, runs show an honest first-run state and send nothing.
  * V3 fills the release branch with the real provider adapter.
  */
+const governor = new BudgetGovernor();
+
 export function createRunProvider(): import('../agent/providers/provider').ProviderAdapter | null {
-  if (EI_DEBUG) return new MockProvider();
-  return null;
+  if (EI_DEBUG) {
+    // Twin demo: configured real provider wins; otherwise the labelled mock.
+    const rec = activeProvider(loadProviders());
+    if (rec && rec.defaultModel) {
+      return new RealProvider({
+        kind: rec.kind,
+        baseUrl: rec.baseUrl,
+        keyRef: rec.keyRef,
+        model: rec.defaultModel,
+        budget: governor,
+      });
+    }
+    return new MockProvider();
+  }
+  const rec = activeProvider(loadProviders());
+  if (!rec || !rec.defaultModel) return null;
+  return new RealProvider({
+    kind: rec.kind,
+    baseUrl: rec.baseUrl,
+    keyRef: rec.keyRef,
+    model: rec.defaultModel,
+    budget: governor,
+  });
+}
+
+/**
+ * V3b: runs execute against a snapshot of the native workspace root, then
+ * approved/changed files flush back so they appear in Files. (The agent
+ * Workspace interface is synchronous; the native layer is async, so the run
+ * works on a preloaded copy and flushes diffs — reads during a run see the
+ * snapshot as of run start.)
+ */
+let nativeSeed = new Map<string, string>();
+let nativeRootLabel: string | null = null;
+
+async function preloadNativeWorkspace(): Promise<void> {
+  nativeSeed = new Map();
+  nativeRootLabel = null;
+  try {
+    const root = await EiWorkspace.getRoot();
+    if (!root.selected) return;
+    const res = await EiWorkspace.list({ path: '' });
+    let budget = 256 * 1024;
+    for (const entry of res.entries) {
+      if (entry.isDirectory) continue;
+      if (budget <= 0) break;
+      const rel = assertWorkspaceRelative(entry.name);
+      try {
+        const read = await EiWorkspace.readText({ path: rel });
+        if (read.text.length > budget) continue;
+        budget -= read.text.length;
+        workspace.write(rel, read.text);
+        nativeSeed.set(rel, read.text);
+      } catch {
+        /* unreadable file: skip honestly */
+      }
+    }
+    nativeRootLabel = root.name ?? 'root';
+  } catch {
+    /* no native root (fresh install): memory-only run, labelled as such */
+  }
+}
+
+async function flushNativeWorkspace(): Promise<void> {
+  if (!nativeRootLabel) return;
+  const snap = workspace.snapshot();
+  for (const [rel, content] of Object.entries(snap)) {
+    if (nativeSeed.get(rel) !== content) {
+      try {
+        await EiWorkspace.writeText({ path: assertWorkspaceRelative(rel), content });
+        nativeSeed.set(rel, content);
+      } catch {
+        /* leave in memory; next act retries the flush */
+      }
+    }
+  }
+  for (const rel of [...nativeSeed.keys()]) {
+    if (!(rel in snap)) {
+      try {
+        await EiWorkspace.delete({ path: assertWorkspaceRelative(rel) });
+        nativeSeed.delete(rel);
+      } catch {
+        /* ignore */
+      }
+    }
+  }
 }
 
 let firstRunNotice: string | null = null;
@@ -198,7 +288,7 @@ function render(): void {
     </div>
     <div class="ei-chips-row">
       <span class="ei-chip">${EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'}</span>
-      <span class="ei-chip">workspace: in-memory (E2)</span>
+      <span class="ei-chip">workspace: ${nativeRootLabel ? 'native root' : 'in-memory (E2)'}</span>
       <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span>
       <span class="ei-chip">library: local</span>
     </div>
@@ -295,6 +385,15 @@ async function act(action: string, id?: string): Promise<void> {
         return;
       }
       firstRunNotice = null;
+      if (provider instanceof RealProvider) {
+        const verdict = await governor.check();
+        if (!verdict.ok) {
+          firstRunNotice = `Budget reached: ${verdict.reason}. Raise the cap in Settings → Providers or wait for tomorrow. Nothing was sent.`;
+          render();
+          return;
+        }
+      }
+      await preloadNativeWorkspace();
       busy = true;
       render();
       run = AgentRun.create(task, mode, {
@@ -310,6 +409,7 @@ async function act(action: string, id?: string): Promise<void> {
           }),
       });
       await run.start();
+      await flushNativeWorkspace();
       lastSaved = run.state;
       busy = false;
       render();
@@ -320,6 +420,7 @@ async function act(action: string, id?: string): Promise<void> {
     if (action === 'reject-plan') run.rejectPlan();
     if (action === 'approve-write' && id) run.approveWrite(id);
     if (action === 'reject-write' && id) run.rejectWrite(id);
+    await flushNativeWorkspace();
     lastSaved = run.state;
     render();
   } catch (err) {
