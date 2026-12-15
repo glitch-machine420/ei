@@ -11,7 +11,7 @@
   align-self: flex-start;
 }
 .ei-seg {
-  padding: 5px 14px;
+  padding: var(--ei-space-05) 14px;
   border-radius: 999px;
   font-size: 12px;
   color: var(--ei-fg-muted);
@@ -51,7 +51,7 @@
   border: 1px solid var(--ei-line-strong);
   border-radius: 999px;
   padding: 8px 16px;
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
   color: var(--ei-fg);
 }
 .ei-btn-primary {
@@ -69,7 +69,7 @@
   flex-wrap: wrap;
 }
 .ei-status {
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
   padding: 10px 12px;
   border-radius: var(--ei-radius-s);
   background: var(--ei-bg-raised);
@@ -111,7 +111,7 @@
 }
 .ei-card p {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
 }
 .ei-card-head {
   display: flex;
@@ -127,7 +127,7 @@
 .ei-steps {
   margin: 0;
   padding-left: 18px;
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
   color: var(--ei-fg-muted);
 }
 .ei-actions {
@@ -175,7 +175,7 @@
   grid-template-columns: 14px 1fr auto;
   gap: 8px;
   align-items: center;
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
 }
 .ei-dod-dot {
   width: 9px;
@@ -312,7 +312,7 @@
   margin: 0 0 var(--ei-space-2);
   padding-left: 18px;
   color: var(--ei-fg-muted);
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
 }
 .ei-status.is-warn {
   color: var(--ei-warn);
@@ -375,8 +375,8 @@
 
 /* ---------- header controls ---------- */
 .ei-icon-btn {
-  width: 34px;
-  height: 34px;
+  width: var(--ei-icon-box);
+  height: var(--ei-icon-box);
   display: grid;
   place-items: center;
   border: 1px solid var(--ei-line);
@@ -495,7 +495,7 @@
   display: grid;
   grid-template-columns: 84px 1fr;
   gap: 6px 10px;
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
   color: var(--ei-fg-muted);
 }
 .ei-kv span:nth-child(odd) {

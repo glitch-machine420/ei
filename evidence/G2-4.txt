@@ -1,0 +1,17 @@
+# G2-4
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: grep counts before/after; npm test; tsc (hybrid proof: value-equality, no device)
+# started: 2026-12-15T13:14:49Z
+# --- output ---
+Before/after raw-count table (boundary-aware, outside tokens.css):
+  5px standalone:  before 1 (agent.css padding) -> after 0   [1C substring count x15 was fractional fonts 10.5/11.5/12.5/14.5px]
+  13px:            before 16 (all font-size)    -> after 0
+  34px:            before 5 (icon-btn, lib-tile)-> after 0
+Tokens: --ei-space-05:5px, --ei-font-sm:13px, --ei-icon-box:34px. Values identical (CSS value-equality; no device needed per hybrid path).
+Remaining raw px (histogram after, incl token definitions): 1px x37 hairlines, 12px x16, 999px x12 pill radius, 2px x9, 6px x8, 11.5px x8, 9px x7, 14px x7, 0px x7, 3px x6, 18px/11px x6, 8px/10px x5, 10.5px x4, 22px x3, 12.5px/14.5px x1.
+FOR BLESSING (no sensible token home this gate, not forced): fractional font sizes 10.5/11.5/12.5/14.5px (micro type steps), 999px pill radius (candidate --ei-radius-pill), 1px hairlines (convention: raw), 0px resets. Owner to bless or defer to type-scale design.
+Suite 409 passed, tsc clean.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:14:49Z

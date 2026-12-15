@@ -26,9 +26,11 @@
   --ei-radius-m: 12px;
   --ei-radius-l: 20px;
 
+  --ei-font-sm: 13px;
   --ei-font-ui: -apple-system, "Roboto", "Segoe UI", system-ui, sans-serif;
   --ei-font-mono: ui-monospace, "SF Mono", "Roboto Mono", monospace;
 
+  --ei-space-05: 5px;
   --ei-space-1: 4px;
   --ei-space-2: 8px;
   --ei-space-3: 12px;
@@ -40,6 +42,8 @@
   --ei-header-h: 56px;
   /* G2: minimum touch target size (replaces five raw 44-pixel sites). */
   --ei-target: 48px;
+  /* G2: fixed icon-button / tile box (was raw 34px at five sites). */
+  --ei-icon-box: 34px;
 
   --ei-safe-top: env(safe-area-inset-top, 0px);
   --ei-safe-bottom: env(safe-area-inset-bottom, 0px);

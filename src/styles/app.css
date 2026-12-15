@@ -95,7 +95,7 @@ button {
   color: var(--ei-fg);
 }
 .ei-header-title {
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
   color: var(--ei-fg-muted);
   letter-spacing: 0.02em;
 }
@@ -152,7 +152,7 @@ button {
   border-radius: var(--ei-radius-m);
   padding: var(--ei-space-3) var(--ei-space-4);
   color: var(--ei-fg-muted);
-  font-size: 13px;
+  font-size: var(--ei-font-sm);
   background: var(--ei-bg-raised);
 }
 .ei-note b {
