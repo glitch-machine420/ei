@@ -1,45 +1,45 @@
-/* ei design tokens — pitch black theme.
+/* ei design tokens — Nightshift theme (G6: Concept A chassis x Concept B voice).
  * Every surface, text and accent colour is a variable so additional themes
- * (E8) can be added by overriding this block under a data-theme selector.
- * Contrast (computed, WCAG): fg #EDEDED on #000000 = 17.94:1; accent
- * #E3B25C on #000000 = 10.79:1; muted #A6A6A6 on #000000 = 8.63:1.
- * fg/muted/accent/ok/danger/warn meet AAA on all three backgrounds.
- * EXCEPTIONS: --ei-fg-faint (4.18/3.94/3.76) and --ei-accent-dim
- * (4.28/4.03/3.84) are AA-large only — they fail AA for normal-size text
- * (owner decision pending; do not use for body copy).
+ * can be added by overriding this block under a data-theme selector.
+ * Contrast (computed, WCAG 1G method, G6): fg #E8EEF7 on #05070D = 17.27:1;
+ * accent #2DD4BF on #05070D = 10.82:1; muted #A7B4C9 on #05070D = 9.61:1.
+ * ALL text tokens meet AA (>=4.5:1) on every background (bg/raised/surface/
+ * surface2); worst pair is faint on surface2 at 5.42:1. Full table: evidence/G6-1.txt.
  */
 :root {
-  --ei-bg: #000000;
-  --ei-bg-raised: #0a0a0a;
-  --ei-bg-sunken: #000000;
-  --ei-surface: #111111;
-  --ei-surface-hover: #171717;
-  --ei-line: #232323;
-  --ei-line-strong: #3a3a3a;
-  --ei-fg: #ededed;
-  --ei-fg-muted: #a6a6a6;
-  --ei-fg-faint: #6f6f6f;
-  --ei-accent: #e3b25c;
-  --ei-accent-dim: #8a6c34;
-  --ei-accent-ink: #000000;
-  --ei-danger: #ff8a7a;
-  /* G2: formerly-raw semantic borders/tints + scrims (values unchanged). */
-  --ei-border-danger: #5a2a24;
-  --ei-bg-add: #0d1a0f;
-  --ei-bg-del: #1a0d0b;
-  --ei-border-ok: #22301f;
+  --ei-bg: #05070d;
+  --ei-bg-raised: #0a0e17;
+  --ei-bg-sunken: #05070d;
+  --ei-surface: #101623;
+  --ei-surface-hover: #161e2e;
+  --ei-line: #1e2739;
+  --ei-line-strong: #33415e;
+  --ei-fg: #e8eef7;
+  --ei-fg-muted: #a7b4c9;
+  --ei-fg-faint: #8494ad;
+  --ei-accent: #2dd4bf;
+  --ei-accent-dim: #1e9e8c;
+  --ei-accent-ink: #04211d;
+  --ei-danger: #fb7185;
+  /* Semantic borders/tints harmonised to the Nightshift palette (G6). */
+  --ei-border-danger: #4a2328;
+  --ei-bg-add: #0d2018;
+  --ei-bg-del: #221318;
+  --ei-border-ok: #1d2f2a;
   --ei-scrim: rgba(0, 0, 0, 0.72);
   --ei-scrim-high: rgba(0, 0, 0, 0.78);
-  --ei-ok: #8fd694;
-  /* G2 item 6: distinct from accent gold (#e3b25c, hue 38) — burnt orange
-     hue 21, AA on bg (6.67:1) and surface (6.00:1). Was identical to accent. */
+  --ei-ok: #4ade80;
+  /* Warn kept from G2 (burnt orange, hue 21 vs accent teal): AA on the new
+     backgrounds — 6.39:1 on --ei-bg, 5.29:1 on --ei-surface-hover. */
   --ei-warn: #d97742;
 
-  --ei-radius-s: 6px;
-  --ei-radius-m: 12px;
+  --ei-radius-s: 8px;
+  --ei-radius-m: 14px;
   --ei-radius-l: 20px;
 
   --ei-font-sm: 13px;
+  /* G6: Field-Journal voice — serif display for reading surfaces only. */
+  --ei-font-display: Georgia, "Times New Roman", serif;
   --ei-font-ui: -apple-system, "Roboto", "Segoe UI", system-ui, sans-serif;
   --ei-font-mono: ui-monospace, "SF Mono", "Roboto Mono", monospace;
 

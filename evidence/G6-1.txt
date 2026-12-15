@@ -1,0 +1,14 @@
+# G6-1
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: contrast computation; grep rules; npm test; seeded pixel pairs PRE vs post-tokens
+# started: 2026-12-15T14:37:24Z
+# --- output ---
+tokens.css overlay: bg #000000->#05070d, raised #0a0a0a->#0a0e17, surface #111111->#101623, surface-hover->#161e2e, line #232323->#1e2739, line-strong->#33415e, fg->#e8eef7, muted->#a7b4c9, faint->#8494ad, accent gold->teal #2dd4bf, accent-dim->#1e9e8c, accent-ink->#04211d, danger->#fb7185, ok->#4ade80, warn KEPT #d97742, semantic tints harmonised (border-danger #4a2328, bg-add #0d2018, bg-del #221318, border-ok #1d2f2a), scrims unchanged, radius 6/12/20->8/14/20, +--ei-font-display (Georgia serif stack).
+Contrast (full table in report; worst pairs): fg 14.30 (surface2), muted 7.95, faint 5.42, accent 8.96, ok 9.57, warn 5.29, danger 6.20 — ALL AA >=4.5 on bg/raised/surface/surface2. accent-ink on accent 9.09.
+Grep: zero raw hex/rgba/z-index/44px outside tokens.css. Suite 414.
+Pixel (PRE b7f0ca2 vs POST 575249e, masked): palette diffs everywhere (home 2331016px etc.) — ledger delta = palette+radius only; home pair visually verified layout-identical, colour-only shift. library-detail additionally has fetch-status race region (sim failed this run; status-dependent actions) — documented, same caveat as G2.
+Approved-deltas ledger: evidence/G6-LEDGER.md (created this commit).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:37:24Z

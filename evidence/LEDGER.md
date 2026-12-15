@@ -193,3 +193,4 @@
 | G4-3 | library share+detail on primitive: share pixel-diff ZERO (seeded/frozen CDP pair); detail+share backdrop/Escape/back/scroll-lock CDP proofs pass; suite 414 | 0 | `20d2d62b20a6e95fcbce5347a6329f39b28296ef2cccc22bc5414cfcab7694d6` |
 | G4-4 | files sheets on primitive: dest pixel-diff ZERO (CDP pair); backdrop-ignored/Escape/back/preview/trash CDP proofs pass; transfer excluded (non-modal); suite 414 | 0 | `09aba587e6badc38b4a2a53ded8df96681a81d7009802b2b72c9d092fa7bbd1d` |
 | G4-5 | one overlay z tier: settings 40->30 (.ei-z-overlay), overlay-high token retired; splash keeps z-top; pixel-neutral by single-sheet invariant; suite 414 | 0 | `8b9c1c10bfa5b7bb514e12bd815a73a13106577fa3db11d0597dcbcada7d10ae` |
+| G6-1 | Nightshift token overlay (palette/radius/display font; warn kept AA 5.29-6.39); all pairs AA; palette-only pixel deltas vs PRE; suite 414 | 0 | `14330dfb18ea361f42ac3c8f165ec16811441e379005a47f0f624b16d600f35b` |
