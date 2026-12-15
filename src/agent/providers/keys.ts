@@ -22,6 +22,7 @@ export interface HttpGetResult {
   status: number;
   body: string;
   ms: number;
+  truncated?: boolean;
 }
 
 export interface EiKeysPluginApi {

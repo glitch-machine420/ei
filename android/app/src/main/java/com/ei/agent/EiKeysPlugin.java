@@ -42,7 +42,7 @@ public class EiKeysPlugin extends Plugin {
     private static final String PREFS = "ei-provider-keys";
     private static final String PROVIDER_PREFIX = "key:";
     private static final String LAST4_PREFIX = "last4:";
-    private static final int MAX_BODY_BYTES = 512 * 1024;
+    private static final int MAX_BODY_BYTES = 2 * 1024 * 1024;
     private static final int DEFAULT_TIMEOUT_MS = 15000;
 
     private SharedPreferences prefs() {
@@ -207,9 +207,10 @@ public class EiKeysPlugin extends Plugin {
                 conn.setDoInput(true);
                 int status = conn.getResponseCode();
                 InputStream in = status >= 400 ? conn.getErrorStream() : conn.getInputStream();
-                String body = readBody(in);
+                ReadResult read = readBody(in);
                 result.put("status", status);
-                result.put("body", body);
+                result.put("body", read.body);
+                result.put("truncated", read.truncated);
                 result.put("ms", System.currentTimeMillis() - started);
                 call.resolve(result);
             } catch (SocketTimeoutException e) {
@@ -224,18 +225,25 @@ public class EiKeysPlugin extends Plugin {
         }).start();
     }
 
-    private String readBody(InputStream in) throws Exception {
-        if (in == null) return "";
+    private static final class ReadResult {
+        final String body;
+        final boolean truncated;
+        ReadResult(String body, boolean truncated) { this.body = body; this.truncated = truncated; }
+    }
+
+    private ReadResult readBody(InputStream in) throws Exception {
+        if (in == null) return new ReadResult("", false);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[8192];
         int n;
         int total = 0;
+        boolean truncated = false;
         while ((n = in.read(buf)) > 0) {
             total += n;
-            if (total > MAX_BODY_BYTES) break;
+            if (total > MAX_BODY_BYTES) { truncated = true; break; }
             out.write(buf, 0, n);
         }
         in.close();
-        return new String(out.toByteArray(), StandardCharsets.UTF_8);
+        return new ReadResult(new String(out.toByteArray(), StandardCharsets.UTF_8), truncated);
     }
 }

@@ -245,7 +245,8 @@ export function classifyResponse(input: ClassifyInput): ValidationReport {
       ),
     };
   }
-  if (httpStatus === 401 || httpStatus === 403) {
+  const invalidKeyMarker = /api key not valid|API_KEY_INVALID/i.test(`${raw} ${type}`);
+  if (httpStatus === 401 || httpStatus === 403 || (httpStatus === 400 && invalidKeyMarker)) {
     return {
       state: 'bad-key',
       statusClass: cls,

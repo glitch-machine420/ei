@@ -3,6 +3,8 @@ import {
   classifyResponse,
   modelsRequest,
   parseModels,
+  redact,
+  statusClassOf,
   type ModelInfo,
   type ProviderKind,
   type ValidationReport,
@@ -60,6 +62,19 @@ export async function validateProvider(
         parsed: null,
         transportError: nativeErrorCode(e),
       }),
+      models: [],
+    };
+  }
+
+  if (res.truncated) {
+    return {
+      report: {
+        state: 'malformed',
+        statusClass: statusClassOf(res.status),
+        providerErrorType: '',
+        httpStatus: res.status,
+        message: redact('the provider response was too large to read'),
+      },
       models: [],
     };
   }
