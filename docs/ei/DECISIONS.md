@@ -528,3 +528,13 @@ Recorded verbatim from the owner:
 - Parked work lives on branches, never in stashes.
 
 Reverse: supersede with a new dated decision entry.
+
+## D-040 — Owner rulings at D0 continuation (2026-12-15)
+
+Recorded verbatim from the owner:
+
+- Pixel-diff exclusion: exactly TWO masked regions are allowed: (a) the system bars (status bar and navigation bar), (b) the bounding box of the build-stamp element. Everything outside the masks must be exactly ZERO difference. No other tolerance of any kind.
+- The Brain inspector baseline is captured from the currently installed build, NOT by installing the baseline APK, on the condition that the UI paths are proven identical between ba32d5a and HEAD.
+- Parked work lives on branches, never in stashes.
+
+Reverse: supersede with a new dated decision entry.

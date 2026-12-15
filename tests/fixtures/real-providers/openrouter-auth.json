@@ -1,0 +1,26 @@
+{
+  "status": 401,
+  "headers": {
+    "date": "Tue, 15 Dec 2026 11:08:57 GMT",
+    "content-type": "application/json",
+    "access-control-allow-origin": "*",
+    "cache-control": "private, no-store",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray,Accept-Ranges,Content-Range",
+    "x-openrouter-error-origin": "client",
+    "set-cookie": "__cf_bm=4GzFlhNEkyv98y8Tue6B8.ks9Cyx9olY8FHXZAdstC0-1797332937.747141-1.0.1.1-EqpivbMbV2vZPAZMk_4luanA.Zov.LTWJ6Lh8G9vXamqV7g_oEHhxI4rwh4Kc6OIRTxCKEUMj9wJQ7CfmaC_9laVNVHvc03JS4zMRJeI06bEdsQ9GDIziTJ69qvPPhkR; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Tue, 15 Dec 2026 11:38:57 GMT",
+    "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "strict-transport-security": "max-age=63072000; includeSubDomains",
+    "server": "cloudflare",
+    "cf-ray": "a6a4fe4ce92ae200-MRS",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "body": {
+    "error": {
+      "message": "No cookie auth credentials found",
+      "code": 401
+    }
+  },
+  "note": "Captured unauthenticated (no Authorization header) from GET https://openrouter.ai/api/v1/auth/key, D0 R1. OpenRouter /models is public-200 for any key, so validation must use this endpoint."
+}

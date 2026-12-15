@@ -48,11 +48,8 @@ export function normalizeBase(baseUrl: string): string {
   return baseUrl.trim().replace(/\/+$/, '');
 }
 
-/**
- * The models-list request for a provider. Throws when a custom provider has no
- * base URL — a request to nowhere is not a validation.
- */
-export function modelsRequest(kind: ProviderKind, baseUrl: string): RequestSpec {
+/** Resolves and safety-checks a provider base URL (https, or debug loopback). */
+export function resolveBase(kind: ProviderKind, baseUrl: string): string {
   const base = normalizeBase(baseUrl) || defaultBaseFor(kind);
   if (!base) throw new Error('a base URL is required for a custom provider');
   // https is the rule. The one exception mirrors the native plugin exactly: a
@@ -61,6 +58,31 @@ export function modelsRequest(kind: ProviderKind, baseUrl: string): RequestSpec 
   if (!/^https:\/\//i.test(base) && !(EI_DEBUG && loopback)) {
     throw new Error('base URL must use https');
   }
+  return base;
+}
+
+/**
+ * OpenRouter's models list is public: it answers 200 for any (or no) key, so
+ * it can never prove a key. The authenticated key-info endpoint
+ * (GET /auth/key) is the only honest validation signal for OpenRouter.
+ */
+export function keyInfoRequest(kind: ProviderKind, baseUrl: string): RequestSpec {
+  if (kind !== 'openrouter') throw new Error('key-info validation is OpenRouter-only');
+  const base = resolveBase(kind, baseUrl);
+  return {
+    method: 'GET',
+    url: `${base}/auth/key`,
+    keyHeader: { name: 'Authorization', prefix: 'Bearer ' },
+    headers: {},
+  };
+}
+
+/**
+ * The models-list request for a provider. Throws when a custom provider has no
+ * base URL — a request to nowhere is not a validation.
+ */
+export function modelsRequest(kind: ProviderKind, baseUrl: string): RequestSpec {
+  const base = resolveBase(kind, baseUrl);
 
   switch (kind) {
     case 'openai':
