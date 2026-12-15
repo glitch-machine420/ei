@@ -31,7 +31,7 @@ consent === 'granted' ? 'is-ok' : ''
 consent === 'granted' ? 'turn recording off' : 'turn recording on'
 crumbs.join('')
 dna.lines.length
-entries .map( (e) => `<li class="ei-file" data-path="${esc(e.path)}"> <button class="ei-file-main" data-${e.isDirectory ? 'dir' : 'file'}="${esc(e.path)}"> <span class="ei-file-icon">${e.isDirectory ? '▸' : '·'}</span> <span class="ei-file-name">${esc(e.name)}</span> <span class="ei-file-meta">${e.isDirectory ? 'folder' : human(e.size)}</span> </button> <span class="ei-file-ops"> <button class="ei-file-op" data-copy="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="copy">copy</button> <button class="ei-file-op" data-move="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="move">move</button> <button class="ei-file-op" data-del="${esc(e.path)}" aria-label="move to trash">✕</button> </span> </li>`, ) .join('')
+entries .map( (e) => `<li class="ei-file" data-path="${esc(e.path)}"> <button class="ei-file-main" data-${e.isDirectory ? 'dir' : 'file'}="${esc(e.path)}"> <span class="ei-file-icon">${e.isDirectory ? '▸' : '·'}</span> <span class="ei-file-name">${esc(e.name)}</span> <span class="ei-file-meta">${e.isDirectory ? 'folder' : human(e.size)}</span> </button> <button class="ei-file-op" data-menu="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="actions">···</button> </li>`, ) .join('')
 filtered.length
 folders .map((f) => `<button class="ei-btn" data-lib-move-to="${esc(f.id)}">${esc(f.name)}</button>`) .join('')
 folders.length ? '' : 'hidden'
@@ -78,6 +78,7 @@ records.length === 0 ? '<div class="ei-note" data-testid="brain-empty">Nothing r
 renderAttachments()
 renderComposer()
 renderMovePicker()
+renderRowMenu()
 renderSheet()
 renderUndo()
 rows || '<span class="ei-muted">no domains mapped yet</span>'

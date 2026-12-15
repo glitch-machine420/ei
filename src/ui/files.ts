@@ -36,6 +36,7 @@ type Sheet =
   | { kind: 'conflict'; mode: 'copy' | 'move'; from: string; to: string }
   | { kind: 'confirm'; title: string; body: string; action: string; arg: string };
 
+let rowMenu: { path: string; isDir: boolean } | null = null;
 let sheet: Sheet | null = null;
 
 interface Transfer {
@@ -112,11 +113,7 @@ function renderEntries(): string {
           <span class="ei-file-name">${esc(e.name)}</span>
           <span class="ei-file-meta">${e.isDirectory ? 'folder' : human(e.size)}</span>
         </button>
-        <span class="ei-file-ops">
-          <button class="ei-file-op" data-copy="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="copy">copy</button>
-          <button class="ei-file-op" data-move="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="move">move</button>
-          <button class="ei-file-op" data-del="${esc(e.path)}" aria-label="move to trash">✕</button>
-        </span>
+        <button class="ei-file-op" data-menu="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="actions">···</button>
       </li>`,
     )
     .join('')}</ul>`;
@@ -172,6 +169,20 @@ function renderTrash(): string {
     }
     <div class="ei-actions"><button class="ei-btn" data-action="close-trash">close trash</button></div>
   </section>`;
+}
+
+function renderRowMenu(): string {
+  if (!rowMenu) return '';
+  const name = rowMenu.path.split('/').pop() ?? rowMenu.path;
+  return `<div class="ei-sheet-wrap" data-testid="row-menu-wrap"><div class="ei-sheet" data-testid="row-menu">
+    <div class="ei-card-head"><span class="ei-card-kicker">actions</span><span class="ei-mono">${esc(name)}</span></div>
+    <div class="ei-actions">
+      <button class="ei-btn" data-menu-copy="1">copy</button>
+      <button class="ei-btn" data-menu-move="1">move</button>
+      <button class="ei-btn" data-menu-del="1">move to trash</button>
+      <button class="ei-btn" data-menu-cancel="1">cancel</button>
+    </div>
+  </div></div>`;
 }
 
 function renderSheet(): string {
@@ -274,7 +285,7 @@ function render(): void {
                : ''
            }`
            }`
-           }${renderSheet()}
+           }${renderSheet()}${renderRowMenu()}
   </div>`;
 
   const on = (sel: string, fn: (b: HTMLButtonElement) => void) =>
@@ -285,6 +296,29 @@ function render(): void {
   on('[data-dir]', (b) => void openDir(b.dataset.dir!));
   on('[data-file]', (b) => void openFile(b.dataset.file!));
   on('[data-del]', (b) => void trashPath(b.dataset.del!));
+  on('[data-menu]', (b) => {
+    rowMenu = { path: b.dataset.menu!, isDir: b.dataset.isdir === '1' };
+    render();
+  });
+  on('[data-menu-cancel]', () => {
+    rowMenu = null;
+    render();
+  });
+  on('[data-menu-copy]', () => {
+    const m = rowMenu;
+    rowMenu = null;
+    void startPickDest('copy', m!.path, m!.isDir);
+  });
+  on('[data-menu-move]', () => {
+    const m = rowMenu;
+    rowMenu = null;
+    void startPickDest('move', m!.path, m!.isDir);
+  });
+  on('[data-menu-del]', () => {
+    const m = rowMenu;
+    rowMenu = null;
+    void trashPath(m!.path);
+  });
   on('[data-copy]', (b) => void startPickDest('copy', b.dataset.copy!, b.dataset.isdir === '1'));
   on('[data-move]', (b) => void startPickDest('move', b.dataset.move!, b.dataset.isdir === '1'));
   on('[data-dest-dir]', (b) => void destDir(b.dataset.destDir!));
@@ -299,6 +333,22 @@ function render(): void {
   // backdrop. Transfer is a non-modal progress surface — deliberately not
   // a sheet (scroll-lock/trap would obstruct monitoring a long copy).
   const wrap = mount.querySelector<HTMLElement>('.ei-sheet-wrap');
+  if (rowMenu) {
+    const rmWrap = mount.querySelector<HTMLElement>('[data-testid="row-menu-wrap"]');
+    if (rmWrap) {
+      openSheet({
+        key: 'files-row-menu',
+        host: rmWrap,
+        dismissOnBackdrop: true,
+        onClose: () => {
+          rowMenu = null;
+          render();
+        },
+      });
+    }
+  } else {
+    syncSheet('files-row-menu', null);
+  }
   if (sheet && wrap) {
     openSheet({
       key: 'files-sheet',
