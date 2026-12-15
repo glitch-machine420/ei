@@ -22,29 +22,30 @@ export function setAdvancedVisible(on: boolean): void {
   }
 }
 
-/** G7 item 10: persisted theme choice (default nightshift, no attribute). */
+/** Persisted theme choice (default obsidian, no attribute). Two further
+ * slots are planned swatches in Settings and carry no theme id. */
 const THEME_KEY = 'ei-theme';
-export const THEME_IDS = ['nightshift', 'alabaster', 'obsidian', 'coastal', 'midnight'] as const;
+export const THEME_IDS = ['obsidian', 'manuscript', 'juniper'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
 export function currentTheme(): ThemeId {
   try {
     const t = localStorage.getItem(THEME_KEY);
-    return (THEME_IDS as readonly string[]).includes(t ?? '') ? (t as ThemeId) : 'nightshift';
+    return (THEME_IDS as readonly string[]).includes(t ?? '') ? (t as ThemeId) : 'obsidian';
   } catch {
-    return 'nightshift';
+    return 'obsidian';
   }
 }
 
 export function applyTheme(id: ThemeId): void {
   const root = document.documentElement;
-  if (id === 'nightshift') root.removeAttribute('data-theme');
+  if (id === 'obsidian') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', id);
 }
 
 export function setTheme(id: ThemeId): void {
   try {
-    if (id === 'nightshift') localStorage.removeItem(THEME_KEY);
+    if (id === 'obsidian') localStorage.removeItem(THEME_KEY);
     else localStorage.setItem(THEME_KEY, id);
   } catch {
     /* storage unavailable: still apply for this session */

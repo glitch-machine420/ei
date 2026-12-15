@@ -1,89 +1,61 @@
-/* ei theme engine (G7 item 9): --ei-* stays canonical; data-theme on the
- * root overrides the token block. nightshift (default) lives in tokens.css
- * and needs no override. Every shipped theme passed the full computed
- * contrast table (all text tokens x all backgrounds >= 4.5:1, 1G method);
- * tables in evidence/G7-9.txt. No #FFFFFF anywhere. */
+/* "e"i redesign themes — BUILD_PROMPT §2. Token-block swaps only.
+ * obsidian is the default (:root in tokens.css, no data-theme attribute).
+ * manuscript (light) and juniper (dark) below. The remaining two theme
+ * slots are honestly empty dashed swatches in Settings — no blocks here. */
 
-[data-theme="alabaster"] {
-  --ei-bg: #e9e4d8;
-  --ei-bg-raised: #f2eee4;
-  --ei-surface: #ded8c9;
-  --ei-surface-hover: #d4cdbb;
-  --ei-line: #c6bfae;
-  --ei-line-strong: #a9a189;
-  --ei-fg: #26231b;
-  --ei-fg-muted: #544d3e;
-  --ei-fg-faint: #5a5343;
-  --ei-accent: #0d5f4f;
-  --ei-accent-dim: #0d4a3e;
-  --ei-accent-ink: #f2eee4;
-  --ei-ok: #1f5c25;
-  --ei-warn: #6f3c0c;
-  --ei-danger: #8c2130;
-  --ei-scrim: rgba(20,16,8,0.45);
-  --ei-scrim-high: rgba(20,16,8,0.45);
-  --ei-bg-sunken: var(--ei-bg);
+[data-theme="manuscript"] {
+  --bg: #dcd4c0;
+  --screen: #f6f1e6;
+  --surface: #efe8d7;
+  --surface-2: #e6dcc6;
+  --line: #d8cbaf;
+  --fg: #292317;
+  --muted: #665c49;
+  --faint: #6a6250;
+  --accent-fill: #c9a349;
+  --cream-ink: #241b06;
+  --cream: #7d5a12;
+  --cream-dim: #6f4f0e;
+  --pink: #a34357;
+  --pink-deep: #8f3245;
+  --add-bg: rgba(125, 90, 18, 0.1);
+  --del-bg: rgba(160, 60, 80, 0.09);
+  --cream-soft-bg: #7d5a120d;
+  --line-pink: #a3435755;
+  --line-pink-soft: #a3435733;
+  --glow-pink: #a343571f;
+  --pink-soft-bg: #a343570d;
+  --line-pinkdeep: #8f324555;
+  --line-cream: #7d5a1244;
+  --ring-cream: #7d5a1277;
+  --line-faint: #6a625066;
+  color-scheme: light;
 }
 
-[data-theme="obsidian"] {
-  --ei-bg: #000000;
-  --ei-bg-raised: #0c0c0e;
-  --ei-surface: #131316;
-  --ei-surface-hover: #1b1b1f;
-  --ei-line: #26262b;
-  --ei-line-strong: #3a3a42;
-  --ei-fg: #ececee;
-  --ei-fg-muted: #a8a8b3;
-  --ei-fg-faint: #8e8e99;
-  --ei-accent: #7aa2f7;
-  --ei-accent-dim: #7f9ad0;
-  --ei-accent-ink: #0a0e18;
-  --ei-ok: #9ece6a;
-  --ei-warn: #e0af68;
-  --ei-danger: #f7768e;
-  --ei-scrim: rgba(0,0,0,0.72);
-  --ei-scrim-high: rgba(0,0,0,0.72);
-  --ei-bg-sunken: var(--ei-bg);
-}
-
-[data-theme="coastal"] {
-  --ei-bg: #f7f2e7;
-  --ei-bg-raised: #faf5ea;
-  --ei-surface: #f8f3e9;
-  --ei-surface-hover: #f6f1e5;
-  --ei-line: #d6cdb6;
-  --ei-line-strong: #b3a786;
-  --ei-fg: #25201a;
-  --ei-fg-muted: #584f3d;
-  --ei-fg-faint: #5f5847;
-  --ei-accent: #B54E2A;
-  --ei-accent-dim: #8a3a20;
-  --ei-accent-ink: #fbf5ec;
-  --ei-ok: #1e5c26;
-  --ei-warn: #7a4310;
-  --ei-danger: #93273a;
-  --ei-scrim: rgba(40,30,15,0.45);
-  --ei-scrim-high: rgba(40,30,15,0.45);
-  --ei-bg-sunken: var(--ei-bg);
-}
-
-[data-theme="midnight"] {
-  --ei-bg: #070812;
-  --ei-bg-raised: #0d0f1d;
-  --ei-surface: #141728;
-  --ei-surface-hover: #1c2036;
-  --ei-line: #252a44;
-  --ei-line-strong: #39405f;
-  --ei-fg: #e9ebf5;
-  --ei-fg-muted: #aab0c8;
-  --ei-fg-faint: #8f96b0;
-  --ei-accent: #b3a1ff;
-  --ei-accent-dim: #9d8cd9;
-  --ei-accent-ink: #120f24;
-  --ei-ok: #84cc8f;
-  --ei-warn: #dfae5e;
-  --ei-danger: #f38d97;
-  --ei-scrim: rgba(2,3,10,0.72);
-  --ei-scrim-high: rgba(2,3,10,0.72);
-  --ei-bg-sunken: var(--ei-bg);
+[data-theme="juniper"] {
+  --bg: #050a07;
+  --screen: #0c130f;
+  --surface: #131d17;
+  --surface-2: #1a271f;
+  --line: #25352b;
+  --fg: #e9efe6;
+  --muted: #a4b1a5;
+  --faint: #7a897e;
+  --accent-fill: #cfe3a8;
+  --cream-ink: #182310;
+  --cream: #cfe3a8;
+  --cream-dim: #a9bd80;
+  --pink: #e8a87c;
+  --pink-deep: #d98060;
+  --add-bg: rgba(207, 227, 168, 0.09);
+  --del-bg: rgba(217, 128, 96, 0.1);
+  --cream-soft-bg: #cfe3a80d;
+  --line-pink: #e8a87c55;
+  --line-pink-soft: #e8a87c33;
+  --glow-pink: #e8a87c1f;
+  --pink-soft-bg: #e8a87c0d;
+  --line-pinkdeep: #d9806055;
+  --line-cream: #cfe3a844;
+  --ring-cream: #cfe3a877;
+  --line-faint: #7a897e55;
 }

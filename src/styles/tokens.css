@@ -1,85 +1,126 @@
-/* ei design tokens — Nightshift theme (G6: Concept A chassis x Concept B voice).
- * Every surface, text and accent colour is a variable so additional themes
- * can be added by overriding this block under a data-theme selector.
- * Contrast (computed, WCAG 1G method, G6): fg #E8EEF7 on #05070D = 17.27:1;
- * accent #2DD4BF on #05070D = 10.82:1; muted #A7B4C9 on #05070D = 9.61:1.
- * ALL text tokens meet AA (>=4.5:1) on every background (bg/raised/surface/
- * surface2); worst pair is faint on surface2 at 5.42:1. Full table: evidence/G6-1.txt.
- */
+/* "e"i redesign tokens — BUILD_PROMPT §2 (obsidian default).
+ * Canonical names are the prompt's (--bg, --screen, --cream, --pink …).
+ * The --ei-* aliases below exist only so pre-redesign component rules keep
+ * resolving during the restyle; aliases point at canonical tokens and
+ * therefore follow theme overrides automatically. New rules use canonical
+ * names. Contrast gate: docs/ei/design/mocks/contrast-check.py (60/60). */
 :root {
-  --ei-bg: #05070d;
-  --ei-bg-raised: #0a0e17;
-  --ei-bg-sunken: #05070d;
-  --ei-surface: #101623;
-  --ei-surface-hover: #161e2e;
-  --ei-line: #1e2739;
-  --ei-line-strong: #33415e;
-  --ei-fg: #e8eef7;
-  --ei-fg-muted: #a7b4c9;
-  --ei-fg-faint: #8494ad;
-  --ei-accent: #2dd4bf;
-  --ei-accent-dim: #1e9e8c;
-  --ei-accent-ink: #04211d;
-  --ei-danger: #fb7185;
-  /* Semantic borders/tints harmonised to the Nightshift palette (G6). */
-  --ei-border-danger: #4a2328;
-  --ei-bg-add: #0d2018;
-  --ei-bg-del: #221318;
-  --ei-border-ok: #1d2f2a;
-  --ei-scrim: rgba(0, 0, 0, 0.72);
-  --ei-scrim-high: rgba(0, 0, 0, 0.78);
-  --ei-ok: #4ade80;
-  /* Warn kept from G2 (burnt orange, hue 21 vs accent teal): AA on the new
-     backgrounds — 6.39:1 on --ei-bg, 5.29:1 on --ei-surface-hover. */
-  --ei-warn: #d97742;
+  --bg: #070708;
+  --screen: #0e0e10;
+  --surface: #161619;
+  --surface-2: #1e1e22;
+  --line: #28282e;
+  --fg: #f0ede4;
+  --muted: #aaa69d;
+  --faint: #8a867f;
+  --cream: #ecd9a0;
+  --cream-ink: #191307;
+  --cream-dim: #cbb878;
+  --pink: #f0a8c0;
+  --pink-deep: #e88ba4;
+  --add-bg: rgba(236, 217, 160, 0.09);
+  --del-bg: rgba(240, 168, 192, 0.1);
+  --cream-soft-bg: #ecd9a00d;
+  --accent-fill: #ecd9a0;
+  --line-pink: #f0a8c055;
+  --line-pink-soft: #f0a8c033;
+  --glow-pink: #f0a8c01f;
+  --pink-soft-bg: #f0a8c00a;
+  --line-pinkdeep: #e88ba455;
+  --line-cream: #ecd9a044;
+  --ring-cream: #ecd9a077;
+  --line-faint: #8a867f55;
+  --scrim: rgba(0, 0, 0, 0.72);
 
-  --ei-radius-s: 8px;
-  --ei-radius-m: 14px;
-  --ei-radius-l: 20px;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --ei-font-sm: 13px;
-  /* G6: Field-Journal voice — serif display for reading surfaces only. */
-  --ei-font-display: Georgia, "Times New Roman", serif;
-  --ei-font-ui: -apple-system, "Roboto", "Segoe UI", system-ui, sans-serif;
-  --ei-font-mono: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --radius-sheet: 24px;
 
-  --ei-space-05: 5px;
-  --ei-space-1: 4px;
-  --ei-space-2: 8px;
-  --ei-space-3: 12px;
-  --ei-space-4: 16px;
-  --ei-space-5: 24px;
-  --ei-space-6: 32px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
 
-  --ei-dock-h: 64px;
-  --ei-header-h: 56px;
-  /* G2: minimum touch target size (replaces five raw 44-pixel sites). */
-  --ei-target: 48px;
-  /* G7 control scale: sm = compact row actions, md = default, lg = primary CTA. */
-  --ei-ctrl-h-sm: 40px;
-  --ei-ctrl-h: 48px;
-  --ei-ctrl-h-lg: 56px;
-  /* G2: fixed icon-button / tile box (was raw 34px at five sites). */
-  --ei-icon-box: 34px;
+  --dock-h: 64px;
+  --header-h: 56px;
+  --target: 48px;
+  --ctrl-h-sm: 40px;
+  --ctrl-h: 48px;
+  --ctrl-h-lg: 56px;
+  --icon-box: 34px;
 
-  --ei-safe-top: env(safe-area-inset-top, 0px);
-  --ei-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  /* G2/G4 z-index scale: header (5) < dock (10) < sheets (30) < splash (100).
-     G4: the former settings tier (40) retired — the sheet primitive allows
-     exactly one sheet at a time, so one overlay tier is sufficient and the
-     splash keeps its own top tier above every sheet. */
-  --ei-z-base: 5;
-  --ei-z-base-raised: 10;
-  --ei-z-overlay: 30;
-  --ei-z-top: 100;
+  --z-base: 5;
+  --z-base-raised: 10;
+  --z-overlay: 30;
+  --z-top: 100;
 
   color-scheme: dark;
+
+  /* --- legacy --ei-* aliases (resolve through canonical tokens) --- */
+  --ei-bg: var(--screen);
+  --ei-bg-raised: var(--surface-2);
+  --ei-bg-sunken: var(--screen);
+  --ei-surface: var(--surface);
+  --ei-surface-hover: var(--surface-2);
+  --ei-line: var(--line);
+  --ei-line-strong: var(--line);
+  --ei-fg: var(--fg);
+  --ei-fg-muted: var(--muted);
+  --ei-fg-faint: var(--faint);
+  --ei-accent: var(--cream);
+  --ei-accent-dim: var(--cream-dim);
+  --ei-accent-ink: var(--cream-ink);
+  --ei-danger: var(--pink-deep);
+  --ei-ok: var(--cream);
+  --ei-warn: var(--pink);
+  --ei-border-danger: var(--line-pinkdeep);
+  --ei-border-ok: var(--line-cream);
+  --ei-bg-add: var(--add-bg);
+  --ei-bg-del: var(--del-bg);
+  --ei-scrim: var(--scrim);
+  --ei-scrim-high: var(--scrim);
+  --ei-radius-s: var(--radius-s);
+  --ei-radius-m: var(--radius-m);
+  --ei-radius-l: var(--radius-l);
+  --ei-font-sm: 13px;
+  --ei-font-display: var(--serif);
+  --ei-font-ui: var(--sans);
+  --ei-font-mono: var(--mono);
+  --ei-space-05: 5px;
+  --ei-space-1: var(--space-1);
+  --ei-space-2: var(--space-2);
+  --ei-space-3: var(--space-3);
+  --ei-space-4: var(--space-4);
+  --ei-space-5: var(--space-5);
+  --ei-space-6: var(--space-6);
+  --ei-dock-h: var(--dock-h);
+  --ei-header-h: var(--header-h);
+  --ei-target: var(--target);
+  --ei-ctrl-h-sm: var(--ctrl-h-sm);
+  --ei-ctrl-h: var(--ctrl-h);
+  --ei-ctrl-h-lg: var(--ctrl-h-lg);
+  --ei-icon-box: var(--icon-box);
+  --ei-safe-top: var(--safe-top);
+  --ei-safe-bottom: var(--safe-bottom);
+  --ei-z-base: var(--z-base);
+  --ei-z-base-raised: var(--z-base-raised);
+  --ei-z-overlay: var(--z-overlay);
+  --ei-z-top: var(--z-top);
 }
 
 @supports (padding: max(0px)) {
   :root {
-    --ei-safe-top: max(env(safe-area-inset-top, 0px), 0px);
-    --ei-safe-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+    --safe-top: max(env(safe-area-inset-top, 0px), 0px);
+    --safe-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
   }
 }
