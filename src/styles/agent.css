@@ -436,6 +436,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--ei-space-3);
+  border-top: 2px solid var(--ei-accent-dim);
+}
+.ei-settings .ei-card-kicker {
+  letter-spacing: 0.08em;
+}
+.ei-settings .ei-note {
+  font-family: var(--ei-font-display);
+  font-size: 14px;
+  line-height: 1.5;
 }
 .ei-field {
   display: flex;

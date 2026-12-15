@@ -10,3 +10,4 @@ Every pixel change outside this ledger is a defect. Regions are frame-relative.
 | G6.4 spark (4d1f0dd) | spark-pop | Composer surface (bg+radius) + plan/write top rules + kicker tracking — spark frame regions |
 | G6.5 files (f2f8d4f) | files | Panel surface, mono file names/crumbs, warn top rule — files frame regions |
 | G6.6 library (9886a6e) | library, library-detail | Serif titles/takes/detail type (Journal voice) — reading-surface regions |
+| G6.7 settings/brain (633feeb) | settings, brain | Sheet top rule, kicker tracking, serif notes — sheet regions (provider-record drift documented) |

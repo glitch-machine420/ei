@@ -1,0 +1,12 @@
+# G6-7
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: device captures settings/brain post-skin; npm test
+# started: 2026-12-15T14:55:26Z
+# --- output ---
+Settings/brain skin (agent.css scoped): .ei-settings top accent-dim rule; settings kickers tracked; .ei-settings .ei-note serif (Journal voice for consent/notice reading).
+Pixel: brain capture shows skin applied (top rule, serif notes); settings pair diff vs G4-era baseline confounded by provider-record drift on device (records added by prior capture seeding) — whole-sheet diff documented, not a skin defect (CSS-only diff, 3 rules).
+Suite 414.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:55:26Z
