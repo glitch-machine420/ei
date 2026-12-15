@@ -1,0 +1,44 @@
+# D0-001
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ HEAD=\$\(git\ rev-parse\ --short\ HEAD\)\ branch=\$\(git\ branch\ --show-current\)\ dirty=\$\(git\ status\ --porcelain\ \|\ wc\ -l\)\;\ echo\ \'tags:\'\;\ git\ tag\ --list\ --format=\'%\(refname:short\)\ %\(objectname:short\)\'\ \|\ tail\ -10\;\ echo\ \'branches:\'\;\ git\ branch\ -vv\;\ echo\ \'master\ base:\'\;\ git\ log\ --oneline\ master\ -1\;\ echo\ \'diff\ 5101aa5..7ccb67a:\'\;\ git\ diff\ --name-status\ 5101aa5\ 7ccb67a\;\ echo\ \'installed\ sha\ vs\ artifact:\'\;\ APK=\$\(adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ pm\ path\ com.ei.agent.test\ \|\ tr\ -d\ \'\\r\'\ \|\ sed\ \'s/\^package://\'\)\;\ adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ pull\ \"\$APK\"\ /tmp/d0-installed.apk\ \>/dev/null\ 2\>\&1\;\ sha256sum\ /tmp/d0-installed.apk\ artifacts/ei-twin-5101aa55fd0d.apk
+# started: 2026-12-15T02:37:36Z
+# --- output ---
+HEAD=7ccb67a branch=phase/e4-library dirty=1
+tags:
+gate-e0 589a5d8
+gate-e1 4bbf7f1
+gate-e1b 29ace51
+gate-e2 7c35d5d
+gate-e2b ce2471f
+gate-e3a d96ac99
+gate-e3b 95d2e8f
+gate-e4a f9cfc36
+gate-e4b 7ccb67a
+branches:
+  master                   9c500a8 E1: agent core — plan card, write gate, DoD, traces, mock provider
+  phase/e1-agent-core      9cf14c8 E1: gate-e1 evidence and report
+  phase/e1b-providers      29ace51 E1b: gate evidence, report and progress
+  phase/e2-workspace       d10f68d docs: record the E2 gate build sha and commit
+  phase/e2b-workspace-gaps 3d138e8 docs: E2b handoff and reviewer digest
+  phase/e3-brain           95d2e8f E3b: context assembler in shadow mode, proven byte-identical
+* phase/e4-library         7ccb67a E4b: gate evidence, report, decisions, progress and handoff
+master base:
+9c500a8 E1: agent core — plan card, write gate, DoD, traces, mock provider
+diff 5101aa5..7ccb67a:
+M	docs/ei/DECISIONS.md
+M	docs/ei/HANDOFF.md
+M	docs/ei/PASTE_TO_CLAUDE.md
+M	docs/ei/PROGRESS.md
+A	docs/ei/reports/E4b_REPORT.md
+A	evidence/E4-022.txt
+A	evidence/E4-023.txt
+A	evidence/E4-024.txt
+A	evidence/E4-025.txt
+A	evidence/E4-026.txt
+M	evidence/LEDGER.md
+installed sha vs artifact:
+f29a50d842e1d1626cc5c2f9d8e430e17d9ad584f62485a1e7461ccf5ed9669a  /tmp/d0-installed.apk
+f29a50d842e1d1626cc5c2f9d8e430e17d9ad584f62485a1e7461ccf5ed9669a  artifacts/ei-twin-5101aa55fd0d.apk
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:37:38Z
