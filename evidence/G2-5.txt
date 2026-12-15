@@ -1,0 +1,16 @@
+# G2-5
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: grep hex/rgba counts; composite math; npm test (hybrid proof)
+# started: 2026-12-15T13:15:32Z
+# --- output ---
+Sites tokenised (7): agent.css:84 #5a2a24->--ei-border-danger; agent.css:156 #0d1a0f->--ei-bg-add; agent.css:160 #1a0d0b->--ei-bg-del; agent.css:489+app.css:115 #22301f->--ei-border-ok (one token, two sites); agent.css:341 rgba(0,0,0,0.72)->--ei-scrim; agent.css:414 rgba(0,0,0,0.78)->--ei-scrim-high.
+Grep after: ZERO raw hex/rgba outside tokens.css.
+Scrim distinction (defensible, kept): settings wrap is the topmost modal (z-overlay-high 40 above sheet z-overlay 30) and hosts key operations; its darker scrim (0.78 vs 0.72) reinforces hierarchy. Merging to one value would change settings composite (#040404 vs #050505 over surface) — a visual change G2 forbids outside warn. Hence two tokens.
+Composite math (identical pre/post by construction, token strings == former literals):
+ scrim 0.72 over --ei-surface #111111: (1-0.72)*17=4.76 -> rgb(5,5,5) #050505; over --ei-bg-raised #0a0a0a: 2.8 -> #030303.
+ scrim-high 0.78 over surface: 3.74 -> #040404; over bg-raised: 2.2 -> #020202.
+Suite 409 passed.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:15:32Z

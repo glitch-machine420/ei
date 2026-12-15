@@ -81,7 +81,7 @@
   color: var(--ei-accent);
 }
 .ei-status.is-err {
-  border-color: #5a2a24;
+  border-color: var(--ei-border-danger);
   color: var(--ei-danger);
 }
 .ei-messages {
@@ -153,11 +153,11 @@
 }
 .ei-diff-line.is-add {
   color: var(--ei-ok);
-  background: #0d1a0f;
+  background: var(--ei-bg-add);
 }
 .ei-diff-line.is-del {
   color: var(--ei-danger);
-  background: #1a0d0b;
+  background: var(--ei-bg-del);
 }
 .ei-diff-line.is-ctx {
   color: var(--ei-fg-muted);
@@ -338,7 +338,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--ei-z-overlay);
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--ei-scrim);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -411,7 +411,7 @@
   display: none;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.78);
+  background: var(--ei-scrim-high);
   padding: var(--ei-space-3);
 }
 .ei-settings-wrap.is-open {
@@ -486,7 +486,7 @@
 }
 .ei-cap.is-on {
   color: var(--ei-ok);
-  border-color: #22301f;
+  border-color: var(--ei-border-ok);
 }
 .ei-cap.is-off {
   color: var(--ei-fg-faint);

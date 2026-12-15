@@ -19,6 +19,13 @@
   --ei-accent-dim: #8a6c34;
   --ei-accent-ink: #000000;
   --ei-danger: #ff8a7a;
+  /* G2: formerly-raw semantic borders/tints + scrims (values unchanged). */
+  --ei-border-danger: #5a2a24;
+  --ei-bg-add: #0d1a0f;
+  --ei-bg-del: #1a0d0b;
+  --ei-border-ok: #22301f;
+  --ei-scrim: rgba(0, 0, 0, 0.72);
+  --ei-scrim-high: rgba(0, 0, 0, 0.78);
   --ei-ok: #8fd694;
   --ei-warn: #e3b25c;
 

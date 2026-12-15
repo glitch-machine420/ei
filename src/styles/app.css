@@ -112,7 +112,7 @@ button {
 }
 .ei-chip.is-ok {
   color: var(--ei-ok);
-  border-color: #22301f;
+  border-color: var(--ei-border-ok);
 }
 
 .ei-main {
