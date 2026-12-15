@@ -132,9 +132,9 @@ function filteredItems(): LibraryItem[] {
 function renderCard(it: LibraryItem): string {
   const selected = state.selection.has(it.id);
   const letter = (it.domain || '?').slice(0, 1).toUpperCase();
-  const tile = it.favicon
-    ? `<img class="ei-lib-tile" src="${esc(it.favicon)}" alt="" referrerpolicy="no-referrer" loading="lazy" />`
-    : `<span class="ei-lib-tile" aria-hidden="true">${esc(letter)}</span>`;
+  // Never load remote images in the WebView: the tile is a letter tile so
+  // card rendering makes no network request (fetching stays native-only).
+  const tile = `<span class="ei-lib-tile" aria-hidden="true">${esc(letter)}</span>`;
   return `<article class="ei-lib-card ${selected ? 'is-selected' : ''}" data-lib-card="${esc(it.id)}" data-lib-item="${esc(it.id)}" tabindex="0">
     <div class="ei-lib-card-head">
       ${tile}

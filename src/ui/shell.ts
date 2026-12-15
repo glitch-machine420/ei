@@ -68,10 +68,11 @@ function homeScreen(): string {
     <h1>evolving intelligence</h1>
     <p>ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.</p>
     <div class="ei-note">
-      <b>Memory release.</b> This build is E3a: a scoped workspace, safe file copy/move/trash,
-      provider keys kept in the Keystore, and a brain that records confirmed decisions and failures
-      with their evidence. Memory records and measures only — it is not injected into prompts yet,
-      and the library, build sandbox and evolution engine are still not here. Each tab says
+      <b>Library release.</b> This build is E4a: a scoped workspace, safe file copy/move/trash,
+      provider keys kept in the Keystore, a brain that records confirmed decisions and failures,
+      and a Library with share-sheet intake, native fetch, folders and hash-chained snapshots.
+      Memory is recorded but not injected into prompts yet; the Library is not wired to the agent
+      until E4b; the build sandbox and evolution engine are still not here. Each tab says
       honestly what it does not do.
     </div>
     <div class="ei-status-row">

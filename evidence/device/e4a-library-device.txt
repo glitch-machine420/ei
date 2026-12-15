@@ -1,0 +1,198 @@
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "sharePersisted": [
+  {
+   "id": "lib-0005",
+   "url": "https://meta.example/x",
+   "canonicalUrl": "https://meta.example/x",
+   "title": null,
+   "domain": "meta.example",
+   "favicon": null,
+   "ownerTake": "",
+   "folderId": "fold-0002",
+   "addedAt": 1797291478245,
+   "fetchStatus": "metadata-only",
+   "excerpt": "",
+   "tier": "Unrated",
+   "parseAttempts": 0,
+   "source": "paste",
+   "retryScheduled": false
+  },
+  {
+   "id": "lib-0004",
+   "url": "https://composer.example/one",
+   "canonicalUrl": "https://composer.example/one",
+   "title": null,
+   "domain": "composer.example",
+   "favicon": null,
+   "ownerTake": "from composer",
+   "folderId": "fold-0002",
+   "addedAt": 1797291477660,
+   "fetchStatus": "failed",
+   "excerpt": "",
+   "tier": "Unrated",
+   "parseAttempts": 1,
+   "error": "network: network: unknown host: composer.example",
+   "fetchedAt": 1797291477859,
+   "source": "paste",
+   "retryScheduled": true
+  },
+  {
+   "id": "lib-0003",
+   "url": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
+   "canonicalUrl": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
+   "title": null,
+   "domain": "blog.example.net",
+   "favicon": null,
+   "ownerTake": "",
+   "folderId": "fold-0002",
+   "addedAt": 1797291473994,
+   "fetchStatus": "private",
+   "excerpt": "",
+   "tier": "Unrated",
+   "parseAttempts": 0,
+   "privateReason": "credential-looking url",
+   "source": "share",
+   "retryScheduled": false
+  },
+  {
+   "id": "lib-0002",
+   "url": "https://news.example.org/b",
+   "canonicalUrl": "https://news.example.org/b",
+   "title": null,
+   "domain": "news.example.org",
+   "favicon": null,
+   "ownerTake": "take B",
+   "folderId": "fold-0002",
+   "addedAt": 1797291473993,
+   "fetchStatus": "private",
+   "excerpt": "",
+   "tier": "Unrated",
+   "parseAttempts": 1,
+   "privateReason": "login wall (403)",
+   "fetchedAt": 1797291474005,
+   "source": "share",
+   "retryScheduled": false
+  },
+  {
+   "id": "lib-0001",
+   "url": "https://example.com/a",
+   "canonicalUrl": "https://example.com/a",
+   "title": "Fetched Title A",
+   "domain": "example.com",
+   "favicon": "https://example.com/favicon.ico",
+   "ownerTake": "my take on A",
+   "folderId": "fold-0002",
+   "addedAt": 1797291473993,
+   "fetchStatus": "indexed",
+   "excerpt": "Readable paragraph about alpha beta gamma.",
+   "tier": "Established",
+   "parseAttempts": 1,
+   "fetchedAt": 1797291474004,
+   "source": "share",
+   "retryScheduled": false
+  }
+ ],
+ "pageOpened": true,
+ "title": "Library",
+ "chips": [
+  "All",
+  "General",
+  "Reading"
+ ],
+ "seeded": [
+  {
+   "id": "lib-0002",
+   "url": "https://news.example.org/b",
+   "canonicalUrl": "https://news.example.org/b",
+   "status": "pending",
+   "folderId": "fold-0001"
+  },
+  {
+   "id": "lib-0003",
+   "url": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
+   "canonicalUrl": "https://blog.example.net/c?api_key=%5BREDACTED%5D",
+   "status": "private",
+   "folderId": "fold-0001"
+  },
+  {
+   "id": "lib-0001",
+   "url": "https://example.com/a",
+   "canonicalUrl": "https://example.com/a",
+   "status": "pending",
+   "folderId": "fold-0002"
+  }
+ ],
+ "itemCountAfter": 3,
+ "groups": [
+  "Today"
+ ],
+ "cards": [
+  {
+   "id": "lib-0002",
+   "title": "news.example.org",
+   "take": "take B",
+   "tier": "UNRATED",
+   "status": "private"
+  },
+  {
+   "id": "lib-0003",
+   "title": "blog.example.net",
+   "take": null,
+   "tier": "UNRATED",
+   "status": "private"
+  },
+  {
+   "id": "lib-0001",
+   "title": "Fetched Title A",
+   "take": "my take on A",
+   "tier": "UNRATED",
+   "status": "indexed"
+  }
+ ],
+ "aTitleIsFetchedNotTake": true,
+ "bStatusIsPrivate": true,
+ "tierAfterSet": "established",
+ "searchCount": 1,
+ "searchClearedCount": 3,
+ "afterDelete": 2,
+ "undoVisible": true,
+ "afterUndo": 3,
+ "movedFolder": true,
+ "folderFilterCount": 1,
+ "selectionBar": "1 selected\nmove\ndelete\nclear",
+ "composerCollapsed": true,
+ "composerSaved": true,
+ "settingsOpened": true,
+ "metadataOnlyWorks": true,
+ "exportNotice": "exported 5 item(s) to ei-home/library/snapshot-1797297716999.jsonl",
+ "importNotice": "imported 5 item(s) from ei-home/library/snapshot-1797297716999.jsonl",
+ "countBeforeExport": 5,
+ "countAfterImport": 5,
+ "tamperNotice": "imported 5 item(s); 1 line(s) quarantined",
+ "tamperCounts": {
+  "total": 5,
+  "indexed": 1,
+  "pending": 0,
+  "failed": 1,
+  "private": 2,
+  "metadataOnly": 1
+ },
+ "guardLoopback": {
+  "ok": false,
+  "message": "blocked address: 127.0.0.1"
+ },
+ "guardMetadata": {
+  "ok": false,
+  "message": "blocked address: 169.254.169.254"
+ },
+ "guardPrivate": {
+  "ok": false,
+  "message": "blocked address: 192.168.1.1"
+ },
+ "guardFileScheme": {
+  "ok": false,
+  "message": "scheme not allowed: file"
+ },
+ "bodyHasKeyShaped": false
+}
