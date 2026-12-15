@@ -61,10 +61,18 @@ button {
   color: var(--ei-fg);
 }
 .ei-splash-tag {
-  color: var(--ei-fg-faint);
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  color: var(--ei-accent-dim);
+  font-family: var(--ei-font-display);
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 0.02em;
   text-transform: lowercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ei-splash {
+    transition: none;
+  }
 }
 
 /* ---------- shell ---------- */

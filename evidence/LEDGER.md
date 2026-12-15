@@ -200,3 +200,4 @@
 | G6-5 | files skin: panel surface, mono names/crumbs, warn top rule; diff vs post-tokens = panel/rows regions (+storage drift); suite 414 | 0 | `db8500bcab4cb6033d04708f81b432891d911f5e46631a932db2552e2a52eb8d` |
 | G6-6 | library skin: Journal serif titles/takes/detail (A structure kept); diffs = reading-surface type regions; suite 414 | 0 | `64c447dc741e44bcf1ad27aff044123928428a81a383c4d133edb4537ddd1f26` |
 | G6-7 | settings/brain skin: sheet top rule, tracked kickers, serif notes; visual proof via brain capture (pair diff confounded by record drift); suite 414 | 0 | `23d4b83eb283f0f51f71ae8d8f3e6cb7e1f3e303b4c5bff039be417a05effc92` |
+| G6-8 | splash skin (serif tag + reduced-motion guard); states token-cascaded; full contrast all AA (worst 5.02); suite 414 | 0 | `df8b67affbfc9a6de8b4c4596dee438e2ef0e833790e28438d70e3d9f04daf90` |

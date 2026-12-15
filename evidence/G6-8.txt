@@ -1,0 +1,22 @@
+# G6-8
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: contrast computation; splash capture; npm test
+# started: 2026-12-15T14:58:13Z
+# --- output ---
+Splash skin: tag serif italic accent-dim (AA 6.07 on bg) + prefers-reduced-motion splash transition guard. States (empty/error/denied/offline/consent/budget) treatment inherits token cascade + per-surface skins (G6.2-7); no banner component exists for offline in current markup — offline surfaces as spark error state (designed in G5 frames, unchanged wiring).
+Splash capture: serif teal tag under wordmark (device shot).
+Full contrast (WCAG 1G method; AA>=4.5):
+| fg `#e8eef7` | 17.27 AAA | 16.55 AAA | 15.51 AAA | 14.30 AAA |
+| muted `#a7b4c9` | 9.61 AAA | 9.20 AAA | 8.63 AAA | 7.95 AAA |
+| faint `#8494ad` | 6.54 AA | 6.27 AA | 5.87 AA | 5.42 AA |
+| accent `#2dd4bf` | 10.82 AAA | 10.37 AAA | 9.72 AAA | 8.96 AAA |
+| accent-dim `#1e9e8c` | 6.07 AA | 5.81 AA | 5.45 AA | 5.02 AA |
+| ok `#4ade80` | 11.56 AAA | 11.08 AAA | 10.38 AAA | 9.57 AAA |
+| warn `#d97742` | 6.39 AA | 6.13 AA | 5.74 AA | 5.29 AA |
+| danger `#fb7185` | 7.48 AAA | 7.17 AAA | 6.72 AA | 6.20 AA |
+| accent-ink on accent fill | 9.09 AA |
+Suite 414.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:58:13Z
