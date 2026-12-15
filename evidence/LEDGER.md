@@ -191,3 +191,4 @@
 | G3-5 | seeded capture protocol: library-detail + files-dest self-diffs ZERO (byte-identical pairs); resolves DEBT-G2-A/B instrument-wise | 0 | `4403b962972624082735924f3c5ecf722cb52c1b7e16ebeec34f3ecbd3a3acc0` |
 | G4-2 | settings on sheet primitive: pixel-diff ZERO opened; CDP backdrop/Escape/back/trap/restore/scroll-lock/destructive all pass; back-nav regression clean; suite 414 | 0 | `1039d7bb73f0816320515f4d04772f3f22ca8ad88a83e42495556198809f152f` |
 | G4-3 | library share+detail on primitive: share pixel-diff ZERO (seeded/frozen CDP pair); detail+share backdrop/Escape/back/scroll-lock CDP proofs pass; suite 414 | 0 | `20d2d62b20a6e95fcbce5347a6329f39b28296ef2cccc22bc5414cfcab7694d6` |
+| G4-4 | files sheets on primitive: dest pixel-diff ZERO (CDP pair); backdrop-ignored/Escape/back/preview/trash CDP proofs pass; transfer excluded (non-modal); suite 414 | 0 | `09aba587e6badc38b4a2a53ded8df96681a81d7009802b2b72c9d092fa7bbd1d` |

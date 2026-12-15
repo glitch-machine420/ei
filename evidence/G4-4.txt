@@ -1,0 +1,14 @@
+# G4-4
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: CDP dest pair pixel-diff; device-check g4-files-interact.js; npm test
+# started: 2026-12-15T14:07:24Z
+# --- output ---
+Files migrated: dest/conflict/confirm overlays via syncSheet('files-sheet', backdrop suppressed); preview + trash inline-mode sheets (Escape/back close); transfer deliberately excluded (non-modal progress surface — scroll-lock/trap would obstruct monitoring; rationale in code comment).
+Pixel-diff dest sheet opened (CDP pair, seeded dest-open, nomask exact): ZERO. Screencap pair residual was pointer-tip only (537px, x570-607 y2326-2346) — CDP surface capture excludes compositor pointer and diffs ZERO.
+CDP interactions (g4-files-interact.js): destOpened, destBackdropIgnored, destScrollLocked, destEscapeCancels, destBackCancels, previewOpened/EscapeCloses, trashOpened/EscapeCloses, scrollUnlockedEnd — all true.
+Decision (consistent with settings): destructive/confirm sheets ignore backdrop only; Escape/back cancel (never confirm).
+Suite 414 at migration commit.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:07:24Z

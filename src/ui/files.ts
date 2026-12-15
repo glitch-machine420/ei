@@ -9,6 +9,7 @@ import {
 } from '../workspace/native';
 import { assessRootBreadth, broadRootNotice, type RootBreadth } from '../workspace/rootguard';
 import { esc } from '../core/escape';
+import { openSheet, syncSheet } from '../core/sheet';
 import {
   assertTransferScope,
   baseName,
@@ -291,6 +292,58 @@ function render(): void {
   on('[data-restore]', (b) => void restoreItem(b.dataset.restore!));
   on('[data-purge]', (b) => void askPurge(b.dataset.purge!));
   on('[data-arg]', (b) => void confirmAction(b.dataset.action!, b.dataset.arg!));
+
+  // G4: sheets ride the primitive. dest/conflict/confirm overlays never
+  // backdrop-dismiss (explicit buttons only); Escape/back cancel.
+  // Preview/trash are inline panels: same Escape/back/focus behaviour, no
+  // backdrop. Transfer is a non-modal progress surface — deliberately not
+  // a sheet (scroll-lock/trap would obstruct monitoring a long copy).
+  const wrap = mount.querySelector<HTMLElement>('.ei-sheet-wrap');
+  if (sheet && wrap) {
+    openSheet({
+      key: 'files-sheet',
+      host: wrap,
+      dismissOnBackdrop: false,
+      onClose: (reason) => {
+        if (reason !== 'api') {
+          sheet = null;
+          render();
+        }
+      },
+    });
+  } else {
+    syncSheet('files-sheet', null);
+    const pv = mount.querySelector<HTMLElement>('[data-testid="file-preview"]');
+    const tv = mount.querySelector<HTMLElement>('[data-testid="trash-view"]');
+    if (pv) {
+      openSheet({
+        key: 'files-preview',
+        host: pv,
+        dismissOnBackdrop: false,
+        onClose: (reason) => {
+          if (reason !== 'api') {
+            preview = null;
+            render();
+          }
+        },
+      });
+    } else if (tv) {
+      openSheet({
+        key: 'files-trash',
+        host: tv,
+        dismissOnBackdrop: false,
+        onClose: (reason) => {
+          if (reason !== 'api') {
+            trashOpen = false;
+            render();
+          }
+        },
+      });
+    } else {
+      syncSheet('files-preview', null);
+      syncSheet('files-trash', null);
+    }
+  }
 }
 
 async function refreshRoot(): Promise<void> {
