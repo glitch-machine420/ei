@@ -1,0 +1,13 @@
+# V-001
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# context_size: not exposed to the agent
+# cmd: record owner rulings D-042 (DECISIONS.md); model/context recorded here
+# started: 2026-12-15T11:41:31Z
+# --- output ---
+model=meta/muse-ember-1.1:free
+context_size=not exposed to the agent
+rulings=D-042 (local/LAN conditions, catalogue hint-layer tiers, mock removed from release, remote rename, owner-typed keys, budget+activity must-haves)
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:41:31Z

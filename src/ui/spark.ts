@@ -1,5 +1,6 @@
 import { AgentRun } from '../agent/runloop';
 import { MockProvider } from '../agent/providers/mock';
+import { EI_DEBUG } from '../core/debug';
 import { TraceRecorder } from '../agent/traces';
 import { MemoryWorkspace, type Workspace } from '../agent/workspace';
 import { loadSession, saveSession } from '../agent/session';
@@ -17,6 +18,19 @@ import {
   takeAskWithSelection,
 } from '../library/composer';
 import { openLibraryItem } from './library';
+
+/**
+ * V2 (D-042): the mock brain exists only in twin/debug builds. Release builds
+ * must never contain it (release-mock gate test scans the bundle). With no
+ * provider configured, runs show an honest first-run state and send nothing.
+ * V3 fills the release branch with the real provider adapter.
+ */
+export function createRunProvider(): import('../agent/providers/provider').ProviderAdapter | null {
+  if (EI_DEBUG) return new MockProvider();
+  return null;
+}
+
+let firstRunNotice: string | null = null;
 
 const workspace = new MemoryWorkspace('/workspace');
 const traces = new TraceRecorder('unset');
@@ -183,7 +197,7 @@ function render(): void {
       <button class="ei-btn ei-btn-primary ei-run" data-action="run" ${busy ? 'disabled' : ''}>${busy ? 'running…' : 'run'}</button>
     </div>
     <div class="ei-chips-row">
-      <span class="ei-chip">provider: mock</span>
+      <span class="ei-chip">${EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'}</span>
       <span class="ei-chip">workspace: in-memory (E2)</span>
       <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span>
       <span class="ei-chip">library: local</span>
@@ -198,7 +212,11 @@ function render(): void {
            ${renderPlan(state)}
            ${state.writes.map(renderWrite).join('')}
            ${state.mode === 'ask' ? '' : renderDod(state)}`
-        : `<div class="ei-note">No run yet. Build mode with the offline mock provider proposes one file write, so you can approve or reject a real hunk diff.</div>`
+        : firstRunNotice
+          ? `<div class="ei-note" data-testid="first-run-note">${escapeHtml(firstRunNotice)}</div>`
+          : EI_DEBUG
+            ? `<div class="ei-note">No run yet. Build mode with the offline mock provider proposes one file write, so you can approve or reject a real hunk diff.</div>`
+            : `<div class="ei-note">No run yet. Add a provider in Settings → Providers to start — nothing is sent until you do.</div>`
     }
   </div>`;
 
@@ -269,10 +287,18 @@ async function act(action: string, id?: string): Promise<void> {
       if (!rawTask) return;
       const scoped = parseFolderMentions(rawTask, library().folders()).mentioned.map((f) => f.id);
       const task = buildScopedTask(rawTask, { folderIds: scoped, attachedIds: attachments });
+      const provider = createRunProvider();
+      if (!provider) {
+        firstRunNotice =
+          'No provider configured yet. Add one in Settings → Providers — your key stays on this phone. Nothing was sent.';
+        render();
+        return;
+      }
+      firstRunNotice = null;
       busy = true;
       render();
       run = AgentRun.create(task, mode, {
-        provider: new MockProvider(),
+        provider,
         workspace,
         traces,
         verify,

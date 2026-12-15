@@ -166,3 +166,5 @@
 | U0-002 | T2 competitive research + FEATURE_MATRIX + PATTERNS (official sources fetched 2026-12-15; Grok Bot/Manus verified) | 0 | `fc71229c5fd463e0d62bb10b0366a68388c6368c1cd13bd6a9769d07f2a29879` |
 | U0-003 | T3 providers: 30-row table, models.dev MIT+schema verified live (330 providers), BYOK flows, local/LAN options | 0 | `69afcee545b49bb7c4fc91d297899a03a94d12f62ffcb880cefe48ecf5c3ad14` |
 | U0-004 | T4 features/gaps: musts = real adapter+workspace, budgets, activity feed+undo, risk tiers, seed packets, deterministic capture | 0 | `ef9b8a4962c1a5b7b504468d2ba34535094eed94138cab32e355f8269e9b84d5` |
+| V-001 | model meta/muse-ember-1.1:free (context not exposed); owner rulings recorded D-042 | 0 | `bc2799ff2bebe94c33d4b38ca159978e7ba31d350583cb65c85c1dbd62f2880e` |
+| V-002 | remote: stub main renamed to archive/stub-main (preserved), main now gate line 7268de4 + default; phase branches kept; no force | 0 | `28d4693816ca6aa538bbcb423fc337c19398e55b36eba184fc40fd40903f3b8d` |

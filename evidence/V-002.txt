@@ -1,0 +1,45 @@
+# V-002
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# context_size: not exposed to the agent
+# cmd: npm test + tsc (pass); push origin/main->archive/stub-main; gh default phase/d0-foundation; delete main ref; push phase/d0-foundation:main; gh default main; ls-remote verify
+# started: 2026-12-15T11:41:32Z
+# --- output ---
+7268de4f1c22fb2836bbce5ef250f4d0b690aca1	HEAD
+e2b3f948fafcf48f0657e9dccb74fd296a52b723	refs/heads/archive/stub-main
+7268de4f1c22fb2836bbce5ef250f4d0b690aca1	refs/heads/main
+0c4c71b0d21a6d676cc3d2e81c91f5b7630e1557	refs/heads/master
+70f9ba3cb7708ca14776f735a3ea9f8c800961ef	refs/heads/parked/d0-device-evidence
+cb360d5880fba77c2833cbe8ea931a13b6dcf833	refs/heads/phase/d0-foundation
+9cf14c895b2258452116132c6001c536d6267185	refs/heads/phase/e1-agent-core
+29ace518ae0369138fa550ce8196214d9500b606	refs/heads/phase/e1b-providers
+d10f68d45d9d80e239233f1d2530cafebfbcbc26	refs/heads/phase/e2-workspace
+3d138e8a6661f748adada025fec359596d749e9a	refs/heads/phase/e2b-workspace-gaps
+95d2e8f7f609d9f6086b00a0d6ddbb5c5e124a2e	refs/heads/phase/e3-brain
+7ccb67a75ca1135b6d857dcc3f630a90f094daa0	refs/heads/phase/e4-library
+ba32d5aa2245c35ff752d2738229534cae34f984	refs/tags/design-baseline
+62f45e4219c94714863c690f8ea6f6437291b13c	refs/tags/gate-d0
+000af413dbfbdadc2c04ea4ffc7f0b3277eff477	refs/tags/gate-d0-final
+cbc370c3dbc212f391dbeea45a9ffb8d8dbde7c6	refs/tags/gate-d0-final^{}
+589a5d84ab880e8fdf301f409852651efe20b6e9	refs/tags/gate-e0
+70b76509875e99a6d899376d698a735be349653b	refs/tags/gate-e0^{}
+4bbf7f15422495d97fe1a45d025a80525acc35e2	refs/tags/gate-e1
+9cf14c895b2258452116132c6001c536d6267185	refs/tags/gate-e1^{}
+29ace518ae0369138fa550ce8196214d9500b606	refs/tags/gate-e1b
+7c35d5db8386a76b00a8b44f417274d90c9f29d5	refs/tags/gate-e2
+e17e5f53a522868dc1de844103ace3a96249fc16	refs/tags/gate-e2^{}
+ce2471f6f9c3b4377fb58f7e2537ac8ffe795c25	refs/tags/gate-e2b
+d96ac99fe76dc2e7eacd9a453a352c3c61d34a9b	refs/tags/gate-e3a
+95d2e8f7f609d9f6086b00a0d6ddbb5c5e124a2e	refs/tags/gate-e3b
+f9cfc36f1ebd1906a5e35d76ee95f214df8f1032	refs/tags/gate-e4a
+7ccb67a75ca1135b6d857dcc3f630a90f094daa0	refs/tags/gate-e4b
+285333cb38c2a677706ccce02dc0d2fc08cd807f	refs/tags/gate-u0
+cb360d5880fba77c2833cbe8ea931a13b6dcf833	refs/tags/gate-u0^{}
+c7d167845e3c65f1dd028253880d9735c9661542	refs/tags/integrated-e4
+
+default_branch=main at 7268de4 (gate line, tests passed before)
+stub preserved at archive/stub-main e2b3f94 (renamed, not deleted)
+all phase branches kept; no force
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:41:32Z
