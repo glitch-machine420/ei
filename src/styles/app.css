@@ -197,7 +197,7 @@ button {
   height: calc(var(--ei-dock-h) + var(--ei-safe-bottom));
   padding-bottom: var(--ei-safe-bottom);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   align-items: center;
   background: color-mix(in srgb, var(--ei-bg) 92%, transparent);
   backdrop-filter: blur(14px);

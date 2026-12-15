@@ -19,11 +19,11 @@ if (!app) throw new Error('missing #app');
 function currentTab(): TabId {
   const raw = location.hash.replace(/^#\/?/, '');
   const found = TABS.find((t) => t.id === raw);
-  return found ? found.id : 'home';
+  return found ? found.id : 'spark';
 }
 
 function titleFor(tab: TabId): string {
-  return tab === 'home' ? APP.tagline : tab;
+  return tab;
 }
 
 function render(): void {

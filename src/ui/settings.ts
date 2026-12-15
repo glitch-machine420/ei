@@ -23,6 +23,7 @@ import {
 import { validateProvider } from '../agent/providers/validate';
 import { EI_DEBUG } from '../core/debug';
 import { esc } from '../core/escape';
+import { stampLine } from '../stamp';
 import { closeSheet, openSheet, sheetOpen } from '../core/sheet';
 import { brain as brainStore } from '../brain/instance';
 import {
@@ -114,6 +115,19 @@ function renderList(): string {
     ${state.providers.length === 0
       ? `<div class="ei-note">No providers yet. Add one and paste its key — the key is typed here on the phone and stored in Android Keystore, never sent back to the app.</div>`
       : `<ul class="ei-files" data-testid="provider-list">${rows}</ul>`}
+    <div class="ei-card-head" style="margin-top:var(--ei-space-4)"><span class="ei-card-kicker">about ei</span></div>
+    <div class="ei-note" data-testid="about-ei">
+      ei is an agent that gets measurably better from your use of it — memory, behaviour and
+      self-tuning, each proven by evidence and reversible. This build ships a scoped workspace
+      with safe file copy, move and trash; provider keys that stay in Android Keystore; a brain
+      that records confirmed decisions and failures; and a library with share intake, native
+      fetch, folders and snapshots. Memory is recorded but not yet used in prompts; the build
+      sandbox and evolution engine are not here yet — every screen says honestly what it does
+      not do.
+      <div class="ei-stamp" aria-label="build stamp">
+        <span>build ${stampLine()}</span>
+      </div>
+    </div>
     <div class="ei-actions">
       <button class="ei-btn ei-btn-primary" data-view="add">add provider</button>
       <button class="ei-btn" data-view="brain">brain</button>

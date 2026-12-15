@@ -1,0 +1,12 @@
+# G7-1
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: DOM proofs (launch/dock/about); npm test; captures saved
+# started: 2026-12-15T15:37:51Z
+# --- output ---
+Home tab removed: TABS = files/spark/library/build (spark orb, translateY raised — DOM-verified top<others); launch lands on Spark (hash unset -> default spark, DOM-verified); homeScreen deleted; hero tagline remains on splash (APP.tagline, main.ts); build-explainer card moved to Settings list 'about ei' card (DOM-verified present, build stamp inside); dock grid 5->4 columns.
+Suite 414/36 green. Captures saved: evidence/g7/post-1-launch.png, post-1-settings.png (untracked artifacts).
+Approved deltas: dock strip (4 items + orb), settings sheet (+About card), spark is default screen.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T15:37:51Z
