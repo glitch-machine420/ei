@@ -308,7 +308,7 @@ function render(): void {
     </div>
     ${advancedVisible() ? `<div class="ei-chips-row">
       <span class="ei-chip">${EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'}</span>
-      <span class="ei-chip">workspace: ${nativeRootLabel ? 'native root' : 'in-memory (E2)'}</span>
+      <span class="ei-chip">workspace: ${nativeRootLabel ? 'native root' : 'demo workspace'}</span>
       <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span>
       <span class="ei-chip">library: local</span>
     </div>` : ''}

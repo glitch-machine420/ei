@@ -207,3 +207,4 @@
 | G7-4 | zero-provider hint above Spark composer (self-dismissing by construction); suite 414 | 0 | `bff3d3b94811d01bf946c9fe94b6e4878f9ef8fcc4f2a9c753163371d0299d72` |
 | G7-5 | files rows name+size+··· overflow menu sheet (copy/move/trash via primitive); suite 414 | 0 | `2fc6edd00f044b11da7f3b68bf0c4531dd40951eb32fbfbab4c3df78cde9a9b8` |
 | G7-6 | build tab arriving-soon surface (calm copy, no jargon); suite 414 | 0 | `177e3b9be06dbe6c343aba96851e2126d232f0f0a571073c42e7e08e2a37ff3f` |
+| G7-7 | copy pass: plain tier labels, demo-workspace wording, lab terms gone from user copy; suite 414 | 0 | `52d8134d94c9508c7dc82b6d79999f5453d971687d18966b60b44d43def47343` |

@@ -17,6 +17,11 @@ import { EiWorkspace } from '../workspace/native';
 import { esc } from '../core/escape';
 import { openSheet, syncSheet } from '../core/sheet';
 
+function tierLabel(tier: Tier): string {
+  if (tier === 'Unrated') return 'no rating yet';
+  return tier.toLowerCase();
+}
+
 function humanTime(ms: number): string {
   const d = new Date(ms);
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -155,7 +160,7 @@ function renderCard(it: LibraryItem): string {
     </div>
     ${it.ownerTake ? `<blockquote class="ei-lib-take" data-lib-take="${esc(it.id)}">${esc(it.ownerTake)}</blockquote>` : ''}
     <div class="ei-lib-card-foot">
-      <span class="ei-lib-tier" data-lib-tier="${esc(it.id)}">${esc(it.tier)}</span>
+      <span class="ei-lib-tier" data-lib-tier="${esc(it.id)}">${esc(tierLabel(it.tier))}</span>
       ${it.fetchStatus === 'failed' ? `<span class="ei-lib-failed-note">${esc(it.error === 'tls-chain-untrusted' ? 'TLS chain untrusted' : (it.retryScheduled ? 'retry scheduled' : 'failed'))}</span>` : ''}
       <span class="ei-lib-spacer"></span>
       <button class="ei-lib-op" data-lib-select="${esc(it.id)}" aria-label="select">${selected ? '✓' : 'select'}</button>
@@ -231,7 +236,7 @@ function renderOpenItem(): string {
   }
   if (it.fetchStatus === 'failed' && it.error === 'tls-chain-untrusted') {
     return `<section class="ei-card ei-lib-detail" data-testid="library-item-detail" data-open-id="${esc(it.id)}">
-      <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)} · ${esc(it.tier)}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
+      <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)} · ${esc(tierLabel(it.tier))}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
       <h2>${esc(itemTitle(it))}</h2>
       <div class="ei-mono ei-lib-detail-domain">${esc(it.domain)} · TLS chain untrusted (server-side)</div>
       <div class="ei-note">This page's certificate chain is not trusted by this device. Its text was not fetched. The link and your take are kept.</div>
@@ -242,7 +247,7 @@ function renderOpenItem(): string {
     </section>`;
   }
   return `<section class="ei-card ei-lib-detail" data-testid="library-item-detail" data-open-id="${esc(it.id)}">
-    <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)} · ${esc(it.tier)}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
+    <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)} · ${esc(tierLabel(it.tier))}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
     <h2>${esc(itemTitle(it))}</h2>
     <div class="ei-mono ei-lib-detail-domain">${esc(it.domain)} · ${esc(statusLabel(it))}</div>
     ${it.excerpt ? `<p class="ei-lib-detail-excerpt">${esc(it.excerpt)}</p>` : ''}

@@ -1,0 +1,11 @@
+# G7-7
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npm test; escape lint; grep lab terms
+# started: 2026-12-15T17:15:21Z
+# --- output ---
+Display-layer copy pass: Tier 'Unrated' renders 'no rating yet', tiers lowercase; spark chip 'in-memory (E2)' -> 'demo workspace'; 'gen 0'/'proof take'/'fake-1' absent from user copy (fake-1 lives only in test fixtures; proof-take strings only in capture seeds). Enum/persisted data untouched.
+Suite 414. Approved deltas: library tier chips/kickers, advanced spark chip wording.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T17:15:21Z
