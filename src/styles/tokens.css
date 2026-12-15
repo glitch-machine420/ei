@@ -55,6 +55,10 @@
   --ei-header-h: 56px;
   /* G2: minimum touch target size (replaces five raw 44-pixel sites). */
   --ei-target: 48px;
+  /* G7 control scale: sm = compact row actions, md = default, lg = primary CTA. */
+  --ei-ctrl-h-sm: 40px;
+  --ei-ctrl-h: 48px;
+  --ei-ctrl-h-lg: 56px;
   /* G2: fixed icon-button / tile box (was raw 34px at five sites). */
   --ei-icon-box: 34px;
 

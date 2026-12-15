@@ -132,7 +132,7 @@ function renderList(): string {
     <div class="ei-actions">
       <button class="ei-btn ei-btn-primary" data-view="add">add provider</button>
       <button class="ei-btn" data-view="brain">brain</button>
-      <button class="ei-btn" data-close="1">close</button>
+      <button class="ei-btn ei-btn-ghost" data-close="1">close</button>
     </div>
     ${EI_DEBUG ? '<div class="ei-mono ei-muted">twin build · the mock provider is selectable in tests only</div>' : ''}`;
 }

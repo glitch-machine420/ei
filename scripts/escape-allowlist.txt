@@ -9,8 +9,8 @@ MODE_POLICY[state.mode].label
 TABS.map((t) => dockItem(t.id, t.label, active), ).join('')
 TIERS.map((t) => `<option value="${t}" ${t === tier ? 'selected' : ''}>${t}</option>`).join('')
 TIERS.map((t) => `<option value="${t}">${t}</option>`).join('')
-actionable ? `<div class="ei-actions"> <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button> <button class="ei-btn" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button> </div>` : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
-actionable ? `<div class="ei-actions"><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button> <button class="ei-btn" data-action="reject-plan">reject</button></div>` : `<div class="ei-chip">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
+actionable ? `<div class="ei-actions"> <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button> <button class="ei-btn ei-btn-ghost" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button> </div>` : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
+actionable ? `<div class="ei-actions"><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button> <button class="ei-btn ei-btn-ghost" data-action="reject-plan">reject</button></div>` : `<div class="ei-chip">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
 active ? '<span class="ei-chip is-ok">active</span>' : `<button class="ei-chip" data-activate="${esc(p.id)}">use</button>`
 advancedVisible() ? `<div class="ei-chips-row"> <span class="ei-chip">${EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'}</span> <span class="ei-chip">workspace: ${nativeRootLabel ? 'native root' : 'demo workspace'}</span> <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span> <span class="ei-chip">library: local</span> </div>` : ''
 badge('image', caps.image)

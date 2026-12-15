@@ -18,3 +18,4 @@ Every pixel change outside this ledger is a defect. Regions are frame-relative.
 | G7.5 files rows | files | Row = name+size+···; row-menu sheet (copy/move/trash) |
 | G7.6 build tab | build | Arriving-soon surface (new copy) |
 | G7.7 copy pass | library, spark(adv) | Tier labels + chip wording |
+| G7.8 controls | all screens | Button heights/radius/variants/states; run=lg primary; ghost on cancel/reject; row ops 40px |

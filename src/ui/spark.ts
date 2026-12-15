@@ -178,7 +178,7 @@ function renderPlan(state: RunState): string {
     ${
       actionable
         ? `<div class="ei-actions"><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button>
-           <button class="ei-btn" data-action="reject-plan">reject</button></div>`
+           <button class="ei-btn ei-btn-ghost" data-action="reject-plan">reject</button></div>`
         : `<div class="ei-chip">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
     }
   </section>`;
@@ -205,7 +205,7 @@ function renderWrite(w: RunState['writes'][number]): string {
       actionable
         ? `<div class="ei-actions">
              <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button>
-             <button class="ei-btn" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button>
+             <button class="ei-btn ei-btn-ghost" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button>
            </div>`
         : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
     }
@@ -304,7 +304,7 @@ function render(): void {
       </div>
       ${renderAttachments()}
       <textarea id="ei-task" rows="3" placeholder="ask ei to do something… (@Folder scopes the library)">${escapeHtml(state?.task ?? '')}</textarea>
-      <button class="ei-btn ei-btn-primary ei-run" data-action="run" ${busy ? 'disabled' : ''}>${busy ? 'running…' : 'run'}</button>
+      <button class="ei-btn ei-btn-primary ei-btn-lg ei-run" data-action="run" ${busy ? 'disabled' : ''}>${busy ? 'running…' : 'run'}</button>
     </div>
     ${advancedVisible() ? `<div class="ei-chips-row">
       <span class="ei-chip">${EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'}</span>

@@ -1,0 +1,11 @@
+# G7-8
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npm test; lint; CONTROLS.md
+# started: 2026-12-15T17:25:33Z
+# --- output ---
+Tokens: --ei-ctrl-h-sm 40 / --ei-ctrl-h 48 / --ei-ctrl-h-lg 56. Buttons: radius family (radius-m; 999px retired), pressed (:active translate+brightness, reduced-motion off), disabled (opacity .5), focus-visible accent ring. Variants: primary/secondary(.ei-btn)/ghost/danger. Converted (ledger): spark run (lg primary) + approve/reject (primary/ghost), files row-menu + sheets, settings actions, library (inherits .ei-btn), crumbs/row ops at 40.
+Doc: docs/design/CONTROLS.md. Suite 414/36 (lint caught 2 literal-only ternaries -> allowlisted).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T17:25:33Z

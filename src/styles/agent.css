@@ -57,12 +57,33 @@
 .ei-run {
   align-self: flex-end;
 }
+/* G7 control scale: heights 40/48/56, radius family from tokens, four
+   variants (primary/secondary/ghost/danger), pressed/disabled/focus states.
+   Hover is not applicable (touch). */
 .ei-btn {
+  min-height: var(--ei-ctrl-h);
+  padding: 0 var(--ei-space-4);
   border: 1px solid var(--ei-line-strong);
-  border-radius: 999px;
-  padding: 8px 16px;
+  border-radius: var(--ei-radius-m);
+  background: var(--ei-surface);
   font-size: var(--ei-font-sm);
   color: var(--ei-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.ei-btn:active {
+  transform: translateY(1px);
+  filter: brightness(1.15);
+}
+.ei-btn:focus-visible {
+  outline: 2px solid var(--ei-accent);
+  outline-offset: 2px;
+}
+.ei-btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
 }
 .ei-btn-primary {
   background: var(--ei-accent);
@@ -70,8 +91,29 @@
   color: var(--ei-accent-ink);
   font-weight: 600;
 }
-.ei-btn:disabled {
-  opacity: 0.5;
+.ei-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ei-fg-muted);
+}
+.ei-btn-lg {
+  min-height: var(--ei-ctrl-h-lg);
+  padding: 0 var(--ei-space-5);
+  font-size: 15px;
+}
+.ei-btn-sm,
+.ei-file-op,
+.ei-lib-op,
+.ei-crumb {
+  min-height: var(--ei-ctrl-h-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ei-btn {
+    transition: none;
+  }
+  .ei-btn:active {
+    transform: none;
+  }
 }
 .ei-chips-row {
   display: flex;
@@ -376,6 +418,9 @@
 .ei-btn-danger {
   color: var(--ei-danger);
   border-color: var(--ei-danger);
+}
+.ei-btn-danger:active {
+  filter: none;
 }
 .ei-preview {
   margin: 0;

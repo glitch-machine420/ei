@@ -180,7 +180,7 @@ function renderRowMenu(): string {
       <button class="ei-btn" data-menu-copy="1">copy</button>
       <button class="ei-btn" data-menu-move="1">move</button>
       <button class="ei-btn" data-menu-del="1">move to trash</button>
-      <button class="ei-btn" data-menu-cancel="1">cancel</button>
+      <button class="ei-btn ei-btn-ghost" data-menu-cancel="1">cancel</button>
     </div>
   </div></div>`;
 }
