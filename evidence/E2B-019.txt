@@ -1,0 +1,33 @@
+# E2B-019
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'\nset -u\nAPK=android/app/build/outputs/apk/release/app-release-unsigned.apk\necho "== release apk =="\nls -l "$APK"\nsha256sum "$APK"\necho "== unpack the packaged web bundle =="\nrm -rf /tmp/eirel && mkdir -p /tmp/eirel\nunzip -o -q "$APK" "assets/public/*" -d /tmp/eirel\nls -R /tmp/eirel/assets/public | head -20\necho "== hook scan in the release bundle =="\nfor h in __eiWorkspace __eiDebug __eiSimulate; do\n  if grep -rq "$h" /tmp/eirel/assets/public; then echo "LEAK: $h present in release bundle"; else echo "ok: $h absent from release bundle"; fi\ndone\necho "== control: the same scan against the twin apk =="\nT=$(python3 -c "import json;print(json.load(open(\\"artifacts/build-info.json\\"))[\\"apk\\"])")\nrm -rf /tmp/eitwin && mkdir -p /tmp/eitwin\nunzip -o -q "$T" "assets/public/*" -d /tmp/eitwin\nfor h in __eiWorkspace; do\n  if grep -rq "$h" /tmp/eitwin/assets/public; then echo "ok: $h present in the twin bundle (harness can reach the bridge)"; else echo "MISSING in twin: $h"; fi\ndone\necho "== unique apk identity =="\npython3 - <<PY\nimport re\ndata=open("android/app/build.gradle").read()\nprint("debug suffix:", "applicationIdSuffix \\".test\\"" in data)\nPY\n'
+# started: 2026-12-14T09:08:29Z
+# --- output ---
+== release apk ==
+-rw-rw-r-- 1 prp prp 3031485 Dec 14 13:08 android/app/build/outputs/apk/release/app-release-unsigned.apk
+50d43a824e08ccc72c068553e1cce3db886bbd0330359771747a90ca1f0be850  android/app/build/outputs/apk/release/app-release-unsigned.apk
+== unpack the packaged web bundle ==
+/tmp/eirel/assets/public:
+assets
+brand
+cordova.js
+cordova_plugins.js
+index.html
+
+/tmp/eirel/assets/public/assets:
+index-C1lMIHl6.js
+index-DjRQXTGa.css
+
+/tmp/eirel/assets/public/brand:
+ei-wordmark.svg
+== hook scan in the release bundle ==
+ok: __eiWorkspace absent from release bundle
+ok: __eiDebug absent from release bundle
+ok: __eiSimulate absent from release bundle
+== control: the same scan against the twin apk ==
+ok: __eiWorkspace present in the twin bundle (harness can reach the bridge)
+== unique apk identity ==
+debug suffix: True
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:08:29Z

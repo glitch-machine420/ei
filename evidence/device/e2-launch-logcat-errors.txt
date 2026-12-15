@@ -1,0 +1,18 @@
+--------- beginning of main
+12-14 11:36:57.465  1493  1554 E CHRE    : @ 350803.063: [AV] Client 3 is not found.
+12-14 11:36:58.299  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 11:36:58.349  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 11:36:58.349  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 11:36:58.351  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 11:36:58.365  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 11:36:58.366  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 11:36:58.367  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 11:36:58.840 30411 30411 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 11:36:59.467 30053 30351 E NearbyMediums: MEDIUM_ERROR [SYSTEM][WIFI_LAN][START_ADVERTISING][START_ADVERTISING_FAILED][TIMEOUT], service-id=NearbySharing
+12-14 11:36:59.493  1526  2825 E WifiHAL : Setting APF program, halHandle = 0xb40000762b853dd0
+12-14 11:36:59.493  1526  2825 E WifiHAL : Set apf filter for iface = wlan0
+12-14 11:36:59.507  1526  2825 E WifiHAL : Setting APF program, halHandle = 0xb40000762b853dd0
+12-14 11:36:59.507  1526  2825 E WifiHAL : Set apf filter for iface = wlan0
+12-14 11:36:59.523  1526  1526 E WifiHAL : Setting APF program, halHandle = 0xb40000762b853dd0
+12-14 11:36:59.523  1526  1526 E WifiHAL : Set apf filter for iface = wlan0
+12-14 11:37:01.358  1526  2825 E WifiHAL : Creating message to get cached scan results

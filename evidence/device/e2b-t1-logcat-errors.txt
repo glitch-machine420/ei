@@ -1,0 +1,11 @@
+--------- beginning of main
+12-14 12:44:25.545  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 12:44:27.463  1493  1554 E CHRE    : @ 354853.061: [AV] Client 3 is not found.
+12-14 12:44:28.533  5592  5592 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 12:44:28.620  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 12:44:31.554  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 12:44:31.554  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 12:44:31.557  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 12:44:31.581  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 12:44:31.581  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 12:44:31.582  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state

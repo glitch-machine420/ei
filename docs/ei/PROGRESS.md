@@ -7,8 +7,8 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | Phase | Scope | Weight | Status | Credit |
 |---|---|---|---|---|
 | E0 | Foundation: specs, blueprint, decisions, evidence tooling, identity, Android shell | 10% | GATE PASSED | 10% |
-| E1 | Agent core: providers, run loop, modes, plan, write gate, DoD, traces | 18% | GATE PASSED | 18% |
-| E2 | Workspace: root selection, scoped files, file manager, ei-home | 12% | NOT STARTED | 0% |
+| E1 | Agent core: providers, run loop, modes, plan, write gate, DoD, traces | 18% | GATE PASSED (E1b closed the provider gaps; no real provider key yet) | 17% |
+| E2 | Workspace: root selection, scoped files, file manager, ei-home | 12% | GATE PASSED (E2b closed the gaps; USB hardware UNVERIFIED) | 11% |
 | E3 | Brain v1: memory, DNA, world graph, evidence gate, context assembler shadow | 14% | NOT STARTED | 0% |
 | E4 | Library (VOTS): share intake, parsing, BM25, citations | 10% | NOT STARTED | 0% |
 | E5 | Build & preview: esbuild-wasm, sandbox, repair loop | 10% | NOT STARTED | 0% |
@@ -16,7 +16,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | E7 | Canopy + shared brain across workspaces | 6% | NOT STARTED | 0% |
 | E8 | Surfaces: Time Travel, Neural Constellation, themes, UI audit | 4% | NOT STARTED | 0% |
 | E9 | Hardening + release candidate | 2% | NOT STARTED | 0% |
-| **Total** | | **100%** | | **28%** |
+| **Total** | | **100%** | | **38%** |
 
 ## Gate log
 
@@ -24,6 +24,9 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 |---|---|---|---|
 | gate-e0 | 2026-12-14 | PASS (1 process deviation, 4 UNVERIFIED) | E0-001…E0-014, `docs/ei/reports/E0_REPORT.md` |
 | gate-e1 | 2026-12-14 | PASS (2 scope deviations, 4 UNVERIFIED) | E1-001…E1-016, `docs/ei/reports/E1_REPORT.md` |
+| gate-e2 | 2026-12-14 | PASS internal; USB + move/copy UI UNVERIFIED | E2-001…E2-015, `docs/ei/reports/E2_REPORT.md` |
+| gate-e2b | 2026-12-14 | PASS; E2 gaps closed, USB drive on hardware still UNVERIFIED | E2B-001…E2B-038, `docs/ei/reports/E2b_REPORT.md` |
+| gate-e1b | 2026-12-14 | PASS; provider settings built and device-proven against a fake server, a key leak into logcat found and fixed, no real provider key used yet | E1B-001…E1B-018, `docs/ei/reports/E1b_REPORT.md` |
 
 ## Phase detail
 
@@ -36,7 +39,29 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - [x] Clean-tree APK install + launch on Pixel 8a, stamp == HEAD
 - [x] E0 report + PASTE_TO_CLAUDE
 
+### E1b — Provider settings (closed)
+- [x] Keys typeable only on the phone, Keystore-encrypted, never returned to the page
+- [x] Native GET so the key is attached natively and never appears in a URL
+- [x] Validation reads the model list only (no empty POST), with honest error classes
+- [x] Live models with search, refresh, default pick, 30-minute cache, real header chip
+- [x] Capability badges where `unknown` is never supported; the mic is gated
+- [x] Canary scan clean in repo, dist, app data and logcat after fixing Capacitor's bridge log
+- [ ] A real provider key validated against a real endpoint
+
+### E2b — Workspace gaps (closed)
+- [x] Broad-root warning with reasons, withheld list and a per-root confirmation (never blocks)
+- [x] Copy/move UI: destination browser, conflict sheet, progress, cancel, summary
+- [x] Folder trash with index, restore, purge behind a confirm and inside-trash verification
+- [x] Pause on a missing drive (atomic temp + rename, temp deleted while paused), resume/cancel
+- [x] Every test hook behind a compile-time flag, release bundle searched by a test
+- [ ] Physical USB drive round trip and a real unplug (no drive attached)
+
 ## UNVERIFIED / carry-forward
-- USB drive behaviour (E2) — no drive attached at E0; will be listed for the owner if still
-  absent at the E2 gate.
-- Real provider requests — no key supplied; all provider work is mock-only by default.
+- USB drive on hardware (E2): pick, ei-home, list, write, trash, copy with progress, unplug
+  pause, replug resume. The pause path itself is proven on internal storage via the twin seam.
+- Real provider requests — no key supplied; every provider request so far went to the local fake
+  server. TLS failure classification and the model-cache expiry are unit-tested only.
+- E2 credit is 11 of 12: the verified work is complete, one point is withheld for the
+  hardware-only USB proof.
+- E1 credit is 17 of 18: the provider path is proven end to end against a fake server, one point
+  is withheld until a real key validates against a real endpoint.

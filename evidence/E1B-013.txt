@@ -1,0 +1,10 @@
+# E1B-013
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh /tmp/e1b-purge.js
+# started: 2026-12-14T15:58:40Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{"deleted":["OpenAI-compatible","OpenAI-compatible"],"remaining":0,"chip":"providers: none"}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T15:58:45Z

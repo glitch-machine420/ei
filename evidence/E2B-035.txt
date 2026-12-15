@@ -1,0 +1,31 @@
+# E2B-035
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/e2b-pause-device.js
+# started: 2026-12-14T09:25:33Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "duringPause": [],
+ "statesDuringPause": [
+  "paused"
+ ],
+ "elapsedMs": 5587,
+ "states": [
+  "paused",
+  "resumed",
+  "done"
+ ],
+ "result": {
+  "cancelled": false,
+  "bytes": 2097152,
+  "to": "e2b-pause-dst/pause.bin"
+ },
+ "afterPause": [
+  "pause.bin"
+ ],
+ "copiedBytes": 2097152,
+ "identical": true
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:25:42Z

@@ -153,3 +153,81 @@ contract lives in `docs/ei/`.
 **Reason.** The reference repo must stay untouched, and inherited text must not quietly
 diverge from the source it was copied from.
 **Reverse.** Delete `docs/inherited/` and re-copy; nothing depends on it at runtime.
+
+## D-016 — A broad root is warned about, never blocked
+
+**Decision.** After the picker returns, ei counts the folder's direct children (capped at 500)
+and judges breadth: a top-level container name (`Documents`, `Download`, `DCIM`, `Pictures`,
+`Movies`, `Music`, `Internal storage`, `SD card`, `Android`, …), a volume root, a nameless
+folder, or **60 or more entries** (`BROAD_ROOT_ENTRY_THRESHOLD`) is "broad". A broad root shows
+a warning card naming the reasons, withholds the file list, and offers "choose another folder"
+or "use this folder anyway"; the acknowledgement is stored per root uri
+(`ei-root-ack:<uri>`), so it is asked once, and the list then carries a standing notice.
+**Reason.** The first-run picker accepted all of `Documents` during E2. ei moves files to trash
+and deletes them, so owning a shared folder by accident is a real risk; but the owner's storage
+is the owner's decision, so a hard block would be ei overruling them. Threshold 60: a dedicated
+project folder rarely holds dozens of unrelated entries, and the check stays cheap.
+**Reverse.** Raise/lower `BROAD_ROOT_ENTRY_THRESHOLD` or empty `TOP_LEVEL_NAMES` in
+`src/workspace/rootguard.ts`; the ui obeys `assessRootBreadth` only.
+
+## D-017 — Trash is a folder of items plus one index
+
+**Decision.** Trashing a file or a folder creates `ei-home/trash/<millis>-<name>` (a document,
+or a directory that mirrors the original tree), records `{id, name, kind, originalPath,
+trashedAt, bytes}` in `ei-home/trash/index.json`, then deletes the source. Restore copies the
+item back to its recorded path (or an explicit `to`), refusing on collision. Purge requires
+`confirm: true`, accepts only a bare id, and re-checks that the resolved document is a direct
+child of `ei-home/trash`. Items without an index entry are listed as `indexed: false` and
+cannot be restored blindly. `ei-home` itself can never be trashed.
+**Reason.** E2 could only trash single files and left folders unsupported; a folder needs an
+origin to come back to. Keeping the index in the trash folder means the whole feature is one
+directory the owner can inspect or delete with any file manager.
+**Reverse.** Delete `ei-home/trash/index.json`; unindexed items still list and purge. Changing
+the layout only affects future items.
+
+## D-018 — A copy is atomic, and a paused copy keeps nothing
+
+**Decision.** Every copy/move writes to `<parent>/.ei-part.<millis>-<name>` and renames it to
+the final name only after the last byte is flushed. When an I/O failure happens while the root
+is unavailable, the temp document is deleted outright, the state `paused` is emitted, and the
+UI says "External drive disconnected. Operation paused." On reconnect the copy restarts from
+byte zero into a fresh temp document (max 2 restarts, 120 s window); cancel during the pause
+deletes the temp and resolves `cancelled`.
+**Reason.** The requirement is that no half-written file is ever visible. A temp file that is
+still growing is technically "not the final file", but a folder listing that shows a partial
+`.ei-part` document is exactly the kind of half-truth ei must not ship. Deleting it makes the
+pause window genuinely empty.
+**Reverse.** Keep the temp document across the pause and resume with a byte offset; the state
+events and UI do not care which strategy is used.
+
+## D-019 — Test seams are compile-time, and the release bundle is searched
+
+**Decision.** `__EI_DEBUG__` is defined by `vite.config.ts` (`false` when `EI_RELEASE=1`). Every
+seam sits behind `if (EI_DEBUG) …` so the minifier drops it. `docs/ei/RELEASE_GATES.md` lists
+each hook; `tests/release-hooks.test.ts` builds both variants and fails if a listed hook is in
+the release bundle *or missing from the debug bundle*. Native seams are gated on
+`BuildConfig.DEBUG` (which is why `buildFeatures { buildConfig true }` is on).
+**Reason.** A hook that only "should" be stripped is a hook nobody verified. The two-way
+assertion stops the test passing because a hook was deleted.
+**Reverse.** Remove the corresponding row from `RELEASE_GATES.md` and the block behind
+`EI_DEBUG`; nothing else reads them.
+
+## D-020 — Move is copy-then-delete, not copy-then-trash
+
+**Decision.** `copy({move:true})` copies atomically and deletes the source only after the rename
+succeeds. The Files UI confirms the move with the same destination sheet as copy.
+**Reason.** "Move" must leave exactly one copy. Routing the source through the trash would
+double the disk use and make a failed move look like a delete.
+**Reverse.** Change the flag to call `trash` on the source instead; the UI summary text already
+distinguishes the two.
+
+## D-021 — Tooling hardening found while proving E2b
+
+**Decision.** `scripts/device-check.sh` runs one CDP check with forwarding and cleanup;
+`device-eval.mjs` allows 90 s (a deliberate pause test takes ~25 s); `device-install.sh`
+degrades to the CDP dump when uiautomator times out; both device scripts tolerate a phone that
+is only reachable over wireless adb (a `grep` with no match used to abort them under
+`pipefail`).
+**Reason.** Every one of these was a false negative that hid a real result, and a silent abort
+is the worst kind of evidence failure.
+**Reverse.** None needed; the scripts are additive to the flow they replace.

@@ -4,6 +4,9 @@ import './styles/agent.css';
 import { wordmarkSvg } from './identity/wordmark';
 import { renderDock, renderHeader, renderScreen, type TabId, TABS } from './ui/shell';
 import { mountSpark } from './ui/spark';
+import { mountFiles } from './ui/files';
+import { openSettings, updateModelChip, updateProviderChip } from './ui/settings';
+import { installProviderDebugHook } from './agent/providers/debug';
 import { APP } from './core/config';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -33,6 +36,13 @@ function render(): void {
     });
   });
   if (tab === 'spark') mountSpark();
+  if (tab === 'files') void mountFiles();
+  document.querySelectorAll<HTMLButtonElement>('[data-open-settings]').forEach((b) =>
+    b.addEventListener('click', () => openSettings()),
+  );
+  document.getElementById('ei-model-chip')?.addEventListener('click', () => openSettings());
+  updateModelChip();
+  updateProviderChip();
 }
 
 function showSplash(): void {
@@ -53,5 +63,6 @@ function showSplash(): void {
 }
 
 window.addEventListener('hashchange', render);
+installProviderDebugHook();
 showSplash();
 render();

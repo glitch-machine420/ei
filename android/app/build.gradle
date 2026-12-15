@@ -16,6 +16,11 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    buildFeatures {
+        // BuildConfig.DEBUG gates the native debug seam (see docs/ei/RELEASE_GATES.md).
+        // AGP 8 stops generating BuildConfig unless asked explicitly.
+        buildConfig true
+    }
     buildTypes {
         release {
             minifyEnabled false
@@ -45,6 +50,7 @@ dependencies {
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
+    implementation "androidx.documentfile:documentfile:1.0.1"
 }
 
 apply from: 'capacitor.build.gradle'

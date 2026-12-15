@@ -1,0 +1,12 @@
+# E2-001
+# cwd: /home/prp/Downloads/ei
+# cmd: npm run typecheck
+# started: 2026-12-14T07:32:42Z
+# --- output ---
+
+> ei@0.1.0 typecheck
+> tsc --noEmit
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:32:44Z

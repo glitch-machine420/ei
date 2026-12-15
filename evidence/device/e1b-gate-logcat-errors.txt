@@ -1,0 +1,10 @@
+--------- beginning of main
+12-14 19:55:26.417 31947 31947 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 19:55:26.965  3173  3173 E SatelliteController: unregisterForModemStateChanged: mSatelliteSessionController is not initialized yet
+12-14 19:55:26.976  3173  3173 E SatelliteController: unregisterForModemStateChanged: mSatelliteSessionController is not initialized yet
+12-14 19:55:26.985  3173  3414 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-14 19:55:26.985  3173  3414 E SatelliteController: notifyNtnEligibility: mSatellitePhone is null
+12-14 19:55:26.992  3173  3414 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-14 19:55:27.050  3173  3173 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-14 19:55:27.460  1493  1554 E CHRE    : @ 380713.061: [AV] Client 3 is not found.
+12-14 19:55:28.401  1526  2825 E WifiHAL : Creating message to get cached scan results

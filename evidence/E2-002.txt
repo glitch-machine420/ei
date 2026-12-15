@@ -1,0 +1,97 @@
+# E2-002
+# cwd: /home/prp/Downloads/ei
+# cmd: npm test
+# started: 2026-12-14T07:32:55Z
+# --- output ---
+
+> ei@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/identity.test.ts (4 tests) 19ms
+ ❯ tests/workspace-security.test.ts (22 tests | 6 failed) 41ms
+   ✓ workspace traversal red-team > blocks "../etc/passwd" 5ms
+   ✓ workspace traversal red-team > blocks ".." 1ms
+   ✓ workspace traversal red-team > blocks "a/../../b" 1ms
+   ✓ workspace traversal red-team > blocks "a/.." 1ms
+   ✓ workspace traversal red-team > blocks "/etc/passwd" 1ms
+   ✓ workspace traversal red-team > blocks "//server/share" 1ms
+   ✓ workspace traversal red-team > blocks "\\windows\\system32" 0ms
+   ✓ workspace traversal red-team > blocks "a\\..\\b" 0ms
+   ✓ workspace traversal red-team > blocks "a\u0000b" 1ms
+   ✓ workspace traversal red-team > blocks "" 1ms
+   ✓ workspace traversal red-team > blocks "./../x" 0ms
+   ✓ workspace traversal red-team > blocks "x/./../../y" 0ms
+   × workspace traversal red-team > blocks "....//....//etc" 14ms
+     → expected [Function] to throw an error
+   × workspace traversal red-team > blocks "%2e%2e%2fetc" 1ms
+     → expected [Function] to throw an error
+   × workspace traversal red-team > blocks "..%2f..%2fetc" 1ms
+     → expected [Function] to throw an error
+   ✓ workspace traversal red-team > blocks "a/b/../../../c" 0ms
+   × workspace traversal red-team > blocks "..../" 1ms
+     → expected [Function] to throw an error
+   ✓ workspace traversal red-team > blocks "a//..//b" 0ms
+   × workspace traversal red-team > blocks "C:/Windows" 1ms
+     → expected [Function] to throw an error
+   ✓ workspace traversal red-team > blocks "\\\\?\\C:\\" 0ms
+   × workspace traversal red-team > blocks all 20 vectors with no exceptions 6ms
+     → expected 15 to be 20 // Object.is equality
+   ✓ workspace traversal red-team > permits ordinary nested paths 0ms
+ ✓ tests/agent.test.ts (31 tests) 69ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/workspace-security.test.ts > workspace traversal red-team > blocks "....//....//etc"
+ FAIL  tests/workspace-security.test.ts > workspace traversal red-team > blocks "%2e%2e%2fetc"
+ FAIL  tests/workspace-security.test.ts > workspace traversal red-team > blocks "..%2f..%2fetc"
+ FAIL  tests/workspace-security.test.ts > workspace traversal red-team > blocks "..../"
+ FAIL  tests/workspace-security.test.ts > workspace traversal red-team > blocks "C:/Windows"
+AssertionError: expected [Function] to throw an error
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ tests/workspace-security.test.ts:33:46
+     31| describe('workspace traversal red-team', () => {
+     32|   it.each(VECTORS)('blocks %j', (v) => {
+     33|     expect(() => assertWorkspaceRelative(v)).toThrow(/SECURITY_VIOLATI…
+       |                                              ^
+     34|   });
+     35| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/workspace-security.test.ts > workspace traversal red-team > blocks all 20 vectors with no exceptions
+AssertionError: expected 15 to be 20 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 20[39m
+[31m+ 15[39m
+
+ ❯ tests/workspace-security.test.ts:45:21
+     43|       }
+     44|     }
+     45|     expect(blocked).toBe(VECTORS.length);
+       |                     ^
+     46|     expect(VECTORS.length).toBeGreaterThanOrEqual(20);
+     47|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  6 failed | 51 passed (57)
+   Start at  11:32:56
+   Duration  1.02s (transform 425ms, setup 0ms, collect 786ms, tests 129ms, environment 1ms, prepare 653ms)
+
+# --- end ---
+# exit: 1
+# ended: 2026-12-14T07:32:57Z

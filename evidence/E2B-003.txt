@@ -1,0 +1,31 @@
+# E2B-003
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh e2b-t1
+# started: 2026-12-14T08:43:39Z
+# --- output ---
+device: 43161JEKB05998
+== install ==
+Performing Streamed Install
+Success
+package:com.ei.agent.test
+== installed apk sha256 ==
+/data/app/~~IIp0hBSzv-hfCZVfdwVOkg==/com.ei.agent.test-iW223WnXCI_KvW6OFEql8Q==/base.apk: 1 file pulled, 0 skipped. 38.7 MB/s (7099785 bytes in 0.175s)
+built:     5587a3344883f2432f9af16b1e843f3005dd322fd19d147cc6d57b3a8c4d073c
+installed: 5587a3344883f2432f9af16b1e843f3005dd322fd19d147cc6d57b3a8c4d073c
+== launch ==
+Starting: Intent { cmp=com.ei.agent.test/com.ei.agent.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+/sdcard/ei-splash.png: 1 file pulled, 0 skipped. 26.6 MB/s (128196 bytes in 0.005s)
+== ui dump ==
+uiautomator dump timed out (WebView text comes from the CDP dump)
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/usr/lib/python3.12/xml/etree/ElementTree.py", line 1204, in parse
+    tree.parse(source, parser)
+  File "/usr/lib/python3.12/xml/etree/ElementTree.py", line 558, in parse
+    source = open(source, "rb")
+             ^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'evidence/device/e2b-t1-ui.xml'
+# --- end ---
+# exit: 1
+# ended: 2026-12-14T08:43:50Z

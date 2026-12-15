@@ -1,0 +1,19 @@
+--------- beginning of main
+12-14 20:07:13.966   370   370 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 20:07:14.212  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 20:07:14.261  3595  3671 E IwlanNetworkStatusTracker: Could not get Wifi SSID
+12-14 20:07:17.296  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 20:07:17.400 23362 30359 E TraceManagerImpl: Trace WorkManager:TikTokListenableWorker startWork timed out after 1128023 ms. Complete trace: # ikp@3e2315df
+12-14 20:07:17.400 23362 30359 E TraceManagerImpl: ikt: 
+12-14 20:07:17.400 23362 30359 E TraceManagerImpl: 	at tk_trace.NoAccountWorkerFactory startWork()(Started After:0)
+12-14 20:07:17.400 23362 30359 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.pixel.launcherconnector.search.settings.job.DailyJob startWork()(Started After:0)
+12-14 20:07:17.400 23362 30359 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.pixel.launcherconnector.search.settings.job.DailyJob startWork()(Started After:0)
+12-14 20:07:17.400 23362 30359 E TraceManagerImpl: 	at tk_trace.WorkManager:TikTokListenableWorker startWork(Started After:0)
+12-14 20:07:17.401 23362 30363 E TraceManagerImpl: Trace com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults timed out after 1010575 ms. Complete trace: # ikp@7068d94c
+12-14 20:07:17.401 23362 30363 E TraceManagerImpl: ikt: 
+12-14 20:07:17.401 23362 30363 E TraceManagerImpl: 	at tk_trace.Get LoggingState.pb(Started After:0)
+12-14 20:07:17.401 23362 30363 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults(Started After:0)
+12-14 20:07:17.401 23362 30363 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults(Started After:0)
+12-14 20:07:17.399 23362 23387 E TraceManagerImpl: Trace Create gRPC Service Impl com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector timed out after 1010612 ms. Complete trace: # ikp@7d8e4bfd
+12-14 20:07:17.399 23362 23387 E TraceManagerImpl: ikt: 
+12-14 20:07:17.399 23362 23387 E TraceManagerImpl: 	at tk_trace.Create gRPC Service Impl com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector(Started After:0)

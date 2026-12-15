@@ -46,16 +46,15 @@ export function renderHeader(title: string): string {
     ${wordmarkSvg()}
     <span class="ei-header-title">${title}</span>
     <span class="ei-header-spacer"></span>
+    <button class="ei-chip" id="ei-model-chip" data-testid="model-chip" title="the model that will run">no model</button>
     <span class="ei-chip is-ok" title="evolution baseline">gen 0</span>
+    <button class="ei-icon-btn" data-open-settings="1" aria-label="settings" data-testid="open-settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M12 17.5v3M4.5 12h3M16.5 12h3M6.7 6.7l2.1 2.1M15.2 15.2l2.1 2.1M17.3 6.7l-2.1 2.1M8.8 15.2l-2.1 2.1"/></svg>
+    </button>
   </header>`;
 }
 
-const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark'>, { title: string; body: string; phase: string }> = {
-  files: {
-    title: 'files',
-    body: 'The workspace is not open yet. In E2 you pick one root folder — internal storage or a USB drive — and ei stays inside it, with a hard stop on any escape attempt.',
-    phase: 'lands in E2 · workspace',
-  },
+const PLACEHOLDERS: Record<Exclude<TabId, 'home' | 'spark' | 'files'>, { title: string; body: string; phase: string }> = {
   library: {
     title: 'library',
     body: 'No sources yet. E4 adds share-sheet intake, dedupe, readable excerpts, BM25 search and citations. Fetched page text is always treated as data, never instructions.',
@@ -74,13 +73,16 @@ function homeScreen(): string {
     <h1>evolving intelligence</h1>
     <p>ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.</p>
     <div class="ei-note">
-      <b>Foundation only.</b> This build is E0: identity, shell, tokens and the evidence pipeline.
-      The dock is structure, not function — every tab says honestly what it does not do yet.
+      <b>Providers release.</b> This build is E1b: a scoped workspace you pick once, files you can
+      copy, move and trash safely, and provider keys you type on the phone — kept in the Keystore,
+      never shown back to the page, checked with a real model-list request so a bad key says so.
+      The brain, library, build sandbox and evolution engine are not here yet — each tab says
+      honestly what it does not do.
     </div>
     <div class="ei-status-row">
       <span class="ei-chip">evolution: baseline</span>
       <span class="ei-chip">memory: off</span>
-      <span class="ei-chip">providers: none</span>
+      <span class="ei-chip" id="ei-providers-chip" data-testid="providers-chip">providers: none</span>
     </div>
     <div class="ei-stamp" aria-label="build stamp">
       <span>build ${stampLine()}</span>
@@ -92,6 +94,7 @@ function homeScreen(): string {
 export function renderScreen(tab: TabId): string {
   if (tab === 'home') return homeScreen();
   if (tab === 'spark') return '<div id="ei-spark"></div>';
+  if (tab === 'files') return '<div id="ei-files"></div>';
   const p = PLACEHOLDERS[tab];
   return `<section class="ei-empty">
     ${wordmarkSvg()}

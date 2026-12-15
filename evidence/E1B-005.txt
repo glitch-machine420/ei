@@ -1,0 +1,41 @@
+# E1B-005
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh e1b-keys
+# started: 2026-12-14T15:50:30Z
+# --- output ---
+device: 43161JEKB05998
+== install ==
+Performing Streamed Install
+Success
+package:com.ei.agent.test
+== installed apk sha256 ==
+/data/app/~~jHJ5NDmHDQUACLhL2wKz2Q==/com.ei.agent.test-eJ1QileaUNioSPylhk30ug==/base.apk: 1 file pulled, 0 skipped. 35.3 MB/s (7099866 bytes in 0.192s)
+built:     4af503993b726dfa49eebfbfe41d1d84afc7b8fa0af22bfafad90b01f474d6ec
+installed: 4af503993b726dfa49eebfbfe41d1d84afc7b8fa0af22bfafad90b01f474d6ec
+== launch ==
+Starting: Intent { cmp=com.ei.agent.test/com.ei.agent.MainActivity }
+/sdcard/ei-splash.png: 1 file pulled, 0 skipped. 2.6 MB/s (34021 bytes in 0.013s)
+== ui dump ==
+UI TEXT: 
+== screenshot ==
+/sdcard/ei-shot.png: 1 file pulled, 0 skipped. 14.0 MB/s (153671 bytes in 0.010s)
+== webview dom ==
+TITLE: ei
+STAMP: build 0.1.0 · 3029f5c · 2026-12-14 15:49Z · com.ei.agent.test / stamp is generated from git HEAD at build time
+TEXT:
+evolving intelligence
+mock
+gen 0
+evolving intelligence
+
+ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.
+
+Workspace release. This build is E2b: a scoped workspace you pick once, files you can copy, move and trash safely, and a copy that pauses instead of half-writing when a drive disappears. The brain, library, build sandbox and evolution engine are not here yet — each tab says honestly what it does not do.
+evolution: baseline
+== logcat (errors only) ==
+12
+no ei/AndroidRuntime errors in the last 400 error lines
+expected build head: 3029f5cd6c0c7fccdb9098ce8537516d27041e9c
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T15:50:43Z

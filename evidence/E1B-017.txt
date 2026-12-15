@@ -1,0 +1,16 @@
+# E1B-017
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ logcat\ -d\ \>\ /tmp/e1b-logcat.txt\;\ echo\ \'canary\ hits:\'\;\ grep\ -c\ \'sk-ei-CANARY\'\ /tmp/e1b-logcat.txt\ \|\|\ true\;\ echo\ \'key-like\ hits:\'\;\ grep\ -cE\ \'sk-\[A-Za-z0-9-\]\{12\,\}\'\ /tmp/e1b-logcat.txt\ \|\|\ true\;\ echo\ \'capacitor\ bridge\ payload\ lines:\'\;\ grep\ -c\ \'methodData\'\ /tmp/e1b-logcat.txt\ \|\|\ true\;\ echo\ \'log\ size:\'\;\ wc\ -l\ \<\ /tmp/e1b-logcat.txt
+# started: 2026-12-14T16:08:04Z
+# --- output ---
+canary hits:
+0
+key-like hits:
+0
+capacitor bridge payload lines:
+0
+log size:
+365
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T16:08:04Z

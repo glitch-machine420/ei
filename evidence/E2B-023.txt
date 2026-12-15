@@ -1,0 +1,21 @@
+# E2B-023
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'\n( sleep 10; adb -s 43161JEKB05998 shell screencap -p /sdcard/e2b-pause.png; adb -s 43161JEKB05998 pull /sdcard/e2b-pause.png evidence/device/e2b-pause-ui.png >/dev/null 2>&1 ) &\nSHOT=$!\nbash scripts/device-check.sh scripts/checks/e2b-pause-ui.js\nwait $SHOT\nls -l evidence/device/e2b-pause-ui.png\n'
+# started: 2026-12-14T09:14:35Z
+# --- output ---
+device: 43161JEKB05998
+{
+ "rowFound": true,
+ "destSheet": true,
+ "pausedText": false,
+ "transferState": null,
+ "percentWhilePaused": null,
+ "cancelVisible": false,
+ "summary": null,
+ "pausedTextGone": true,
+ "destNames": []
+}
+-rw-r--r-- 1 prp prp 170217 Dec 14 13:14 evidence/device/e2b-pause-ui.png
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T09:15:07Z

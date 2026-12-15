@@ -15,3 +15,5 @@ evidence/tmp/
 artifacts/
 *.bundle
 coverage/
+dist-release-check/
+dist-debug-check/

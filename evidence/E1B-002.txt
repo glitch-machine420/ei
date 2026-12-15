@@ -1,0 +1,11 @@
+# E1B-002
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh e1b-start
+# started: 2026-12-14T10:02:01Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+== install ==
+Performing Streamed Install
+Success
+package:com.ei.agent.test
+== installed apk sha256 ==

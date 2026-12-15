@@ -1,0 +1,32 @@
+--------- beginning of main
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: Failed to fetch the default account [CONTEXT service_id=1 ]
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: java.lang.InterruptedException
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.rhr.s(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):105)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.rhj.get(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):1)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.fra.B(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):8)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.fra.q(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):1)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.hzl.c(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):1766)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at com.google.android.gms.games.service.PlayGamesSyncServiceMain.a(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):308)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.luk.call(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):7)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.dyb.d(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):50)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.dyb.c(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):5)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at m26.dyb.run(:com.google.android.gms.optional_games@264832017@26.48.32 (100000-0):32)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at buzx.run(:com.google.android.gms@264832035@26.48.32 (260400-1038320082):8)
+12-14 14:00:06.271  1920 12300 E SignInManagerV2: 	at java.lang.Thread.run(Thread.java:1571)
+12-14 14:00:07.368  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-14 14:00:09.354  1920 12296 E NearbyMediums: MEDIUM_ERROR [SYSTEM][WIFI_LAN][STOP_ADVERTISING][STOP_ADVERTISING_FAILED][TIMEOUT], service-id=NearbySharing
+12-14 14:00:09.930 12654 12654 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-14 14:00:10.456  1526  2825 E WifiHAL : Creating message to get cached scan results
+12-14 14:00:10.514 27354 27425 E msys    : E[N WA]_WAJMNSStreamImplOnMNSFailure(472)=>[LogLevel:I] WAJMNSStream/impl/callback/onMNSFailure/p=0xb400007a3a7f0020 (error=MNSTCPSocketReceive(): Software caused connection abort)
+12-14 14:00:10.519 27354 27425 E msys    : E[N WA]_WAJMNSStreamImplCreateConnectionReport(301)=>[LogLevel:I] WAJMNSStream/impl/report result=failure, error=MNSTCPSocketReceive(): Software caused connection abort, tls=No, impl=Raw, networkHandle=0, port=443, connectedIPVersion=6, resolvedIPAddressCount=2, dnsResolutionMS=0, dnsCacheHit=Yes, connectMS=25, proxyConnectMS=-1
+12-14 14:00:10.519 27354 27425 E msys    : E[N WA]_WAJMNSStreamImplUpdateStreamStateImpl(379)=>[LogLevel:I] WAJMNSStream/impl/state-changed/p=0xb400007a3a7f0020 (connected=>disconnected)
+12-14 14:00:10.525 27354 27403 E msys    : E[N WA]WAJMNSStreamImplForceDisconnectSync(809)=>[LogLevel:W] WAJMNSStream/impl/disconnect/force/p=0xb400007a3a7f0020 (bytesSent=4063)(bytesRecv=6188)
+12-14 14:00:10.549  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 14:00:10.550  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 14:00:10.552  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 14:00:10.583  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-14 14:00:10.583  1502  1502 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-14 14:00:10.584  1502  1502 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state

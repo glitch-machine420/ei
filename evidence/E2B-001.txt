@@ -1,0 +1,47 @@
+# E2B-001
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c $'\nset -u\necho "== HEAD =="\ngit rev-parse HEAD\ngit log --oneline -3\necho "== clean tree (porcelain, excluding evidence/artifacts/dist) =="\nOUT=$(git status --porcelain -- . ":!evidence" ":!artifacts" ":!dist")\nif [ -z "$OUT" ]; then echo "CLEAN"; else echo "DIRTY:"; echo "$OUT"; fi\necho "== branch =="\ngit branch --show-current\necho "== tags =="\ngit tag -l\necho "gate-e0 -> $(git rev-list -n1 gate-e0)"\necho "gate-e1 -> $(git rev-list -n1 gate-e1)"\necho "gate-e2 -> $(git rev-list -n1 gate-e2)"\necho "== ledger rows =="\ngrep -cE "^\\| *E[0-9]" evidence/LEDGER.md\necho "== ledger per phase =="\ngrep -oE "^\\| *E[0-9]+-[0-9]+" evidence/LEDGER.md | tr -d "| " | cut -d- -f1 | sort | uniq -c\necho "== ledger duplicate ids =="\ngrep -oE "^\\| *E[0-9]+-[0-9]+" evidence/LEDGER.md | tr -d "| " | sort | uniq -d | sed "s/^/DUP: /"\necho "(end)"\necho "== progress total =="\ngrep -E "^\\| \\*\\*Total\\*\\*" docs/ei/PROGRESS.md\necho "== adb devices =="\nadb devices -l\necho "== installed packages =="\nadb devices | awk "NR>1 && \\$2==\\"device\\"{print \\$1; exit}" > /tmp/ser.txt\nS=$(cat /tmp/ser.txt); echo "serial=$S"\nadb -s "$S" shell pm list packages | grep -E "com\\.ei\\.agent" || echo "none"\necho "== installed apk sha vs gate-e2 build sha =="\nP=$(adb -s "$S" shell pm path com.ei.agent.test | tr -d "\\r" | sed "s/^package://")\necho "installed path: $P"\nadb -s "$S" pull "$P" /tmp/ei-parity.apk >/dev/null 2>&1\nsha256sum /tmp/ei-parity.apk | cut -d" " -f1 | sed "s/^/installed: /"\npython3 -c "import json;print(\\"gate-e2 built:\\", json.load(open(\\"artifacts/build-info.json\\"))[\\"sha256\\"], \\"head\\", json.load(open(\\"artifacts/build-info.json\\"))[\\"gitHead\\"])"\n'
+# started: 2026-12-14T08:18:07Z
+# --- output ---
+== HEAD ==
+d10f68d45d9d80e239233f1d2530cafebfbcbc26
+d10f68d docs: record the E2 gate build sha and commit
+e17e5f5 E2: gate-e2 evidence and report
+857d853 E2: file trash and a device bridge hook for native rejection proof
+== clean tree (porcelain, excluding evidence/artifacts/dist) ==
+DIRTY:
+?? docs/ei/STANDING_RULES.md
+== branch ==
+phase/e2-workspace
+== tags ==
+gate-e0
+gate-e1
+gate-e2
+gate-e0 -> 70b76509875e99a6d899376d698a735be349653b
+gate-e1 -> 9cf14c895b2258452116132c6001c536d6267185
+gate-e2 -> e17e5f53a522868dc1de844103ace3a96249fc16
+== ledger rows ==
+45
+== ledger per phase ==
+     14 E0
+     16 E1
+     15 E2
+== ledger duplicate ids ==
+(end)
+== progress total ==
+| **Total** | | **100%** | | **38%** |
+== adb devices ==
+List of devices attached
+43161JEKB05998         device usb:1-2 product:akita model:Pixel_8a device:akita transport_id:141
+adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp device product:akita model:Pixel_8a device:akita transport_id:86
+
+== installed packages ==
+serial=43161JEKB05998
+package:com.ei.agent.test
+== installed apk sha vs gate-e2 build sha ==
+installed path: /data/app/~~U7w8EqD6mO5Q3jd_G8JfDw==/com.ei.agent.test-bYpso-1HkL0I7grNvQZGuQ==/base.apk
+installed: 0664406566af366124f0b1a7afc43072228afa096c97c8ea01cb0494b0ab7478
+gate-e2 built: 0664406566af366124f0b1a7afc43072228afa096c97c8ea01cb0494b0ab7478 head 857d853d97bae3a97165e54c631e97e5727560a1
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T08:18:07Z

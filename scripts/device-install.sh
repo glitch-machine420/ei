@@ -14,7 +14,7 @@ mkdir -p "evidence/device"
 
 # The same phone can appear twice (USB and wireless adb). Pin one transport:
 # prefer a wired device, otherwise the first available one.
-SERIAL="${EI_DEVICE:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | grep -v '_adb-tls-connect' | head -1)}"
+SERIAL="${EI_DEVICE:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | grep -v '_adb-tls-connect' | head -1 || true)}"
 SERIAL="${SERIAL:-$(adb devices | awk 'NR>1 && $2=="device"{print $1}' | head -1)}"
 [ -n "$SERIAL" ] || { echo "no device attached" >&2; exit 2; }
 A() { adb -s "$SERIAL" "$@"; }
@@ -49,6 +49,7 @@ echo "== ui dump =="
 # uiautomator occasionally hangs on a WebView; never let it kill the run.
 timeout 15 adb -s "$SERIAL" shell uiautomator dump /sdcard/ei-ui.xml >/dev/null 2>&1 || echo "uiautomator dump timed out (WebView text comes from the CDP dump)"
 A pull /sdcard/ei-ui.xml "evidence/device/${TAG}-ui.xml" >/dev/null 2>&1 || true
+if [ -s "evidence/device/${TAG}-ui.xml" ]; then
 python3 - "evidence/device/${TAG}-ui.xml" <<'PY'
 import sys, xml.etree.ElementTree as ET
 root = ET.parse(sys.argv[1]).getroot()
@@ -60,6 +61,9 @@ for n in root.iter('node'):
             texts.append(v.strip())
 print('UI TEXT:', ' | '.join(texts))
 PY
+else
+  echo "ui dump unavailable (uiautomator timed out); the CDP dump below carries the DOM text"
+fi
 
 echo "== screenshot =="
 A shell screencap -p /sdcard/ei-shot.png

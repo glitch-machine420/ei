@@ -1,0 +1,42 @@
+# E2-012
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-install.sh e2-gate
+# started: 2026-12-14T07:43:12Z
+# --- output ---
+device: 43161JEKB05998
+== install ==
+Performing Streamed Install
+Success
+package:com.ei.agent.test
+== installed apk sha256 ==
+/data/app/~~U7w8EqD6mO5Q3jd_G8JfDw==/com.ei.agent.test-bYpso-1HkL0I7grNvQZGuQ==/base.apk: 1 file pulled, 0 skipped. 39.2 MB/s (7099785 bytes in 0.173s)
+built:     0664406566af366124f0b1a7afc43072228afa096c97c8ea01cb0494b0ab7478
+installed: 0664406566af366124f0b1a7afc43072228afa096c97c8ea01cb0494b0ab7478
+== launch ==
+Starting: Intent { cmp=com.ei.agent.test/com.ei.agent.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+/sdcard/ei-splash.png: 1 file pulled, 0 skipped. 9.0 MB/s (127186 bytes in 0.013s)
+== ui dump ==
+UI TEXT: 
+== screenshot ==
+/sdcard/ei-shot.png: 1 file pulled, 0 skipped. 14.0 MB/s (127186 bytes in 0.009s)
+== webview dom ==
+TITLE: ei
+STAMP: build 0.1.0 · 857d853 · 2026-12-14 07:42Z · com.ei.agent.test / stamp is generated from git HEAD at build time
+TEXT:
+evolving intelligence
+gen 0
+evolving intelligence
+
+ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.
+
+Foundation only. This build is E0: identity, shell, tokens and the evidence pipeline. The dock is structure, not function — every tab says honestly what it does not do yet.
+evolution: baseline
+memory: off
+== logcat (errors only) ==
+4
+no ei/AndroidRuntime errors in the last 400 error lines
+expected build head: 857d853d97bae3a97165e54c631e97e5727560a1
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:43:23Z

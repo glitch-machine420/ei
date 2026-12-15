@@ -1,0 +1,20 @@
+TITLE: ei
+STAMP: build 0.1.0 · 21eae72 · 2026-12-14 09:11Z · com.ei.agent.test / stamp is generated from git HEAD at build time
+TEXT:
+evolving intelligence
+gen 0
+evolving intelligence
+
+ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.
+
+Foundation only. This build is E0: identity, shell, tokens and the evidence pipeline. The dock is structure, not function — every tab says honestly what it does not do yet.
+evolution: baseline
+memory: off
+providers: none
+build 0.1.0 · 21eae72 · 2026-12-14 09:11Z · com.ei.agent.test
+stamp is generated from git HEAD at build time
+home
+files
+spark
+library
+build

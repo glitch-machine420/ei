@@ -36,6 +36,9 @@ export default defineConfig({
   base: './',
   define: {
     __EI_STAMP__: JSON.stringify(stamp),
+    // Test-only seams exist only while this is true. `EI_RELEASE=1 npm run build`
+    // produces a bundle in which every `if (EI_DEBUG)` block is dead code.
+    __EI_DEBUG__: JSON.stringify(process.env.EI_RELEASE !== '1'),
   },
   build: {
     outDir: 'dist',

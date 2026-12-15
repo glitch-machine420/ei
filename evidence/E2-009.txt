@@ -1,0 +1,83 @@
+# E2-009
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c node\ scripts/device-tap-text.mjs\ 43161JEKB05998\ \"\^Allow\$\"\ 8000\;\ sleep\ 3\;\ adb\ -s\ 43161JEKB05998\ shell\ screencap\ -p\ /sdcard/e2-root.png\;\ adb\ -s\ 43161JEKB05998\ pull\ /sdcard/e2-root.png\ evidence/device/e2-root.png\ \>/dev/null\;\ PID=\$\(adb\ -s\ 43161JEKB05998\ shell\ pidof\ com.ei.agent.test\ \|\ tr\ -d\ \"\\r\"\)\;\ adb\ -s\ 43161JEKB05998\ forward\ tcp:9222\ localabstract:webview_devtools_remote_\$PID\ \>/dev/null\;\ node\ scripts/device-dom.mjs\ 9222\ \>\ evidence/device/e2-root-dom.txt\;\ cat\ evidence/device/e2-root-dom.txt
+# started: 2026-12-14T07:39:58Z
+# --- output ---
+tapped "Allow" at 829,1351
+/sdcard/e2-root.png: 1 file pulled, 0 skipped. 2.9 MB/s (144781 bytes in 0.048s)
+TITLE: ei
+STAMP: 
+TEXT:
+files
+gen 0
+internal
+Documents
+read/write
+Documents
+new folder
+create ei-home
+refresh
+▸
+ei-home
+folder
+✕
+▸
+ImageToolbox
+folder
+✕
+▸
+markor
+folder
+✕
+▸
+MateyWSTest
+folder
+✕
+▸
+sd-g-test
+folder
+✕
+▸
+StarNote
+folder
+✕
+·
+critic-verification.txt
+16 B
+✕
+·
+Editor.txt
+7.4 KB
+✕
+·
+engine.txt
+9.1 KB
+✕
+·
+gguf.txt
+9.8 KB
+✕
+·
+matey-receipt-6db2e2143ea6.png
+64.7 KB
+✕
+·
+real estate agents sample.xlsx
+11.5 KB
+✕
+·
+Untitled.txt
+5.4 KB
+✕
+·
+weave.1.txt
+11.4 KB
+✕
+home
+files
+spark
+library
+build
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T07:40:04Z
