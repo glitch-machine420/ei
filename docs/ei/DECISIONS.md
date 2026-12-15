@@ -562,3 +562,14 @@ Recorded verbatim from the owner:
 - Priorities: the budget governor and the activity feed with risk tiers are must-haves; crew with a skeptic reviewer, overnight evolution scheduling and voice are should-haves.
 
 Reverse: supersede with a new dated decision entry.
+
+## D-043 — UI/UX verdict withdrawn (owner, 2026-12-15)
+
+Recorded verbatim from the owner:
+
+- The UI/UX program is NOT signed off. OWNER-PASS is WITHDRAWN; only I can give it, with the exact line "OWNER-PASS UI". Fix any report or doc that says "signed off".
+- Keep all engineering gains: tokens, the sheet primitive, store subscriptions, the capture protocol, the pixel-diff tool, the theme engine, the lints, and AA contrast.
+- My taste anchors (fill in if I have given them; otherwise ask me ONE batched question on the first run: 2-3 apps whose look I love, 2 I dislike, and what feels wrong).
+- Requirements still binding: top-notch quality, no unpleasant or harsh shade anywhere (error and warning colours included), calm and recoverable copy, AA contrast, 48dp targets, reduced motion.
+
+Reverse: supersede with a new dated decision entry. (This supersedes the G7-A sign-off claim in evidence/audit/G7-AUDIT.md and REPORT_UI_UX.md; both amended same date.)

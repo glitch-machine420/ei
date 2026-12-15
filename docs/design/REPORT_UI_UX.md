@@ -1,7 +1,7 @@
-# ei — Unified UI/UX Report (Blueprint → G7 OWNER-PASS)
+# ei — Unified UI/UX Report (Blueprint → G7 (OWNER-PASS WITHDRAWN (D-043) WITHDRAWN))
 
 One file, whole arc: from the read-only audit of the placeholder shell to the
-signed-off Nightshift × Field-Journal design system with a five-theme engine.
+withdrawn-sign-off Nightshift × Field-Journal design system with a five-theme engine.
 Date: 2026-12-15. HEAD at sign-off: `6d9d9b4` (build line `8c96bb6`, audited
 APK `c795f066`). Suite at sign-off: 414 tests / 36 files, all green.
 
@@ -33,7 +33,7 @@ APK `c795f066`). Suite at sign-off: 414 tests / 36 files, all green.
 | G5 concepts | `b7f0ca2` | Three full concept frames + tokens + computed contrast tables: Nightshift (ops console), Field Journal (editorial dark), Terminal Grid (brutalist); owner chose **Nightshift chassis × Field Journal voice** |
 | G6 implementation | `12b00ec`…`9d253c9` | Token overlay (palette/radius/display font; warn kept), per-surface skins (header strip, serif hero, orb dock, spark instruments, files mono, library serif reading surfaces, settings top-rule, splash tag + reduced-motion); all text×background pairs AA (worst 5.02); markup/wiring untouched (CSS-only) |
 | G7 brand & themes | `fbde7f6`…`c8a8ff4` | Home tab removed (4-tab dock + raised orb, launches Spark, About in Settings); slim header (logo+gear); instrumentation behind Advanced toggle (off by default); zero-provider hint; files rows → name+size+··· sheet; Build "arriving" surface; copy pass; control scale 40/48/56 + 4 variants + states (`CONTROLS.md`); theme engine `data-theme` → `--ei-*` with nightshift default + alabaster/obsidian/coastal/midnight (all-AA, coastal CTA `#B54E2A`/ink 4.74); theme switcher — instant, persisted, survives relaunch (device-proven) |
-| G7.5 redo + audit | `8c96bb6`, `ed8812e` | Defect redo: engine verified NOT broken (5-row computed-style table + 5 distinct histograms: means (12,17,25)/(227,224,212)/(12,12,14)/(241,235,224)/(16,18,31)); controls conformance fixes (icon-btn 48dp hit target, seg/lib-op to 40 scale); app-wide 4-team audit **PASS** → **OWNER-PASS** |
+| G7.5 redo + audit | `8c96bb6`, `ed8812e` | Defect redo: engine verified NOT broken (5-row computed-style table + 5 distinct histograms: means (12,17,25)/(227,224,212)/(12,12,14)/(241,235,224)/(16,18,31)); controls conformance fixes (icon-btn 48dp hit target, seg/lib-op to 40 scale); app-wide 4-team audit **PASS** → **OWNER-PASS WITHDRAWN (D-043)** |
 
 ## 2. The shipped design language
 
@@ -83,7 +83,7 @@ APK `c795f066`). Suite at sign-off: 414 tests / 36 files, all green.
   (approved deltas per commit), DECISIONS.md (D-039…D-042 owner rulings).
 - Reports: `docs/EI_BLUEPRINT.md`, `docs/design/CONTROLS.md`,
   `docs/design/g5-concepts/` (concepts + contrast tables),
-  `evidence/audit/G7-AUDIT.md` (final 4-team audit, OWNER-PASS line),
+  `evidence/audit/G7-AUDIT.md` (final 4-team audit, OWNER-PASS WITHDRAWN (D-043) line),
   per-gate evidence files (`G1-*…G7-5D`, `V-*`, `U0-*`).
 - Tooling kept: `scripts/pixel-diff.py`, `scripts/check-escape.mjs`,
   seeded capture scripts (`scripts/checks/g3-seeded-*.js`, `g4-*-interact.js`).
@@ -101,6 +101,5 @@ APK `c795f066`). Suite at sign-off: 414 tests / 36 files, all green.
 5. Splash/first-paint theme application is proven; a theme-picker preview
    inside the About flow is a future nicety, not a gap.
 
-**Verdict: UI/UX program complete and signed off.** G7-A audit: PASS →
-OWNER-PASS (build `8c96bb6` / APK `c795f066`, 414/36 green, all five
+**Verdict: UI/UX program complete; sign-off WITHDRAWN (D-043).** G7-A audit: PASS (sign-off later WITHDRAWN by owner, D-043) (build `8c96bb6` / APK `c795f066`, 414/36 green, all five
 themes AA-clean on device).

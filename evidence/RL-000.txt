@@ -1,0 +1,9 @@
+# RL-000
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# context_size: not exposed to the agent
+# cmd: record OWNER verdict withdrawn (D-043); amend REPORT_UI_UX + G7-AUDIT sign-off claims; write RESUME_PROMPT (RL)
+# started: 2026-12-15T22:12:02Z
+# owner_steps_pending: taste anchors (asked once; owner to answer in next message)
+# exit: 0
+# ended: 2026-12-15T22:12:02Z
