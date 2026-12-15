@@ -135,3 +135,22 @@ Thresholds are derived from the metric definitions, not from any observed result
 - `src/brain/future.ts` (n = 10 records/cases) is hashed in `evidence/E4-020.txt` (see ledger)
   before its single run through `scripts/holdout.sh <ledger-id> future`; n is reported with every
   metric and the set is never run twice.
+
+## TLS chain handling (D0 Task 1)
+
+Native fetches use only the platform default TrustManager and system trust anchors
+(D-034). A host whose certificate chain anchors to a root this device does not
+ship (e.g. AAA Certificate Services, USERTrust ECC, GlobalSign R3/R5 via their
+cross-signed intermediates) is classified as a server-side failure with status
+`failed` and reason `tls-chain-untrusted`. The Library UI shows a "TLS chain
+untrusted (server-side)" line, keeps the link and the owner's take, and offers
+Retry plus "save as metadata only". No custom TrustManager, chain rewriting, AIA
+fetching, or phone CA change is performed.
+
+AIA (Authority Information Access) options considered and declined for now:
+- Fetch missing intermediates from the certificate's AIA URL. Trade-offs:
+  extra network request per fetch, SSRF surface (AIA URL must be validated
+  through the same guard), privacy (the AIA request reveals the host to that CA),
+  and no benefit when the root itself is absent (AIA cannot supply a missing
+  root). Revisit only if the owner asks; requires a new decision entry and a
+  red-team pass.
