@@ -17,6 +17,21 @@ import {
 } from './fetchguard';
 import { parseHtml, parsePlainText } from './parse';
 
+export function isTlsChainUntrusted(msg: string | null | undefined): boolean {
+  const s = String(msg ?? '').toLowerCase();
+  if (!s) return false;
+  return (
+    /sslhandshake/.test(s) ||
+    /sslpeerunverified/.test(s) ||
+    /trust anchor/.test(s) ||
+    /certpath/.test(s) ||
+    /pkix/.test(s) ||
+    /unable to find valid certification/.test(s) ||
+    /ssl[^\n]*certificate/.test(s) ||
+    /tls[^\n]*certificate/.test(s)
+  );
+}
+
 export interface FetchHopResult {
   status: number;
   location: string | null;
@@ -98,6 +113,9 @@ export async function runFetchPipeline(
       res = await opts.transport.fetchOnce({ url: current, maxBytes, timeoutMs });
     } catch (err) {
       const msg = (err as Error)?.message ?? String(err);
+      if (isTlsChainUntrusted(msg)) {
+        return { status: 'failed', reason: 'tls-chain-untrusted', retryable: false, attempts, finalUrl: current };
+      }
       return { status: 'failed', reason: `network: ${msg}`, retryable: true, attempts, finalUrl: current };
     }
 

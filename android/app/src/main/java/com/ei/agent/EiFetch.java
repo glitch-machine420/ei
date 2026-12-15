@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import org.json.JSONObject;
-import com.ei.agent.BuildConfig;
 
 /**
  * Native single-hop HTTP fetch with the E4a fetch safety guard (T3/T6).
@@ -146,9 +145,6 @@ public final class EiFetch {
      */
     public static JSONObject fetchOnce(String rawUrl, int maxBytes, int timeoutMs) throws Exception {
         URL url = validate(rawUrl);
-        if ("https".equalsIgnoreCase(url.getProtocol()) && BuildConfig.DEBUG) {
-            debugLogTlsChain(url.getHost(), url.getPort() == -1 ? 443 : url.getPort());
-        }
         JSONObject out = new JSONObject();
         out.put("status", 0);
         out.put("location", JSONObject.NULL);
@@ -237,65 +233,6 @@ public final class EiFetch {
         return s.length() > 240 ? s.substring(0, 240) + "..." : s;
     }
 
-    private static void debugLogTlsChain(String host, int port) {
-        javax.net.ssl.SSLSocket socket = null;
-        try {
-            javax.net.ssl.SSLSocketFactory f = (javax.net.ssl.SSLSocketFactory) javax.net.ssl.SSLSocketFactory.getDefault();
-            socket = (javax.net.ssl.SSLSocket) f.createSocket(host, port);
-            socket.setSoTimeout(8000);
-            try {
-                socket.startHandshake();
-            } catch (Exception handshake) {
-                android.util.Log.d("EiTlsDiag", "handshake failed: " + handshake);
-            }
-            java.security.cert.Certificate[] chain = null;
-            try {
-                chain = socket.getSession().getPeerCertificates();
-            } catch (Exception ignored) {
-            }
-            if (chain == null) {
-                android.util.Log.d("EiTlsDiag", "no peer certificates for " + host);
-                return;
-            }
-            java.security.KeyStore store = java.security.KeyStore.getInstance("AndroidCAStore");
-            store.load(null, null);
-            java.util.Enumeration<String> aliases = store.aliases();
-            java.util.List<String> systemSubjects = new java.util.ArrayList<>();
-            while (aliases.hasMoreElements()) {
-                String a = aliases.nextElement();
-                if (a != null && a.startsWith("system:")) {
-                    java.security.cert.Certificate c = store.getCertificate(a);
-                    if (c instanceof java.security.cert.X509Certificate) {
-                        systemSubjects.add(((java.security.cert.X509Certificate) c).getSubjectX500Principal().getName());
-                    }
-                }
-            }
-            android.util.Log.d("EiTlsDiag", "systemSubjects=" + systemSubjects.size() + (systemSubjects.isEmpty() ? "" : " sample=" + systemSubjects.get(0)));
-            for (int i = 0; i < chain.length; i++) {
-                if (!(chain[i] instanceof java.security.cert.X509Certificate)) continue;
-                java.security.cert.X509Certificate c = (java.security.cert.X509Certificate) chain[i];
-                String keyId = java.util.Base64.getEncoder().encodeToString(
-                        java.security.MessageDigest.getInstance("SHA-256").digest(c.getPublicKey().getEncoded()));
-                keyId = keyId.substring(0, 16);
-                boolean issuerInStore = false;
-                for (String subj : systemSubjects) {
-                    if (subj.equals(c.getIssuerX500Principal().getName())) {
-                        issuerInStore = true;
-                        break;
-                    }
-                }
-                android.util.Log.d("EiTlsDiag", "chain[" + i + "] subject=" + c.getSubjectX500Principal().getName()
-                        + " issuer=" + c.getIssuerX500Principal().getName()
-                        + " sigAlg=" + c.getSigAlgName()
-                        + " keyId=" + keyId
-                        + " issuerInSystemStore=" + issuerInStore);
-            }
-        } catch (Exception e) {
-            android.util.Log.d("EiTlsDiag", "diagnostic failed for " + host + ": " + e);
-        } finally {
-            if (socket != null) try { socket.close(); } catch (Exception ignored) { }
-        }
-    }
 
     /** Writes a worker result JSON into app-private storage for JS to drain. */
     public static void writeResult(Context ctx, JSONObject result) {

@@ -6,7 +6,7 @@
 import { isAllowedContentType, isLoginUrl } from './fetchguard';
 import { LibraryStore, defaultLibraryStorage } from './store';
 import { parseHtml, parsePlainText } from './parse';
-import { runFetchPipeline, type FetchHopResult, type FetchOutcome, type FetchTransport } from './pipeline';
+import { runFetchPipeline, isTlsChainUntrusted, type FetchHopResult, type FetchOutcome, type FetchTransport } from './pipeline';
 import { EiLibrary, EiShare } from './native';
 import type { LibraryItem } from './types';
 
@@ -50,7 +50,12 @@ export function outcomeFromWorkerResult(r: {
   finalUrl: string | null;
   error: string | null;
 }): FetchOutcome {
-  if (r.error) return { status: 'failed', reason: r.error, retryable: false, attempts: 1 };
+  if (r.error) {
+    if (isTlsChainUntrusted(r.error)) {
+      return { status: 'failed', reason: 'tls-chain-untrusted', retryable: false, attempts: 1 };
+    }
+    return { status: 'failed', reason: r.error, retryable: false, attempts: 1 };
+  }
   if (r.status === 401 || r.status === 403) return { status: 'private', reason: `login wall (${r.status})`, attempts: 1 };
   if (r.status < 200 || r.status >= 300) {
     return { status: 'failed', reason: `http ${r.status}`, retryable: r.status >= 500 || r.status === 429, attempts: 1 };
@@ -75,12 +80,13 @@ export async function fetchItem(id: string, transport: FetchTransport = nativeTr
   if (item.fetchStatus === 'private' || item.fetchStatus === 'metadata-only' || s.metadataOnly()) return null;
   s.markFetching(id);
   const outcome = await runFetchPipeline(item.url, { transport }).catch(
-    (err): FetchOutcome => ({
-      status: 'failed',
-      reason: `network: ${(err as Error)?.message ?? String(err)}`,
-      retryable: true,
-      attempts: 1,
-    }),
+    (err): FetchOutcome => {
+      const msg = (err as Error)?.message ?? String(err);
+      if (isTlsChainUntrusted(msg)) {
+        return { status: 'failed', reason: 'tls-chain-untrusted', retryable: false, attempts: 1 };
+      }
+      return { status: 'failed', reason: `network: ${msg}`, retryable: true, attempts: 1 };
+    },
   );
   s.applyFetchOutcome(id, outcome);
   if (outcome.status === 'failed' && outcome.retryable) {

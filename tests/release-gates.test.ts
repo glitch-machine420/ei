@@ -91,4 +91,15 @@ describe('release hygiene: native configuration', () => {
     const config = JSON.parse(read(ROOT, 'capacitor.config.json'));
     expect(config.android.loggingBehavior).toBe('none');
   });
+
+  it('uses no android.util.Log in native code (no secret leakage path)', () => {
+    const { readdirSync } = require('node:fs');
+    const dir = join(ANDROID, 'main/java/com/ei/agent');
+    const files = readdirSync(dir).filter((f: string) => f.endsWith('.java'));
+    for (const f of files) {
+      const source = readFileSync(join(dir, f), 'utf8');
+      expect(source, f).not.toMatch(/android\.util\.Log/);
+      expect(source, f).not.toMatch(/\bLog\.(d|e|w|i|v|wtf)\s*\(/);
+    }
+  });
 });

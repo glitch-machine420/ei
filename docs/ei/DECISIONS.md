@@ -417,3 +417,18 @@ sealed v1 harness burn is acknowledged; fresh sealed v2 measurement stands as re
 
 **Reason.** Owner answers to the batched asks at the end of E4b.
 **Reverse.** A later owner message can change any of these; edit a new dated entry, not this one.
+
+## D-034 — Revised Task 1: example.com is not the proof target; no trust substitution
+
+Recorded verbatim, as the owner wrote them:
+
+- `https://example.com` is not the proof target; its Cloudflare chain relies on a cross-sign from a root this phone lacks. Any ordinary public page proves the pipeline.
+- No custom TrustManager, chain rewriting, or trust substitution on credential/key paths; no phone CA changes; option (a) declined.
+- If failures are confined to AAA cross-sign chains: classify as server-side, implement honest `failed` status `tls-chain-untrusted`, UI line, metadata-only link, and Retry; no AIA fetching now, but document AIA options/trade-offs.
+- If failures are widespread or have another cause: stop and report with evidence.
+
+**Decision.** example.com's TLS failure is not a bug in ei: the chain ends in `SSL.com TLS ECC Root CA 2022` cross-signed by the removed SHA-1 `AAA Certificate Services` root, which this Android build does not ship. ei uses only the platform default TrustManager and system trust anchors, so a phone without that legacy root correctly rejects the chain. No custom TrustManager, chain rewriting, AIA fetching, or phone CA change is introduced. If the 20-host probe shows failures confined to AAA cross-signed chains, the fetch pipeline classifies them as server-side `tls-chain-untrusted` with an honest `failed` status, a UI line, a metadata-only link and Retry; AIA options are documented as a trade-off, not implemented. If failures are widespread or have another cause, work stops and evidence is reported.
+
+**Reason.** Owner decisions received before D0 Task 1 completion (revised Task 1); option (a) (trust substitution) declined.
+
+**Reverse.** A later owner message can change any of these; edit a new dated entry, not this one. Implementing AIA or a custom TrustManager would require a new decision entry and a red-team pass.

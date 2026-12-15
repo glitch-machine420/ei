@@ -9,7 +9,7 @@
  */
 
 import { parseLink } from '../library/canonical';
-import { consumePendingShare, drainScheduledResults, library, onShare, returnToSource, saveLink } from '../library/runtime';
+import { consumePendingShare, drainScheduledResults, fetchItem, library, onShare, returnToSource, saveLink } from '../library/runtime';
 import { exportLibrarySnapshot, importLibrarySnapshot, LIBRARY_SNAPSHOT_DIR } from '../library/snapshot';
 import { setAskWithSelection } from '../library/composer';
 import { TIERS, type LibraryItem, type Tier } from '../library/types';
@@ -118,6 +118,7 @@ function statusLabel(it: LibraryItem): string {
     case 'private':
       return 'private';
     default:
+      if (it.error === 'tls-chain-untrusted') return 'TLS chain untrusted';
       return it.retryScheduled ? 'retry scheduled' : 'failed';
   }
 }
@@ -157,7 +158,7 @@ function renderCard(it: LibraryItem): string {
     ${it.ownerTake ? `<blockquote class="ei-lib-take" data-lib-take="${esc(it.id)}">${esc(it.ownerTake)}</blockquote>` : ''}
     <div class="ei-lib-card-foot">
       <span class="ei-lib-tier" data-lib-tier="${esc(it.id)}">${esc(it.tier)}</span>
-      ${it.fetchStatus === 'failed' ? `<span class="ei-lib-failed-note">${esc(it.retryScheduled ? 'retry scheduled' : 'failed')}</span>` : ''}
+      ${it.fetchStatus === 'failed' ? `<span class="ei-lib-failed-note">${esc(it.error === 'tls-chain-untrusted' ? 'TLS chain untrusted' : (it.retryScheduled ? 'retry scheduled' : 'failed'))}</span>` : ''}
       <span class="ei-lib-spacer"></span>
       <button class="ei-lib-op" data-lib-select="${esc(it.id)}" aria-label="select">${selected ? '✓' : 'select'}</button>
       <button class="ei-lib-op" data-lib-move="${esc(it.id)}" aria-label="move to folder">move</button>
@@ -228,6 +229,18 @@ function renderOpenItem(): string {
       <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
       <h2>${esc(itemTitle(it))}</h2>
       <div class="ei-note">This item is private (${esc(it.privateReason ?? 'login wall or credential-looking link')}); its page text was never fetched, so there is no excerpt to show.</div>
+    </section>`;
+  }
+  if (it.fetchStatus === 'failed' && it.error === 'tls-chain-untrusted') {
+    return `<section class="ei-card ei-lib-detail" data-testid="library-item-detail" data-open-id="${esc(it.id)}">
+      <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)} · ${esc(it.tier)}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
+      <h2>${esc(itemTitle(it))}</h2>
+      <div class="ei-mono ei-lib-detail-domain">${esc(it.domain)} · TLS chain untrusted (server-side)</div>
+      <div class="ei-note">This page's certificate chain is not trusted by this device. Its text was not fetched. The link and your take are kept.</div>
+      <div class="ei-actions">
+        <button class="ei-btn" data-lib-retry="${esc(it.id)}">Retry</button>
+        <button class="ei-btn" data-lib-mark-metadata="${esc(it.id)}">save as metadata only</button>
+      </div>
     </section>`;
   }
   return `<section class="ei-card ei-lib-detail" data-testid="library-item-detail" data-open-id="${esc(it.id)}">
@@ -612,6 +625,18 @@ function wire(mount: HTMLElement): void {
   });
   on('[data-lib-open-close]', () => {
     state.openId = null;
+    render();
+  });
+  on('[data-lib-retry]', (b) => {
+    const id = b.dataset.libRetry!;
+    void (async () => {
+      await fetchItem(id);
+      render();
+    })();
+  });
+  on('[data-lib-mark-metadata]', (b) => {
+    const id = b.dataset.libMarkMetadata!;
+    library().applyFetchOutcome(id, { status: 'metadata-only', attempts: 0 } as any);
     render();
   });
   on('[data-lib-move-to]', (b) => {
