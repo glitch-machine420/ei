@@ -1,3 +1,4 @@
+import { checkClaim } from '../brain/gate';
 import type { CheckStatus, DodItem, EvidenceEvent } from './types';
 
 export interface VerificationResult {
@@ -74,4 +75,26 @@ export function dodHeadline(items: DodItem[]): string {
   if (failed.length) return `not done — ${failed.length} item(s) failed`;
   const pending = items.filter((i) => i.status !== 'pass');
   return `not done — ${pending.length} item(s) still unproven`;
+}
+
+/**
+ * Evidence gate on the agent's final message (E3a T6).
+ *
+ * A message that says "tests pass" or "fixed" is only allowed to stand when the
+ * turn produced a machine result or a live record to cite. This is the same
+ * deterministic gate the brain uses for promotion; no model judges the message.
+ */
+export function gateFinalMessage(
+  items: DodItem[],
+  message: string,
+  evidenceIds: string[],
+): { ok: boolean; unverifiedSentences: string[]; headline: string } {
+  const claim = checkClaim({ text: message, citations: [], records: [], evidenceIds });
+  return {
+    ok: claim.ok,
+    unverifiedSentences: claim.unverifiedSentences,
+    headline: claim.ok
+      ? dodHeadline(items)
+      : "not done — the final message claims more than this turn's evidence shows",
+  };
 }

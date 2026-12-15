@@ -231,3 +231,57 @@ is only reachable over wireless adb (a `grep` with no match used to abort them u
 **Reason.** Every one of these was a false negative that hid a real result, and a silent abort
 is the worst kind of evidence failure.
 **Reverse.** None needed; the scripts are additive to the flow they replace.
+
+## D-022 — Memory injection cap is 600 tokens, doctrine stays 400
+
+**Decision.** The assembler caps injected memory (decisions, failures, constraint/DNA content) at
+600 tokens per turn, with a separate 400-token sub-cap for doctrine items.
+**Reason.** The brief for E3 said 400 tokens total; the inherited spec (FOUNDER_MVP_v2 §4.5)
+says "600 tokens per turn for decision, failure and Project DNA content combined; the owner can
+change it", and keeps Think Tank's 400-token doctrine cap. The brief itself says the spec wins
+where they conflict, so the spec's numbers are implemented. Nothing is injected in E3a anyway.
+**Reverse.** Change `MEMORY_CAP_TOKENS` / `DOCTRINE_CAP_TOKENS` in `src/context/budget.ts`; the
+assembler reads both.
+
+## D-023 — Records are events; the view is derived
+
+**Decision.** `src/brain/store.ts` appends events (`propose`, `confirm`, `supersede`, `retract`,
+`delete`) to an append-only log; the current record view is recomputed from the log on load.
+Ids are kind-prefixed (`dec-0001`, `fail-0001`, `con-0001`) and allocated from the log's highest
+sequence, never reused.
+**Reason.** The spec requires "supersede, never edit" and a forget cascade. A log gives both for
+free: history is the log itself, and a delete is an event rather than a missing row, so a
+corrupted tail can be dropped without inventing state.
+**Reverse.** A materialised table can be added later as a cache over the same log; nothing in the
+retrieval or graph code needs to change.
+
+## D-024 — Brain storage: localStorage now, snapshot to ei-home/brain
+
+**Decision.** The live store persists through the same storage shim the provider store uses
+(localStorage in the app, memory in node tests). Portable snapshots go through the existing
+scoped workspace layer to `ei-home/brain/`.
+**Reason.** The spec puts records on the device, and the app already has a device-local store
+with a node fallback. Writing every record through SAF on every keystroke would make the brain
+depend on a workspace root being chosen; only the portable export needs the file layer.
+**Reverse.** Swap the `BrainStorage` implementation; the store takes it as a constructor
+argument.
+
+## D-025 — The brain is recording-only in E3a; injection stays off
+
+**Decision.** No memory text is injected into a provider prompt in this phase. The store records,
+indexes, retrieves and measures. Injection is built in E3b in shadow mode and stays off in real
+prompts until the owner says GO.
+**Reason.** The brief's behaviour rule and the spec's flag (`sd_memory.v1` default OFF) agree:
+recording first, injection only when measured and switched on deliberately.
+**Reverse.** Nothing to undo; the flag simply has no consumer yet.
+
+## D-026 — Memory measurement uses ei's own history as the corpus
+
+**Decision.** The labelled corpus in `src/brain/seed.ts` is built from this project's real
+decisions (D-001…D-021) and real defects found in this run (the logcat key leak, the static
+providers chip, the adb-reverse false negative, the whole-Documents root, the stale copy-cancel
+flag), split into a tune set and a sealed hold-out whose sha256 is recorded before measurement.
+**Reason.** A synthetic corpus measures the retriever against itself. This project has enough
+real history, with real wording, to measure recall honestly — and a hold-out that is hashed,
+not eyeballed, is the only way to report a number that was not tuned to the test.
+**Reverse.** Replace `src/brain/seed.ts` cases; the harness reads whichever set it is given.

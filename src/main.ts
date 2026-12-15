@@ -7,6 +7,7 @@ import { mountSpark } from './ui/spark';
 import { mountFiles } from './ui/files';
 import { openSettings, updateModelChip, updateProviderChip } from './ui/settings';
 import { installProviderDebugHook } from './agent/providers/debug';
+import './brain/debug';
 import { APP } from './core/config';
 
 const app = document.querySelector<HTMLDivElement>('#app');

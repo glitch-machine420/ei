@@ -21,8 +21,25 @@ import {
 } from '../agent/providers/store';
 import { validateProvider } from '../agent/providers/validate';
 import { EI_DEBUG } from '../core/debug';
+import { brain as brainStore } from '../brain/instance';
+import {
+  brainUi,
+  exportBrainSnapshot,
+  importLatestSnapshot,
+  renderBrain,
+  renderBrainDelete,
+  renderBrainRecord,
+  setBrainConsentFromUi,
+} from './brain';
 
-type View = 'list' | 'add' | { detail: string } | { confirmDelete: string };
+type View =
+  | 'list'
+  | 'add'
+  | 'brain'
+  | { detail: string }
+  | { confirmDelete: string }
+  | { brainRecord: string }
+  | { brainDelete: string };
 
 interface State {
   providers: ProviderRecord[];
@@ -100,6 +117,7 @@ function renderList(): string {
       : `<ul class="ei-files" data-testid="provider-list">${rows}</ul>`}
     <div class="ei-actions">
       <button class="ei-btn ei-btn-primary" data-view="add">add provider</button>
+      <button class="ei-btn" data-view="brain">brain</button>
       <button class="ei-btn" data-close="1">close</button>
     </div>
     ${EI_DEBUG ? '<div class="ei-mono ei-muted">twin build · the mock provider is selectable in tests only</div>' : ''}`;
@@ -190,15 +208,21 @@ function render(): void {
       ? renderAdd()
       : state.view === 'list'
         ? renderList()
-        : 'detail' in state.view
-          ? (() => {
-              const p = provider(state.view.detail);
-              return p ? renderDetail(p) : renderList();
-            })()
-          : (() => {
-              const p = provider(state.view.confirmDelete);
-              return p ? renderConfirm(p) : renderList();
-            })();
+        : state.view === 'brain'
+          ? renderBrain()
+          : 'detail' in state.view
+            ? (() => {
+                const p = provider(state.view.detail);
+                return p ? renderDetail(p) : renderList();
+              })()
+            : 'brainRecord' in state.view
+              ? renderBrainRecord(state.view.brainRecord)
+              : 'brainDelete' in state.view
+                ? renderBrainDelete(state.view.brainDelete)
+                : (() => {
+                    const p = provider(state.view.confirmDelete);
+                    return p ? renderConfirm(p) : renderList();
+                  })();
 
   el.innerHTML = `<div class="ei-sheet ei-settings" data-testid="settings">
     <div class="ei-card-head"><span class="ei-card-kicker">settings</span>
@@ -239,6 +263,45 @@ function wire(el: HTMLElement): void {
   });
   click('[data-confirm-delete]', (b) => void deleteProvider(b.dataset.confirmDelete!));
   click('[data-pick]', (b) => void pickModel(b.dataset.pick!));
+  click('[data-brain-record]', (b) => {
+    state.view = { brainRecord: b.dataset.brainRecord! };
+    render();
+  });
+  click('[data-brain-delete]', (b) => {
+    state.view = { brainDelete: b.dataset.brainDelete! };
+    render();
+  });
+  click('[data-brain-confirm-delete]', (b) => {
+    const result = brainStore().remove(b.dataset.brainConfirmDelete!);
+    brainUi.notice = result.ok ? `deleted ${b.dataset.brainConfirmDelete}` : result.reason;
+    state.view = 'brain';
+    render();
+  });
+  click('[data-brain-back]', () => {
+    state.view = 'brain';
+    render();
+  });
+  click('[data-brain-refresh]', () => render());
+  click('[data-brain-consent]', (b) => {
+    setBrainConsentFromUi(b.dataset.brainConsent === 'granted' ? 'granted' : 'denied');
+    render();
+  });
+  click('[data-brain-export]', () => {
+    brainUi.busy = true;
+    void exportBrainSnapshot().then((msg) => {
+      brainUi.busy = false;
+      brainUi.notice = msg;
+      render();
+    });
+  });
+  click('[data-brain-import]', () => {
+    brainUi.busy = true;
+    void importLatestSnapshot().then((msg) => {
+      brainUi.busy = false;
+      brainUi.notice = msg;
+      render();
+    });
+  });
 
   el.querySelector<HTMLSelectElement>('#ei-kind')?.addEventListener('change', (e) => {
     state.form.kind = (e.target as HTMLSelectElement).value as ProviderKind;

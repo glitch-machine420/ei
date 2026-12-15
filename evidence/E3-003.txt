@@ -1,0 +1,24 @@
+# E3-003
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/recon.sh
+# started: 2026-12-14T16:32:28Z
+# --- output ---
+head=29ace518ae0369138fa550ce8196214d9500b606
+short=29ace51
+dirty=2
+tags:
+  gate-e0
+  gate-e1
+  gate-e1b
+  gate-e2
+  gate-e2b
+last_gate_apk=/home/prp/Downloads/ei/artifacts/ei-twin-eeb3c2042084.apk
+last_gate_sha=3f3aff101759632e6c7e604982e326d1f1f36f70314e9c64e463726a4392d6b0
+device=adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+installed_apk_path=/data/app/~~bC7VROuwEJtwAt47f9oLgQ==/com.ei.agent.test--A-bS75I0pzXyvcqUbt7Vw==/base.apk
+volumes:
+  private mounted null
+  emulated;0 mounted null
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T16:32:28Z

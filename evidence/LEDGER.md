@@ -103,3 +103,18 @@
 | E1B-018 | `bash scripts/device-check.sh scripts/checks/e1b-ui.js` | 0 | `64c2e9050d8c632ff94d5daad629f9690317c5dcf5e7ce1f41a589fed038c13a` |
 | E1B-019 | `npm run typecheck` | 0 | `227b504a368b54f3ae00f2f69743a6576c47f67608194b337f7935aa353b7562` |
 | E1B-020 | `npm test` | 0 | `b4dc0ce1028a03ee066528ca3be7756d8f0f0326fda1fc2e15af72a56196c6be` |
+| E3-002 | `bash scripts/device-check.sh scripts/checks/e3-recon-providers.js` | 0 | `631dc5cfbb9772edc32986f1e7be1c8f83f405b352925d69901e994fe460aae6` |
+| E3-001 | `bash -c $'echo HEAD=$(git rev-parse --short HEAD); echo dirty=$(git status --porcelain | wc -l); echo tags:\n$(git tag --list \'gate-*\'); echo installed_sha=$(adb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell pm path com.ei.agent.test | tr -d \'\\r\' | sed \'s/^package://\'); echo expected_sha=3f3aff101759632e6c7e604982e326d1f1f36f70314e9c64e463726a4392d6b0; echo volumes:; adb -s adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp shell sm list-volumes all'` | 0 | `b33be2cc940090e757eefc7c7c29f1e15755d6e88cbbcd07142490da16b696c0` |
+| E3-003 | `bash scripts/recon.sh` | 0 | `f65841308b6b402cc4f2d200cd61f8caababd8f60b82037bab05bae32826bc73` |
+| E3-004 | `bash scripts/checks/release-apk-audit.sh` | 0 | `f5c4ce2d9d7870fba402458f446ad1c97c50918c0527559caf13f255bb6ddb7b` |
+| E3-005 | `npm test` | 0 | `7758ee3829cffc695ea390e75e2d8b5dc9696c0d30af72b0b0cee29a07bf4c99` |
+| E3-006 | `bash -c echo\ \'hold-out\ file\ sealed\ before\ measurement\'\;\ sha256sum\ src/brain/holdout.ts\;\ wc\ -l\ src/brain/holdout.ts\;\ grep\ -c\ \"id:\ \'h\"\ src/brain/holdout.ts` | 0 | `59f9efba54cee834b43df5e5c6f44b4c3ae02c2c7ed39d3c0eed9a470d75ae78` |
+| E3-007 | `bash scripts/device-check.sh scripts/checks/e3-brain-device.js` | 0 | `3fedecc1bf810beb04a008400aefd09dfd552fae359abf1d939a8861de6b3646` |
+| E3-008 | `bash scripts/device-check.sh scripts/checks/e3-brain-device.js` | 0 | `b49b86f53ce45a9067c3a9af359553b3d97dfa49065e63ac05d895a069ff2c39` |
+| E3-009 | `bash scripts/device-check.sh scripts/checks/e3-brain-device.js` | 0 | `9bac76212676428b6067d4a062dfce2d4930d13c5cc3896ea37883545bad6b7f` |
+| E3-010 | `npx vitest run tests/snapshot-file.test.ts` | 0 | `2a8f13b57b8cc5e0f79793a5b3aad75b593e73f0051290618e4dead485ed232c` |
+| E3-011 | `bash scripts/device-check.sh scripts/checks/e3-brain-device.js` | 0 | `0d451d1a25628adcc9f70486704e635d365c204f92b7dcfbadbd970c82c9af17` |
+| E3-012 | `bash -c adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ dumpsys\ window\ \|\ grep\ mCurrentFocus\ \|\ head\ -1\;\ adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ exec-out\ screencap\ -p\ \>\ evidence/device/e3a-brain-inspector.png\;\ sha256sum\ evidence/device/e3a-brain-inspector.png\;\ ls\ -l\ evidence/device/e3a-brain-inspector.png` | 0 | `902d7f1cf883569f84be5897e4287bb8aab9d9763fa090781173392b0a06b5f6` |
+| E3-013 | `npm run typecheck` | 0 | `dff82b5b393e1033a945333ac9908da0248aabc6ac075b4a859cde4a4a6653c5` |
+| E3-014 | `npm test` | 0 | `e14a68d8d918dd47676e97d5b5a270a037b8c94cd9191517ec812fdacff6aa17` |
+| E3-015 | `npx vitest run tests/context-shadow.test.ts` | 0 | `68e7b4349214fdb14760ad2dc31990fe2a61a4e7683e950de429a62bb996ecfe` |

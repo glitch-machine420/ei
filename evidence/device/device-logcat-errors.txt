@@ -1,0 +1,7 @@
+--------- beginning of main
+12-15 01:05:03.415 16304 16524 E RefreshingMediatorConfig: Config miss: $.refresh.mrec.strategy => viewable
+12-15 01:05:03.420 16304 16304 E View    : hasTransientState decremented below 0: unmatched pair of setHasTransientState calls
+12-15 01:05:03.862   683 24748 E gralloc5: Producer and consumer not identified.
+12-15 01:05:03.878   683 24748 E gralloc5: Producer and consumer not identified.
+12-15 01:05:03.883   683 24748 E gralloc5: Producer and consumer not identified.
+12-15 01:05:03.895   683 24748 E gralloc5: Producer and consumer not identified.

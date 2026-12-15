@@ -25,12 +25,29 @@ The names therefore do not appear anywhere in a release bundle.
 | `__eiWorkspace` | `src/workspace/native.ts` | the device harness has no other way to call the SAF bridge directly, which is what proves native path rejection, trash round trips and the pause path | `tests/release-hooks.test.ts` builds `EI_RELEASE=1` and greps the bundle |
 | `__eiKeys` | `src/agent/providers/keys.ts` | proves the Keystore store never returns a key, and drives the native HTTP path with the fake provider server | same test |
 | `__eiProviders` | `src/agent/providers/debug.ts` | runs the real validation pipeline against every error state without a real provider | same test |
+| `__eiBrain` | `src/brain/debug.ts` | proposes and confirms two memory records so the Brain inspector, snapshot export/import and delete cascade can be proven on device | `tests/release-hooks.test.ts` |
 
 ## Native seams
 
 | seam | where | gate | note |
 |---|---|---|---|
 | `debugSimulateUnavailable` | `EiWorkspacePlugin.java` | rejects unless `BuildConfig.DEBUG` | makes the root look unavailable for N seconds so the pause/resume path can be proven on the twin without unplugging a real drive. The Java class is still compiled into a release APK (Capacitor has no per-class flavour split in this project), so the guard — not the absence of the symbol — is what protects release. |
+
+## Native release gates
+
+Each of these is enforced twice: by `tests/release-gates.test.ts` (static, runs in
+`npm test`) and by `scripts/checks/release-apk-audit.sh` (builds the release variant
+and inspects what actually ships). The audit prints PASS/FAIL per gate and exits
+non-zero on any failure.
+
+| gate | shipping rule | how it is proven |
+|---|---|---|
+| cleartext | `android/app/src/main/res/xml/network_security_config.xml` permits no cleartext and lists no host exception. The loopback exception lives only in `android/app/src/debug/res/xml/` (same resource name, debug source set), so a release APK cannot talk http to any host, loopback included. | test asserts the main file has no `true` domain; audit dumps the compiled `res/xml/network_security_config.xml` from the release APK and fails on any permitted cleartext or `<domain>` |
+| WebView debugging | `capacitor.config.json` does not pin `android.webContentsDebuggingEnabled`; Capacitor then derives it from whether the APK is debuggable (release → off). | test asserts the key is not `true`; audit reads the packaged config and fails if it is `true` |
+| not debuggable | the release APK carries no `application-debuggable` flag. | audit greps `aapt2 dump badging` |
+| bridge logging | `android.loggingBehavior` stays `none`, because Capacitor otherwise prints every plugin payload (this is how a provider key reached logcat once). | `tests/provider-logs.test.ts`, plus the audit on the packaged config |
+| plugin payload logging | no ei plugin logs request or key material (`EiKeysPlugin`, `EiWorkspacePlugin` contain no `Log.*` or `System.out`). | `tests/provider-logs.test.ts` |
+| test hooks | see the hooks table above. | `tests/release-hooks.test.ts`, plus the audit's bundle scan |
 
 ## Checks run at every gate
 

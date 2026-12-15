@@ -1,44 +1,51 @@
 # ei — digest (paste to reviewer)
 
-**Where the build is.** E0, E1, E2, E2b and E1b gates passed with evidence; PROGRESS says 38%.
-Working tree clean at tag `gate-e1b`; gate APK sha `3f3aff10…d6b0` built from clean tree
-`eeb3c20`, installed APK pulled and sha-compared, stamp == HEAD. 150 tests, 9 files, green.
+**Where the build is.** E0, E1, E2, E2b, E1b, E3a and E3b gates passed with evidence; PROGRESS
+says 52%. Tree clean at tag `gate-e3b`. Tests 275 passed, 2 skipped (the skipped file only runs
+with a device snapshot), 20 files. Typecheck clean. Gate APK for this phase: built from clean tree
+`435fb17`, sha256 `73bd7839…f104`, installed APK pulled and sha-compared, stamp == HEAD.
 
-**What E1b actually built** (all device-proven against a local fake provider unless noted):
-1. *Keys.* Typed on the phone only, encrypted with an AES-256-GCM key inside the Android Keystore,
-   stored per provider. The bridge can save, report `saved ····abcd` and delete — it has no method
-   that returns a key, and the page never receives one. The request is assembled in TS and sent by
-   native GET with the key in a header; a URL containing `key=` is refused, so the secret cannot
-   land in a URL, a log line or a proxy.
-2. *Validation.* Exactly one model-list `GET` — never a POST with an empty body (the reference
-   product's Anthropic `400 EOF` bug). Per-provider URL and header shape: OpenAI/OpenRouter/custom
-   `/models`, Anthropic `/v1/models` + version header, Gemini `/v1beta/models` + `x-goog-api-key`.
-   Verdicts are honest classes: valid, bad key (401/403), rate limited, provider error, malformed
-   body, network timeout. Provider text is echoed with the key redacted.
-3. *Models.* Live list with search, refresh, a default pick and a 30-minute cache; the header chip
-   shows the model that would actually run and says `mock` only in a debug build with no provider.
-4. *Capabilities.* Text/image/STT badges declare their source (`api`, `table`, `unknown`);
-   `unknown` is rendered as unsupported and the microphone is hidden behind a "no speech-to-text"
-   note rather than guessing.
-5. *Device matrix.* All 11 states on the phone: valid(3 models), 401, 403, 429, 500, HTML body,
-   empty list, timeout, slow-but-ok, Anthropic(3), Gemini(1) — each matching its expected class.
+**Task 0 first — two release gates were only on paper.** `network_security_config.xml` allowed
+http to loopback in *every* variant (not just the twin), and `webContentsDebuggingEnabled: true`
+was pinned in `capacitor.config.json`, so a release WebView would have exposed devtools. Cleartext
+now lives only in `android/app/src/debug/res/`, debugging derives from "is this APK debuggable",
+and two checks enforce it: a static test, and `scripts/checks/release-apk-audit.sh`, which builds
+the release APK and fails on debuggable, cleartext, pinned debugging, bridge logging or any hook.
+Also confirmed: all five earlier tags exist, installed APK sha == gate build, no USB volume, no
+provider key saved (`E3-003`, `E3-002`).
 
-**The important bug this phase found in its own work.** The canary scan found 16 logcat hits:
-Capacitor's bridge logs every plugin call with its full payload at verbose level, so `saveKey`
-printed the raw key where any `adb logcat` can read it. Fixed by disabling bridge logging, keeping
-the native plugin free of any log call, and adding a test that fails if either changes. Re-scan on
-the fixed build: 0 canary hits, 0 key-shaped hits, 0 payload lines.
+**E3a — memory (recording only).** Append-only event log (`propose/confirm/supersede/retract/
+delete`) with a derived view, kind-prefixed ids, redaction through the trace recorder, a consent
+gate, versioned schema that refuses a newer store, and fail-open on corruption. Deterministic
+evidence gate (G1–G6) wired into promotion and into the Definition of Done, so an agent message
+saying "tests pass" without a tool result is labelled UNVERIFIED. BM25 retrieval with filters,
+`why` strings and a relative score cut-off. Derived world graph (7 entity kinds, 5 relations,
+cycle-safe, capped). Deterministic Project DNA with per-line sources and staleness. Hash-chained
+JSONL snapshots with tamper quarantine. Settings → Brain inspector, device-proven, screenshot free
+of secrets. 47 red-team cases green.
 
-**Also fixed:** the TS base-URL guard rejected the loopback fake provider so the first matrix run
-failed all 11 scenarios (retained in the ledger); a native header-map type error; a static
-`providers: none` home chip that contradicted a saved provider; and a dropped `adb reverse` tunnel
-that produced one false-negative UI run (repeated, both runs kept).
+**E3a measurement.** Corpus is ei's own history: 26 records from D-001…D-021 and real defects
+(logcat key leak, static providers chip, dropped `adb reverse`, whole-Documents root, stale copy
+cancel flag, release cleartext, pinned WebView debugging). Thresholds written before the run.
+Tune: recall@3 1.000, precision@3 0.759, wrong-injection 0.111, 83 tokens/turn. Sealed hold-out
+(sha256 `c555994f…3edf`, hashed before the run): recall@3 0.900, wrong-injection 0.000,
+94 tokens/turn, one miss (`h08`). Baseline with no memory: zero. Two corrections are declared, not
+hidden: the first metric set was mis-specified (precision@3 cannot exceed 1/3 with a single
+expected record in a 3-hit window) and the hold-out ran on every `npm test` rather than exactly
+once — the file was never edited.
 
-**Honest gaps.** (a) No real provider key has ever been used — every request went to the fake
-server, so one E1 point (of 18) is withheld until a real key validates a real endpoint; no paid
-completion was attempted. (b) Ledger ids E1B-002 (interrupted mid-`adb pull`, truncated file) and
-E1B-004 (never used) are missing; nothing was renumbered to hide it. (c) TLS failures are folded
-into the `network` class, unproven on hardware. (d) E2's USB drive round trip is still UNVERIFIED.
+**E3b — shadow assembler.** `CONTEXT_SPEC.md` is flagged **SPEC-MISSING**: the inherited docs name
+R-CTX-1…13 but never define them, so a minimal C1–C10 set and the budget numbers are proposals
+that need your confirmation (D-027). Seven sections, per-section budgets, deterministic truncation
+(conversation → memory → DNA → workspace → plan), rules never truncated, untrusted text always
+inside delimiters. 30 scripted turns with the flag off and on: legacy request bytes identical
+30/30, no extra provider calls, zero invariant violations, 0.1 ms/turn overhead, shadow payload
+logged redacted with diff stats. Killing the assembler leaves the legacy path running.
 
-**Next.** E3 (brain v1) — not started, and not until the owner either supplies one real key or
-accepts the provider gap as carry-forward.
+**Honest gaps.** (a) No real provider key has ever been used, so real model lists and real
+`count_tokens` calibration stay UNVERIFIED; no paid call was made. (b) Memory injection and
+context.v2 remain OFF in real prompts — both need your explicit GO. (c) USB drive round trip still
+UNVERIFIED (no drive attached). (d) Ledger ids E1B-002/E1B-004 remain absent; nothing renumbered.
+(e) `E3-001` is a botched recon command kept as-is; `E3-003` is the valid one.
+
+**Next.** E4 is not started and should not start without your GO.

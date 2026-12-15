@@ -1,0 +1,113 @@
+# E3-004
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/checks/release-apk-audit.sh
+# started: 2026-12-14T16:37:24Z
+# --- output ---
+== build release variant ==
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+-rw-rw-r-- 1 prp prp 3040029 Dec 14 20:37 android/app/build/outputs/apk/release/app-release-unsigned.apk
+5b52a6df83d9edaefbfda76de7eb33d50c2fdee2e5f3d04c68b24423e7e784bd  android/app/build/outputs/apk/release/app-release-unsigned.apk
+== manifest: not debuggable ==
+package: name='com.ei.agent' versionCode='1' versionName='0.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+targetSdkVersion:'35'
+application-label:'ei'
+application-label-af:'ei'
+application-label-am:'ei'
+application-label-ar:'ei'
+application-label-as:'ei'
+application-label-az:'ei'
+application-label-be:'ei'
+application-label-bg:'ei'
+application-label-bn:'ei'
+application-label-bs:'ei'
+application-label-ca:'ei'
+application-label-cs:'ei'
+application-label-da:'ei'
+application-label-de:'ei'
+application-label-el:'ei'
+application-label-en-AU:'ei'
+application-label-en-CA:'ei'
+application-label-en-GB:'ei'
+application-label-en-IN:'ei'
+application-label-en-XC:'ei'
+application-label-es:'ei'
+application-label-es-US:'ei'
+application-label-et:'ei'
+application-label-eu:'ei'
+application-label-fa:'ei'
+application-label-fi:'ei'
+application-label-fr:'ei'
+application-label-fr-CA:'ei'
+application-label-gl:'ei'
+application-label-gu:'ei'
+application-label-hi:'ei'
+application-label-hr:'ei'
+application-label-hu:'ei'
+application-label-hy:'ei'
+application-label-in:'ei'
+application-label-is:'ei'
+application-label-it:'ei'
+application-label-iw:'ei'
+application-label-ja:'ei'
+application-label-ka:'ei'
+application-label-kk:'ei'
+application-label-km:'ei'
+application-label-kn:'ei'
+application-label-ko:'ei'
+application-label-ky:'ei'
+application-label-lo:'ei'
+application-label-lt:'ei'
+application-label-lv:'ei'
+application-label-mk:'ei'
+application-label-ml:'ei'
+application-label-mn:'ei'
+application-label-mr:'ei'
+application-label-ms:'ei'
+application-label-my:'ei'
+application-label-nb:'ei'
+application-label-ne:'ei'
+application-label-nl:'ei'
+application-label-or:'ei'
+application-label-pa:'ei'
+application-label-pl:'ei'
+application-label-pt:'ei'
+application-label-pt-BR:'ei'
+application-label-pt-PT:'ei'
+application-label-ro:'ei'
+application-label-ru:'ei'
+application-label-si:'ei'
+application-label-sk:'ei'
+application-label-sl:'ei'
+application-label-sq:'ei'
+application-label-sr:'ei'
+application-label-sr-Latn:'ei'
+application-label-sv:'ei'
+application-label-sw:'ei'
+application-label-ta:'ei'
+application-label-te:'ei'
+application-label-th:'ei'
+application-label-tl:'ei'
+application-label-tr:'ei'
+application-label-uk:'ei'
+application-label-ur:'ei'
+application-label-uz:'ei'
+application-label-vi:'ei'
+application-label-zh-CN:'ei'
+application-label-zh-HK:'ei'
+application-label-zh-TW:'ei'
+application-label-zu:'ei'
+ok: release APK is not debuggable
+== packaged capacitor config ==
+  loggingBehavior=none webContentsDebuggingEnabled=unset
+ok: bridge logging off in the packaged config
+== compiled network security config ==
+ok: release network config permits no cleartext and lists no domain exception
+== test hooks in the release bundle ==
+ok: __eiKeys absent
+ok: __eiProviders absent
+ok: __eiWorkspace absent
+== result ==
+RELEASE APK AUDIT: PASS
+# --- end ---
+# exit: 0
+# ended: 2026-12-14T16:38:13Z
