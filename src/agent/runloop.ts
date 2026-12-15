@@ -7,6 +7,7 @@ import { WriteGate } from './writegate';
 import { SecurityViolation } from './pathscope';
 import type { Workspace } from './workspace';
 import { shadowForRun } from '../context/runtime';
+import { shadowEnabled } from '../context/flags';
 import {
   isToolFailure,
   wrapToolResultUntrusted,
@@ -67,7 +68,11 @@ export class AgentRun {
 
   async start(): Promise<RunState> {
     // Shadow mode is additive: it may log a v2 payload, never change what is sent.
-    shadowForRun(this.state, { workspace: this.deps.workspace, traces: this.deps.traces });
+    // G1 item 4: with the shadow flag off (the default) the assembler never
+    // runs at all — no wasted work, no surprise payload logging.
+    if (shadowEnabled()) {
+      shadowForRun(this.state, { workspace: this.deps.workspace, traces: this.deps.traces });
+    }
     this.state.phase = 'running';
     this.state.statusLine = 'asking the provider for a plan…';
     this.deps.traces.record('provider.request', 'agent', {

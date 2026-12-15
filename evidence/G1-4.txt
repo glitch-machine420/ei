@@ -1,0 +1,10 @@
+# G1-4
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npx vitest run tests/shadow-gate.test.ts; npm test; tsc
+# started: 2026-12-15T12:22:07Z
+# --- output ---
+runloop.start: shadowForRun now gated by shadowEnabled() (context/flags). tests/shadow-gate.test.ts: flag-off run = 0 shadow/assembler executions; flag-on = exactly 1 (path unchanged). Full suite 409 passed, tsc clean.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T12:22:07Z
