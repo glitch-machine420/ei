@@ -224,3 +224,8 @@
 | AT-008 | git add docs/ei/atlas docs/ei/PROGRESS.md evidence/LEDGER.md && git commit -m "atlas: summary, prompts, full, paste-to-claude, completeness" && git push origin phase/d0-foundation | 0 | `2ca523a493bdae38` |
 | AT-009 | git log --oneline -8 final verify | 0 | `54641eb7480357d9` |
 | AT-010 | git add docs/ei/atlas && git commit -m "atlas: correct new-folder prompt + no-rename facts" && git push origin phase/d0-foundation | 0 | `292af79e20288b67` |
+| BR-001 | echo model=meta/muse-ember-1.1:free context=not-exposed head=$(git rev-parse --short HEAD) branch=$(git branch --show-current) | 0 | `c5ee1924b0edeb00` |
+| BR-002 | git add docs/brand docs/ei/DECISIONS.md && git commit -m "brand BR1: ei mark vector masters + sampled colours, D-044" && git push origin phase/d0-foundation | 0 | `9514f35cf92a7898` |
+| BR-003 | git add android/app/src/main/res docs/brand && git commit -m "brand BR2/BR3: adaptive ei icon, legacy mipmaps, store 512, splash light/dark, notification silhouette" && git push origin phase/d0-foundation | 0 | `91e6400aef740e5e` |
+| BR-004 | npm run typecheck && npm test (414 pass) + bash scripts/android-build.sh --allow-dirty + release-apk-audit PASS | 0 | `85c0cafb2f2069e5` |
+| BR-005 | device: install 16b9375; launcher/splash frames; Library before/after pixel-diff zero app px (clock+pointer only) | 0 | `ba7d07e0de42450e` |

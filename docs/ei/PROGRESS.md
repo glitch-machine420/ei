@@ -148,3 +148,26 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - [ ] NOT done: deterministic EI_CAPTURE captures (spec PLANNED, unbuilt —
   seeded-twin protocol used instead); first-run/splash/share-intent/
   budget/offline states shot (code-proven only). No app code touched.
+
+## BR — ei mark native assets (2026-12-16, native only, no in-app change)
+- [x] BR1: original PNG kept untouched (committed as-found; note JPEG data
+  under .png name). Colours sampled: cream #F8F5EE, ink #010101, yellow
+  #FED203. Vector masters traced (docs/brand/ei-*.svg); overlay vs PNG:
+  ink IoU 0.920 / yellow 0.950 / cream 0.986, 0.28% pixels differ.
+  Owner notes recorded as D-044.
+- [x] BR2: adaptive icon (full-bleed cream bg, mark re-centred in safe zone,
+  monochrome layer for themed icons), legacy mipmaps all densities + round,
+  Play Store 512 (docs/brand/store/icon-512.png). Proof sheet: full mark
+  legible ≥96px, quotes muddy at 48px → simplified e+i variant used for
+  mdpi legacy + notifications.
+- [x] BR3: Android 12+ splash light (cream + ink mark) / dark (black +
+  inverse), values-night override; white simplified notification silhouette
+  drawable; label stays "ei"; in-app splash untouched.
+- [x] BR4: typecheck clean, 414/414 tests, release APK audit PASS. Clean-tree
+  twin build (one unrelated untracked mock html appeared mid-run; tracked
+  tree clean, used --allow-dirty for that reason only). Device: launcher
+  icon + label verified, splash light+dark frame-verified, Library
+  before/after pixel-diff = zero app-pixel differences (only system clock
+  + pointer glyph moved). Themed-icon toggle could not be applied via adb
+  secure key that Pixel launcher reads — monochrome layer verified inside
+  APK instead (aapt2 monochrome element present); needs owner toggle check.
