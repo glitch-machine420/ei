@@ -7,6 +7,8 @@ is recorded in `docs/ei/DECISIONS.md`.
 
 - I do not run shell commands. You do builds, adb, installs, screenshots and logs. Ask me only for physical or secret actions, batched into one message.
 - Evidence: nothing is done without literal output saved under evidence/ plus a LEDGER.md row (id, command, exit code, sha256). Write UNVERIFIED instead of guessing a pass. Device claims need device proof. Never call a failure "pre-existing" without proof. Never narrow, skip or delete a test to get green.
+- New evidence must not contain the device serial, local IPs, adb hostname, Wi-Fi network
+  names or account names. Use placeholders (for example $DEVICE) instead.
 - Tests first.
 - Git only inside the ei repo. One branch per phase, commit after every task, tag gate-<phase>, bundle backup after each gate. No force, no reset --hard, no clean, no history rewrite. Every APK is built from a clean committed tree, sha256 recorded, build stamp equal to HEAD, installed APK pulled and sha-compared.
 - Scope lock per phase. Touching anything outside it means log it and stop that task.

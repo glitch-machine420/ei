@@ -1,0 +1,31 @@
+# D0-006
+# cwd: /home/prp/Downloads/ei
+# cmd: npx vitest run tests/real-provider-fixtures.test.ts
+# started: 2026-12-15T07:06:48Z
+# --- output ---
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+stdout | tests/real-provider-fixtures.test.ts > real provider fixtures > openai parses/classifies
+openai state= bad-key msg= Missing bearer authentication in header
+
+stdout | tests/real-provider-fixtures.test.ts > real provider fixtures > anthropic parses/classifies
+anthropic state= bad-key msg= x-api-key header is required
+
+stdout | tests/real-provider-fixtures.test.ts > real provider fixtures > gemini parses/classifies
+gemini state= refused msg= API key not valid. Please pass a valid API key.
+
+stdout | tests/real-provider-fixtures.test.ts > real provider fixtures > openrouter parses/classifies
+openrouter state= valid msg= 470 models available
+openrouter models= [33m470[39m first= deepseek/deepseek-v4.1-flash-1214
+
+ ✓ tests/real-provider-fixtures.test.ts (4 tests) 28ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:06:49
+   Duration  604ms (transform 111ms, setup 0ms, collect 105ms, tests 28ms, environment 0ms, prepare 139ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T07:06:49Z

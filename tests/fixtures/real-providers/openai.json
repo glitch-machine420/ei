@@ -1,0 +1,30 @@
+{
+  "status": 401,
+  "headers": {
+    "date": "Tue, 15 Dec 2026 07:03:28 GMT",
+    "content-type": "application/json",
+    "content-length": "151",
+    "set-cookie": "_cfuvid=SiYcsHpqQiRdyrak7v1H9D0QB885zO54etgMI7kC5vA-1797318207.7373028-1.0.1.1-sXSMb5BxDwWLJT_C.lwM5883LzpT7UeewU.7Qqx6roQ; HttpOnly; SameSite=None; Secure; Path=/; Domain=api.openai.com",
+    "cf-ray": "a6a396ae58867689-DXB",
+    "cf-cache-status": "DYNAMIC",
+    "server": "cloudflare",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "www-authenticate": "Bearer realm=\"OpenAI API\"",
+    "x-content-type-options": "nosniff",
+    "access-control-expose-headers": "CF-Ray",
+    "openai-processing-ms": "2",
+    "openai-version": "2020-10-01",
+    "x-openai-proxy-wasm": "v0.1",
+    "x-request-id": "41068c7c-3316-40b3-a17c-f50435fbf290",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "body": {
+    "error": {
+      "message": "Missing bearer authentication in header",
+      "type": "invalid_request_error",
+      "param": null,
+      "code": null
+    }
+  },
+  "rawLength": 151
+}

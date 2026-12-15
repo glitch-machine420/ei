@@ -149,3 +149,4 @@
 | D0-003 | `bash -c echo\ \'build\ head:\'\ \$\(cat\ artifacts/build-info.json\)\;\ sha256sum\ artifacts/ei-twin-c7d167845e3c.apk\;\ APK=\$\(adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ pm\ path\ com.ei.agent.test\ \|\ tr\ -d\ \'\\r\'\ \|\ sed\ \'s/\^package://\'\)\;\ adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ pull\ \"\$APK\"\ /tmp/integrated-e4-pull.apk\ \>/dev/null\ 2\>\&1\;\ sha256sum\ /tmp/integrated-e4-pull.apk\ artifacts/ei-twin-c7d167845e3c.apk` | 0 | `8a35226a2c4df6d075935c1395342d025734a3b3f45d47d265ea850255574c65` |
 | D0-004 | `npm test` | 0 | `4e199335f883d80e54eadf878b4d6df9a12e188fbd23c0174efdba3c42842c9e` |
 | D0-005 | `npx vitest run tests/holdout-dryrun.test.ts` | 0 | `febbbaec7b75cacce9a4f054afb4ca83f51f2bf6e3e88f08b32143af19788135` |
+| D0-006 | `npx vitest run tests/real-provider-fixtures.test.ts` | 0 | `e43c30547fbbedf87a8bae9a57978e63672fd7b7613e4e7d02049fd822d487ea` |

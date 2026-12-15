@@ -433,7 +433,27 @@ Recorded verbatim, as the owner wrote them:
 
 **Reverse.** A later owner message can change any of these; edit a new dated entry, not this one. Implementing AIA or a custom TrustManager would require a new decision entry and a red-team pass.
 
-## D-035 — Option (b): extra trust anchors via network_security_config (not implemented)
+
+## D-036 — Owner decisions received at start of D0 B-series (2026-12-15)
+
+Recorded verbatim, as the owner wrote them:
+
+- A5: the device serial, local IPs and wireless adb hostname already in history of the
+  PRIVATE repo are ACCEPTED. Push as is. No history rewrite. If the repo is ever made
+  public, a fresh-history export is made first.
+- From now on new evidence must not contain the device serial, local IPs, adb hostname,
+  Wi-Fi network names or account names. Use placeholders (for example $DEVICE). Add this
+  to STANDING_RULES.md.
+- The mobile-data control is skipped and accepted.
+- D-035 (extra trust anchors) is NOT to be implemented now.
+
+**Decision.** (1) A5 is unblocked: push `phase/d0-foundation` and all tags as-is; no
+history rewrite. (2) STANDING_RULES.md gains a placeholder rule for new evidence.
+(3) Mobile-data control is permanently skipped/accepted (no device proof required).
+(4) Option (b) extra trust anchors remains NOT implemented (reaffirms D-035).
+
+**Reason.** Owner decisions received at start of D0 B-series.
+**Reverse.** A later owner message can change any of these; edit a new dated entry.
 
 **Context.** D0 A3 re-ran the 20-host probe with Proton VPN off: the same 3 hosts
 (github.com, www.bbc.com, www.cnn.com) still fail with
