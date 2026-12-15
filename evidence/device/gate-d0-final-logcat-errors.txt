@@ -1,0 +1,62 @@
+--------- beginning of main
+12-15 14:59:38.037  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 14:59:38.490  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 14:59:38.490  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 14:59:38.493  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 14:59:38.513  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 14:59:38.513  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 14:59:38.514  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 14:59:41.097  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 14:59:41.819 31454 31454 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-15 14:59:42.945 31454 31472 E libbinder.IPCThreadState: Failed to get extended error: Bad file descriptor
+--------- beginning of crash
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: PID: 31454
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:694)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:1253)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:664)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:1404)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:934)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:310)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:1141)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$onAccessibilityEvent$0(AccessibilityService.java:3037)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$U0k6OY_9tZF43v4cLr54IT6m2U8(AccessibilityService.java:0)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda8.run(D8$$SyntheticClass:0)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:285)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:390)
+12-15 14:59:42.949 31454 31472 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-15 14:59:42.949 31454 31472 E libbinder.IPCThreadState: Failed to get extended error: Bad file descriptor
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: Couldn't report crash. Here's the crash:
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:694)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:1253)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:664)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:1404)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:934)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:310)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:1141)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$onAccessibilityEvent$0(AccessibilityService.java:3037)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$U0k6OY_9tZF43v4cLr54IT6m2U8(AccessibilityService.java:0)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda8.run(D8$$SyntheticClass:0)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:285)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:390)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: Error reporting crash. Here's the error:
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:694)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.handleApplicationCrash(IActivityManager.java:6210)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+12-15 14:59:42.950 31454 31472 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3380)
+12-15 14:59:44.176  1155  1155 E WifiHAL : Creating message to get cached scan results

@@ -57,13 +57,17 @@ Task 4 (tokens) — DONE (uncommitted refactor was present; now committed):
 - P3 DONE: C2 device proof complete (D0-010/011/012). Root cause: the old 512KB
   native cap truncated the ~936KB OpenRouter models JSON, so JS parse failed as
   malformed. Library cap: near-2MB indexed, over-cap honest failure (real + simulated).
+- P4 DONE: Gemini marker test + D-037/D-035 citations (D0-013).
+- P5 DONE: gate-d0-final tagged at cbc370c + pushed; clean build installed and
+  sha-compared (72498057); bundle made (D0-014). D0 credit stays 0% until P6/P7.
 - Verification (D0-008): installed == eef6c75 artifact; 373 tests pass; tsc clean.
   Mismatches vs older docs: test count 373 not 367; latest build eef6c75 not ba32d5a.
 
 ## Next task
 
-P4 C3/C4 evidence ids, P5 gate-d0-final, P6 six screen migrations, P7 tokens redo
-if P6 complete.
+P6 six screen migrations (Home, Library, Files, Settings and Providers, Brain
+inspector, Spark — one commit each, device smoke + zero pixel-diff), then P7
+tokens redo only if P6 complete for every screen.
 
 ## Open owner asks
 

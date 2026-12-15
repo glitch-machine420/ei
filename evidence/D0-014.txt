@@ -1,0 +1,27 @@
+# D0-014
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/android-build.sh; bash scripts/device-install.sh gate-d0-final; canary grep dist/ + gate logcat
+# started: 2026-12-15T10:59:59Z
+# --- output ---
+built_apk=artifacts/ei-twin-cbc370c3dbc2.apk
+724980573f38496e26086f3b9c13150c11813e629e8260e5d11fc0f442011bc7  artifacts/ei-twin-cbc370c3dbc2.apk
+724980573f38496e26086f3b9c13150c11813e629e8260e5d11fc0f442011bc7  evidence/device/gate-d0-final-installed.apk
+{
+  "apk": "/home/prp/Downloads/ei/artifacts/ei-twin-cbc370c3dbc2.apk",
+  "sha256": "724980573f38496e26086f3b9c13150c11813e629e8260e5d11fc0f442011bc7",
+  "gitHead": "cbc370c3dbc212f391dbeea45a9ffb8d8dbde7c6",
+  "builtAt": "2026-12-15T10:59:23Z",
+  "appId": "com.ei.agent.test",
+  "variant": "debug"
+}HEAD=cbc370c3dbc212f391dbeea45a9ffb8d8dbde7c6
+--- canary scan (probe string used in D0-010/011) ---
+canary absent from dist/ and gate logcat
+0
+# note: the 'FATAL EXCEPTION: UiAutomation' in gate logcat is the uiautomator dump harness timing out on the WebView (documented in device-install.sh), not an app crash; app DOM renders with stamp cbc370c.
+TITLE: ei
+STAMP: build 0.1.0 · cbc370c · 2026-12-15 10:58Z · com.ei.agent.test / stamp is generated from git HEAD at build time
+TEXT:
+evolving intelligence
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T10:59:59Z

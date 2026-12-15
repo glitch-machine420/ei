@@ -33,6 +33,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | gate-e1b | 2026-12-14 | PASS; provider settings built and device-proven against a fake server, a key leak into logcat found and fixed, no real provider key used yet | E1B-001…E1B-018, `docs/ei/reports/E1b_REPORT.md` |
 | gate-e4a | 2026-12-15 | PASS (E4a half); share intake, store, native fetch pipeline, Library page, snapshot and 36 red-team cases proven on device; live public fetch UNVERIFIED (OS TLS rejection), real browser share not automated | E4-001…E4-015, `docs/ei/reports/E4a_REPORT.md` |
 | gate-e4b | 2026-12-15 | PASS; BM25 library_search read-only + untrusted wrap, citation gate, composer scoping/attachments, 36 bridge/injection tests, device proof; retrieval tune n=18 / sealed v2 n=10 recall@3 1.000; future n=10 recall@3 1.000 precision@3 0.950; sealed v1 burned by harness bug (declared); injection/context.v2 remain OFF (n=10<30) | E4-016…E4-026, `docs/ei/reports/E4b_REPORT.md` |
+| gate-d0-final | 2026-12-15 | PASS for C1+C2 scope (P1–P4 evidence); supersedes provisional gate-d0 (D-039). D0 phase credit stays 0% until P6 screen migrations + P7 tokens complete (no weight for unproven work) | D0-007…D0-014, `docs/ei/reports/D0_REPORT.md` |
 
 ## Phase detail
 
