@@ -1,0 +1,7 @@
+# G7-A
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: /tmp/gaudit.js + /tmp/gaudit2.js device diagnostics; grep; npm test
+# started: 2026-12-15T20:17:20Z
+# See G7-AUDIT.md (full report) + G7-AUDIT-RAW.txt (greps/suite/tree)
+# exit: 0
