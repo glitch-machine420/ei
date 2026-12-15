@@ -270,6 +270,7 @@ public final class EiFetch {
                     }
                 }
             }
+            android.util.Log.d("EiTlsDiag", "systemSubjects=" + systemSubjects.size() + (systemSubjects.isEmpty() ? "" : " sample=" + systemSubjects.get(0)));
             for (int i = 0; i < chain.length; i++) {
                 if (!(chain[i] instanceof java.security.cert.X509Certificate)) continue;
                 java.security.cert.X509Certificate c = (java.security.cert.X509Certificate) chain[i];
