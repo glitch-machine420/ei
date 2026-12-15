@@ -1,0 +1,10 @@
+# E4-025
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c APK=\$\(adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ pm\ path\ com.ei.agent.test\ \|\ tr\ -d\ \'\\r\'\ \|\ sed\ \'s/\^package://\'\)\;\ adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ pull\ \"\$APK\"\ /tmp/ei-installed-e4b.apk\ \>/dev/null\ 2\>\&1\;\ sha256sum\ /tmp/ei-installed-e4b.apk\ artifacts/ei-twin-5101aa55fd0d.apk
+# started: 2026-12-15T02:27:03Z
+# --- output ---
+f29a50d842e1d1626cc5c2f9d8e430e17d9ad584f62485a1e7461ccf5ed9669a  /tmp/ei-installed-e4b.apk
+f29a50d842e1d1626cc5c2f9d8e430e17d9ad584f62485a1e7461ccf5ed9669a  artifacts/ei-twin-5101aa55fd0d.apk
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:27:05Z

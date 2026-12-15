@@ -1,0 +1,17 @@
+# E4-024
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c git\ rev-parse\ HEAD\;\ sha256sum\ artifacts/ei-twin-5101aa55fd0d.apk\;\ cat\ artifacts/build-info.json
+# started: 2026-12-15T02:27:03Z
+# --- output ---
+5101aa55fd0d601cd941ea3689b3187aac6e1a5b
+f29a50d842e1d1626cc5c2f9d8e430e17d9ad584f62485a1e7461ccf5ed9669a  artifacts/ei-twin-5101aa55fd0d.apk
+{
+  "apk": "/home/prp/Downloads/ei/artifacts/ei-twin-5101aa55fd0d.apk",
+  "sha256": "f29a50d842e1d1626cc5c2f9d8e430e17d9ad584f62485a1e7461ccf5ed9669a",
+  "gitHead": "5101aa55fd0d601cd941ea3689b3187aac6e1a5b",
+  "builtAt": "2026-12-15T02:25:57Z",
+  "appId": "com.ei.agent.test",
+  "variant": "debug"
+}# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:27:03Z

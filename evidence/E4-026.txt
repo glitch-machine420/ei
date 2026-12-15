@@ -1,0 +1,26 @@
+# E4-026
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c EI_DEVICE=adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ bash\ scripts/device-check.sh\ scripts/checks/e4b-bridge-device.js
+# started: 2026-12-15T02:27:05Z
+# --- output ---
+device: adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp
+{
+ "askButton": "Ask agent with these",
+ "hashAfterAsk": "#/spark",
+ "attachChipFromAsk": "example.com · Fetched Title A ×",
+ "pickerOpened": true,
+ "pickerRows": 2,
+ "attachChipFromPicker": "news.example.org · lib-0002 ×",
+ "scopeChip": "@Reading",
+ "citationChip": "lib-0001",
+ "messageIncludesScope": true,
+ "detailOpened": true,
+ "detailTitle": "Fetched Title A",
+ "detailExcerpt": "Readable paragraph about alpha.",
+ "detailId": "lib-0001",
+ "detailClosed": true,
+ "bodyHasKeyShaped": false
+}
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:27:08Z

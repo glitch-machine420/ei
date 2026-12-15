@@ -10,13 +10,13 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | E1 | Agent core: providers, run loop, modes, plan, write gate, DoD, traces | 18% | GATE PASSED (E1b closed the provider gaps; no real provider key yet) | 17% |
 | E2 | Workspace: root selection, scoped files, file manager, ei-home | 12% | GATE PASSED (E2b closed the gaps; USB hardware UNVERIFIED) | 11% |
 | E3 | Brain v1: memory, DNA, world graph, evidence gate, context assembler shadow | 14% | GATE PASSED (E3a + E3b); injection still off | 14% |
-| E4 | Library (VOTS): share intake, parsing, BM25, citations | 10% | E4a GATE PASSED; E4b pending (one UNVERIFIED live device fetch) | 4% |
+| E4 | Library (VOTS): share intake, parsing, BM25, citations | 10% | GATE PASSED (E4a + E4b); one UNVERIFIED live device fetch; sealed v1 burned by harness bug | 9% |
 | E5 | Build & preview: esbuild-wasm, sandbox, repair loop | 10% | NOT STARTED | 0% |
 | E6 | Evolution engine: Think Tank, shadow tests, fitness, ledger, rollback | 14% | NOT STARTED | 0% |
 | E7 | Canopy + shared brain across workspaces | 6% | NOT STARTED | 0% |
 | E8 | Surfaces: Time Travel, Neural Constellation, themes, UI audit | 4% | NOT STARTED | 0% |
 | E9 | Hardening + release candidate | 2% | NOT STARTED | 0% |
-| **Total** | | **100%** | | **56%** |
+| **Total** | | **100%** | | **61%** |
 
 ## Gate log
 
@@ -30,6 +30,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | gate-e3b | 2026-12-15 | PASS; shadow assembler proven byte-identical on 30 turns, 0.177 ms/turn, kill switch tested; R-CTX invariants SPEC-MISSING (minimal set defined, needs owner confirmation) | E3-013…E3-015, `docs/ei/reports/E3b_REPORT.md` |
 | gate-e1b | 2026-12-14 | PASS; provider settings built and device-proven against a fake server, a key leak into logcat found and fixed, no real provider key used yet | E1B-001…E1B-018, `docs/ei/reports/E1b_REPORT.md` |
 | gate-e4a | 2026-12-15 | PASS (E4a half); share intake, store, native fetch pipeline, Library page, snapshot and 36 red-team cases proven on device; live public fetch UNVERIFIED (OS TLS rejection), real browser share not automated | E4-001…E4-015, `docs/ei/reports/E4a_REPORT.md` |
+| gate-e4b | 2026-12-15 | PASS; BM25 library_search read-only + untrusted wrap, citation gate, composer scoping/attachments, 36 bridge/injection tests, device proof; retrieval tune n=18 / sealed v2 n=10 recall@3 1.000; future n=10 recall@3 1.000 precision@3 0.950; sealed v1 burned by harness bug (declared); injection/context.v2 remain OFF (n=10<30) | E4-016…E4-026, `docs/ei/reports/E4b_REPORT.md` |
 
 ## Phase detail
 
@@ -85,6 +86,18 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - [ ] Live public-page fetch on device (OS TLS chain rejected on the twin; pipeline proven fake-transport)
 - [ ] Real browser UI share (adb SEND intents used instead)
 
+### E4b — Library brain bridge (gated 2026-12-15)
+- [x] BM25 index over title/excerpt/take with folder filter, incremental update, fail-open
+- [x] `library_search` read-only tool; `owner_stance` separate from `snippet`; every result wrapped untrusted even with context.v2 OFF; 400-token cap
+- [x] @Folder mention scoping, Attach from Library picker, Ask agent with these handoff
+- [x] Citation gate flags missing or not-retrieved-in-turn item ids; citation chips open item detail
+- [x] Local fake web server fixture (12 docs, 28 labelled queries); thresholds pre-registered from metric definitions; tune n=18 and sealed v2 n=10 recall@3 1.000, precision@3 0.333, zero take leaks
+- [x] 20 injection payload cases plus mock-harness turns: no rule change, tool trigger, memory write or gate pass
+- [x] Future set sealed (n=10) and run once: recall@3 1.000, precision@3 0.950, wrong 0.000, tokens/turn 100
+- [x] Device proof of composer scoping, attachments and citation chip opening the item
+- [ ] Sealed v1 burned by a harness bug before evaluating queries (declared; fresh sealed v2 used)
+- [ ] Live public-page fetch on device still UNVERIFIED; injection/context.v2 stay OFF (future n=10 < 30)
+
 ### E3b — context assembler in shadow mode (gated 2026-12-15)
 - [x] CONTEXT_SPEC.md — SPEC-MISSING flagged, minimal C1–C10 defined for the owner to confirm
 - [x] Seven sections, per-section budgets, deterministic truncation, untrusted delimiters
@@ -107,4 +120,9 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - E3 is 14 of 14: both gates passed with evidence. Nothing was injected into a real prompt;
   switching context.v2 or memory on still needs the owner's explicit GO.
 - Hold-out deviation: the harness runs the sealed set on every test run, so it was executed more
-  than once. The file was never edited and no tuning used it; recorded in the E3a report.
+  than once. The file was never edited and no tuning used it; recorded in the E3a report. The E3
+  hold-out is CONTAMINATED: used as repeated feedback, n=10; never a generalisation estimate.
+- E4 credit is 9 of 10: E4a+E4b gates passed; one point is withheld because a live public-page
+  fetch on device is UNVERIFIED (OS TLS rejection on the twin) and real browser share was not
+  automated. Sealed v1 was consumed by a harness bug before evaluation; fresh sealed v2 n=10 ran
+  once. Future set n=10 clears recall/precision but is below D-030 n≥30, so injection stays OFF.

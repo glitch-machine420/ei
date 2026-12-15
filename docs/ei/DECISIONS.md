@@ -370,3 +370,34 @@ stays testable; letter tiles keep the WebView off the network.
 **Reverse.** Replace the store with an event log or change the sheet timing in
 `src/ui/library.ts`; replace the fetch split by adding native redirect following with the same
 checks; restore favicon `<img>` only through a native fetch-to-cache path.
+
+## D-032 — E4b library retrieval measurement, sealed v1 burn, sealed v2 and future set
+
+**Decision.** Retrieval thresholds were written in `docs/ei/LIBRARY_SPEC.md` before measuring
+(`E4-016`), derived from the metric definitions: each query has one expected item, so top-3
+recall@3 = hit@3 and precision@3 has ceiling 1/3; thresholds recall@3 ≥ 0.85 (at most one miss in
+n=10 sealed), precision@3 ≥ 0.25, takeLeaks = 0, tokens ≤ 400, every result wrapped untrusted.
+The fixture library is served only by the local fake web server on 127.0.0.1
+(`scripts/library-fixture-server.mjs`), no live web; 12 pages, tune n=18, sealed n=10 (28 total).
+
+**What happened.** The first sealed run (`E4-017`) was consumed by the once-only marker before
+running, then failed in the harness pre-check (the folder-filter context omitted `folders`, so
+`runLibrarySearch` returned "folder not found") before any query was evaluated; it is recorded as
+a failed run, its `sealed-data.json` was not edited, and it was never re-run. A fresh sealed v2
+set (`src/library/sealed2-data.json`, sha256 `b7c54fc3…f0fe`, n=10) was sealed in `E4-018` and run
+exactly once in `E4-019`: tune n=18 recall@3 1.000 / precision@3 0.333; sealed v2 n=10 recall@3
+1.000 / precision@3 0.333; maxTokens 259; takeLeaks 0; untrusted true. The tune-only debug run
+after fixing the harness used `EI_MEASURE_TUNE_ONLY=1` and no sealed queries.
+
+**Future set.** `src/brain/future.ts` (10 records/cases from E4 Task 0, E4a and E4b real events)
+was hashed in `E4-020` (sha256 `b4b6498b…c523`) and run exactly once in `E4-021`: n=10,
+recall@3 1.000, precision@3 0.950, wrong-injection 0.000, any-extra 0.100, tokens/turn 100,
+misses none. Because n=10 is below D-030's n≥30 requirement, memory injection and context.v2
+remain OFF. The E3 hold-out remains CONTAMINATED (used as repeated feedback, n=10) and is never
+quoted as a generalisation estimate.
+
+**Reason.** A sealed set that fails for a harness reason is still consumed; hiding that or
+reusing the same file would break the one-run protocol. A new uncontaminated file with its own
+hash is the only honest replacement, and thresholds stay fixed.
+**Reverse.** The v1 and v2 consumed markers are under `evidence/library-consumed/`; future marker
+under `evidence/holdout-consumed/`. Deleting a marker re-enables a set (not recommended).
