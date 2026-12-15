@@ -26,6 +26,10 @@ body {
   background: var(--screen);
 }
 
+:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
 button {
   font: inherit;
   color: inherit;
@@ -155,6 +159,9 @@ button {
 }
 .ei-chip {
   font-family: var(--ei-font-mono);
+  min-height: var(--ctrl-h-sm);
+  display: inline-flex;
+  align-items: center;
   font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--ei-fg-muted);

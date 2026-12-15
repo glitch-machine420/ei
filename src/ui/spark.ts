@@ -293,7 +293,7 @@ function renderAssistant(text: string): string {
 function providerHint(): string {
   if (loadProviders().length > 0) return '';
   return `<div class="ei-note" data-testid="provider-hint">
-    <b>No provider yet.</b> ei needs one to run anything. Add it in Settings — the key is
+    <b>No provider yet.</b> "e"i needs one to run anything. Add it in Settings — the key is
     typed here on the phone and stored in Android Keystore, never sent anywhere else.
     <div class="ei-actions"><button class="ei-btn ei-btn-primary" data-hint-open-settings="1">add a provider</button></div>
   </div>`;

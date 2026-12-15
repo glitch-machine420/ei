@@ -149,10 +149,10 @@ function failedReason(it: LibraryItem): string {
     return "This site couldn't be verified securely on this phone. Your link and note are kept.";
   }
   if (e.includes('too large') || e.includes('exceeds')) {
-    return 'This page is too large for ei to save. Your link and note are kept.';
+    return 'This page is too large for "e"i to save. Your link and note are kept.';
   }
   if (e.includes('login') || e.includes('private')) {
-    return 'This page looks private, so ei did not fetch it. Your link and note are kept.';
+    return 'This page looks private, so "e"i did not fetch it. Your link and note are kept.';
   }
   if (e.includes('timeout') || e.includes('timed out') || e.includes('network')) {
     return "This page took too long to load. Tap retry when you're back online.";

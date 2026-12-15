@@ -527,7 +527,7 @@ function calmVerdict(
     };
   }
   if (message.includes('too large')) {
-    return { text: 'That provider sent more than ei can read at once. Please try again.', ok: false, raw };
+    return { text: 'That provider sent more than "e"i can read at once. Please try again.', ok: false, raw };
   }
   return { text: 'That provider could not be checked. Please try again.', ok: false, raw };
 }

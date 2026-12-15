@@ -88,5 +88,5 @@ export function assessRootBreadth(input: RootBreadthInput): RootBreadth {
 
 /** Message shown above the file list once a broad root is confirmed. */
 export function broadRootNotice(breadth: RootBreadth): string {
-  return `this folder looks broad: ${breadth.reasons.join('; ')}. ei can still use it, but a dedicated "${breadth.suggestName}" folder keeps everything ei makes in one place.`;
+  return `this folder looks broad: ${breadth.reasons.join('; ')}. "e"i can still use it, but a dedicated "${breadth.suggestName}" folder keeps everything "e"i makes in one place.`;
 }

@@ -62,7 +62,7 @@ export class BudgetGovernor {
       // memory is impossible — surface honestly instead of spending blind.
       return {
         ok: false,
-        reason: "ei can't read today's usage right now, so it stopped. Nothing was sent.",
+        reason: "\"e\"i can't read today's usage right now, so it stopped. Nothing was sent.",
         dayTokens: 0,
         dayCap: 0,
         taskCap: 0,

@@ -167,7 +167,7 @@ function renderEntries(): string {
 }
 
 function renderTransfer(): string {
-  if (!transfer) return summary ? `<div class="ei-status is-ok" data-testid="transfer-summary">${esc(summary)}</div>` : '';
+  if (!transfer) return summary ? `<div class="ei-status is-ok" data-testid="transfer-summary">${esc(calmError(summary))}</div>` : '';
   const t = transfer;
   const pct = t.percent;
   return `<section class="ei-card" data-testid="transfer-active">
@@ -198,7 +198,7 @@ function renderTrash(): string {
     ${
       trashEntries.length === 0
         ? `<div class="ei-note">The trash is empty. Deleted files and folders wait here until you purge them.</div>`
-        : trashEntries
+        : `<div data-testid="trash-list">${trashEntries
             .map((tr) => {
               const parent = tr.originalPath?.includes('/')
                 ? `${tr.originalPath.slice(0, tr.originalPath.lastIndexOf('/'))}/`
@@ -211,7 +211,7 @@ function renderTrash(): string {
                 <button class="ei-btn ei-btn-danger ei-btn-sm" data-purge="${esc(tr.id)}">purge…</button>
               </div>`;
             })
-            .join('')
+            .join('')}</div>`
     }
     <div class="ei-actions"><button class="ei-btn ei-btn-ghost" data-action="close-trash">close trash</button></div>
   </section>`;
@@ -293,13 +293,13 @@ function render(): void {
       !root.selected
         ? `<div class="ei-empty" style="padding-top:8px">
              <h1>choose a root folder</h1>
-             <p>ei works inside exactly one folder and cannot step outside it. Pick internal storage or a USB drive — the permission is kept across restarts.</p>
+             <p>"e"i works inside exactly one folder and cannot step outside it. Pick internal storage or a USB drive — the permission is kept across restarts.</p>
              <button class="ei-btn ei-btn-primary" data-action="pick-root" ${busy ? 'disabled' : ''}>choose folder</button>
            </div>`
         : `${renderRootWarning()}
            ${
              breadth?.broad && acked
-               ? `<div class="ei-status is-warn" data-testid="root-broad-ack">You're using a wide folder. ei keeps its own files in ei-home.</div>`
+               ? `<div class="ei-status is-warn" data-testid="root-broad-ack">You're using a wide folder. "e"i keeps its own files in ei-home.</div>`
                : ''
            }
            <section class="ei-card" data-testid="workspace-head">
@@ -655,10 +655,11 @@ async function trashPath(path: string): Promise<void> {
 }
 
 async function restoreItem(id: string): Promise<void> {
+  const name = trashEntries.find((x) => x.id === id)?.name ?? 'item';
   try {
     await EiWorkspace.restore({ id });
     trashEntries = (await EiWorkspace.trashList()).entries;
-    summary = `restored ${id}`;
+    summary = `restored ${name}`;
     await openDir(cwd);
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
@@ -667,10 +668,11 @@ async function restoreItem(id: string): Promise<void> {
 }
 
 function askPurge(id: string): void {
+  const name = trashEntries.find((x) => x.id === id)?.name ?? 'That item';
   sheet = {
     kind: 'confirm',
     title: 'purge permanently?',
-    body: `${id} is removed for good. This cannot be undone.`,
+    body: `${name} is removed for good. This cannot be undone.`,
     action: 'confirm-purge',
     arg: id,
   };
@@ -679,10 +681,11 @@ function askPurge(id: string): void {
 
 async function confirmAction(action: string, arg: string): Promise<void> {
   if (action !== 'confirm-purge') return;
+  const name = trashEntries.find((x) => x.id === arg)?.name ?? 'item';
   try {
     await EiWorkspace.purge({ id: arg, confirm: true });
     trashEntries = (await EiWorkspace.trashList()).entries;
-    summary = `purged ${arg}`;
+    summary = `purged ${name}`;
     sheet = null;
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
