@@ -9,3 +9,4 @@ Every pixel change outside this ledger is a defect. Regions are frame-relative.
 | G6.3 dock (da0c4f9) | all frames (dock) | Spark orb disc + uppercase mono dock labels — bottom dock strip only |
 | G6.4 spark (4d1f0dd) | spark-pop | Composer surface (bg+radius) + plan/write top rules + kicker tracking — spark frame regions |
 | G6.5 files (f2f8d4f) | files | Panel surface, mono file names/crumbs, warn top rule — files frame regions |
+| G6.6 library (9886a6e) | library, library-detail | Serif titles/takes/detail type (Journal voice) — reading-surface regions |

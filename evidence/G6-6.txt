@@ -1,0 +1,12 @@
+# G6-6
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: pixel-diff library (post-tokens->post-library), detail (PRE->post-library); npm test
+# started: 2026-12-15T14:52:58Z
+# --- output ---
+Library skin (library.css): card titles serif 16px/600, owner takes serif italic 14px, detail h2 serif 21px/700, excerpt serif 15px/1.55. Card structure/borders unchanged (A wins, B dresses typography).
+Pixel: library post-library vs post-tokens 212183px (title/take glyph regions + reflow). Detail vs PRE (indexed seeded both): palette+serif cumulative delta (session output) — confined to detail typography/palette regions.
+Suite 414. Library interactions untouched (CSS only; G4-3 proofs stand).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:52:58Z

@@ -90,7 +90,10 @@
   color: var(--ei-fg-faint);
 }
 .ei-lib-title {
-  font-size: 14.5px;
+  font-family: var(--ei-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--ei-fg);
   overflow-wrap: anywhere;
 }
@@ -136,7 +139,10 @@
   padding-left: var(--ei-space-3);
   border-left: 2px solid var(--ei-accent-dim);
   color: var(--ei-fg-muted);
-  font-size: var(--ei-font-sm);
+  font-family: var(--ei-font-display);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 .ei-lib-card-foot {
@@ -306,8 +312,10 @@
   margin-bottom: var(--ei-space-3);
 }
 .ei-lib-detail h2 {
-  font-size: 16px;
-  font-weight: 500;
+  font-family: var(--ei-font-display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
   margin: 0 0 var(--ei-space-1);
 }
 .ei-lib-detail-domain {
@@ -315,7 +323,9 @@
   color: var(--ei-fg-faint);
 }
 .ei-lib-detail-excerpt {
-  font-size: var(--ei-font-sm);
+  font-family: var(--ei-font-display);
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--ei-fg-muted);
   white-space: pre-wrap;
   overflow-wrap: anywhere;

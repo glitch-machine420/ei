@@ -198,3 +198,4 @@
 | G6-3 | dock skin: raised Spark orb disc + mono uppercase labels; home diff dock-localized (+pointer artifacts); suite 414 | 0 | `56d054c8b1acde1c69c810ecd72d6eb8a5dd554d714f32fcad9e0b44cc13efbd` |
 | G6-4 | spark skin: plan/write top rules + composer surface; spark-pop diff = composer/rules regions; suite 414 | 0 | `486b717d12d34ef90ec0bc309d06026d5e32d0af7cddb7903f2f82da7ed6ec4d` |
 | G6-5 | files skin: panel surface, mono names/crumbs, warn top rule; diff vs post-tokens = panel/rows regions (+storage drift); suite 414 | 0 | `db8500bcab4cb6033d04708f81b432891d911f5e46631a932db2552e2a52eb8d` |
+| G6-6 | library skin: Journal serif titles/takes/detail (A structure kept); diffs = reading-surface type regions; suite 414 | 0 | `64c447dc741e44bcf1ad27aff044123928428a81a383c4d133edb4537ddd1f26` |
