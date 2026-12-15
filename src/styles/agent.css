@@ -227,6 +227,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 2px;
+  font-family: var(--ei-font-mono);
   font-size: 12.5px;
 }
 .ei-crumb {
@@ -246,6 +247,7 @@
   padding: 0;
   border: 1px solid var(--ei-line);
   border-radius: var(--ei-radius-m);
+  background: var(--ei-bg-raised);
   overflow: hidden;
 }
 .ei-file {
@@ -272,6 +274,8 @@
   color: var(--ei-fg-faint);
 }
 .ei-file-name {
+  font-family: var(--ei-font-mono);
+  font-size: 13px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -314,6 +318,7 @@
 /* ---------- root breadth warning ---------- */
 .ei-warn {
   border-color: var(--ei-accent-dim);
+  border-top: 2px solid var(--ei-warn);
 }
 .ei-warn .ei-card-kicker {
   color: var(--ei-warn);

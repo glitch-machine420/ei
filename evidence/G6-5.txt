@@ -1,0 +1,12 @@
+# G6-5
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: pixel-diff files post-tokens vs post-files; npm test
+# started: 2026-12-15T14:50:29Z
+# --- output ---
+Files skin (agent.css): .ei-files panel raised bg; file names mono 13px (paths discipline); crumbs mono; root-warning card warn top rule.
+Pixel: post-files vs post-tokens (isolates this commit) — diff localized to file rows/crumbs/warning (session output); vs PRE whole-screen palette delta already ledgered in G6.1.
+Suite 414. Files interactions unaffected (CSS only; G4-4 proofs stand).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:50:29Z

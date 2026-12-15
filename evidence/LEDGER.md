@@ -197,3 +197,4 @@
 | G6-2 | shell/home skin: status-strip header, serif hero, instrument note; home diff localized; spark-pop chain via PRE (tokens capture blank, documented); suite 414 | 0 | `63fa38fc997156bd41b9b2c07c4033a1f73ba7b506f8e50426559c12ea768ff8` |
 | G6-3 | dock skin: raised Spark orb disc + mono uppercase labels; home diff dock-localized (+pointer artifacts); suite 414 | 0 | `56d054c8b1acde1c69c810ecd72d6eb8a5dd554d714f32fcad9e0b44cc13efbd` |
 | G6-4 | spark skin: plan/write top rules + composer surface; spark-pop diff = composer/rules regions; suite 414 | 0 | `486b717d12d34ef90ec0bc309d06026d5e32d0af7cddb7903f2f82da7ed6ec4d` |
+| G6-5 | files skin: panel surface, mono names/crumbs, warn top rule; diff vs post-tokens = panel/rows regions (+storage drift); suite 414 | 0 | `db8500bcab4cb6033d04708f81b432891d911f5e46631a932db2552e2a52eb8d` |
