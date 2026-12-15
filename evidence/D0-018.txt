@@ -1,0 +1,22 @@
+# D0-018
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: capture six screens (CDP nav + adb screencap) to docs/ei/ui/pre-design/; python3 scripts/pixel-diff.py <baseline> <capture> docs/ei/ui/masks/<screen>-portrait.json (x5)
+# started: 2026-12-15T11:27:21Z
+# Captures (pre-migration, build 02b9b29 installed; Library deterministic seed + frozen addedAt):
+home-portrait.png sha256=25d302932c99bfa05f718078a8e4bc2f688c49cec55e9704255f498bc2c9b830
+files-portrait.png sha256=2dfdae45f34b8787aa51523fc8d1d317affc816bccc1e6cffe571564136d557c
+library-portrait.png sha256=bd5256240dd1951795cdabe3146f7a57c1e01dbeab272eab0c5e5baec9970175
+settings-portrait.png sha256=c07098e226c382c0edfd3bf793aaa8c8b6e8c6cc99515ec0bd74514a623f5ba0
+spark-portrait.png sha256=b8c1c3a170e0dedde5eb0ccde5bfe0b381e421381582e68f90d0303f4157f9f2
+brain-portrait.png sha256=9f94c0a32c0436993185fe37c8f9a6d6971a343b4a0fcbfeb49e220344d01183
+# --- re-diff vs design-baseline (first real use) ---
+home: result=NONZERO differing_pixels_outside_masks=1812 bbox={'x': 759, 'y': 1182, 'w': 222, 'h': 1086} mask_fraction=0.1005
+files: result=NONZERO differing_pixels_outside_masks=1459 bbox={'x': 929, 'y': 578, 'w': 52, 'h': 1690} mask_fraction=0.0725
+library: result=NONZERO differing_pixels_outside_masks=530370 bbox={'x': 36, 'y': 578, 'w': 1008, 'h': 1690} mask_fraction=0.0725
+settings: result=NONZERO differing_pixels_outside_masks=1171502 bbox={'x': 0, 'y': 146, 'w': 1080, 'h': 2201} mask_fraction=0.0725
+spark: result=NONZERO differing_pixels_outside_masks=1350134 bbox={'x': 0, 'y': 146, 'w': 1080, 'h': 2201} mask_fraction=0.0725
+# Interpretation (crop-verified): home/files small strips = pointer/cursor capture artifacts, not UI change (net UI diff ba32d5a..HEAD empty); library = baseline proof-items/times not reproducible (store reset during P3); settings = baseline settings.png defective (captured Home, sheet never opened); spark = baseline completed-conversation state vs fresh spark.
+# --- end ---
+# exit: 0 (tool ran; diffs NONZERO as listed)
+# ended: 2026-12-15T11:27:21Z

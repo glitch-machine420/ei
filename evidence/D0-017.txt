@@ -1,0 +1,15 @@
+# D0-017
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free (Muse Ember 1.1)
+# context_size: not exposed to the agent (no reliable token capacity reported by the harness)
+# cmd: python3 scripts/pixel-diff.py --self-test <baseline home> docs/ei/ui/masks/home-portrait.json
+# started: 2026-12-15T11:27:21Z
+# Tool: scripts/pixel-diff.py (exact-zero outside masks; dimension check; mask cap 0.12 default).
+# Masks: docs/ei/ui/masks/*.json — portrait bars status [0,0,1080,121] + nav [0,2347,1080,53] from dumpsys insets (7.25% alone, exceeds the 6% example; cap 12% documented); Home adds build-stamp box from DOM (css x16 y548.8 w342.2 h42 @dpr2.225 -> device 36,1222,764,95). Home mask fraction 0.1005.
+# --- output ---
+{"selftest": "start", "size": [1080, 2400], "mask_fraction": 0.1005}
+{"selftest": {"one_pixel_outside": 1, "one_px_shift_outside": 196, "one_pixel_inside_mask_control": 0}, "result": "PASS"}
+exit=0
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:27:21Z

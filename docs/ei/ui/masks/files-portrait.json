@@ -1,0 +1,26 @@
+{
+ "width": 1080,
+ "height": 2400,
+ "orientation": "portrait",
+ "insets": {
+  "status_top": 121,
+  "navigation_bottom": 53,
+  "source": "dumpsys window displays overrideNonDecorInsets/Frame ROTATION_0 [0,121][0,53] frame[0,121][1080,2347]"
+ },
+ "masks": [
+  {
+   "label": "status-bar",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 121
+  },
+  {
+   "label": "navigation-bar",
+   "x": 0,
+   "y": 2347,
+   "w": 1080,
+   "h": 53
+  }
+ ]
+}

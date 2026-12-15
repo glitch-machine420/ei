@@ -529,6 +529,17 @@ Recorded verbatim from the owner:
 
 Reverse: supersede with a new dated decision entry.
 
+## D-041 — Design Program decisions (owner, 2026-12-15)
+
+Recorded verbatim from the owner:
+
+- D0 R5 (migrating six old screens) and R6 (tokens redo) are CANCELLED. Old screens will be replaced, not refactored. Their unearned weight moves to the Design Program.
+- The masked pixel-diff tool stays. Future regression uses a deterministic capture mode (fixed stamp, fixed clock, seeded data, animations off, Android demo mode for the bars) instead of masks.
+- No code for the new UI is written until I have approved mockups.
+- Mock providers, in-memory workspaces and demo data must never appear in release builds or be presented as real.
+
+Reverse: supersede with a new dated decision entry.
+
 ## D-040 — Owner rulings at D0 continuation (2026-12-15)
 
 Recorded verbatim from the owner:

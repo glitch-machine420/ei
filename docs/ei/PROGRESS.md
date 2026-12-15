@@ -11,7 +11,8 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 | E2 | Workspace: root selection, scoped files, file manager, ei-home | 12% | GATE PASSED (E2b closed the gaps; USB hardware UNVERIFIED) | 11% |
 | E3 | Brain v1: memory, DNA, world graph, evidence gate, context assembler shadow | 14% | GATE PASSED (E3a + E3b); injection still off | 14% |
 | E4 | Library (VOTS): share intake, parsing, BM25, citations | 10% | GATE PASSED (E4a + E4b); one UNVERIFIED live device fetch; sealed v1 burned by harness bug | 9% |
-| D0 | Inserted: real-device HTTPS fix, design safety net (UI inventory, UI contract + facade, tokens/components; no visual change) | 4% | IN PROGRESS | 0% |
+| D0 | Inserted: real-device HTTPS fix, design safety net (UI inventory, UI contract + facade, tokens/components; no visual change) | 0% | CLOSED (scope reduced per D-041: screen migration + tokens cancelled, replaced by Design Program; gate-d0-final passed C1/C2) | 0% |
+| DP | Design Program: discovery (U0), mockups, new UI build, deterministic capture regression | 4% | IN PROGRESS (U0 discovery) | 0% |
 | D1 | Design foundation: apply the chosen look | 6% | NOT STARTED | 0% |
 | E5 | Build & preview: esbuild-wasm, sandbox, repair loop | 8% | NOT STARTED | 0% |
 | E6 | Evolution engine: Think Tank, shadow tests, fitness, ledger, rollback | 11% | NOT STARTED | 0% |

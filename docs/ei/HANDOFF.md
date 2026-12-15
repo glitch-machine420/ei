@@ -63,13 +63,17 @@ Task 4 (tokens) — DONE (uncommitted refactor was present; now committed):
 - R1 DONE: OpenRouter validation via /auth/key (D-040 rulings recorded);
   bogus->bad-key on device (D0-016); 380 tests green. Valid-key happy path
   unit-proven only (needs a real key to prove on device; not supplied).
+- R2 DONE: masked pixel-diff tool + masks + self-test PASS; pre-design captures
+  in docs/ei/ui/pre-design/; re-diffs explained (D0-017/018).
+- Design Program started (D-041): R5/R6 CANCELLED, weight moved to DP (4%).
+  U0 discovery in progress: REQUIREMENTS.md saved; REMOTE_AND_STAMP.md (R4).
 - Verification (D0-008): installed == eef6c75 artifact; 373 tests pass; tsc clean.
   Mismatches vs older docs: test count 373 not 367; latest build eef6c75 not ba32d5a.
 
 ## Next task
 
-R2 masked pixel-diff tool + self-test, R3 Brain baseline, R4 explanations,
-R5 six screen migrations, R6 tokens redo only if R5 complete.
+U0: T1 truth audit (old audit attachment was empty — see design/TRUTH_AUDIT.md),
+T2 competitive research, T3 provider research, T4 features/gaps, gate-u0.
 
 ## Open owner asks
 
