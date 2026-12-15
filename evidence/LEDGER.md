@@ -177,3 +177,4 @@
 | G1-4 | shadow gate: shadowForRun skipped when flag off (0 assembler calls), flag-on unchanged (1); suite 409 | 0 | `40e7de99dffdf3d29273114435e43d41de15afe34e9341d505b3f2501a519e39` |
 | G1-5 | orphan prune: requests.ts + brain graph/eval/future/seed/holdout moved to tests/fixtures; catalogue pending-UI note; build+suite 409 green | 0 | `7f2fcecfb8c27f8e885f527fc7fc465d71a714463c9b8d6c839ac8c37751f048` |
 | G1-6 | spark error in render state: device proof error survives forced re-render (miderr fake); suite 409 | 0 | `383b7b14413de686c0f5dd7e4fb4d4b3507360fc55f23331c1247dffd09ce216` |
+| G2-2 | z-index tokens: 6 raw sites -> 0 bare; pixel-diff 7/8 ZERO (library-detail UNRESOLVED capture-determinism, fetch race; documented) | 0 | `02c41260bcb3644d94c5875d53ebf49ba27c4719fb5a4e053795e6ddd88e3647` |

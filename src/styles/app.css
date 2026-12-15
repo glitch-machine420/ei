@@ -39,7 +39,7 @@ button {
 .ei-splash {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--ei-z-top);
   background: var(--ei-bg);
   display: grid;
   place-items: center;
@@ -87,7 +87,7 @@ button {
   background: var(--ei-bg);
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: var(--ei-z-base);
 }
 .ei-header .ei-wordmark {
   width: 44px;
@@ -180,7 +180,7 @@ button {
   background: color-mix(in srgb, var(--ei-bg) 92%, transparent);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--ei-line);
-  z-index: 10;
+  z-index: var(--ei-z-base-raised);
 }
 .ei-dock-item {
   height: 100%;

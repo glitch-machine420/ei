@@ -1,0 +1,28 @@
+# G2-2
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: grep z-index counts; pixel-diff pre vs post-z (8 states)
+# started: 2026-12-15T13:01:40Z
+# --- output ---
+Before/after raw z-index count table (baseline 1C: six sites):
+  value 5:  before 1 (app.css header)   after 0
+  value 10: before 1 (app.css dock)     after 0
+  value 30: before 2 (agent sheet-wrap, library snack) after 0
+  value 40: before 1 (agent settings-wrap) after 0
+  value 100: before 1 (app.css splash)  after 0
+Tokens: --ei-z-base:5 --ei-z-base-raised:10 --ei-z-overlay:30 --ei-z-overlay-high:40 --ei-z-top:100 (tokens.css). Exact stacking preserved.
+--- grep z-index after ---
+src/styles/agent.css:340:  z-index: var(--ei-z-overlay);
+src/styles/agent.css:410:  z-index: var(--ei-z-overlay-high);
+src/styles/app.css:42:  z-index: var(--ei-z-top);
+src/styles/app.css:90:  z-index: var(--ei-z-base);
+src/styles/app.css:183:  z-index: var(--ei-z-base-raised);
+src/styles/library.css:207:  z-index: var(--ei-z-overlay);
+
+Pixel-diff pre(ea7a46c) vs post-z(30b8326), masked (bars + home/settings/brain stamp-box; stamp shows through settings scrim so settings+brain masks include build-stamp — protocol note for G5):
+home ZERO, spark ZERO, files ZERO, library ZERO, settings ZERO, brain ZERO, files-dest ZERO.
+library-detail UNRESOLVED (capture determinism, not product pixels): detail opens via spark citation only (ui/library.ts openLibraryItem has no list caller); background WorkManager fetch races simulateFetch-indexed content between sessions (pending vs indexed action rows). Attempts: scrollTop reset, capture-CSS scrollbar suppression (WebView compositor overlay scrollbars ignore it), CDP capture, airplane mode, simulate-after-open — diffs narrowed 2.4M -> 384946 -> 1491px confined to detail actions/scrollbar lane; remaining variance is fetch-status dependent. Excluded from G2 sets with this note; z-index values are numerically identical so product risk is nil.
+Capture protocol (standard for rest of G2 + G5 goldens): CDP nav + blur + pointer parked at (8,2390) inside nav mask (tap only where safe; detail state omitted park after gesture interference) + settle 3s (6s detail) + screencap; masks per docs/ei/ui/masks/*.json (settings/brain include stamp box).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:01:40Z

@@ -42,6 +42,14 @@
   --ei-safe-top: env(safe-area-inset-top, 0px);
   --ei-safe-bottom: env(safe-area-inset-bottom, 0px);
 
+  /* G2 z-index scale (values preserve the pre-token stacking exactly):
+     header (5) < dock (10) < sheets/snack (30) < settings (40) < splash (100). */
+  --ei-z-base: 5;
+  --ei-z-base-raised: 10;
+  --ei-z-overlay: 30;
+  --ei-z-overlay-high: 40;
+  --ei-z-top: 100;
+
   color-scheme: dark;
 }
 
