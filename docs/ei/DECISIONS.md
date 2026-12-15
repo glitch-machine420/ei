@@ -432,3 +432,35 @@ Recorded verbatim, as the owner wrote them:
 **Reason.** Owner decisions received before D0 Task 1 completion (revised Task 1); option (a) (trust substitution) declined.
 
 **Reverse.** A later owner message can change any of these; edit a new dated entry, not this one. Implementing AIA or a custom TrustManager would require a new decision entry and a red-team pass.
+
+## D-035 — Option (b): extra trust anchors via network_security_config (not implemented)
+
+**Context.** D0 A3 re-ran the 20-host probe with Proton VPN off: the same 3 hosts
+(github.com, www.bbc.com, www.cnn.com) still fail with
+`Trust anchor for certification path not found`, plus example.com and iana.org
+(AAA cross-sign). A plain `HttpsURLConnection` using the platform default
+TrustManager and no custom SSL parameters reproduces the identical failure, so
+the cause is the device trust store, not ei's setup. Failure rate ≈ 15%
+(3/20) including github.com.
+
+**Option.** Ship a small set of public intermediate/root certificates as extra
+trust anchors through the platform network security config (declarative XML only,
+no custom code): add a `res/raw/` (or `assets`) CA and a `<certificates src="@raw/..."/>`
+entry under `<trust-anchors>` in `network_security_config.xml`. This would fix
+github.com (USERTrust ECC), bbc.com (GlobalSign R3), cnn.com (GlobalSign R5)
+and iana.org/example.com (AAA) on devices that lack those roots.
+
+**Trade-offs / risks.**
+- Maintenance: every shipped CA must be tracked for expiry and re-issued; stale
+  anchors become a liability and a supply-chain surface.
+- Scope creep: ei would be vouching for CAs it does not control; a compromised
+  or mis-issued cert in a shipped anchor would be trusted by ei.
+- Does not fix the root-cause (server chain choice); hosts that switch to a
+  different root still need an update.
+- Breaks the "system CAs only" release-gate invariant (D-034); would require a
+  new gate variant and red-team pass.
+- No AIA fetching is introduced.
+
+**Decision.** NOT implemented. Recorded for owner decision. ei keeps honest
+`tls-chain-untrusted` handling. Owner may choose to implement option (b) in a
+later phase with a new decision entry.
