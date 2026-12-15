@@ -5,3 +5,4 @@ Every pixel change outside this ledger is a defect. Regions are frame-relative.
 | Commit | Surface | Approved delta regions |
 |---|---|---|
 | G6.1 tokens (575249e) | all frames | Palette + radius everywhere (colour substitution only; layout identical — verified home pair). library-detail: + fetch-status region (capture race, documented) |
+| G6.2 shell/home (18a7a5d) | home, spark-pop (header) | Header strip (raised bg/strong border/mono title+chips), serif hero 30px, note left accent rule — header+hero regions only. spark-pop tokens-step capture blank (documented); chain via PRE |

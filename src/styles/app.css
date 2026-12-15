@@ -83,8 +83,8 @@ button {
   align-items: center;
   gap: var(--ei-space-3);
   padding: 0 var(--ei-space-4);
-  border-bottom: 1px solid var(--ei-line);
-  background: var(--ei-bg);
+  border-bottom: 1px solid var(--ei-line-strong);
+  background: var(--ei-bg-raised);
   position: sticky;
   top: 0;
   z-index: var(--ei-z-base);
@@ -95,15 +95,23 @@ button {
   color: var(--ei-fg);
 }
 .ei-header-title {
-  font-size: var(--ei-font-sm);
+  font-family: var(--ei-font-mono);
+  font-size: 11px;
   color: var(--ei-fg-muted);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ei-header-spacer {
   flex: 1;
 }
 .ei-chip {
+  font-family: var(--ei-font-mono);
   font-size: 11px;
+  letter-spacing: 0.04em;
   color: var(--ei-fg-muted);
   border: 1px solid var(--ei-line);
   border-radius: 999px;
@@ -137,22 +145,28 @@ button {
   color: var(--ei-fg);
 }
 .ei-empty h1 {
-  font-size: 22px;
-  font-weight: 500;
+  font-family: var(--ei-font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   margin: 0;
 }
 .ei-empty p {
   color: var(--ei-fg-muted);
+  font-size: 15px;
+  line-height: 1.55;
   margin: 0;
   max-width: 46ch;
 }
 .ei-note {
   border: 1px solid var(--ei-line);
+  border-left: 3px solid var(--ei-accent-dim);
   border-radius: var(--ei-radius-m);
   padding: var(--ei-space-3) var(--ei-space-4);
   color: var(--ei-fg-muted);
   font-size: var(--ei-font-sm);
+  line-height: 1.5;
   background: var(--ei-bg-raised);
 }
 .ei-note b {

@@ -1,0 +1,13 @@
+# G6-2
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: pixel-diff home (post-tokens->post-home), spark-pop (PRE->post-home); npm test; device visual
+# started: 2026-12-15T14:43:27Z
+# --- output ---
+Shell/home skin (app.css only): header becomes status strip (raised bg, strong line, mono uppercase micro title/chips), home hero serif display 30px (Journal voice), note card accent-dim left rule + line-height.
+Pixel: home post-home vs post-tokens 295522px (header strip + hero type regions — ledger G6-LEDGER.md). Visual verified: serif hero, strip header, layout identical.
+spark-pop: post-tokens capture was blank (device-eval stall, documented); post-home spark-pop recaptured populated (plan/diff/DoD visible) and diffed vs PRE (palette+header deltas, ledger). Chain resumes from post-home.
+Suite 414 at commit. Sheet primitive untouched; CDP spot-check: spark renders/restores seeded session correctly.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:43:27Z
