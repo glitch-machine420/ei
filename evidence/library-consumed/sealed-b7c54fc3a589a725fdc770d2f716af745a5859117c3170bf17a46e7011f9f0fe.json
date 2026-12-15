@@ -1,0 +1,8 @@
+{
+  "set": "library-sealed-v2",
+  "file": "src/library/sealed2-data.json",
+  "sha256": "b7c54fc3a589a725fdc770d2f716af745a5859117c3170bf17a46e7011f9f0fe",
+  "consumedAt": "2026-12-15T02:23:33Z",
+  "ledgerId": "E4-019",
+  "contaminated": false
+}

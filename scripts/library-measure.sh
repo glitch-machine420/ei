@@ -4,7 +4,9 @@
 #
 # The sealed set file's sha256 is written to evidence/library-consumed/sealed-<sha>.json
 # BEFORE the run; if that marker exists the script refuses (exit 1) and nothing runs.
-# The run itself goes through scripts/evidence.sh so a ledger row captures the output.
+# The first sealed set (sealed-data.json) was consumed by a harness bug before any
+# query was evaluated (E4-017); it is never re-run. A fresh sealed set
+# (sealed2-data.json) is sealed here and runs once.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,7 +18,7 @@ if [ -z "$ID" ]; then
   exit 2
 fi
 
-FILE="src/library/sealed-data.json"
+FILE="src/library/sealed2-data.json"
 [ -f "$FILE" ] || { echo "refusing: sealed set $FILE does not exist" >&2; exit 2; }
 SHA="$(sha256sum "$FILE" | cut -d' ' -f1)"
 MARKER_DIR="evidence/library-consumed"
@@ -30,7 +32,7 @@ fi
 TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 cat > "$MARKER" <<EOF
 {
-  "set": "library-sealed",
+  "set": "library-sealed-v2",
   "file": "$FILE",
   "sha256": "$SHA",
   "consumedAt": "$TS",

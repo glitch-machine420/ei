@@ -1,0 +1,12 @@
+# E4-020
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ \"future\ set\ sealed\ before\ run:\"\;\ sha256sum\ src/brain/future.ts\;\ grep\ -c\ \"\^\ \ \ \ key:\"\ src/brain/future.ts\;\ grep\ -c\ \"id:\ .f\[0-9\]\"\ src/brain/future.ts
+# started: 2026-12-15T02:23:50Z
+# --- output ---
+future set sealed before run:
+b4b6498b864e9b82b5ca761d1aeaa579536148b6e77e8f91c55361553b4dc523  src/brain/future.ts
+10
+10
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:23:50Z

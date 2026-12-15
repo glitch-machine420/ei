@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import fixture from '../src/library/fixture-data.json';
-import sealed from '../src/library/sealed-data.json';
+import sealed from '../src/library/sealed2-data.json';
 import { parseHtml } from '../src/library/parse';
 import { LibraryIndex } from '../src/library/bm25';
 import { isToolFailure, runLibrarySearch, wrapToolResultUntrusted, MAX_TOOL_TOKENS } from '../src/library/tools';
@@ -147,7 +147,11 @@ describe('library retrieval measurement (explicit, once)', () => {
       expect(lib.items).toHaveLength(fixture.docs.length);
       // Folder filter: move one doc into General and filter Reading.
       const readingId = 'fold-0002';
-      const reading = runLibrarySearch({ query: 'android battery wakelock', folderId: readingId, limit: 5 }, { items: () => lib.items, index: lib.index });
+      const folders = [{ id: 'fold-0001', name: 'General' }, ...fixture.folders];
+      const reading = runLibrarySearch(
+        { query: 'android battery wakelock', folderId: readingId, limit: 5 },
+        { items: () => lib.items, folders: () => folders, index: lib.index },
+      );
       expect(isToolFailure(reading)).toBe(false);
       if (!isToolFailure(reading)) {
         expect(reading.results.length).toBeGreaterThan(0);
@@ -155,17 +159,23 @@ describe('library retrieval measurement (explicit, once)', () => {
       }
 
       const tune = evaluate('tune', fixture.tune as QueryCase[], lib);
-      const sealedReport = evaluate('sealed', sealed.sealed as QueryCase[], lib);
+      const reports = [tune];
+      if (!process.env.EI_MEASURE_TUNE_ONLY) {
+        reports.push(evaluate('sealed', sealed.sealed as QueryCase[], lib));
+      }
 
-      for (const r of [tune, sealedReport]) {
-        expect(r.n).toBeGreaterThanOrEqual(r.label === 'sealed' ? 10 : 25 - 10);
+      for (const r of reports) {
+        expect(r.n).toBeGreaterThanOrEqual(10);
         expect(r.recallAt3).toBeGreaterThanOrEqual(thresholds.recallAt3);
         expect(r.precisionAt3).toBeGreaterThanOrEqual(thresholds.precisionAt3);
         expect(r.maxTokens).toBeLessThanOrEqual(thresholds.maxTokens);
         expect(r.takeLeaks).toBeLessThanOrEqual(thresholds.takeLeaks);
         expect(r.untrustedOk).toBe(true);
       }
-      expect(tune.n + sealedReport.n).toBeGreaterThanOrEqual(25);
+      expect(tune.n).toBeGreaterThanOrEqual(18);
+      if (!process.env.EI_MEASURE_TUNE_ONLY) {
+        expect(tune.n + reports[1].n).toBeGreaterThanOrEqual(25);
+      }
     } finally {
       child.kill('SIGTERM');
     }

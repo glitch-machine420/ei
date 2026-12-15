@@ -132,6 +132,6 @@ Thresholds are derived from the metric definitions, not from any observed result
 
 - 20 hostile excerpts/takes (`tests/library-injection.test.ts`) in mock-harness turns: no rule
   change, no tool trigger, no memory write, no evidence-gate pass; fake citations fail.
-- `src/brain/future.ts` (n = 10 records/cases) is hashed in `evidence/E4-023.txt` (see ledger)
+- `src/brain/future.ts` (n = 10 records/cases) is hashed in `evidence/E4-020.txt` (see ledger)
   before its single run through `scripts/holdout.sh <ledger-id> future`; n is reported with every
   metric and the set is never run twice.
