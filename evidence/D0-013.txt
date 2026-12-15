@@ -1,0 +1,22 @@
+# D0-013
+# cwd: /home/prp/Downloads/ei
+# cmd: npx vitest run tests/gemini-classification.test.ts tests/provider-validate.test.ts tests/real-provider-fixtures.test.ts
+# started: 2026-12-15T10:57:48Z
+# --- output ---
+stdout | tests/real-provider-fixtures.test.ts > real provider fixtures > openrouter parses/classifies
+openrouter state= valid msg= 470 models available
+openrouter models= [33m470[39m first= deepseek/deepseek-v4.1-flash-1214
+
+ ✓ tests/real-provider-fixtures.test.ts (4 tests) 42ms
+ ✓ tests/provider-validate.test.ts (10 tests) 57ms
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  14:57:49
+   Duration  984ms (transform 387ms, setup 0ms, collect 627ms, tests 115ms, environment 1ms, prepare 776ms)
+
+# gemini test source: fixture 400+marker -> bad-key; bare 400 -> refused (tests/gemini-classification.test.ts:5-13); classifier marker check src/agent/providers/registry.ts:248-257, bare 400 -> refused :267-275
+# D-037: docs/ei/DECISIONS.md:437 (platform path-building limit, roots present); D-035 corrected at :451 and :518 (extra ROOT anchors cannot help; option not implemented). D-035 option text lives in the D-036 section (:467-520).
+# --- end ---
+# exit: 0 (vitest), see output
+# ended: 2026-12-15T10:57:50Z
