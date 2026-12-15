@@ -1,4 +1,4 @@
-/* Library — consumes the shared token system only. */
+/* Library (E4a) — pitch-black tokens only. */
 .ei-lib-page {
   display: flex;
   flex-direction: column;
@@ -10,7 +10,7 @@
   gap: var(--ei-space-3);
 }
 .ei-lib-h1 {
-  font-size: var(--ei-font-title);
+  font-size: 18px;
   font-weight: 500;
   margin: 0;
 }
@@ -18,44 +18,37 @@
   flex: 1;
 }
 .ei-lib-icon {
-  min-width: var(--ei-touch);
-  min-height: var(--ei-touch);
-  border: var(--ei-bw) solid var(--ei-line);
-  border-radius: var(--ei-radius-pill);
-  color: var(--ei-ink);
-  font-size: var(--ei-font-m);
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--ei-line);
+  border-radius: 999px;
+  color: var(--ei-fg);
+  font-size: 18px;
 }
 .ei-lib-chips {
   display: flex;
   gap: var(--ei-space-2);
   flex-wrap: wrap;
 }
-/* the active folder chip is a selection state, not a success state */
-.ei-lib-chips .ei-chip.is-ok {
-  color: var(--ei-ink);
-  border-color: var(--ei-line-strong);
-  background: var(--ei-surface-2);
-}
 .ei-lib-group-title {
-  font-size: var(--ei-font-2xs);
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ei-ink-3);
+  color: var(--ei-fg-faint);
   margin: var(--ei-space-3) 0 var(--ei-space-2);
   font-weight: 500;
 }
 .ei-lib-card {
-  border: var(--ei-bw) solid var(--ei-line);
+  border: 1px solid var(--ei-line);
   border-radius: var(--ei-radius-m);
-  background: var(--ei-surface-1);
+  background: var(--ei-bg-raised);
   padding: var(--ei-space-3);
   display: flex;
   flex-direction: column;
   gap: var(--ei-space-2);
   margin-bottom: var(--ei-space-2);
   touch-action: pan-y;
-  transition: transform var(--ei-speed-fast) var(--ei-ease),
-    border-color var(--ei-speed-fast) var(--ei-ease);
+  transition: transform 120ms ease, border-color 120ms ease;
   user-select: none;
 }
 .ei-lib-card.is-selected {
@@ -68,16 +61,16 @@
   gap: var(--ei-space-3);
 }
 .ei-lib-tile {
-  width: var(--ei-ctl);
-  height: var(--ei-ctl);
-  min-width: var(--ei-ctl);
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
   border-radius: var(--ei-radius-s);
-  background: var(--ei-surface-2);
-  border: var(--ei-bw) solid var(--ei-line);
+  background: var(--ei-surface);
+  border: 1px solid var(--ei-line);
   display: grid;
   place-items: center;
-  font-size: var(--ei-font-m);
-  color: var(--ei-ink-2);
+  font-size: 14px;
+  color: var(--ei-accent);
   object-fit: cover;
   overflow: hidden;
 }
@@ -86,28 +79,28 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--ei-space-0);
+  gap: 2px;
 }
 .ei-lib-domain {
   font-family: var(--ei-font-mono);
-  font-size: var(--ei-font-xs);
-  color: var(--ei-ink-3);
+  font-size: 11.5px;
+  color: var(--ei-fg-faint);
 }
 .ei-lib-time {
-  color: var(--ei-ink-3);
+  color: var(--ei-fg-faint);
 }
 .ei-lib-title {
-  font-size: var(--ei-font-m);
-  color: var(--ei-ink);
+  font-size: 14.5px;
+  color: var(--ei-fg);
   overflow-wrap: anywhere;
 }
 .ei-lib-dot {
-  width: var(--ei-dot);
-  height: var(--ei-dot);
-  min-width: var(--ei-dot);
-  margin-top: var(--ei-space-1);
-  border-radius: var(--ei-radius-pill);
-  border: var(--ei-bw) solid var(--ei-ink-3);
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  margin-top: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--ei-fg-faint);
   background: transparent;
 }
 .ei-lib-dot.is-indexed {
@@ -120,15 +113,15 @@
   animation: ei-pulse 1.1s ease-in-out infinite;
 }
 .ei-lib-dot.is-meta {
-  background: var(--ei-ink-3);
-  border-color: var(--ei-ink-3);
+  background: var(--ei-fg-faint);
+  border-color: var(--ei-fg-faint);
 }
 .ei-lib-dot.is-private {
   border-color: var(--ei-danger);
   background: transparent;
 }
 .ei-lib-dot.is-failed {
-  border-color: var(--ei-ink-3);
+  border-color: var(--ei-fg-faint);
   background: transparent;
 }
 @keyframes ei-pulse {
@@ -141,9 +134,9 @@
 .ei-lib-take {
   margin: 0;
   padding-left: var(--ei-space-3);
-  border-left: var(--ei-bw-strong) solid var(--ei-accent-dim);
-  color: var(--ei-ink-2);
-  font-size: var(--ei-font-s);
+  border-left: 2px solid var(--ei-accent-dim);
+  color: var(--ei-fg-muted);
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 .ei-lib-card-foot {
@@ -153,43 +146,43 @@
   flex-wrap: wrap;
 }
 .ei-lib-tier {
-  font-size: var(--ei-font-2xs);
+  font-size: 10.5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  border: var(--ei-bw) solid var(--ei-line);
-  border-radius: var(--ei-radius-pill);
-  padding: var(--ei-space-0) var(--ei-space-2);
-  color: var(--ei-ink-2);
+  border: 1px solid var(--ei-line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--ei-fg-muted);
 }
 .ei-lib-failed-note {
-  font-size: var(--ei-font-2xs);
-  color: var(--ei-ink-3);
+  font-size: 11px;
+  color: var(--ei-fg-faint);
 }
 .ei-lib-op {
-  font-size: var(--ei-font-2xs);
-  color: var(--ei-ink-2);
-  border: var(--ei-bw) solid var(--ei-line);
-  border-radius: var(--ei-radius-pill);
-  padding: var(--ei-space-1) var(--ei-space-2);
+  font-size: 11px;
+  color: var(--ei-fg-muted);
+  border: 1px solid var(--ei-line);
+  border-radius: 999px;
+  padding: 3px 9px;
 }
 .ei-lib-selbar {
   display: flex;
   align-items: center;
   gap: var(--ei-space-2);
-  border: var(--ei-bw) solid var(--ei-accent-dim);
+  border: 1px solid var(--ei-accent-dim);
   border-radius: var(--ei-radius-m);
   padding: var(--ei-space-2) var(--ei-space-3);
-  font-size: var(--ei-font-xs);
+  font-size: 12px;
 }
 .ei-lib-composer-collapsed {
   width: 100%;
   text-align: left;
-  border: var(--ei-bw) solid var(--ei-line);
+  border: 1px solid var(--ei-line);
   border-radius: var(--ei-radius-m);
-  background: var(--ei-surface-1);
-  color: var(--ei-ink-3);
+  background: var(--ei-bg-raised);
+  color: var(--ei-fg-faint);
   padding: var(--ei-space-3) var(--ei-space-4);
-  font-size: var(--ei-font-s);
+  font-size: 13px;
 }
 .ei-lib-composer {
   display: flex;
@@ -206,12 +199,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ei-space-3);
-  background: var(--ei-surface-2);
-  border: var(--ei-bw) solid var(--ei-line-strong);
+  background: var(--ei-surface);
+  border: 1px solid var(--ei-line-strong);
   border-radius: var(--ei-radius-m);
   padding: var(--ei-space-3) var(--ei-space-4);
-  font-size: var(--ei-font-s);
-  z-index: var(--ei-z-sheet);
+  font-size: 13px;
+  z-index: 30;
 }
 .ei-lib-snack {
   bottom: calc(var(--ei-safe-bottom) + var(--ei-space-4));
@@ -220,8 +213,8 @@
   display: flex;
   align-items: center;
   gap: var(--ei-space-2);
-  font-size: var(--ei-font-s);
-  color: var(--ei-ink-2);
+  font-size: 13px;
+  color: var(--ei-fg-muted);
 }
 .ei-lib-tierlist {
   display: flex;
@@ -245,10 +238,16 @@
 .ei-lib-composer .ei-input,
 .ei-lib-tierrow .ei-input {
   width: 100%;
+  background: var(--ei-bg-raised);
+  border: 1px solid var(--ei-line);
+  border-radius: var(--ei-radius-s);
+  color: var(--ei-fg);
+  padding: var(--ei-space-2) var(--ei-space-3);
+  font: inherit;
 }
 @media (orientation: landscape) {
   .ei-main {
-    max-width: var(--ei-max-w-wide);
+    max-width: 960px;
     padding: var(--ei-space-3) var(--ei-space-4);
   }
   .ei-lib-card {
@@ -256,7 +255,7 @@
   }
 }
 
-/* composer attachments, citations, library item detail */
+/* E4b — composer attachments, citations, library item detail */
 .ei-composer-tools {
   display: flex;
   gap: var(--ei-space-2);
@@ -270,36 +269,36 @@
 }
 .ei-attach-picker {
   flex-basis: 100%;
-  border: var(--ei-bw) solid var(--ei-line);
+  border: 1px solid var(--ei-line);
   border-radius: var(--ei-radius-m);
-  background: var(--ei-surface-1);
+  background: var(--ei-bg-raised);
   padding: var(--ei-space-3);
   display: flex;
   flex-direction: column;
   gap: var(--ei-space-2);
-  max-height: var(--ei-picker-h);
+  max-height: 260px;
   overflow-y: auto;
 }
 .ei-attach-row {
   display: flex;
   gap: var(--ei-space-2);
   align-items: center;
-  font-size: var(--ei-font-s);
-  color: var(--ei-ink);
+  font-size: 13px;
+  color: var(--ei-fg);
 }
 .ei-chip-x {
-  margin-left: var(--ei-space-0);
-  color: var(--ei-ink-2);
+  margin-left: 4px;
+  color: var(--ei-fg-muted);
   border: 0;
   background: transparent;
-  font-size: var(--ei-font-s);
+  font-size: 13px;
 }
 .ei-cite {
-  border: var(--ei-bw) solid var(--ei-accent-dim);
-  border-radius: var(--ei-radius-pill);
-  padding: var(--ei-space-0) var(--ei-space-2);
+  border: 1px solid var(--ei-accent-dim);
+  border-radius: 999px;
+  padding: 1px 7px;
   font-family: var(--ei-font-mono);
-  font-size: var(--ei-font-2xs);
+  font-size: 11.5px;
   color: var(--ei-accent);
   background: transparent;
 }
@@ -307,17 +306,17 @@
   margin-bottom: var(--ei-space-3);
 }
 .ei-lib-detail h2 {
-  font-size: var(--ei-font-l);
+  font-size: 16px;
   font-weight: 500;
   margin: 0 0 var(--ei-space-1);
 }
 .ei-lib-detail-domain {
-  font-size: var(--ei-font-xs);
-  color: var(--ei-ink-3);
+  font-size: 11.5px;
+  color: var(--ei-fg-faint);
 }
 .ei-lib-detail-excerpt {
-  font-size: var(--ei-font-s);
-  color: var(--ei-ink-2);
+  font-size: 13px;
+  color: var(--ei-fg-muted);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
