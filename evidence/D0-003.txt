@@ -1,0 +1,12 @@
+# D0-003
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c echo\ \'build\ head:\'\ \$\(cat\ artifacts/build-info.json\)\;\ sha256sum\ artifacts/ei-twin-c7d167845e3c.apk\;\ APK=\$\(adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ shell\ pm\ path\ com.ei.agent.test\ \|\ tr\ -d\ \'\\r\'\ \|\ sed\ \'s/\^package://\'\)\;\ adb\ -s\ adb-43161JEKB05998-gdQbKt._adb-tls-connect._tcp\ pull\ \"\$APK\"\ /tmp/integrated-e4-pull.apk\ \>/dev/null\ 2\>\&1\;\ sha256sum\ /tmp/integrated-e4-pull.apk\ artifacts/ei-twin-c7d167845e3c.apk
+# started: 2026-12-15T02:41:28Z
+# --- output ---
+build head: { "apk": "/home/prp/Downloads/ei/artifacts/ei-twin-c7d167845e3c.apk", "sha256": "2debc7c4fdca3d6aa7962da1eb5ed44446b43fcb1efdbfd036916e1dd89960fd", "gitHead": "c7d167845e3c65f1dd028253880d9735c9661542", "builtAt": "2026-12-15T02:40:47Z", "appId": "com.ei.agent.test", "variant": "debug" }
+2debc7c4fdca3d6aa7962da1eb5ed44446b43fcb1efdbfd036916e1dd89960fd  artifacts/ei-twin-c7d167845e3c.apk
+2debc7c4fdca3d6aa7962da1eb5ed44446b43fcb1efdbfd036916e1dd89960fd  /tmp/integrated-e4-pull.apk
+2debc7c4fdca3d6aa7962da1eb5ed44446b43fcb1efdbfd036916e1dd89960fd  artifacts/ei-twin-c7d167845e3c.apk
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:41:31Z

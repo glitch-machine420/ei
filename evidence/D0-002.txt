@@ -1,0 +1,18 @@
+# D0-002
+# cwd: /home/prp/Downloads/ei
+# cmd: bash -c git\ branch\ --no-merged\ master\ \|\ wc\ -l\;\ git\ log\ --oneline\ --decorate\ -1\;\ echo\ \"merged\ branches:\"\;\ git\ branch\ --merged\ master
+# started: 2026-12-15T02:41:28Z
+# --- output ---
+0
+c7d1678 (HEAD -> master) D0 task 0: integrate closed phase branches into master
+merged branches:
+* master
+  phase/e1-agent-core
+  phase/e1b-providers
+  phase/e2-workspace
+  phase/e2b-workspace-gaps
+  phase/e3-brain
+  phase/e4-library
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:41:28Z
