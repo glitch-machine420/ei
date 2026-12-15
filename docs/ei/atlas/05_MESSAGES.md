@@ -17,7 +17,7 @@ pure log strings excluded. Invented samples only.
 | "plan rejected — nothing was changed" / "change rejected — the workspace is unchanged" | Rejects | runloop.ts:168,196 | keep (exemplary) |
 | "blocked — <SECURITY_VIOLATION message>" | Path escape attempt | runloop.ts:151 + writegate | "That change points outside your chosen folder, so it was stopped. Nothing was written." (hide SECURITY_VIOLATION code) |
 | "<N> change(s) awaiting your review — nothing applied yet" | Pending writes | runloop.ts:221 | keep |
-| DoD headline (dodHeadline) | Run end | dod.ts | keep pattern: state proven/unproven plainly |
+| DoD headlines: "done — every checklist item has evidence" / "not done — N item(s) failed" / "not done — N item(s) still unproven" / "not done — the final message claims more than this turn's evidence shows" | Run end | dod.ts:73-79,109-112 | keep honest pattern; "unproven" → "not checked yet" |
 | "No file exists after approval." | Machine verify, empty ws | spark.ts:144 | "The approved change didn't produce a file, so this isn't marked done." |
 | "Machine check: N file(s) present (…)" | Verify detail | spark.ts:145 | keep (evidence tone) |
 | Advanced chips: "provider: mock (demo)", "workspace: demo workspace", "traces: off (no consent)" | Advanced on (unreachable) | spark.ts:310-312 | plain labels; "demo workspace" → "temporary workspace (files won't be saved)" |
