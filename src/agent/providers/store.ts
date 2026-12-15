@@ -69,6 +69,33 @@ export function seedRawForTests(key: string, value: string): void {
 export function resetProviderStoreForTests(): void {
   for (const k of [PROVIDERS_KEY, ACTIVE_KEY, CACHE_KEY]) storage.remove(k);
   memory.clear();
+  notifyProviderListeners();
+}
+
+// ------------------------------------------------- G3 subscribe/notify ----
+
+const providerListeners = new Set<() => void>();
+
+/**
+ * G3: synchronous change notification for provider records/active/cache.
+ * Fires once per public write (saveProviders, setActiveProviderId,
+ * putCachedModels, clearCachedModels). Subscriber errors are isolated.
+ */
+export function subscribeProviders(fn: () => void): () => void {
+  providerListeners.add(fn);
+  return () => {
+    providerListeners.delete(fn);
+  };
+}
+
+function notifyProviderListeners(): void {
+  for (const fn of [...providerListeners]) {
+    try {
+      fn();
+    } catch {
+      /* isolate subscriber errors from the store */
+    }
+  }
 }
 
 const PROVIDERS_KEY = 'ei-providers-v1';
@@ -134,6 +161,7 @@ export function saveProviders(list: ProviderRecord[]): void {
   // Sanitise on the way out too: this is the last gate before storage.
   const clean = list.map((p) => sanitizeRecord(p)).filter((p): p is ProviderRecord => p !== null);
   storage.set(PROVIDERS_KEY, JSON.stringify(clean));
+  notifyProviderListeners();
 }
 
 export function newProviderId(): string {
@@ -147,6 +175,7 @@ export function activeProviderId(): string | null {
 export function setActiveProviderId(id: string | null): void {
   if (id === null) storage.remove(ACTIVE_KEY);
   else storage.set(ACTIVE_KEY, id);
+  notifyProviderListeners();
 }
 
 export function activeProvider(list: ProviderRecord[]): ProviderRecord | null {
@@ -196,12 +225,14 @@ export function putCachedModels(providerId: string, models: ModelInfo[], now = D
   // The cache lives under its own key, separate from the provider records, so a
   // failed or stale list can never damage a record.
   storage.set(CACHE_KEY, JSON.stringify(cache));
+  notifyProviderListeners();
 }
 
 export function clearCachedModels(providerId: string): void {
   const cache = loadCache();
   delete cache[providerId];
   storage.set(CACHE_KEY, JSON.stringify(cache));
+  notifyProviderListeners();
 }
 
 /** Header text for the model chip: whatever will actually run. */

@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { LibraryStore, type LibraryStorage } from '../src/library/store';
 import { BrainStore, type BrainStorage } from '../src/brain/store';
+import {
+  putCachedModels,
+  resetProviderStoreForTests,
+  saveProviders,
+  setActiveProviderId,
+  subscribeProviders,
+  type ProviderRecord,
+} from '../src/agent/providers/store';
 
 /**
  * G3: subscribe/notify on the library store — fires once per mutation,
@@ -133,6 +141,42 @@ describe('library store subscribe (G3)', () => {
     // Failed writes (no such record) must not notify.
     expect(brain.retract('dec-9999').ok).toBe(false);
     expect(count).toBe(6);
+  });
+
+  it('provider store: fires per public write, isolated, unsubscribe works', () => {
+    resetProviderStoreForTests();
+    let count = 0;
+    const off = subscribeProviders(() => {
+      count += 1;
+    });
+    subscribeProviders(() => {
+      throw new Error('boom');
+    });
+
+    const rec: ProviderRecord = {
+      id: 'p1',
+      kind: 'openai',
+      name: 'OpenAI',
+      baseUrl: 'https://api.openai.com/v1',
+      keyRef: 'p1',
+      defaultModel: 'gpt-5',
+      createdAt: 1,
+    };
+    saveProviders([rec]);
+    expect(count).toBe(1);
+
+    setActiveProviderId('p1');
+    expect(count).toBe(2);
+
+    putCachedModels('p1', [{ id: 'gpt-5', label: 'GPT-5' }]);
+    expect(count).toBe(3);
+
+    setActiveProviderId(null);
+    expect(count).toBe(4);
+
+    off();
+    saveProviders([]);
+    expect(count).toBe(4);
   });
 
   it('chained actions notify linearly (no loop amplification)', () => {

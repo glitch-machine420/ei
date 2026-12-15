@@ -186,3 +186,4 @@
 | G2-8 | motion inventory Part 1I appended to EI_BLUEPRINT.md (5 sites; only ei-pulse reduced-motion-guarded); read-only | 0 | `d8164aa76c15985e81596521b479617ab3654aea6a9d60b93d471b93e8553ada` |
 | G3-1 | library store subscribe/notify (persist-anchored, error-isolated); tests prove per-mutation fire, isolation, no loops; suite 412 | 0 | `0425b4f4d959d6b26f8d6948007dba1e94172257f398dec3a41fdba8b1b9f29a` |
 | G3-2 | brain store subscribe/notify (per-append persist); propose/confirm/supersede/retract/remove counts proven; suite 413 | 0 | `83130a2353a35defd3db4269aecf812c209f7dc8b690800bb2cebdd81460f01e` |
+| G3-3 | provider store subscribeProviders (per public write, error-isolated); suite 414 | 0 | `b6568545758fbeb473b8962561a2c76880acdc880f4ebf6a0d1576467014bb01` |
