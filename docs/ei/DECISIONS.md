@@ -434,6 +434,36 @@ Recorded verbatim, as the owner wrote them:
 **Reverse.** A later owner message can change any of these; edit a new dated entry, not this one. Implementing AIA or a custom TrustManager would require a new decision entry and a red-team pass.
 
 
+## D-037 — Platform path-building limit, not a stale store
+
+Recorded verbatim, as the owner wrote them:
+
+- Platform path-building limit (D-037): the roots are present in the device store, so the
+  phone does not need updating. Keep the honest-failure handling. Correct D-035: extra ROOT
+  anchors cannot help for roots already in the store; only bundling specific intermediates
+  could, with a maintenance cost. Still NOT implemented.
+
+**Decision.** B3 concluded the device store already contains the needed roots (USERTrust
+ECC/RSA, GlobalSign R3/R5/E46/R46, SSL.com 2022, Sectigo R46/E46); `openssl verify`
+passes all five chains against the device store. The failure is Android/Conscrypt's
+certificate path builder not handling cross-signed chains where a newer self-signed root is
+present but the server presents a cross-signed intermediate. No phone update required.
+D-035 is corrected: extra ROOT anchors cannot help (roots are already present); only
+bundling specific INTERMEDIATES could, at a maintenance cost. Option (b) remains NOT
+implemented.
+
+**Reason.** Owner decisions received at start of D0 C-series.
+**Reverse.** A later owner message can change this; edit a new dated entry.
+
+## D-038 — Gemini 400 classification
+
+**Decision.** A 400 is classified as `bad-key` only when the real error body carries the
+invalid-key marker seen in the real fixture ("API key not valid" / "API_KEY_INVALID");
+a bare 400 stays `refused`.
+
+**Reason.** Owner decision at start of D0 C-series.
+**Reverse.** Change the marker check in `classifyResponse`.
+
 ## D-036 — Owner decisions received at start of D0 B-series (2026-12-15)
 
 Recorded verbatim, as the owner wrote them:
@@ -484,3 +514,7 @@ and iana.org/example.com (AAA) on devices that lack those roots.
 **Decision.** NOT implemented. Recorded for owner decision. ei keeps honest
 `tls-chain-untrusted` handling. Owner may choose to implement option (b) in a
 later phase with a new decision entry.
+
+**Correction (D-037).** The option's wording changed: extra ROOT anchors cannot help
+because the roots are already in the store. Only bundling specific INTERMEDIATES could
+help, at a maintenance cost. Option (b) remains NOT implemented.
