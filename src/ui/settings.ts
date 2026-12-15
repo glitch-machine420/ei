@@ -24,6 +24,7 @@ import { validateProvider } from '../agent/providers/validate';
 import { EI_DEBUG } from '../core/debug';
 import { esc } from '../core/escape';
 import { stampLine } from '../stamp';
+import { advancedVisible, setAdvancedVisible } from '../core/prefs';
 import { closeSheet, openSheet, sheetOpen } from '../core/sheet';
 import { brain as brainStore } from '../brain/instance';
 import {
@@ -253,6 +254,12 @@ function wire(el: HTMLElement): void {
     el.querySelectorAll<HTMLButtonElement>(sel).forEach((b) => b.addEventListener('click', () => fn(b)));
 
   click('[data-close]', () => closeSettings());
+  click('[data-toggle-advanced]', () => {
+    setAdvancedVisible(!advancedVisible());
+    updateModelChip();
+    updateProviderChip();
+    render();
+  });
   click('[data-view]', (b) => {
     if (b.dataset.view === 'add') state.notice = '';
     state.view = (b.dataset.view as View) ?? 'list';
@@ -466,6 +473,7 @@ async function deleteProvider(id: string): Promise<void> {
 export function updateProviderChip(): void {
   const chip = document.getElementById('ei-providers-chip');
   if (!chip) return;
+  chip.hidden = !advancedVisible();
   const providers = loadProviders();
   if (providers.length === 0) {
     chip.textContent = 'providers: none';

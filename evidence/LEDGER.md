@@ -203,3 +203,4 @@
 | G6-8 | splash skin (serif tag + reduced-motion guard); states token-cascaded; full contrast all AA (worst 5.02); suite 414 | 0 | `df8b67affbfc9a6de8b4c4596dee438e2ef0e833790e28438d70e3d9f04daf90` |
 | G7-1 | Home removed: dock 4 + raised orb, launches Spark, About+stamp in Settings; DOM-verified; suite 414 | 0 | `0c84ec92d5fa8507eaa445ebc27140c2d698960da2b4ade585e07eccdd76ad5e` |
 | G7-2 | header slim (logo+gear; chips hidden for G7.3, gen-0 deleted); library chevron+title removed; suite 414 | 0 | `833361c7480013444dc7430661d24a4a0e8b35d8f1029059a128f8796e4b7cf1` |
+| G7-3 | instrumentation behind Advanced toggle (default off); escape lint caught+fixed new interpolation; suite 414 | 0 | `f554acc01e39c6a8d4c6a46dbffc94d6c2a82de160b112ee940bc6cf67c7381c` |

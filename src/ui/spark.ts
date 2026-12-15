@@ -2,6 +2,7 @@ import { AgentRun } from '../agent/runloop';
 import { MockProvider } from '../agent/providers/mock';
 import { EI_DEBUG } from '../core/debug';
 import { esc as escapeHtml } from '../core/escape';
+import { advancedVisible } from '../core/prefs';
 import { activeProvider, loadProviders } from '../agent/providers/store';
 import { RealProvider } from '../agent/providers/real';
 import { BudgetGovernor } from '../agent/providers/budget';
@@ -291,12 +292,12 @@ function render(): void {
       <textarea id="ei-task" rows="3" placeholder="ask ei to do something… (@Folder scopes the library)">${escapeHtml(state?.task ?? '')}</textarea>
       <button class="ei-btn ei-btn-primary ei-run" data-action="run" ${busy ? 'disabled' : ''}>${busy ? 'running…' : 'run'}</button>
     </div>
-    <div class="ei-chips-row">
+    ${advancedVisible() ? `<div class="ei-chips-row">
       <span class="ei-chip">${EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'}</span>
       <span class="ei-chip">workspace: ${nativeRootLabel ? 'native root' : 'in-memory (E2)'}</span>
       <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span>
       <span class="ei-chip">library: local</span>
-    </div>
+    </div>` : ''}
     ${runError ? `<div class="ei-status is-err" data-testid="spark-error">${escapeHtml(runError)}</div>` : ''}
     ${
       state

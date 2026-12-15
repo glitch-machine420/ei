@@ -12,3 +12,5 @@ Every pixel change outside this ledger is a defect. Regions are frame-relative.
 | G6.6 library (9886a6e) | library, library-detail | Serif titles/takes/detail type (Journal voice) — reading-surface regions |
 | G6.7 settings/brain (633feeb) | settings, brain | Sheet top rule, kicker tracking, serif notes — sheet regions (provider-record drift documented) |
 | G7.1 home removal (e56825e) | all | 4-tab dock + raised orb; default screen Spark; settings +About card; home frame retired |
+| G7.2 header slim | all frames | Header: logo+gear only (title/chips hidden, gen-0 deleted); library chevron+title gone |
+| G7.3 advanced toggle | spark/settings | Chips+notes hidden by default; +advanced chip in settings |

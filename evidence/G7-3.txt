@@ -1,0 +1,12 @@
+# G7-3
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npm test (escape lint fired+fixed); tsc
+# started: 2026-12-15T16:50:27Z
+# --- output ---
+core/prefs: ei-advanced localStorage flag (default off). Spark chips row, header model/providers chips, settings twin note render only when advanced on; Settings list gains 'advanced: on/off' chip toggle (instant re-render). Users see no instrumentation by default.
+Suite 414/36 green (escape lint initially caught the new interpolation -> esc()-wrapped; proof the lint ratchet works).
+Approved deltas: spark chips row hidden by default; settings +advanced toggle; header chips hidden (were already hidden in G7.2).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T16:50:27Z
