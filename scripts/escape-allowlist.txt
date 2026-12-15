@@ -71,6 +71,7 @@ p.defaultModel ? esc(p.defaultModel) : 'no model picked'
 p.defaultModel ? esc(p.defaultModel) : 'none picked'
 pct
 picker
+providerHint()
 record.supersedes ? `<div class="ei-mono ei-muted">supersedes ${esc(record.supersedes)}</div>` : ''
 record.unverified ? ' (unverified)' : ''
 records.length === 0 ? '<div class="ei-note" data-testid="brain-empty">Nothing recorded yet. Memory records decisions and failures only after you confirm them.</div>' : `<ul class="ei-files" data-testid="brain-list">${rows}</ul>`

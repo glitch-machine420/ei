@@ -1,0 +1,11 @@
+# G7-4
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npm test; escape lint
+# started: 2026-12-15T17:00:10Z
+# --- output ---
+providerHint(): rendered above the composer only while loadProviders().length === 0 — adding any provider (key) removes it permanently by construction. Button opens Settings. Escaped copy; lint allowlist regenerated (124).
+Suite 414/36. Approved delta: spark composer area (+hint card in zero-provider state).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T17:00:10Z

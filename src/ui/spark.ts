@@ -6,6 +6,7 @@ import { advancedVisible } from '../core/prefs';
 import { activeProvider, loadProviders } from '../agent/providers/store';
 import { RealProvider } from '../agent/providers/real';
 import { BudgetGovernor } from '../agent/providers/budget';
+import { openSettings } from './settings';
 import { EiWorkspace, assertWorkspaceRelative } from '../workspace/native';
 import { TraceRecorder } from '../agent/traces';
 import { MemoryWorkspace, diffAgainstSeed, type Workspace } from '../agent/workspace';
@@ -242,6 +243,18 @@ function renderAssistant(text: string): string {
   return `<div class="ei-msg">${out}</div>`;
 }
 
+
+/** G7 item 4: one-time hint — only while zero providers are configured;
+ * adding a provider (key) removes it permanently. */
+function providerHint(): string {
+  if (loadProviders().length > 0) return '';
+  return `<div class="ei-note" data-testid="provider-hint">
+    <b>No provider yet.</b> ei needs one to run anything. Add it in Settings — the key is
+    typed here on the phone and stored in Android Keystore, never sent anywhere else.
+    <div class="ei-actions"><button class="ei-btn ei-btn-primary" data-hint-open-settings="1">add a provider</button></div>
+  </div>`;
+}
+
 function renderAttachments(): string {
   const items = library().items();
   const chips = attachmentChips(items, attachments);
@@ -284,6 +297,7 @@ function render(): void {
   mount.innerHTML = `<div class="ei-spark">
     <div class="ei-seg-group" role="group" aria-label="mode">${modeButtons}</div>
     <p class="ei-mode-desc">${MODE_POLICY[mode].description}</p>
+    ${providerHint()}
     <div class="ei-composer">
       <div class="ei-composer-tools">
         <button class="ei-chip" data-open-attach="1" data-testid="attach-from-library">Attach from Library</button>
@@ -325,6 +339,9 @@ function render(): void {
   );
   mount.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((b) =>
     b.addEventListener('click', () => void act(b.dataset.action!, b.dataset.id)),
+  );
+  mount.querySelectorAll<HTMLButtonElement>('[data-hint-open-settings]').forEach((b) =>
+    b.addEventListener('click', () => openSettings()),
   );
   mount.querySelectorAll<HTMLButtonElement>('[data-open-attach]').forEach((b) =>
     b.addEventListener('click', () => {

@@ -14,3 +14,4 @@ Every pixel change outside this ledger is a defect. Regions are frame-relative.
 | G7.1 home removal (e56825e) | all | 4-tab dock + raised orb; default screen Spark; settings +About card; home frame retired |
 | G7.2 header slim | all frames | Header: logo+gear only (title/chips hidden, gen-0 deleted); library chevron+title gone |
 | G7.3 advanced toggle | spark/settings | Chips+notes hidden by default; +advanced chip in settings |
+| G7.4 provider hint | spark (zero-provider) | Hint card above composer; gone once a provider exists |
