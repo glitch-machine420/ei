@@ -52,9 +52,9 @@ export function renderHeader(_title: string): string {
 
 const PLACEHOLDERS: Record<'build', { title: string; body: string; phase: string }> = {
   build: {
-    title: 'build',
-    body: 'No preview runtime yet. E5 bundles esbuild-wasm and a sandboxed, CSP-locked preview with last-good-render and an error overlay.',
-    phase: 'lands in E5 · build & preview',
+    title: 'Build is arriving',
+    body: 'Soon you will ask ei to build small apps and sites right here: a locked-down preview that shows your work as it runs, an honest error view when something breaks, and one-tap handoff from a Spark plan to a running build. Nothing about this tab is faked today — it arrives finished or it does not arrive.',
+    phase: 'coming next',
   },
 };
 
@@ -63,10 +63,10 @@ export function renderScreen(tab: TabId): string {
   if (tab === 'files') return '<div id="ei-files"></div>';
   if (tab === 'library') return '<div id="ei-library"></div>';
   const p = PLACEHOLDERS[tab];
-  return `<section class="ei-empty">
+  return `<section class="ei-empty" data-testid="build-soon">
     ${wordmarkSvg()}
     <h1>${esc(p.title)}</h1>
     <p>${esc(p.body)}</p>
-    <div class="ei-note"><b>not built yet.</b> ${esc(p.phase)}</div>
+    <div class="ei-chip">${esc(p.phase)}</div>
   </section>`;
 }

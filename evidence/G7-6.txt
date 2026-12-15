@@ -1,0 +1,11 @@
+# G7-6
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npm test
+# started: 2026-12-15T17:10:31Z
+# --- output ---
+Build tab: 'Build is arriving' — previews planned capability (sandboxed preview, error view, plan-to-build handoff), calm confident copy, 'coming next' chip. 'not built yet' note replaced (jargon out per item 7 preview).
+Suite 414. Approved delta: build frame.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T17:10:31Z

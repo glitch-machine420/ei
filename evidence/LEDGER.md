@@ -206,3 +206,4 @@
 | G7-3 | instrumentation behind Advanced toggle (default off); escape lint caught+fixed new interpolation; suite 414 | 0 | `f554acc01e39c6a8d4c6a46dbffc94d6c2a82de160b112ee940bc6cf67c7381c` |
 | G7-4 | zero-provider hint above Spark composer (self-dismissing by construction); suite 414 | 0 | `bff3d3b94811d01bf946c9fe94b6e4878f9ef8fcc4f2a9c753163371d0299d72` |
 | G7-5 | files rows name+size+··· overflow menu sheet (copy/move/trash via primitive); suite 414 | 0 | `2fc6edd00f044b11da7f3b68bf0c4531dd40951eb32fbfbab4c3df78cde9a9b8` |
+| G7-6 | build tab arriving-soon surface (calm copy, no jargon); suite 414 | 0 | `177e3b9be06dbe6c343aba96851e2126d232f0f0a571073c42e7e08e2a37ff3f` |
