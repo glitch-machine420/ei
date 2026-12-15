@@ -221,3 +221,5 @@
 | AT-005 | git add docs/ei/atlas/02_SCREENS && git commit -m "atlas: 02 screens (22 screens)" && git push origin phase/d0-foundation | 0 | `06b2ae270d17f3c6` |
 | AT-006 | git add docs/ei/atlas/03_COMPONENTS.md docs/ei/atlas/04_DATA.md docs/ei/atlas/05_MESSAGES.md && git commit -m "atlas: 03 components, 04 data, 05 messages" && git push origin phase/d0-foundation | 0 | `6ccc2fc4a3ef536b` |
 | AT-007 | git add docs/ei/atlas/05_MESSAGES.md docs/ei/atlas/06_FEATURES.md docs/ei/atlas/07_DESIGN_CONSTRAINTS.md docs/ei/atlas/08_GLOSSARY.md && git commit -m "atlas: 05 patch, 06 features, 07 constraints, 08 glossary" && git push origin phase/d0-foundation | 0 | `0f6e61e755074935` |
+| AT-008 | git add docs/ei/atlas docs/ei/PROGRESS.md evidence/LEDGER.md && git commit -m "atlas: summary, prompts, full, paste-to-claude, completeness" && git push origin phase/d0-foundation | 0 | `2ca523a493bdae38` |
+| AT-009 | git log --oneline -8 final verify | 0 | `54641eb7480357d9` |
