@@ -21,3 +21,33 @@ export function setAdvancedVisible(on: boolean): void {
     /* storage unavailable: stays off */
   }
 }
+
+/** G7 item 10: persisted theme choice (default nightshift, no attribute). */
+const THEME_KEY = 'ei-theme';
+export const THEME_IDS = ['nightshift', 'alabaster', 'obsidian', 'coastal', 'midnight'] as const;
+export type ThemeId = (typeof THEME_IDS)[number];
+
+export function currentTheme(): ThemeId {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return (THEME_IDS as readonly string[]).includes(t ?? '') ? (t as ThemeId) : 'nightshift';
+  } catch {
+    return 'nightshift';
+  }
+}
+
+export function applyTheme(id: ThemeId): void {
+  const root = document.documentElement;
+  if (id === 'nightshift') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', id);
+}
+
+export function setTheme(id: ThemeId): void {
+  try {
+    if (id === 'nightshift') localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, id);
+  } catch {
+    /* storage unavailable: still apply for this session */
+  }
+  applyTheme(id);
+}

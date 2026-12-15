@@ -1,4 +1,5 @@
 import './styles/tokens.css';
+import './styles/themes.css';
 import './styles/app.css';
 import './styles/agent.css';
 import './styles/library.css';
@@ -12,6 +13,7 @@ import { installProviderDebugHook } from './agent/providers/debug';
 import './brain/debug';
 import './library/debug';
 import { APP } from './core/config';
+import { applyTheme, currentTheme } from './core/prefs';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('missing #app');
@@ -70,5 +72,6 @@ function showSplash(): void {
 window.addEventListener('hashchange', render);
 installProviderDebugHook();
 initLibraryIntake();
+applyTheme(currentTheme());
 showSplash();
 render();
