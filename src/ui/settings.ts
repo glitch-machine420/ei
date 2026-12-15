@@ -56,8 +56,10 @@ interface State {
   busy: boolean;
   notice: string;
   /** The last validation result per provider, as shown to the owner. */
-  verdict: Record<string, string>;
-  form: { kind: ProviderKind; name: string; baseUrl: string };
+  verdict: Record<string, { text: string; ok: boolean; raw: string }>;
+  form: { kind: ProviderKind; name: string; baseUrl: string; presetLabel: string };
+  dayCap: number | null;
+  presetsExpanded: boolean;
 }
 
 const state: State = {
@@ -69,7 +71,9 @@ const state: State = {
   busy: false,
   notice: '',
   verdict: {},
-  form: { kind: 'openai', name: '', baseUrl: '' },
+  form: { kind: 'openai', name: '', baseUrl: '', presetLabel: '' },
+  dayCap: null,
+  presetsExpanded: false,
 };
 
 function refreshProviders(): void {
@@ -91,6 +95,35 @@ function root(): HTMLElement {
   return el;
 }
 
+interface PresetChip {
+  label: string;
+  kind: ProviderKind;
+  name: string;
+  base: string;
+}
+
+const PRESETS: PresetChip[] = [
+  { label: 'Mistral', kind: 'custom', name: 'Mistral', base: 'https://api.mistral.ai/v1' },
+  { label: 'OpenAI', kind: 'openai', name: 'OpenAI', base: '' },
+  { label: 'Anthropic', kind: 'anthropic', name: 'Anthropic', base: '' },
+  { label: 'Gemini', kind: 'gemini', name: 'Gemini', base: '' },
+  { label: 'OpenRouter', kind: 'openrouter', name: 'OpenRouter', base: '' },
+  { label: 'xAI Grok', kind: 'custom', name: 'xAI Grok', base: 'https://api.x.ai/v1' },
+  { label: 'DeepSeek', kind: 'custom', name: 'DeepSeek', base: 'https://api.deepseek.com/v1' },
+  { label: 'Groq', kind: 'custom', name: 'Groq', base: 'https://api.groq.com/openai/v1' },
+  { label: 'Together', kind: 'custom', name: 'Together', base: 'https://api.together.xyz/v1' },
+  { label: 'Fireworks', kind: 'custom', name: 'Fireworks', base: 'https://api.fireworks.ai/inference/v1' },
+  { label: 'Perplexity', kind: 'custom', name: 'Perplexity', base: 'https://api.perplexity.ai' },
+  { label: 'Cohere', kind: 'custom', name: 'Cohere', base: 'https://api.cohere.ai/compatibility/v1' },
+  { label: 'Cerebras', kind: 'custom', name: 'Cerebras', base: 'https://api.cerebras.ai/v1' },
+];
+
+const THEME_GRADIENTS: Record<string, string> = {
+  obsidian: 'linear-gradient(135deg,#0e0e10 50%,#ecd9a0 50%)',
+  manuscript: 'linear-gradient(135deg,#f6f1e6 50%,#c9a349 50%)',
+  juniper: 'linear-gradient(135deg,#0c130f 50%,#cfe3a8 50%)',
+};
+
 function badge(cap: 'text' | 'image' | 'stt', source: string): string {
   const supported = isSupported(source as 'api' | 'table' | 'unknown');
   return `<span class="ei-cap ${supported ? 'is-on' : 'is-off'}" title="source: ${esc(source)}">${cap}${supported ? '' : ' · unknown'}</span>`;
@@ -102,41 +135,60 @@ function renderList(): string {
       const active = activeProvider(state.providers)?.id === p.id;
       const last4 = state.keyLast4[p.id];
       const caps = modelCapabilities(p.kind, p.defaultModel);
+      const family = p.kind === 'custom' ? 'custom openai-compatible' : 'preset';
+      const modelBit = p.defaultModel ?? (p.lastValidationState === 'valid' ? 'no model picked' : 'not validated');
       return `<li class="ei-provider" data-provider="${esc(p.id)}">
         <button class="ei-provider-main" data-open="${esc(p.id)}">
-          <span class="ei-provider-name">${esc(p.name)}</span>
-          <span class="ei-provider-meta">${esc(p.kind)} · ${last4 ? `saved ····${esc(last4)}` : 'no key'} · ${p.defaultModel ? esc(p.defaultModel) : 'no model picked'}</span>
+          <span class="ei-provider-name">${esc(p.name)}${active ? ' <span class="ei-chip is-ok">active</span>' : ''}</span>
+          <span class="ei-provider-meta">${family} · ${last4 ? `saved ····${esc(last4)}` : 'no key'} · ${esc(modelBit)}</span>
           <span class="ei-caps">${badge('text', caps.text)}${badge('image', caps.image)}${badge('stt', caps.stt)}</span>
         </button>
-        ${active ? '<span class="ei-chip is-ok">active</span>' : `<button class="ei-chip" data-activate="${esc(p.id)}">use</button>`}
+        ${active ? '' : `<button class="ei-chip" data-activate="${esc(p.id)}">use</button>`}
       </li>`;
     })
     .join('');
+  const adv = advancedVisible();
   return `<div class="ei-card-head"><span class="ei-card-kicker">providers</span><span class="ei-mono">${state.providers.length}</span></div>
     ${state.notice ? `<div class="ei-status is-ok" data-testid="settings-notice">${esc(state.notice)}</div>` : ''}
     ${state.providers.length === 0
       ? `<div class="ei-note">No providers yet. Add one and paste its key — the key is typed here on the phone and stored in Android Keystore, never sent back to the app.</div>`
       : `<ul class="ei-files" data-testid="provider-list">${rows}</ul>`}
-    <div class="ei-card-head" style="margin-top:var(--ei-space-4)"><span class="ei-card-kicker">theme</span></div>
-    <div class="ei-theme-swatches" data-testid="theme-swatches">
-      ${THEME_IDS.map((id) => `<button class="ei-theme-swatch ${currentTheme() === id ? 'is-active' : ''}" data-theme-set="${id}" aria-label="${id}" title="${id}"></button>`).join('')}
-    </div>
-    <div class="ei-card-head" style="margin-top:var(--ei-space-4)"><span class="ei-card-kicker">about ei</span></div>
-    <div class="ei-note" data-testid="about-ei">
-      ei is an agent that gets measurably better from your use of it — memory, behaviour and
-      self-tuning, each proven by evidence and reversible. This build ships a scoped workspace
-      with safe file copy, move and trash; provider keys that stay in Android Keystore; a brain
-      that records confirmed decisions and failures; and a library with share intake, native
-      fetch, folders and snapshots. Memory is recorded but not yet used in prompts; the build
-      sandbox and evolution engine are not here yet — every screen says honestly what it does
-      not do.
-      <div class="ei-stamp" aria-label="build stamp">
-        <span>build ${stampLine()}</span>
+    <section class="ei-card" data-testid="budget-card">
+      <div class="ei-card-head"><span class="ei-card-kicker">daily token cap</span><span class="ei-tag is-new">new</span></div>
+      <div class="ei-set-row" style="margin-top:12px">
+        <span class="ei-set-lbl">Global daily cap<small>0 = unlimited · checked before anything is sent</small></span>
+        <input id="ei-daily-cap" class="ei-input ei-cap-input" type="number" inputmode="numeric" min="0" step="1000" aria-label="global daily token cap" value="${state.dayCap ?? 0}" data-testid="daily-cap-input" />
       </div>
-    </div>
+      <p class="ei-note" style="margin-top:10px">Per-provider caps live on each provider's page. When a cap is reached, nothing is sent and you'll be told calmly.</p>
+    </section>
+    <section class="ei-card">
+      <div class="ei-card-head"><span class="ei-card-kicker">appearance</span></div>
+      <div class="ei-theme-swatches" data-testid="theme-swatches" style="margin-top:12px">
+        ${THEME_IDS.map((id) => `<button class="ei-theme-swatch ${currentTheme() === id ? 'is-active' : ''}" data-theme-set="${id}" aria-label="${id}" title="${id}" style="background:${THEME_GRADIENTS[id] ?? 'transparent'}"></button>`).join('')}
+        <button class="ei-theme-swatch is-planned" disabled aria-label="planned — not designed yet" title="planned — not designed yet"></button>
+        <button class="ei-theme-swatch is-planned" disabled aria-label="planned — not designed yet" title="planned — not designed yet"></button>
+      </div>
+      <p class="ei-note" style="margin-top:10px">manuscript and juniper are new — tap to try them live. the dashed circles are honest placeholders, not themes.</p>
+    </section>
+    <section class="ei-card">
+      <div class="ei-card-head"><span class="ei-card-kicker">advanced</span><span class="ei-tag is-new">new</span></div>
+      <div class="ei-set-row" style="margin-top:12px">
+        <span class="ei-set-lbl">Advanced diagnostics<small>shows provider / workspace / traces chips on spark — off by default</small></span>
+        <button class="ei-switch ${adv ? 'is-on' : ''}" role="switch" aria-checked="${adv}" aria-label="advanced diagnostics" data-toggle-advanced="1" data-testid="advanced-toggle"><i></i></button>
+      </div>
+    </section>
+    <section class="ei-card" data-testid="about-ei">
+      <div class="ei-card-head"><span class="ei-card-kicker">about "e"i</span></div>
+      <p class="ei-note" style="margin-top:10px">
+        Private AI that runs on your phone. Your key stays in Android's Keystore and is never
+        shown again. No account, no server, no ads, no telemetry unless you say yes.
+        Memory is recorded only after you confirm it — and today it is recorded, not yet used.
+      </p>
+      <div class="ei-stamp" aria-label="build stamp"><span>build ${stampLine()}</span></div>
+    </section>
     <div class="ei-actions">
       <button class="ei-btn ei-btn-primary" data-view="add">add provider</button>
-      <button class="ei-btn" data-view="brain">brain</button>
+      <button class="ei-btn ei-btn-ghost" data-view="brain">memory</button>
       <button class="ei-btn ei-btn-ghost" data-close="1">close</button>
     </div>
     ${EI_DEBUG ? '<div class="ei-mono ei-muted">twin build · the mock provider is selectable in tests only</div>' : ''}`;
@@ -147,23 +199,37 @@ function renderAdd(): string {
   const options = PROVIDER_KINDS.map(
     (k) => `<option value="${k.kind}" ${k.kind === f.kind ? 'selected' : ''}>${esc(k.label)}</option>`,
   ).join('');
+  const visiblePresets = state.presetsExpanded ? PRESETS : PRESETS.slice(0, 8);
+  const hiddenCount = PRESETS.length - 8;
+  const presetChips = visiblePresets
+    .map(
+      (pr) => `<button class="ei-chip ei-kind-chip ${f.presetLabel === pr.label ? 'is-on' : ''}" data-preset="${esc(pr.label)}" aria-pressed="${f.presetLabel === pr.label}">${esc(pr.label)}</button>`,
+    )
+    .join('');
   return `<div class="ei-card-head"><span class="ei-card-kicker">add provider</span></div>
-    <label class="ei-field"><span>kind</span>
-      <select id="ei-kind" class="ei-input" data-testid="kind-select">${options}</select>
-    </label>
+    <div class="ei-chips-row" aria-label="steps">
+      <span class="ei-chip">1 · choose</span><span class="ei-chip">2 · paste key</span><span class="ei-chip">3 · validate</span>
+    </div>
+    <div class="ei-chips-row" style="margin-top:10px">
+      ${presetChips}
+      ${state.presetsExpanded ? '' : `<button class="ei-chip ei-kind-chip" data-presets-more="1">+ ${hiddenCount} more</button>`}
+      <button class="ei-chip ei-kind-chip ${f.presetLabel === 'custom' ? 'is-on' : ''}" data-preset="custom" aria-pressed="${f.presetLabel === 'custom'}">custom…</button>
+    </div>
+    <p class="ei-note"><span class="ei-tag is-planned" style="margin-right:6px">planned</span> full catalogue picker — 330 providers, verified presets</p>
+    <select id="ei-kind" class="ei-input" data-testid="kind-select" hidden aria-hidden="true" tabindex="-1">${options}</select>
     <label class="ei-field"><span>name</span>
       <input id="ei-name" class="ei-input" type="text" placeholder="${esc(f.kind)}" value="${esc(f.name)}" />
     </label>
-    <label class="ei-field"><span>base URL</span>
+    <label class="ei-field"><span>base url</span>
       <input id="ei-base" class="ei-input" type="url" inputmode="url" placeholder="${esc(defaultBaseFor(f.kind) || 'https://your-endpoint/v1')}" value="${esc(f.baseUrl)}" />
     </label>
-    <label class="ei-field"><span>API key</span>
+    <label class="ei-field"><span>api key</span>
       <input id="ei-key" class="ei-input" type="password" autocomplete="off" spellcheck="false" data-testid="key-input" placeholder="paste the key from your provider" />
     </label>
-    <div class="ei-note">The key is encrypted with a Keystore-held AES key. Validation spends no tokens: it reads the model list with one GET.</div>
+    <div class="ei-note">The key is encrypted with Android's Keystore and is never shown again. Validation spends no tokens — it reads the model list with one request.</div>
     <div class="ei-actions">
-      <button class="ei-btn ei-btn-primary" data-save="1" ${state.busy ? 'disabled' : ''}>save and validate</button>
-      <button class="ei-btn" data-view="list">back</button>
+      <button class="ei-btn ei-btn-ghost" data-view="list">back</button>
+      <button class="ei-btn ei-btn-primary" data-save="1" ${state.busy ? 'disabled' : ''}>save &amp; validate</button>
     </div>
     ${state.notice ? `<div class="ei-status" data-testid="settings-notice">${esc(state.notice)}</div>` : ''}`;
 }
@@ -177,47 +243,66 @@ function renderDetail(p: ProviderRecord): string {
   const caps = modelCapabilities(p.kind, p.defaultModel);
   const mic = showsMicrophone(p.kind, p.defaultModel);
   const ageText = age === null ? 'not fetched yet' : age < 60000 ? `fetched ${Math.round(age / 1000)}s ago` : `fetched ${Math.round(age / 60000)}m ago`;
+  const verdict = state.verdict[p.id];
   return `<div class="ei-card-head"><span class="ei-card-kicker">${esc(p.name)}</span><span class="ei-mono">${esc(p.kind)}</span></div>
+    ${verdict ? `<div class="ei-status ${verdict.ok ? 'is-ok' : 'is-err'}" data-testid="validate-result" title="${esc(verdict.raw)}">${esc(verdict.text)}</div>` : ''}
     <div class="ei-kv">
       <span>key</span><span data-testid="key-status">${last4 ? `saved ····${esc(last4)}` : 'no key saved'}</span>
       <span>endpoint</span><span class="ei-mono">${esc(p.baseUrl || defaultBaseFor(p.kind))}</span>
-      <span>model</span><span data-testid="default-model">${p.defaultModel ? esc(p.defaultModel) : 'none picked'}</span>
+      <span>default model</span><span data-testid="default-model">${p.defaultModel ? esc(p.defaultModel) : 'none picked'}</span>
     </div>
-    ${state.verdict[p.id] ? `<div class="ei-status" data-testid="validate-result">${esc(state.verdict[p.id])}</div>` : ''}
+    <p class="ei-note">Caps are global for now — set the daily cap in Settings → Providers. <span class="ei-tag is-planned">planned</span> per-provider caps.</p>
     <div class="ei-actions">
-      <button class="ei-btn" data-validate="${esc(p.id)}" ${state.busy ? 'disabled' : ''}>validate</button>
-      <button class="ei-btn" data-refresh-models="${esc(p.id)}" ${state.busy ? 'disabled' : ''}>refresh models</button>
-      <button class="ei-btn ei-btn-danger" data-delete="${esc(p.id)}">delete</button>
-      <button class="ei-btn" data-view="list">back</button>
+      <button class="ei-btn ei-btn-ghost ei-btn-sm" data-validate="${esc(p.id)}" ${state.busy ? 'disabled' : ''}>validate</button>
+      <button class="ei-btn ei-btn-ghost ei-btn-sm" data-refresh-models="${esc(p.id)}" ${state.busy ? 'disabled' : ''}>refresh models</button>
     </div>
     <div class="ei-caps-row">${badge('text', caps.text)}${badge('image', caps.image)}${badge('stt', caps.stt)}
-      ${mic ? '<button class="ei-chip is-ok" data-testid="mic" disabled title="speech-to-text adapters land later">mic</button>' : '<span class="ei-chip" data-testid="no-mic">no speech-to-text</span>'}
+      ${mic ? '<button class="ei-chip is-ok" data-testid="mic" disabled title="speech-to-text adapters land later">voice input — adapters land later</button>' : '<span class="ei-chip" data-testid="no-mic">no speech-to-text</span>'}
     </div>
     <label class="ei-field"><span>find a model</span>
       <input id="ei-model-search" class="ei-input" type="search" placeholder="filter by name" value="${esc(state.search)}" />
     </label>
     <div class="ei-mono ei-muted">${filtered.length} of ${models.length} models · ${esc(ageText)}</div>
     ${models.length === 0
-      ? `<div class="ei-note" data-testid="models-empty">No model list yet. Validate, or refresh — the list is cached for 30 minutes.</div>`
+      ? `<div class="ei-note" data-testid="models-empty">No models loaded yet. Tap Validate or Refresh models.</div>`
       : `<ul class="ei-files" data-testid="model-list">${filtered
           .slice(0, 200)
           .map(
             (m) => `<li class="ei-file"><button class="ei-file-main" data-pick="${esc(m.id)}">
-              <span class="ei-file-icon">${p.defaultModel === m.id ? '●' : '·'}</span>
-              <span class="ei-file-name">${esc(m.label ?? m.id)}</span>
-              <span class="ei-file-meta">${esc(m.id)}</span>
+              <span class="ei-file-icon">${p.defaultModel === m.id ? '●' : '○'}</span>
+              <span class="ei-file-name">${esc(m.id)}</span>
+              <span class="ei-file-meta">${p.defaultModel === m.id ? 'default' : ''}</span>
             </button></li>`,
           )
-          .join('')}</ul>`}`;
+          .join('')}</ul>`}
+    <div class="ei-actions">
+      <button class="ei-btn ei-btn-ghost" data-view="list">back</button>
+      <button class="ei-btn ei-btn-danger" data-delete="${esc(p.id)}">delete…</button>
+    </div>`;
 }
 
 function renderConfirm(p: ProviderRecord): string {
   return `<div class="ei-card-head"><span class="ei-card-kicker">delete provider</span></div>
-    <p>Delete <b>${esc(p.name)}</b> and its stored key? The saved key is destroyed; the model list cache is cleared. This cannot be undone.</p>
+    <p style="font-family:var(--serif);font-size:16px;line-height:1.6">Delete <b>${esc(p.name)}</b> and its stored key? The saved key is destroyed; the model list cache is cleared. This can't be undone.</p>
+    <p class="ei-note">This box ignores taps outside it — use back or keep it to cancel.</p>
     <div class="ei-actions">
+      <button class="ei-btn ei-btn-ghost" data-open="${esc(p.id)}">keep it</button>
       <button class="ei-btn ei-btn-danger" data-confirm-delete="${esc(p.id)}">delete for good</button>
-      <button class="ei-btn" data-open="${esc(p.id)}">cancel</button>
     </div>`;
+}
+
+function sheetTitle(): string {
+  const v = state.view;
+  if (v === 'list') return 'settings · providers';
+  if (v === 'add') return 'add provider';
+  if (v === 'brain') return 'memory';
+  if (typeof v === 'object' && v !== null) {
+    if ('detail' in v) return `provider · ${provider(v.detail)?.name ?? ''}`;
+    if ('confirmDelete' in v) return 'delete provider';
+    if ('brainRecord' in v) return 'memory record';
+    if ('brainDelete' in v) return 'delete memory';
+  }
+  return 'settings';
 }
 
 function render(): void {
@@ -244,8 +329,10 @@ function render(): void {
                   })();
 
   el.innerHTML = `<div class="ei-sheet ei-settings" data-testid="settings">
-    <div class="ei-card-head"><span class="ei-card-kicker">settings</span>
+    <div class="ei-card-head"><span class="ei-sheet-title">${esc(sheetTitle())}</span>
+      <span class="ei-lib-spacer"></span>
       <span class="ei-mono">${state.busy ? 'working…' : ''}</span>
+      <button class="ei-icon-btn" data-close="1" aria-label="close settings" style="width:40px;height:40px">✕</button>
     </div>
     ${body}
   </div>`;
@@ -261,6 +348,20 @@ function wire(el: HTMLElement): void {
   click('[data-close]', () => closeSettings());
   click('[data-theme-set]', (b) => {
     setTheme(b.dataset.themeSet as ThemeId);
+    render();
+  });
+  click('[data-preset]', (b) => {
+    const label = b.dataset.preset!;
+    if (label === 'custom') {
+      state.form = { kind: 'custom', name: '', baseUrl: '', presetLabel: 'custom' };
+    } else {
+      const pr = PRESETS.find((x) => x.label === label);
+      if (pr) state.form = { kind: pr.kind, name: pr.name, baseUrl: pr.base || defaultBaseFor(pr.kind), presetLabel: pr.label };
+    }
+    render();
+  });
+  click('[data-presets-more]', () => {
+    state.presetsExpanded = true;
     render();
   });
   click('[data-toggle-advanced]', () => {
@@ -334,6 +435,7 @@ function wire(el: HTMLElement): void {
 
   el.querySelector<HTMLSelectElement>('#ei-kind')?.addEventListener('change', (e) => {
     state.form.kind = (e.target as HTMLSelectElement).value as ProviderKind;
+    state.form.presetLabel = '';
     render();
   });
   el.querySelector<HTMLInputElement>('#ei-name')?.addEventListener('input', (e) => {
@@ -342,6 +444,35 @@ function wire(el: HTMLElement): void {
   el.querySelector<HTMLInputElement>('#ei-base')?.addEventListener('input', (e) => {
     state.form.baseUrl = (e.target as HTMLInputElement).value;
   });
+  const capInput = el.querySelector<HTMLInputElement>('#ei-daily-cap');
+  capInput?.addEventListener('change', () => {
+    const v = Number.parseInt(capInput.value, 10);
+    const dayCap = Number.isFinite(v) && v >= 0 ? v : 0;
+    void EiKeys.budgetSetCaps({ dayCap })
+      .then(() => {
+        state.dayCap = dayCap;
+        state.notice = dayCap > 0 ? `daily cap set to ${dayCap.toLocaleString()} tokens` : 'daily cap off — unlimited';
+        render();
+      })
+      .catch(() => {
+        state.notice = 'the cap could not be saved — please try again';
+        render();
+      });
+  });
+  if (state.dayCap === null && state.view === 'list' && !capLoading) {
+    capLoading = true;
+    void EiKeys.budgetGet()
+      .then((s) => {
+        state.dayCap = s.dayCap;
+      })
+      .catch(() => {
+        state.dayCap = 0;
+      })
+      .finally(() => {
+        capLoading = false;
+        if (settingsOpen() && state.view === 'list') render();
+      });
+  }
   const search = el.querySelector<HTMLInputElement>('#ei-model-search');
   search?.addEventListener('input', (e) => {
     state.search = (e.target as HTMLInputElement).value;
@@ -371,18 +502,48 @@ async function preloadModels(id: string): Promise<void> {
   }
 }
 
+function calmVerdict(
+  stateName: string,
+  httpStatus: number | null,
+  message: string,
+  modelCount: number,
+): { text: string; ok: boolean; raw: string } {
+  const raw = `${stateName}${httpStatus ? ` · ${httpStatus}` : ''} · ${message}`;
+  if (stateName === 'valid') {
+    return { text: `Key works · ${modelCount} models found`, ok: true, raw };
+  }
+  if (httpStatus === 401 || httpStatus === 403) {
+    return {
+      text: `That key wasn't accepted (${httpStatus}). Check you copied the whole key, then try again.`,
+      ok: false,
+      raw,
+    };
+  }
+  if (stateName === 'refused') {
+    return {
+      text: "Couldn't reach that provider. Check the address and your connection, then try again.",
+      ok: false,
+      raw,
+    };
+  }
+  if (message.includes('too large')) {
+    return { text: 'That provider sent more than ei can read at once. Please try again.', ok: false, raw };
+  }
+  return { text: 'That provider could not be checked. Please try again.', ok: false, raw };
+}
+
 async function fetchModels(id: string, force: boolean): Promise<void> {
   const p = provider(id);
   if (!p) return;
   if (!state.keyLast4[id]) {
-    state.verdict[id] = 'no key saved — add one first';
+    state.verdict[id] = { text: 'Add a key for this provider first.', ok: false, raw: 'no key saved' };
     render();
     return;
   }
   state.busy = true;
   render();
   const out = await validateProvider(p, EiKeys.httpGet);
-  state.verdict[id] = `${out.report.state} · ${out.report.statusClass}${out.report.providerErrorType ? ` · ${out.report.providerErrorType}` : ''} · ${out.report.message}`;
+  state.verdict[id] = calmVerdict(out.report.state, out.report.httpStatus, out.report.message, out.models.length);
   if (out.report.state === 'valid') {
     state.models[id] = out.models;
     putCachedModels(id, out.models);
@@ -406,7 +567,7 @@ async function saveAndValidate(): Promise<void> {
   const key = keyInput?.value?.trim() ?? '';
   const f = state.form;
   if (!key) {
-    state.notice = 'paste a key first — ei cannot validate without one';
+    state.notice = "Paste your provider's key to continue.";
     render();
     return;
   }
@@ -431,12 +592,12 @@ async function saveAndValidate(): Promise<void> {
     if (!activeProvider(state.providers) || state.providers.length === 1) setActiveProviderId(id);
     // The input held the only plaintext copy in the app; drop it now.
     if (keyInput) keyInput.value = '';
-    state.form = { kind: f.kind, name: '', baseUrl: '' };
+    state.form = { kind: f.kind, name: '', baseUrl: '', presetLabel: f.presetLabel };
     state.busy = false;
     state.view = { detail: id };
     render();
     await fetchModels(id, true);
-    if (state.verdict[id]?.startsWith('valid')) {
+    if (state.verdict[id]?.ok) {
       // Pick a sensible default so the header chip tells the truth immediately.
       const models = state.models[id] ?? [];
       const first = models.find((m) => /mini|flash|4o|sonnet/i.test(m.id)) ?? models[0];
@@ -444,7 +605,7 @@ async function saveAndValidate(): Promise<void> {
     }
   } catch (e) {
     state.busy = false;
-    state.notice = `the key could not be saved: ${(e as Error)?.message ?? String(e)}`;
+    state.notice = 'The key could not be saved. Please try again.';
     render();
   }
 }
@@ -499,6 +660,7 @@ export function updateProviderChip(): void {
 
 /** Writes the model that will actually run into the header chip. */
 let bindingsBound = false;
+let capLoading = false;
 
 /**
  * G3.4: additive freshness bindings (bound once, lazily, on first chip
