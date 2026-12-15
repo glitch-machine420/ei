@@ -41,3 +41,34 @@ export class MemoryWorkspace implements Workspace {
     return Object.fromEntries(this.list().map((p) => [p, this.files.get(`${this.root}/${p}`)!]));
   }
 }
+
+/**
+ * G1 item 2: every run starts from a FRESH workspace seeded from the native
+ * root snapshot. Reusing one singleton across runs let files written by an
+ * earlier (root-less) run flush into a later run's root; a fresh instance
+ * per run makes cross-session pollution structurally impossible.
+ */
+export function seededWorkspace(seed: Record<string, string>, root = '/workspace'): MemoryWorkspace {
+  return new MemoryWorkspace(root, seed);
+}
+
+export interface FlushDiff {
+  writes: Array<{ path: string; content: string }>;
+  deletes: string[];
+}
+
+/** Pure diff: what in `snapshot` differs from `seed` (writes), and what vanished (deletes). */
+export function diffAgainstSeed(
+  snapshot: Record<string, string>,
+  seed: ReadonlyMap<string, string>,
+): FlushDiff {
+  const writes: FlushDiff['writes'] = [];
+  for (const [path, content] of Object.entries(snapshot)) {
+    if (seed.get(path) !== content) writes.push({ path, content });
+  }
+  const deletes: string[] = [];
+  for (const path of seed.keys()) {
+    if (!(path in snapshot)) deletes.push(path);
+  }
+  return { writes, deletes };
+}

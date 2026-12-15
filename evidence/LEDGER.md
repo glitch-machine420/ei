@@ -172,3 +172,4 @@
 | V-004 | V4 catalogue: dated models.dev snapshot (330 providers), loader with D-042 tiers/sources separate, MIT notice; tests 6/6 | 0 | `4c1c518be46755578d3c41458657c4a652d4f28ab331a61c7eb92074d038e19c` |
 | V-005 | V5 specs + V6 design: provider system, feature registry, UI ports, capture mode, design lint; local/LAN raw-socket design, Android 17 permission verified, impl. deferred (V6b) | 0 | `8e9ae0a2ea7e1bf5ee2fe7f430934eaae2693c584aa2e166a3a807786e18d1d4` |
 | G1-1 | shared esc() in core/escape replaces 5 local copies; check-escape lint pass + planted-interpolation fires; suite 402 | 0 | `a8c9083e485d4205dd2e35b10bbd9f4d7262e04698b17841d80af5beeeeee3c5` |
+| G1-2 | flush pollution reproduced pre-fix (test failed), fixed via fresh seededWorkspace per run + diffAgainstSeed; suite 404 | 0 | `597097fa015ee220dc20c489d1a038f39b08951feb8d19163449a21ea51f6069` |

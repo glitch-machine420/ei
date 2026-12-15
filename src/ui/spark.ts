@@ -7,7 +7,7 @@ import { RealProvider } from '../agent/providers/real';
 import { BudgetGovernor } from '../agent/providers/budget';
 import { EiWorkspace, assertWorkspaceRelative } from '../workspace/native';
 import { TraceRecorder } from '../agent/traces';
-import { MemoryWorkspace, type Workspace } from '../agent/workspace';
+import { MemoryWorkspace, diffAgainstSeed, type Workspace } from '../agent/workspace';
 import { loadSession, saveSession } from '../agent/session';
 import { MODE_POLICY } from '../agent/modes';
 import type { Mode, RunState } from '../agent/types';
@@ -69,12 +69,17 @@ let nativeSeed = new Map<string, string>();
 let nativeRootLabel: string | null = null;
 
 async function preloadNativeWorkspace(): Promise<void> {
+  // G1 item 2: ALWAYS start from a fresh workspace for this run. A reused
+  // singleton let files from an earlier root-less run flush into a later
+  // run's native root (cross-session pollution, blueprint finding 1).
   nativeSeed = new Map();
   nativeRootLabel = null;
+  workspace = new MemoryWorkspace('/workspace');
   try {
     const root = await EiWorkspace.getRoot();
     if (!root.selected) return;
     const res = await EiWorkspace.list({ path: '' });
+    const seed: Record<string, string> = {};
     let budget = 256 * 1024;
     for (const entry of res.entries) {
       if (entry.isDirectory) continue;
@@ -84,12 +89,13 @@ async function preloadNativeWorkspace(): Promise<void> {
         const read = await EiWorkspace.readText({ path: rel });
         if (read.text.length > budget) continue;
         budget -= read.text.length;
-        workspace.write(rel, read.text);
-        nativeSeed.set(rel, read.text);
+        seed[rel] = read.text;
       } catch {
         /* unreadable file: skip honestly */
       }
     }
+    workspace = new MemoryWorkspace('/workspace', seed);
+    nativeSeed = new Map(Object.entries(seed));
     nativeRootLabel = root.name ?? 'root';
   } catch {
     /* no native root (fresh install): memory-only run, labelled as such */
@@ -98,32 +104,28 @@ async function preloadNativeWorkspace(): Promise<void> {
 
 async function flushNativeWorkspace(): Promise<void> {
   if (!nativeRootLabel) return;
-  const snap = workspace.snapshot();
-  for (const [rel, content] of Object.entries(snap)) {
-    if (nativeSeed.get(rel) !== content) {
-      try {
-        await EiWorkspace.writeText({ path: assertWorkspaceRelative(rel), content });
-        nativeSeed.set(rel, content);
-      } catch {
-        /* leave in memory; next act retries the flush */
-      }
+  const { writes, deletes } = diffAgainstSeed(workspace.snapshot(), nativeSeed);
+  for (const { path, content } of writes) {
+    try {
+      await EiWorkspace.writeText({ path: assertWorkspaceRelative(path), content });
+      nativeSeed.set(path, content);
+    } catch {
+      /* leave in memory; next act retries the flush */
     }
   }
-  for (const rel of [...nativeSeed.keys()]) {
-    if (!(rel in snap)) {
-      try {
-        await EiWorkspace.delete({ path: assertWorkspaceRelative(rel) });
-        nativeSeed.delete(rel);
-      } catch {
-        /* ignore */
-      }
+  for (const rel of deletes) {
+    try {
+      await EiWorkspace.delete({ path: assertWorkspaceRelative(rel) });
+      nativeSeed.delete(rel);
+    } catch {
+      /* ignore */
     }
   }
 }
 
 let firstRunNotice: string | null = null;
 
-const workspace = new MemoryWorkspace('/workspace');
+let workspace = new MemoryWorkspace('/workspace');
 const traces = new TraceRecorder('unset');
 
 let run: AgentRun | null = null;

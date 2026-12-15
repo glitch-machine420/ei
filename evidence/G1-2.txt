@@ -1,0 +1,49 @@
+# G1-2
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npx vitest run tests/flush-regression.test.ts (before: 1 failed; after: 2 passed); npm test; tsc
+# started: 2026-12-15T12:18:07Z
+# --- output ---
+BEFORE FIX (reproduction against current singleton pattern — FAILED as expected):
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ❯ tests/flush-regression.test.ts (1 test | 1 failed) 14ms
+   × flush pollution reproduction (current spark pattern) > cross-session memory file must not flush into the next run root 12ms
+     → expected [ 'stale.txt' ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/flush-regression.test.ts > flush pollution reproduction (current spark pattern) > cross-session memory file must not flush into the next run root
+AssertionError: expected [ 'stale.txt' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "stale.txt",[39m
+[31m+ ][39m
+
+ ❯ tests/flush-regression.test.ts:46:21
+     44|     preload({ 'native.txt': 'native\n' });
+     45|     const flushed = flush();
+     46|     expect(flushed).toEqual([]);
+       |                     ^
+     47|   });
+     48| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:16:44
+   Duration  491ms (transform 64ms, setup 0ms, collect 58ms, tests 14ms, environment 0ms, prepare 108ms)
+
+
+AFTER FIX: fresh seededWorkspace per run (spark preload) + diffAgainstSeed flush; tests/flush-regression.test.ts 2 passed; full suite 404 passed (count line in session), tsc clean.
+Fix files: src/agent/workspace.ts (seededWorkspace, diffAgainstSeed), src/ui/spark.ts (let workspace rebuilt in preload; flush via diff).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T12:18:07Z
