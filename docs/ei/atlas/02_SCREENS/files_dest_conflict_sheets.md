@@ -40,6 +40,5 @@
   Overwrite is the only in-flow data-loss path besides purge.
 - **Known problems:** Conflict card copy generated dynamically (tone varies
   by path — see 05_MESSAGES); progress percent can sit at 0 for small
-  files (feels stuck); rename/new-folder reuse this sheet family's
-  inline-name variant, blurring "sheet" vs "form".
+  files (feels stuck); new-folder bypasses sheets entirely via `window.prompt` (files.ts:459) — inconsistent with the sheet system; there is no rename action anywhere in Files.
 - **Planned changes:** None sourced; transfer UX in `REPORT_UI_UX.md`.

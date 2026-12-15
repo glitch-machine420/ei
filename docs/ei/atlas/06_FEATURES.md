@@ -15,7 +15,7 @@ into.
 | Ask mode (real provider, library search, citations) | Spark | spark.ts, runloop.ts; V3 device proof |
 | Build/Debug plan→approve→write-gate→flush→verify→DoD | Spark | runloop/writegate/dod; E1 evidence |
 | Budget governor (native day counter + task cap check pre-send) | Spark (check) + native | budget.ts, EiKeysPlugin.java — **caps UI missing (PARTIAL)** |
-| Files: root pick/ack, browse, preview, new folder, ei-home init, copy/move w/ progress+pause, rename*, trash/restore/purge, conflict-safe | Files | files.ts, walk (*rename via row menu flow in code) |
+| Files: root pick/ack, browse, preview, new folder, ei-home init, copy/move w/ progress+pause, trash/restore/purge, conflict-safe (no rename UI exists) | Files | files.ts, walk |
 | Library: share intake, paste composer, native SSRF fetch (2MB), dedupe, folders, tiers, metadata-only, private/TLS/over-cap honest failures, BM25 search, citations, snapshots | Library + Spark attach | library.ts/pipeline.ts; walk |
 | Brain: consent, confirmed records, inspector, provenance, delete, DNA derivation, snapshots | Settings→Brain | brain.ts; walk |
 | Session restore (7d, task-stripped) display-only | Spark | session.ts |

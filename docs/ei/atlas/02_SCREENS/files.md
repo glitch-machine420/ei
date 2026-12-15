@@ -31,7 +31,7 @@
   | Folder row | name + "folder" | Enter folder | `data-dir` files.ts:111,297 | none | breadcrumb grows | deleted meanwhile → error |
   | File row | name + size | Preview (preview card loads text) | `data-file` → `openFile` + `readText` | none | preview card at bottom | unreadable/binary → error text in preview (code) |
   | Row menu ··· | "···" (aria "actions") | Open row-menu sheet | files_row_menu.md | per action | modal sheet | tiny target (see Known) |
-  | New folder | "new folder" | Inline name form → creates folder in current dir | files.ts:270 + promptForName flow | name entry; cancel in form | listing refreshes | invalid name → SECURITY_VIOLATION-style message (guard `assertWorkspaceRelative`) |
+  | New folder | "new folder" | OS prompt dialog (`window.prompt('folder name')`, files.ts:459) → creates folder in current dir | `EiWorkspace.mkdir` (native) | prompt Cancel = abort | listing refreshes | name with `/` or `..` silently ignored (code checks); other invalid → guard message |
   | Create ei-home | "create ei-home" | Create ei-home + 5 system subfolders (brain/canopy/library/traces/trash) | `initHome` native | none (idempotent-ish UNKNOWN) | folder appears (`CAP-files-home` shows it) | if root unwritable → error strip |
   | Refresh | "refresh" | Reload listing | `list` native | none | list updates | root gone → error + choose path |
   | Trash toggle | "trash" | Show/hide trash view | files.ts:273 | none | trash card above list | files_trash.md |
@@ -49,7 +49,7 @@
   (`src/workspace/native.ts:105-118`). ei's own data goes under `ei-home`
   even in a broad root. Deletes go to trash (recoverable), purge is final.
 - **Known problems:** "···" is a ~small target beside the row (old audit);
-  new-folder/rename name entry reuses destination-sheet styling (jargon);
+  new-folder uses a raw browser `window.prompt` (no styling, no validation feedback — worst surface in Files; rename does not exist in the row menu at all);
   preview at page bottom can be off-screen after tapping a top row;
   refresh blank-flash noted in walk; entry point to `choose folder` after
   ack is only via warning card gone → chips.

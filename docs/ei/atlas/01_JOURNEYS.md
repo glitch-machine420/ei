@@ -206,7 +206,7 @@ known confusion source (old audit).
    card shows percent + pause/resume/cancel while copying (`files.ts:123-147`).
 4. Tap a file → **preview card** at page bottom with its text (device walk:
    preview `file-preview` on a small .txt). **new folder** creates a folder
-   via inline prompt state; **create ei-home** sets up ei's own subfolders;
+   via a plain OS `window.prompt` dialog; **create ei-home** sets up ei's own subfolders;
    **trash** toggles the trash view (restore / purge per item, purge needs
    confirm).
 

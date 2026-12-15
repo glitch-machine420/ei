@@ -383,7 +383,7 @@ known confusion source (old audit).
    card shows percent + pause/resume/cancel while copying (`files.ts:123-147`).
 4. Tap a file → **preview card** at page bottom with its text (device walk:
    preview `file-preview` on a small .txt). **new folder** creates a folder
-   via inline prompt state; **create ei-home** sets up ei's own subfolders;
+   via a plain OS `window.prompt` dialog; **create ei-home** sets up ei's own subfolders;
    **trash** toggles the trash view (restore / purge per item, purge needs
    confirm).
 
@@ -642,7 +642,7 @@ needs plain-language redesign.
   | Folder row | name + "folder" | Enter folder | `data-dir` files.ts:111,297 | none | breadcrumb grows | deleted meanwhile → error |
   | File row | name + size | Preview (preview card loads text) | `data-file` → `openFile` + `readText` | none | preview card at bottom | unreadable/binary → error text in preview (code) |
   | Row menu ··· | "···" (aria "actions") | Open row-menu sheet | files_row_menu.md | per action | modal sheet | tiny target (see Known) |
-  | New folder | "new folder" | Inline name form → creates folder in current dir | files.ts:270 + promptForName flow | name entry; cancel in form | listing refreshes | invalid name → SECURITY_VIOLATION-style message (guard `assertWorkspaceRelative`) |
+  | New folder | "new folder" | OS prompt dialog (`window.prompt('folder name')`, files.ts:459) → creates folder in current dir | `EiWorkspace.mkdir` (native) | prompt Cancel = abort | listing refreshes | name with `/` or `..` silently ignored (code checks); other invalid → guard message |
   | Create ei-home | "create ei-home" | Create ei-home + 5 system subfolders (brain/canopy/library/traces/trash) | `initHome` native | none (idempotent-ish UNKNOWN) | folder appears (`CAP-files-home` shows it) | if root unwritable → error strip |
   | Refresh | "refresh" | Reload listing | `list` native | none | list updates | root gone → error + choose path |
   | Trash toggle | "trash" | Show/hide trash view | files.ts:273 | none | trash card above list | files_trash.md |
@@ -660,7 +660,7 @@ needs plain-language redesign.
   (`src/workspace/native.ts:105-118`). ei's own data goes under `ei-home`
   even in a broad root. Deletes go to trash (recoverable), purge is final.
 - **Known problems:** "···" is a ~small target beside the row (old audit);
-  new-folder/rename name entry reuses destination-sheet styling (jargon);
+  new-folder uses a raw browser `window.prompt` (no styling, no validation feedback — worst surface in Files; rename does not exist in the row menu at all);
   preview at page bottom can be off-screen after tapping a top row;
   refresh blank-flash noted in walk; entry point to `choose folder` after
   ack is only via warning card gone → chips.
@@ -713,8 +713,7 @@ needs plain-language redesign.
   Overwrite is the only in-flow data-loss path besides purge.
 - **Known problems:** Conflict card copy generated dynamically (tone varies
   by path — see 05_MESSAGES); progress percent can sit at 0 for small
-  files (feels stuck); rename/new-folder reuse this sheet family's
-  inline-name variant, blurring "sheet" vs "form".
+  files (feels stuck); new-folder bypasses sheets entirely via `window.prompt` (files.ts:459) — inconsistent with the sheet system; there is no rename action anywhere in Files.
 - **Planned changes:** None sourced; transfer UX in `REPORT_UI_UX.md`.
 
 
@@ -865,7 +864,7 @@ needs plain-language redesign.
   | Move (card) | "move" | Open move sheet for that item | library_move_sheet.md | none | sheet | — |
   | Delete (card) | "delete" | Delete item immediately | `library().deleteItem` | **no confirm** — undo snack instead | undo strip offers Undo | offline fine |
   | Folder chip | All / folder name | Filter list | `data-lib-folder` | none | list refilters, chip active | empty → empty note |
-  | + chip | "+" (aria new folder) | Create folder (inline name via same flow as files promptForName-style) | `addFolder` | cancel in form | chip appears | bad name → refused message |
+  | + chip | "+" (aria new folder) | OS prompt `window.prompt('folder name')` (library.ts:558) → create folder | `addFolder` | prompt Cancel = abort | "folder <name> added" notice | refused → reason in notice |
   | Search ⌕ | icon | Toggle search field | library_search.md | none | field slides in | — |
   | Settings ⚙ | icon | Toggle settings panel | library_settings.md | none | panel replaces list | — |
   | Ask agent with these | "Ask agent with these" | Jump to Spark with selection attached | `setAskWithSelection` library.ts:205 | none | Spark composer shows chips | Spark mount consumes it |
@@ -1885,7 +1884,7 @@ into.
 | Ask mode (real provider, library search, citations) | Spark | spark.ts, runloop.ts; V3 device proof |
 | Build/Debug plan→approve→write-gate→flush→verify→DoD | Spark | runloop/writegate/dod; E1 evidence |
 | Budget governor (native day counter + task cap check pre-send) | Spark (check) + native | budget.ts, EiKeysPlugin.java — **caps UI missing (PARTIAL)** |
-| Files: root pick/ack, browse, preview, new folder, ei-home init, copy/move w/ progress+pause, rename*, trash/restore/purge, conflict-safe | Files | files.ts, walk (*rename via row menu flow in code) |
+| Files: root pick/ack, browse, preview, new folder, ei-home init, copy/move w/ progress+pause, trash/restore/purge, conflict-safe (no rename UI exists) | Files | files.ts, walk |
 | Library: share intake, paste composer, native SSRF fetch (2MB), dedupe, folders, tiers, metadata-only, private/TLS/over-cap honest failures, BM25 search, citations, snapshots | Library + Spark attach | library.ts/pipeline.ts; walk |
 | Brain: consent, confirmed records, inspector, provenance, delete, DNA derivation, snapshots | Settings→Brain | brain.ts; walk |
 | Session restore (7d, task-stripped) display-only | Spark | session.ts |

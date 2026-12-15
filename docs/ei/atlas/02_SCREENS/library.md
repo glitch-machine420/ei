@@ -32,7 +32,7 @@
   | Move (card) | "move" | Open move sheet for that item | library_move_sheet.md | none | sheet | — |
   | Delete (card) | "delete" | Delete item immediately | `library().deleteItem` | **no confirm** — undo snack instead | undo strip offers Undo | offline fine |
   | Folder chip | All / folder name | Filter list | `data-lib-folder` | none | list refilters, chip active | empty → empty note |
-  | + chip | "+" (aria new folder) | Create folder (inline name via same flow as files promptForName-style) | `addFolder` | cancel in form | chip appears | bad name → refused message |
+  | + chip | "+" (aria new folder) | OS prompt `window.prompt('folder name')` (library.ts:558) → create folder | `addFolder` | prompt Cancel = abort | "folder <name> added" notice | refused → reason in notice |
   | Search ⌕ | icon | Toggle search field | library_search.md | none | field slides in | — |
   | Settings ⚙ | icon | Toggle settings panel | library_settings.md | none | panel replaces list | — |
   | Ask agent with these | "Ask agent with these" | Jump to Spark with selection attached | `setAskWithSelection` library.ts:205 | none | Spark composer shows chips | Spark mount consumes it |
