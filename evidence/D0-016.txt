@@ -1,0 +1,60 @@
+# D0-016
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/android-build.sh; bash scripts/device-install.sh d0-r1; bash scripts/device-check.sh scripts/checks/d0-providers-device.js
+# started: 2026-12-15T11:12:47Z
+# --- output ---
+built ei-twin-02b9b29fae52.apk sha a0ac38b432e914d536716b9165ef0c9fea8c2d9fdf59d66665f031fadcb86240 installed sha identical; DOM stamp 02b9b29
+device: $DEVICE
+{
+ "hasProvidersHook": true,
+ "results": [
+  {
+   "kind": "openai",
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "httpStatus": 401,
+   "providerErrorType": "invalid_request_error",
+   "message": "Incorrect API key provided: [probe-key-echo-masked-by-provider]. You can find your API key at https://platform.openai.com/account/api-keys.",
+   "modelsCount": 0
+  },
+  {
+   "kind": "anthropic",
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "httpStatus": 401,
+   "providerErrorType": "authentication_error",
+   "message": "invalid x-api-key",
+   "modelsCount": 0
+  },
+  {
+   "kind": "gemini",
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "httpStatus": 400,
+   "providerErrorType": "INVALID_ARGUMENT",
+   "message": "API key not valid. Please pass a valid API key.",
+   "modelsCount": 0
+  },
+  {
+   "kind": "openrouter",
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "httpStatus": 401,
+   "providerErrorType": "",
+   "message": "Missing Authentication header",
+   "modelsCount": 0
+  }
+ ],
+ "openrouterRaw": {
+  "status": 200,
+  "ms": 701,
+  "truncated": false,
+  "jsBodyBytes": 936203,
+  "jsBodySha256": "603b1fdec5b52d9ad2bbddff4112a9896dbd6279e11c05f0fe8e19d9296b167c",
+  "parsedModels": 470
+ }
+}
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:12:47Z

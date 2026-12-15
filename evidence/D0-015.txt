@@ -1,0 +1,12 @@
+# D0-015
+# cwd: /home/prp/Downloads/ei
+# cmd: curl https://openrouter.ai/api/v1/auth/key (unauth + bogus); npx vitest run tests/openrouter-auth.test.ts...; npm test
+# started: 2026-12-15T11:12:47Z
+# --- output ---
+unauthenticated fixture: GET https://openrouter.ai/api/v1/auth/key (no Authorization) -> HTTP 401 body={"error": {"message": "No cookie auth credentials found", "code": 401}}
+bogus Bearer probe (host curl): HTTP 401 {"error":{"message":"Missing Authentication header","code":401}}
+tests: openrouter-auth 7 passed (bogus->bad-key + models never fetched; no key->refused; proven key->valid+models; truncated->malformed; 429 honest); targeted 23/23; full suite 380/380; tsc OK (session outputs)
+note: happy-path (real valid key) cannot be exercised without a secret; proven by unit fake-http 200 flow. Device happy path remains UNVERIFIED pending a real key (owner secret step, not requested in R1).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:12:47Z

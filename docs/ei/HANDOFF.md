@@ -60,14 +60,16 @@ Task 4 (tokens) — DONE (uncommitted refactor was present; now committed):
 - P4 DONE: Gemini marker test + D-037/D-035 citations (D0-013).
 - P5 DONE: gate-d0-final tagged at cbc370c + pushed; clean build installed and
   sha-compared (72498057); bundle made (D0-014). D0 credit stays 0% until P6/P7.
+- R1 DONE: OpenRouter validation via /auth/key (D-040 rulings recorded);
+  bogus->bad-key on device (D0-016); 380 tests green. Valid-key happy path
+  unit-proven only (needs a real key to prove on device; not supplied).
 - Verification (D0-008): installed == eef6c75 artifact; 373 tests pass; tsc clean.
   Mismatches vs older docs: test count 373 not 367; latest build eef6c75 not ba32d5a.
 
 ## Next task
 
-P6 six screen migrations (Home, Library, Files, Settings and Providers, Brain
-inspector, Spark — one commit each, device smoke + zero pixel-diff), then P7
-tokens redo only if P6 complete for every screen.
+R2 masked pixel-diff tool + self-test, R3 Brain baseline, R4 explanations,
+R5 six screen migrations, R6 tokens redo only if R5 complete.
 
 ## Open owner asks
 
