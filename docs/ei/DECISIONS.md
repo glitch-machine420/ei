@@ -549,3 +549,16 @@ Recorded verbatim from the owner:
 - Parked work lives on branches, never in stashes.
 
 Reverse: supersede with a new dated decision entry.
+
+## D-042 — V-track rulings (owner, 2026-12-15)
+
+Recorded verbatim from the owner:
+
+- Local/LAN: approved in principle with conditions. The narrowest mechanism only; cleartext only to private-range addresses I add per provider; labelled "not encrypted, home network only"; revocable; a key that works with a cloud provider is NEVER sent over cleartext; no app-wide cleartext permission. If the only feasible mechanism needs app-wide cleartext, STOP and ask me. Check whether Android 17 requires a local-network permission.
+- Catalogue: approved. Bundle a dated models.dev snapshot (MIT notice in About). The catalogue is a hint layer only: each preset carries a verification tier (verified from a real fixture / from docs / unverified) and each capability carries a source (api / registry / user / unknown), kept separate.
+- The always-mock brain is removed from release builds. With no provider, the app shows an honest first-run state. The demo lives only in twin/debug builds behind a build flag.
+- Remote: archive the remote's stub main by RENAMING it (for example archive/stub-main), never deleting. Make main the default branch, carrying the latest gate line (fast-forward only after the tests pass). Keep all phase branches. No force.
+- I will type any real key into the app myself. You never receive, read or store it. You verify only through the screen (state valid, model count above zero, key masked). If a completion path exists I will tap "Send test message" myself.
+- Priorities: the budget governor and the activity feed with risk tiers are must-haves; crew with a skeptic reviewer, overnight evolution scheduling and voice are should-haves.
+
+Reverse: supersede with a new dated decision entry.
