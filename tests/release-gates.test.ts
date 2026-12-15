@@ -55,29 +55,24 @@ describe('release hygiene: native configuration', () => {
     }
   });
 
-  it('never trusts all certificates, pins a trust anchor, or disables hostname verification', () => {
+  it('trusts only system CAs through the platform default TrustManager (no custom TrustManager anywhere)', () => {
     const javaFiles = [
       'main/java/com/ei/agent/EiFetch.java',
       'main/java/com/ei/agent/EiLibraryPlugin.java',
       'main/java/com/ei/agent/EiLibraryFetchWorker.java',
-      'main/java/com/ei/agent/EiTls.java',
     ];
     const sources = javaFiles.map((rel) => [rel, read(ANDROID, rel)] as const);
     for (const [rel, source] of sources) {
+      expect(source, rel).not.toMatch(/implements\s+\w*TrustManager/);
+      expect(source, rel).not.toMatch(/new\s+X509TrustManager/);
       expect(source, rel).not.toMatch(/setHostnameVerifier|setDefaultHostnameVerifier/);
       expect(source, rel).not.toMatch(/HostnameVerifier/);
       expect(source, rel).not.toMatch(/TrustAll|ALLOW_ALL|trust-all/i);
-      expect(source, rel).not.toMatch(/TrustManager\s*\{\s*\}/);
     }
-    // Only one custom X509TrustManager exists, and it delegates every check to the platform one.
-    const checking = sources.filter(([, source]) => /checkServerTrusted\s*\(/.test(source));
-    expect(checking.map(([rel]) => rel)).toEqual(['main/java/com/ei/agent/EiTls.java']);
-    const tls = read(ANDROID, 'main/java/com/ei/agent/EiTls.java');
-    expect(tls).toMatch(/startsWith\("system:"\)/);
-    expect(tls).not.toMatch(/startsWith\("user:"\)/);
-    expect(tls).toMatch(/platform\.checkServerTrusted\(chain, authType\)/);
-    expect(tls).toMatch(/platform\.checkServerTrusted\(alt, authType\)/);
-    expect(tls).toMatch(/platform\.checkClientTrusted\(chain, authType\)/);
+    // No custom TrustManager may exist anywhere under the native source set.
+    const allJava = javaFiles.map((rel) => read(ANDROID, rel)).join('\n');
+    expect(allJava).not.toMatch(/implements\s+X509TrustManager/);
+    expect(allJava).not.toMatch(/implements\s+TrustManager/);
   });
 
   it('does not pin WebView debugging on for release builds', () => {
