@@ -115,13 +115,13 @@ function statusLabel(it: LibraryItem): string {
     case 'fetching':
       return 'fetching';
     case 'pending':
-      return 'waiting to fetch';
+      return 'waiting';
     case 'metadata-only':
       return 'metadata only';
     case 'private':
       return 'private';
     default:
-      if (it.error === 'tls-chain-untrusted') return 'TLS chain untrusted';
+      if (it.error === 'tls-chain-untrusted') return 'could not verify securely';
       return it.retryScheduled ? 'retry scheduled' : 'failed';
   }
 }
@@ -143,30 +143,52 @@ function filteredItems(): LibraryItem[] {
   });
 }
 
+function failedReason(it: LibraryItem): string {
+  const e = it.error ?? '';
+  if (e === 'tls-chain-untrusted') {
+    return "This site couldn't be verified securely on this phone. Your link and note are kept.";
+  }
+  if (e.includes('too large') || e.includes('exceeds')) {
+    return 'This page is too large for ei to save. Your link and note are kept.';
+  }
+  if (e.includes('login') || e.includes('private')) {
+    return 'This page looks private, so ei did not fetch it. Your link and note are kept.';
+  }
+  if (e.includes('timeout') || e.includes('timed out') || e.includes('network')) {
+    return "This page took too long to load. Tap retry when you're back online.";
+  }
+  return 'This page could not be saved. Your link and note are kept.';
+}
+
 function renderCard(it: LibraryItem): string {
   const selected = state.selection.has(it.id);
   const letter = (it.domain || '?').slice(0, 1).toUpperCase();
-  // Never load remote images in the WebView: the tile is a letter tile so
-  // card rendering makes no network request (fetching stays native-only).
-  const tile = `<span class="ei-lib-tile" aria-hidden="true">${esc(letter)}</span>`;
-  return `<article class="ei-lib-card ${selected ? 'is-selected' : ''}" data-lib-card="${esc(it.id)}" data-lib-item="${esc(it.id)}" tabindex="0">
+  const tile = `<span class="ei-lib-tile${it.fetchStatus === 'failed' ? ' is-warn' : ''}" aria-hidden="true">${esc(letter)}</span>`;
+  const dot = `<span class="ei-lib-dot ${statusClass(it)}" data-lib-status="${esc(it.fetchStatus)}" title="${esc(statusLabel(it))}" aria-label="${esc(statusLabel(it))}"></span>`;
+  const failed = it.fetchStatus === 'failed';
+  const ops = failed
+    ? `<div class="ei-lib-ops">
+        <button class="ei-lib-op" data-lib-retry="${esc(it.id)}">retry</button>
+        <button class="ei-lib-op" data-lib-mark-metadata="${esc(it.id)}">keep as link only</button>
+        <a class="ei-lib-op" href="${esc(it.url)}" target="_blank" rel="noopener">open original</a>
+      </div>`
+    : `<div class="ei-lib-ops">
+        <button class="ei-lib-op" data-lib-select="${esc(it.id)}" aria-label="select">${selected ? 'select ✓' : 'select'}</button>
+        <button class="ei-lib-op" data-lib-move="${esc(it.id)}" aria-label="move to folder">move</button>
+        <button class="ei-lib-op is-hot" data-lib-delete="${esc(it.id)}" aria-label="delete">delete</button>
+      </div>`;
+  return `<article class="ei-lib-card${selected ? ' is-selected' : ''}${failed ? ' is-warn' : ''}" data-lib-card="${esc(it.id)}" data-lib-item="${esc(it.id)}" tabindex="0">
     <div class="ei-lib-card-head">
       ${tile}
       <div class="ei-lib-headtext">
-        <span class="ei-lib-domain">${esc(it.domain)} <span class="ei-lib-time">· ${esc(humanTime(it.addedAt))}</span></span>
+        <span class="ei-lib-domain">${dot} ${esc(it.domain)} <span class="ei-lib-time">· ${esc(humanTime(it.addedAt))} · ${esc(statusLabel(it))}</span></span>
         <span class="ei-lib-title" data-lib-title="${esc(it.id)}">${esc(itemTitle(it))}</span>
       </div>
-      <span class="ei-lib-dot ${statusClass(it)}" data-lib-status="${esc(it.fetchStatus)}" title="${esc(statusLabel(it))}" aria-label="${esc(statusLabel(it))}"></span>
     </div>
+    ${failed ? `<p class="ei-lib-failed-note">${esc(failedReason(it))}</p>` : ''}
     ${it.ownerTake ? `<blockquote class="ei-lib-take" data-lib-take="${esc(it.id)}">${esc(it.ownerTake)}</blockquote>` : ''}
-    <div class="ei-lib-card-foot">
-      <span class="ei-lib-tier" data-lib-tier="${esc(it.id)}">${esc(tierLabel(it.tier))}</span>
-      ${it.fetchStatus === 'failed' ? `<span class="ei-lib-failed-note">${esc(it.error === 'tls-chain-untrusted' ? 'TLS chain untrusted' : (it.retryScheduled ? 'retry scheduled' : 'failed'))}</span>` : ''}
-      <span class="ei-lib-spacer"></span>
-      <button class="ei-lib-op" data-lib-select="${esc(it.id)}" aria-label="select">${selected ? '✓' : 'select'}</button>
-      <button class="ei-lib-op" data-lib-move="${esc(it.id)}" aria-label="move to folder">move</button>
-      <button class="ei-lib-op" data-lib-delete="${esc(it.id)}" aria-label="delete">delete</button>
-    </div>
+    <span class="ei-lib-tier" data-lib-tier="${esc(it.id)}">${esc(tierLabel(it.tier))}</span>
+    ${ops}
   </article>`;
 }
 
@@ -184,6 +206,9 @@ function renderChips(): string {
 function renderList(): string {
   const items = filteredItems();
   if (!items.length) {
+    if (state.search.trim()) {
+      return `<div class="ei-note" data-testid="library-empty">No saved pages match that search.</div>`;
+    }
     return `<div class="ei-note" data-testid="library-empty">No links here yet. Share a link from any app or paste one below — it is saved at once in ${esc(library().folder(library().lastFolderId())?.name ?? 'General')}.</div>`;
   }
   const groups: Record<string, LibraryItem[]> = { Today: [], Yesterday: [], Earlier: [] };
@@ -202,10 +227,10 @@ function renderSelectionBar(): string {
   return `<div class="ei-lib-selbar" data-testid="library-selection">
     <span>${state.selection.size} selected</span>
     <span class="ei-lib-spacer"></span>
-    <button class="ei-chip is-ok" data-lib-ask="1" data-testid="ask-with-selection">Ask agent with these</button>
-    <button class="ei-chip" data-lib-sel-move="1">move</button>
-    <button class="ei-chip" data-lib-sel-delete="1">delete</button>
-    <button class="ei-chip" data-lib-sel-clear="1">clear</button>
+    <button data-lib-ask="1" data-testid="ask-with-selection">ask "e"i with these</button>
+    <button data-lib-sel-move="1">move</button>
+    <button data-lib-sel-delete="1">delete</button>
+    <button data-lib-sel-clear="1">clear</button>
   </div>`;
 }
 
@@ -238,7 +263,7 @@ function renderOpenItem(): string {
     return `<section class="ei-card ei-lib-detail" data-testid="library-item-detail" data-open-id="${esc(it.id)}">
       <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)} · ${esc(tierLabel(it.tier))}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
       <h2>${esc(itemTitle(it))}</h2>
-      <div class="ei-mono ei-lib-detail-domain">${esc(it.domain)} · TLS chain untrusted (server-side)</div>
+      <div class="ei-mono ei-lib-detail-domain">${esc(it.domain)} · could not verify securely</div>
       <div class="ei-note">This page's certificate chain is not trusted by this device. Its text was not fetched. The link and your take are kept.</div>
       <div class="ei-actions">
         <button class="ei-btn" data-lib-retry="${esc(it.id)}">Retry</button>
@@ -251,7 +276,17 @@ function renderOpenItem(): string {
     <h2>${esc(itemTitle(it))}</h2>
     <div class="ei-mono ei-lib-detail-domain">${esc(it.domain)} · ${esc(statusLabel(it))}</div>
     ${it.excerpt ? `<p class="ei-lib-detail-excerpt">${esc(it.excerpt)}</p>` : ''}
+    ${it.fetchStatus === 'failed' ? `<p class="ei-note" style="margin-top:8px">${esc(failedReason(it))}</p>` : ''}
     ${it.ownerTake ? `<blockquote class="ei-lib-take">${esc(it.ownerTake)}</blockquote>` : ''}
+    ${
+      it.fetchStatus === 'failed'
+        ? `<div class="ei-actions">
+            <button class="ei-btn ei-btn-ghost" data-lib-retry="${esc(it.id)}">retry</button>
+            <button class="ei-btn ei-btn-ghost" data-lib-mark-metadata="${esc(it.id)}">keep as link only</button>
+            <a class="ei-btn ei-btn-ghost" href="${esc(it.url)}" target="_blank" rel="noopener">open original</a>
+          </div>`
+        : ''
+    }
   </section>`;
 }
 
@@ -289,7 +324,7 @@ function renderSettings(): string {
       <button class="ei-btn" data-lib-export="1">export snapshot</button>
       <button class="ei-btn" data-lib-import="1">import latest</button>
     </div>
-    <div class="ei-note">Snapshots are hash-chained JSONL in ${esc(LIBRARY_SNAPSHOT_DIR)}. A tampered line is quarantined, the good prefix still loads.</div>
+    <div class="ei-note">Snapshots are signed, line by line — a damaged line is skipped, never trusted.</div>
     <div class="ei-actions"><button class="ei-btn" data-lib-settings-close="1">back to library</button></div>
   </section>`;
 }
@@ -300,22 +335,24 @@ function renderComposer(): string {
   }
   const clip = state.clipboardUrl ? parseLink(state.clipboardUrl) : null;
   const clipDomain = clip && clip.ok ? clip.value.domain : null;
-  return `<div class="ei-lib-composer" data-testid="library-composer-open">
-    ${clipDomain ? `<button class="ei-chip is-ok" data-lib-clipboard-save="1">Save ${esc(clipDomain)}?</button>` : ''}
+  return `<section class="ei-card ei-lib-composer" data-testid="library-composer-open">
+    <div class="ei-card-head"><span class="ei-card-kicker">save a link</span></div>
+    ${clipDomain ? `<button class="ei-clip-chip" data-lib-clipboard-save="1">⧉ save ${esc(clipDomain)} from your clipboard?</button>` : ''}
     <input id="lib-url-input" class="ei-input" type="url" inputmode="url" placeholder="https://…" value="${esc(state.composerUrl)}" data-testid="library-url-input" />
     <input id="lib-take-input" class="ei-input" type="text" placeholder="optional take (your note)" value="${esc(state.composerTake)}" />
     <div class="ei-actions">
+      <button class="ei-btn ei-btn-ghost" data-lib-composer-close="1">cancel</button>
+      <span class="ei-lib-spacer"></span>
       <button class="ei-btn ei-btn-primary" data-lib-save-url="1">save</button>
-      <button class="ei-btn" data-lib-composer-close="1">cancel</button>
     </div>
-  </div>`;
+  </section>`;
 }
 
 function renderUndo(): string {
   if (!state.undo) return '';
   return `<div class="ei-lib-undo" data-testid="library-undo">
-    <span>Deleted ${esc(itemTitle(state.undo.item))}</span>
-    <button class="ei-chip is-ok" data-lib-undo="1">Undo</button>
+    <span>Removed "${esc(itemTitle(state.undo.item))}"</span>
+    <button data-lib-undo="1">Undo</button>
   </div>`;
 }
 
@@ -323,12 +360,15 @@ function render(): void {
   const mount = document.getElementById('ei-library');
   if (mount) {
     mount.innerHTML = `<div class="ei-lib-page" data-testid="library-page">
+      <div class="ei-lib-statline" data-testid="library-stats">${library().items().length} pages · ${library().folders().length} folders${library().items().some((i) => i.fetchStatus === 'failed') ? ` · <span class="ei-attn">${library().items().filter((i) => i.fetchStatus === 'failed').length} needs attention</span>` : ''}</div>
       <header class="ei-lib-header">
         <span class="ei-lib-spacer"></span>
-        <button class="ei-lib-icon" data-lib-search-toggle="1" aria-label="search">⌕</button>
         <button class="ei-lib-icon" data-lib-settings-toggle="1" aria-label="library settings">⚙</button>
       </header>
-      ${state.searchOpen ? `<input id="lib-search" class="ei-input" type="search" placeholder="search the library" value="${esc(state.search)}" data-testid="library-search" />` : ''}
+      <div class="ei-search-wrap">
+        <span class="ei-search-ic" aria-hidden="true">⌕</span>
+        <input id="lib-search" class="ei-input" type="search" placeholder="search titles, notes, and page text" value="${esc(state.search)}" data-testid="library-search" aria-label="search the library" />
+      </div>
       ${state.notice ? `<div class="ei-status is-ok" data-testid="library-notice">${esc(state.notice)}</div>` : ''}
       ${state.panel === 'settings' ? renderSettings() : `${renderChips()}
         ${renderSelectionBar()}
@@ -457,7 +497,7 @@ function closeShare(returnNow: boolean): void {
       renderOverlay();
       void returnToSource();
     }
-  }, 3000);
+  }, 5000);
 }
 
 function undoShare(): void {
@@ -492,7 +532,7 @@ function showShare(raw: string): void {
   sh.timer = window.setTimeout(() => {
     // Untouched for ~3 s: auto-close into the Undo snackbar.
     if (state.share === sh && !sh.touched) closeShare(false);
-  }, 3000);
+  }, 5000);
   renderOverlay();
   render();
 }

@@ -28,7 +28,7 @@ cap
 chip('all', 'All')
 chipCls
 chips.map((c) => `<span class="ei-chip" data-attached-id="${escapeHtml(c.id)}">${escapeHtml(c.label)} <button class="ei-chip-x" data-remove-attach="${escapeHtml(c.id)}">×</button></span>`).join('')
-clipDomain ? `<button class="ei-chip is-ok" data-lib-clipboard-save="1">Save ${esc(clipDomain)}?</button>` : ''
+clipDomain ? `<button class="ei-clip-chip" data-lib-clipboard-save="1">⧉ save ${esc(clipDomain)} from your clipboard?</button>` : ''
 cls
 consent === 'granted' ? 'denied' : 'granted'
 consent === 'granted' ? 'is-ok' : ''
@@ -38,8 +38,11 @@ cur
 cur ? 'aria-current="true"' : ''
 dayCap > 0 ? fmtTokens(dayCap) : 'unlimited'
 dna.lines.length
+dot
 entries .map( (e) => `<li class="ei-file" data-path="${esc(e.path)}"> <button class="ei-file-main" data-${e.isDirectory ? 'dir' : 'file'}="${esc(e.path)}"> <span class="ei-file-icon">${e.isDirectory ? '▸' : '·'}</span> <span class="ei-file-name">${esc(e.name)}${e.lastModified ? `<span class="ei-file-when">${e.isDirectory ? 'changed ' : ''}${esc(relWhen(e.lastModified))}</span>` : ''}</span> <span class="ei-file-meta">${e.isDirectory ? 'folder' : human(e.size)}</span> </button> <button class="ei-file-op" data-menu="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="actions">···</button> </li>`, ) .join('')
 extra
+failed ? ' is-warn' : ''
+failed ? `<p class="ei-lib-failed-note">${esc(failedReason(it))}</p>` : ''
 feedRows(state)
 filtered.length
 fmtTokens(dayTokens)
@@ -59,7 +62,9 @@ i.status
 i.status === 'unverified' ? 'not checked yet' : i.status
 inner
 it.excerpt ? `<p class="ei-lib-detail-excerpt">${esc(it.excerpt)}</p>` : ''
-it.fetchStatus === 'failed' ? `<span class="ei-lib-failed-note">${esc(it.error === 'tls-chain-untrusted' ? 'TLS chain untrusted' : (it.retryScheduled ? 'retry scheduled' : 'failed'))}</span>` : ''
+it.fetchStatus === 'failed' ? ' is-warn' : ''
+it.fetchStatus === 'failed' ? `<div class="ei-actions"> <button class="ei-btn ei-btn-ghost" data-lib-retry="${esc(it.id)}">retry</button> <button class="ei-btn ei-btn-ghost" data-lib-mark-metadata="${esc(it.id)}">keep as link only</button> <a class="ei-btn ei-btn-ghost" href="${esc(it.url)}" target="_blank" rel="noopener">open original</a> </div>` : ''
+it.fetchStatus === 'failed' ? `<p class="ei-note" style="margin-top:8px">${esc(failedReason(it))}</p>` : ''
 it.ownerTake ? `<blockquote class="ei-lib-take" data-lib-take="${esc(it.id)}">${esc(it.ownerTake)}</blockquote>` : ''
 it.ownerTake ? `<blockquote class="ei-lib-take">${esc(it.ownerTake)}</blockquote>` : ''
 items
@@ -70,6 +75,9 @@ kind
 label
 last4 ? `saved ····${esc(last4)}` : 'no key saved'
 last4 ? `saved ····${esc(last4)}` : 'no key'
+library().folders().length
+library().items().length
+library().items().some((i) => i.fetchStatus === 'failed') ? ` · <span class="ei-attn">${library().items().filter((i) => i.fetchStatus === 'failed').length} needs attention</span>` : ''
 lines
 list.length
 list.length === 1 ? 'it' : 'them'
@@ -86,6 +94,7 @@ nodes.join('')
 noun
 num
 num ? `saved page ${num}` : escapeHtml(c.id)
+ops
 options
 out
 p.defaultModel ? esc(p.defaultModel) : 'no model picked'
@@ -107,8 +116,8 @@ rows.map((r) => `<div class="ei-feed-row">${r.html}</div>`).join('')
 runError ? `<div class="ei-status is-err" data-testid="spark-error">${escapeHtml(calmError(runError))}</div>` : ''
 runTime
 s.metadataOnly() ? 'checked' : ''
-selected ? 'is-selected' : ''
-selected ? '✓' : 'select'
+selected ? ' is-selected' : ''
+selected ? 'select ✓' : 'select'
 sh.deduped ? 'already saved' : 'Saved'
 sheet.dirs .map( (d) => `<li class="ei-file"><button class="ei-file-main" data-dest-dir="${esc(d.path)}"> <span class="ei-file-icon">▸</span><span class="ei-file-name">${esc(d.name)}</span> </button></li>`, ) .join('')
 sheet.mode
@@ -124,7 +133,6 @@ state.notice ? `<div class="ei-status" data-testid="settings-notice">${esc(state
 state.panel === 'settings' ? renderSettings() : `${renderChips()} ${renderSelectionBar()} ${renderOpenItem()} ${renderList()}`
 state.providers.length
 state.providers.length === 0 ? `<div class="ei-note">No providers yet. Add one and paste its key — the key is typed here on the phone and stored in Android Keystore, never sent back to the app.</div>` : `<ul class="ei-files" data-testid="provider-list">${rows}</ul>`
-state.searchOpen ? `<input id="lib-search" class="ei-input" type="search" placeholder="search the library" value="${esc(state.search)}" data-testid="library-search" />` : ''
 state.selection.size
 state.verdict[p.id] ? `<div class="ei-status" data-testid="validate-result">${esc(state.verdict[p.id])}</div>` : ''
 state.writes.length
