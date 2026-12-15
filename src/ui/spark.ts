@@ -1,6 +1,7 @@
 import { AgentRun } from '../agent/runloop';
 import { MockProvider } from '../agent/providers/mock';
 import { EI_DEBUG } from '../core/debug';
+import { esc as escapeHtml } from '../core/escape';
 import { activeProvider, loadProviders } from '../agent/providers/store';
 import { RealProvider } from '../agent/providers/real';
 import { BudgetGovernor } from '../agent/providers/budget';
@@ -197,8 +198,8 @@ function renderWrite(w: RunState['writes'][number]): string {
     ${
       actionable
         ? `<div class="ei-actions">
-             <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${w.id}">approve &amp; apply</button>
-             <button class="ei-btn" data-action="reject-write" data-id="${w.id}">reject</button>
+             <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button>
+             <button class="ei-btn" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button>
            </div>`
         : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
     }
@@ -435,11 +436,8 @@ async function act(action: string, id?: string): Promise<void> {
   }
 }
 
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
-  );
-}
+// escapeHtml is the shared core escaper (G1 item 1). Local copies are banned
+// by scripts/check-escape.mjs; the alias keeps existing call sites untouched.
 
 export function mountSpark(): void {
   const ask = takeAskWithSelection();

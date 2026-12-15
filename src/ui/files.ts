@@ -8,6 +8,7 @@ import {
   type WorkspaceEntry,
 } from '../workspace/native';
 import { assessRootBreadth, broadRootNotice, type RootBreadth } from '../workspace/rootguard';
+import { esc } from '../core/escape';
 import {
   assertTransferScope,
   baseName,
@@ -52,10 +53,6 @@ let summary = '';
 
 let trashOpen = false;
 let trashEntries: TrashEntry[] = [];
-
-function esc(s: string): string {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-}
 
 function human(size: number): string {
   return humanBytes(size);

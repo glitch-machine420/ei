@@ -1,5 +1,6 @@
 import { wordmarkSvg } from '../identity/wordmark';
 import { stampLine } from '../stamp';
+import { esc } from '../core/escape';
 
 export type TabId = 'home' | 'files' | 'spark' | 'library' | 'build';
 
@@ -44,7 +45,7 @@ export function renderDock(active: TabId): string {
 export function renderHeader(title: string): string {
   return `<header class="ei-header">
     ${wordmarkSvg()}
-    <span class="ei-header-title">${title}</span>
+    <span class="ei-header-title">${esc(title)}</span>
     <span class="ei-header-spacer"></span>
     <button class="ei-chip" id="ei-model-chip" data-testid="model-chip" title="the model that will run">no model</button>
     <span class="ei-chip is-ok" title="evolution baseline">gen 0</span>
@@ -96,8 +97,8 @@ export function renderScreen(tab: TabId): string {
   const p = PLACEHOLDERS[tab];
   return `<section class="ei-empty">
     ${wordmarkSvg()}
-    <h1>${p.title}</h1>
-    <p>${p.body}</p>
-    <div class="ei-note"><b>not built yet.</b> ${p.phase}</div>
+    <h1>${esc(p.title)}</h1>
+    <p>${esc(p.body)}</p>
+    <div class="ei-note"><b>not built yet.</b> ${esc(p.phase)}</div>
   </section>`;
 }

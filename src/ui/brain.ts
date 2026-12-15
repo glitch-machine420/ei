@@ -12,10 +12,7 @@ import { brain, brainConsent, setBrainConsent } from '../brain/instance';
 import { exportSnapshot, importSnapshot, SNAPSHOT_DIR } from '../brain/snapshot';
 import type { BrainRecord } from '../brain/types';
 import { EiWorkspace } from '../workspace/native';
-
-function esc(s: unknown): string {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-}
+import { esc } from '../core/escape';
 
 export interface BrainUiState {
   notice: string;

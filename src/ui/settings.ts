@@ -21,6 +21,7 @@ import {
 } from '../agent/providers/store';
 import { validateProvider } from '../agent/providers/validate';
 import { EI_DEBUG } from '../core/debug';
+import { esc } from '../core/escape';
 import { brain as brainStore } from '../brain/instance';
 import {
   brainUi,
@@ -65,10 +66,6 @@ const state: State = {
   verdict: {},
   form: { kind: 'openai', name: '', baseUrl: '' },
 };
-
-function esc(s: unknown): string {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-}
 
 function refreshProviders(): void {
   state.providers = loadProviders();

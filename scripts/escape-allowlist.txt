@@ -1,0 +1,127 @@
+# Literal-only interpolations reviewed as safe (no dynamic text).
+# Add entries only after review; dynamic values must use esc().
+!root.selected ? `<div class="ei-empty" style="padding-top:8px"> <h1>choose a root folder</h1> <p>ei works inside exactly one folder and cannot step outside it. Pick internal storage or a USB drive — the permission is kept across restarts.</p> <button class="ei-btn ei-btn-primary" data-action="pick-root" ${busy ? 'disabled' : ''}>choose folder</button> </div>` : `${renderRootWarning()} ${ breadth?.broad && acked ? `<div class="ei-status is-warn" data-testid="root-broad-ack">broad root in use — ei keeps its own files in ei-home</div>` : '' } <div class="ei-chips-row"> <span class="ei-chip is-ok">${esc(root.kind ?? 'root')}</span> <span class="ei-chip">${esc(root.name ?? '')}</span> <span class="ei-chip">${root.writable ? 'read/write' : 'read only'}</span> ${typeof root.entryCount === 'number' && root.entryCount >= 0 ? `<span class="ei-chip">${root.entryCount} entries</span>` : ''} </div> ${ breadth?.broad && !acked ? '' : `${renderCrumbs()} <div class="ei-actions"> <button class="ei-btn" data-action="new-folder" ${busy ? 'disabled' : ''}>new folder</button> <button class="ei-btn" data-action="init-home" ${busy ? 'disabled' : ''}>create ei-home</button> <button class="ei-btn" data-action="refresh" ${busy ? 'disabled' : ''}>refresh</button> <button class="ei-btn" data-action="toggle-trash" ${busy ? 'disabled' : ''}>trash</button> </div> ${error ? `<div class="ei-status is-err" data-testid="files-error">${esc(error)}</div>` : ''} ${renderTransfer()} ${renderTrash()} ${renderEntries()} ${ preview ? `<section class="ei-card" data-testid="file-preview"> <div class="ei-card-head"><span class="ei-card-kicker">preview</span><span class="ei-mono">${esc(preview.path)}</span></div> <pre class="ei-preview">${esc(preview.text.slice(0, 4000))}</pre> </section>` : '' }` }`
+EI_DEBUG ? '<div class="ei-mono ei-muted">twin build · the mock provider is selectable in tests only</div>' : ''
+EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'
+ICONS[tab]
+MODE_POLICY[m].label
+MODE_POLICY[mode].description
+MODE_POLICY[state.mode].label
+TABS.map((t) => dockItem(t.id, t.label, active), ).join('')
+TIERS.map((t) => `<option value="${t}" ${t === tier ? 'selected' : ''}>${t}</option>`).join('')
+TIERS.map((t) => `<option value="${t}">${t}</option>`).join('')
+actionable ? `<div class="ei-actions"> <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button> <button class="ei-btn" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button> </div>` : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
+actionable ? `<div class="ei-actions"><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button> <button class="ei-btn" data-action="reject-plan">reject</button></div>` : `<div class="ei-chip">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
+active ? '<span class="ei-chip is-ok">active</span>' : `<button class="ei-chip" data-activate="${esc(p.id)}">use</button>`
+badge('image', caps.image)
+badge('stt', caps.stt)
+badge('text', caps.text)
+body
+brainUi.notice ? `<div class="ei-status is-ok" data-testid="brain-notice">${esc(brainUi.notice)}</div>` : ''
+breadth.reasons.map((r) => `<li>${esc(r)}</li>`).join('')
+busy ? 'disabled' : ''
+busy ? 'running…' : 'run'
+cap
+chip('all', 'All')
+chips.map((c) => `<span class="ei-chip" data-attached-id="${escapeHtml(c.id)}">${escapeHtml(c.label)} <button class="ei-chip-x" data-remove-attach="${escapeHtml(c.id)}">×</button></span>`).join('')
+clipDomain ? `<button class="ei-chip is-ok" data-lib-clipboard-save="1">Save ${esc(clipDomain)}?</button>` : ''
+cls
+consent === 'granted' ? 'denied' : 'granted'
+consent === 'granted' ? 'is-ok' : ''
+consent === 'granted' ? 'turn recording off' : 'turn recording on'
+crumbs.join('')
+disabled
+dna.lines.length
+entries .map( (e) => `<li class="ei-file" data-path="${esc(e.path)}"> <button class="ei-file-main" data-${e.isDirectory ? 'dir' : 'file'}="${esc(e.path)}"> <span class="ei-file-icon">${e.isDirectory ? '▸' : '·'}</span> <span class="ei-file-name">${esc(e.name)}</span> <span class="ei-file-meta">${e.isDirectory ? 'folder' : human(e.size)}</span> </button> <span class="ei-file-ops"> <button class="ei-file-op" data-copy="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="copy">copy</button> <button class="ei-file-op" data-move="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="move">move</button> <button class="ei-file-op" data-del="${esc(e.path)}" aria-label="move to trash">✕</button> </span> </li>`, ) .join('')
+filtered.length
+folders .map((f) => `<button class="ei-btn" data-lib-move-to="${esc(f.id)}">${esc(f.name)}</button>`) .join('')
+folders.length ? '' : 'hidden'
+folders.map((f) => chip(f.id, f.name)).join('')
+g
+groups[g].map(renderCard).join('')
+h.newLines
+h.newStart
+h.oldLines
+h.oldStart
+i.detail ? `<span class="ei-dod-detail">${escapeHtml(i.detail)}</span>` : ''
+i.id
+i.status
+it.excerpt ? `<p class="ei-lib-detail-excerpt">${esc(it.excerpt)}</p>` : ''
+it.fetchStatus === 'failed' ? `<span class="ei-lib-failed-note">${esc(it.error === 'tls-chain-untrusted' ? 'TLS chain untrusted' : (it.retryScheduled ? 'retry scheduled' : 'failed'))}</span>` : ''
+it.ownerTake ? `<blockquote class="ei-lib-take" data-lib-take="${esc(it.id)}">${esc(it.ownerTake)}</blockquote>` : ''
+it.ownerTake ? `<blockquote class="ei-lib-take">${esc(it.ownerTake)}</blockquote>` : ''
+items
+items.length ? items .map( (it) => `<label class="ei-attach-row"> <input type="checkbox" data-attach-id="${escapeHtml(it.id)}" ${attachments.includes(it.id) ? 'checked' : ''} /> <span>${escapeHtml(it.title ?? it.domain)} <span class="ei-muted">${escapeHtml(it.domain)}</span></span> </label>`, ) .join('') : '<div class="ei-note">The library is empty. Share a link or save one from the Library tab first.</div>'
+k.kind
+k.kind === f.kind ? 'selected' : ''
+kind
+label
+last4 ? `saved ····${esc(last4)}` : 'no key saved'
+last4 ? `saved ····${esc(last4)}` : 'no key'
+lines
+load.corruptReason ? `<div class="ei-status" data-testid="brain-corrupt">memory is not fully trusted: ${esc(load.corruptReason)}</div>` : ''
+m
+m === mode ? 'is-active' : ''
+mic ? '<button class="ei-chip is-ok" data-testid="mic" disabled title="speech-to-text adapters land later">mic</button>' : '<span class="ei-chip" data-testid="no-mic">no speech-to-text</span>'
+modeButtons
+models.length
+models.length === 0 ? `<div class="ei-note" data-testid="models-empty">No model list yet. Validate, or refresh — the list is cached for 30 minutes.</div>` : `<ul class="ei-files" data-testid="model-list">${filtered .slice(0, 200) .map( (m) => `<li class="ei-file"><button class="ei-file-main" data-pick="${esc(m.id)}"> <span class="ei-file-icon">${p.defaultModel === m.id ? '●' : '·'}</span> <span class="ei-file-name">${esc(m.label ?? m.id)}</span> <span class="ei-file-meta">${esc(m.id)}</span> </button></li>`, ) .join('')}</ul>`
+nativeRootLabel ? 'native root' : 'in-memory (E2)'
+options
+out
+p.defaultModel ? esc(p.defaultModel) : 'no model picked'
+p.defaultModel ? esc(p.defaultModel) : 'none picked'
+pct
+picker
+record.supersedes ? `<div class="ei-mono ei-muted">supersedes ${esc(record.supersedes)}</div>` : ''
+record.unverified ? ' (unverified)' : ''
+records.length === 0 ? '<div class="ei-note" data-testid="brain-empty">Nothing recorded yet. Memory records decisions and failures only after you confirm them.</div>' : `<ul class="ei-files" data-testid="brain-list">${rows}</ul>`
+renderAttachments()
+renderComposer()
+renderMovePicker()
+renderSheet()
+renderUndo()
+rows || '<span class="ei-muted">no domains mapped yet</span>'
+s.metadataOnly() ? 'checked' : ''
+selected ? 'is-selected' : ''
+selected ? '✓' : 'select'
+sh.deduped ? 'already saved' : 'Saved'
+sheet.dirs .map( (d) => `<li class="ei-file"><button class="ei-file-main" data-dest-dir="${esc(d.path)}"> <span class="ei-file-icon">▸</span><span class="ei-file-name">${esc(d.name)}</span> </button></li>`, ) .join('')
+sheet.mode
+stale ? ' · stale' : ''
+stampLine()
+state ? `<div class="ei-status ${statusClass(state.phase)}" data-testid="status">${escapeHtml(state.statusLine)}</div> <div class="ei-messages">${state.messages .filter((m) => m.role === 'assistant') .map((m) => renderAssistant(m.text)) .join('')}</div> ${renderPlan(state)} ${state.writes.map(renderWrite).join('')} ${state.mode === 'ask' ? '' : renderDod(state)}` : firstRunNotice ? `<div class="ei-note" data-testid="first-run-note">${escapeHtml(firstRunNotice)}</div>` : EI_DEBUG ? `<div class="ei-note">No run yet. Build mode with the offline mock provider proposes one file write, so you can approve or reject a real hunk diff.</div>` : `<div class="ei-note">No run yet. Add a provider in Settings → Providers to start — nothing is sent until you do.</div>`
+state.busy ? 'disabled' : ''
+state.busy ? 'working…' : ''
+state.folderId === id ? 'is-ok' : ''
+state.notice ? `<div class="ei-status is-ok" data-testid="library-notice">${esc(state.notice)}</div>` : ''
+state.notice ? `<div class="ei-status is-ok" data-testid="settings-notice">${esc(state.notice)}</div>` : ''
+state.notice ? `<div class="ei-status" data-testid="settings-notice">${esc(state.notice)}</div>` : ''
+state.panel === 'settings' ? renderSettings() : `${renderChips()} ${renderSelectionBar()} ${renderOpenItem()} ${renderList()}`
+state.providers.length
+state.providers.length === 0 ? `<div class="ei-note">No providers yet. Add one and paste its key — the key is typed here on the phone and stored in Android Keystore, never sent back to the app.</div>` : `<ul class="ei-files" data-testid="provider-list">${rows}</ul>`
+state.searchOpen ? `<input id="lib-search" class="ei-input" type="search" placeholder="search the library" value="${esc(state.search)}" data-testid="library-search" />` : ''
+state.selection.size
+state.verdict[p.id] ? `<div class="ei-status" data-testid="validate-result">${esc(state.verdict[p.id])}</div>` : ''
+stats.active
+stats.deleted
+stats.logLength
+stats.proposed
+stats.total
+statusChip(r)
+statusClass(it)
+steps
+supported ? '' : ' · unknown'
+supported ? 'is-on' : 'is-off'
+t.mode === 'move' ? 'moving' : 'copying'
+t.paused ? 'External drive disconnected. Operation paused.' : `${t.state} · ${pct}% of ${human(t.bytes)}`
+t.paused ? 'is-warn' : ''
+tab
+tab === active ? 'page' : 'false'
+tile
+traces.enabled ? 'recording' : 'off (no consent)'
+trashEntries.length
+trashEntries.length === 0 ? `<div class="ei-note">The trash is empty. Deleted files and folders wait here until you purge them.</div>` : `<ul class="ei-files" data-testid="trash-list">${trashEntries .map( (t) => `<li class="ei-file" data-trash-id="${esc(t.id)}"> <span class="ei-file-main"> <span class="ei-file-icon">${t.kind === 'directory' ? '▸' : '·'}</span> <span class="ei-file-name">${esc(t.name)}</span> <span class="ei-file-meta">${t.originalPath ? esc(t.originalPath) : 'unknown origin'} · ${human(t.bytes)}</span> </span> <span class="ei-file-ops"> <button class="ei-file-op" data-restore="${esc(t.id)}">restore</button> <button class="ei-file-op" data-purge="${esc(t.id)}">purge</button> </span> </li>`, ) .join('')}</ul>`
+w.diff.created ? 'new file' : 'write gate'
+w.id
+wordmarkSvg()

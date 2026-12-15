@@ -1,0 +1,28 @@
+# G1-1
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: see output header
+# started: 2026-12-15T12:16:13Z
+# --- output ---
+shared esc() in src/core/escape.ts replaces 5 local copies (brain/files/library/settings/spark); shell title/body/phase now esc'd (static values, no visual change); lint = scripts/check-escape.mjs (local-copy ban + HTML-template interpolation ratchet vs scripts/escape-allowlist.txt, 125 reviewed expressions); full suite 402 passed.
+cmd: grep -rn local escapers src/ui (expect none); node scripts/check-escape.mjs src/ui; node scripts/check-escape.mjs /tmp/plant; npx vitest run tests/escape-lint.test.ts; npm test
+--- grep local copies ---
+ZERO_LOCAL_COPIES
+--- lint src/ui ---
+ESCAPE LINT PASS (src/ui, 125 allowlisted expressions)
+exit=0
+--- lint planted scratch ---
+ESCAPE LINT FAIL (1):
+  /tmp/plant/planted.ts: unescaped interpolation ${user.name} not allowlisted
+exit=1
+--- vitest escape-lint ---
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:16:07
+   Duration  625ms (transform 56ms, setup 0ms, collect 38ms, tests 157ms, environment 0ms, prepare 115ms)
+
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T12:16:13Z

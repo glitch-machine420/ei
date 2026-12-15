@@ -14,10 +14,7 @@ import { exportLibrarySnapshot, importLibrarySnapshot, LIBRARY_SNAPSHOT_DIR } fr
 import { setAskWithSelection } from '../library/composer';
 import { TIERS, type LibraryItem, type Tier } from '../library/types';
 import { EiWorkspace } from '../workspace/native';
-
-function esc(s: unknown): string {
-  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-}
+import { esc } from '../core/escape';
 
 function humanTime(ms: number): string {
   const d = new Date(ms);
