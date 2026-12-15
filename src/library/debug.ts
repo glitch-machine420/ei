@@ -48,7 +48,7 @@ if (EI_DEBUG && typeof window !== 'undefined') {
       library().replaceState({
         items: [],
         folders: library().folders().filter((f) => f.id === 'fold-0001'),
-        meta: { lastFolderId: 'fold-0001', tierMap: library().tierMap(), metadataOnly: false, schemaVersion: 2 },
+        meta: { lastFolderId: 'fold-0001', tierMap: {}, metadataOnly: false, schemaVersion: 2 },
       });
     },
     add(raw, opts) {
@@ -109,7 +109,10 @@ if (EI_DEBUG && typeof window !== 'undefined') {
     },
     async importLatestSnapshot() {
       const listing = await EiWorkspace.list({ path: 'ei-home/library' });
-      const files = listing.entries.filter((e) => !e.isDirectory && e.name.endsWith('.jsonl')).map((e) => e.name).sort();
+      const files = listing.entries
+        .filter((e) => !e.isDirectory && e.name.endsWith('.jsonl'))
+        .map((e) => e.name)
+        .sort((x, y) => (Number(x.match(/snapshot-(\d+)/)?.[1] ?? 0) || 0) - (Number(y.match(/snapshot-(\d+)/)?.[1] ?? 0) || 0));
       if (!files.length) return 'no snapshot found';
       const path = `ei-home/library/${files[files.length - 1]}`;
       const { text } = await EiWorkspace.readText({ path });

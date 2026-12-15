@@ -87,7 +87,7 @@
     title: text(`[data-lib-title="${id}"]`),
     take: text(`[data-lib-take="${id}"]`),
     tier: text(`[data-lib-tier="${id}"]`),
-    status: document.querySelector(`[data-lib-card="${id}"] [data-lib-dot]`)?.getAttribute('data-lib-status'),
+    status: document.querySelector(`[data-lib-card="${id}"] [data-lib-status]`)?.getAttribute('data-lib-status'),
   }));
   out.aTitleIsFetchedNotTake = out.cards.find((c) => c.id === a?.id)?.title === 'Fetched Title A';
   out.bStatusIsPrivate = out.cards.find((c) => c.id === b?.id)?.status === 'private';
@@ -191,7 +191,14 @@
     await wait(100);
   }
 
-  // Snapshot export -> internal storage -> import.
+  // Snapshot export -> internal storage -> import. Clear old test snapshots first.
+  try {
+    const dir = 'ei-home/library';
+    const listing = await window.__eiWorkspace.list({ path: dir });
+    for (const e of listing.entries) {
+      if (!e.isDirectory && e.name.endsWith('.jsonl')) await window.__eiWorkspace.delete({ path: `${dir}/${e.name}` });
+    }
+  } catch {}
   const beforeExport = window.__eiLibrary?.counts()?.total;
   document.querySelector('[data-lib-export]')?.click();
   const notice = await until(() => {
@@ -228,8 +235,10 @@
     await window.__eiWorkspace.writeText({ path: `${dir}/snapshot-9999999999999.jsonl`, content: lines.join('\n') });
     window.__eiLibrary?.reset();
     document.querySelector('[data-lib-import]')?.click();
-    await wait(800);
-    out.tamperNotice = text('[data-testid="library-notice"]');
+    out.tamperNotice = await until(() => {
+      const t = text('[data-testid="library-notice"]');
+      return t && /quarantined/.test(t) ? t : null;
+    }, 15000);
     out.tamperCounts = window.__eiLibrary?.counts();
   } catch (e) {
     out.tamperError = String(e);

@@ -625,7 +625,7 @@ function wire(mount: HTMLElement): void {
         const files = listing.entries
           .filter((e) => !e.isDirectory && e.name.endsWith('.jsonl'))
           .map((e) => e.name)
-          .sort();
+          .sort((x, y) => (Number(x.match(/snapshot-(\d+)/)?.[1] ?? 0) || 0) - (Number(y.match(/snapshot-(\d+)/)?.[1] ?? 0) || 0));
         if (!files.length) {
           state.notice = 'no snapshot found in ei-home/library';
         } else {
