@@ -1,0 +1,20 @@
+# G2-6
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: python contrast; pixel-diff pre-warn vs post-warn + pixel-colour classification; npm test
+# started: 2026-12-15T13:23:43Z
+# --- output ---
+--ei-warn: #e3b25c (identical to accent) -> #d97742 burnt orange.
+Math: L(#d97742)=0.2834 (WCAG relative luminance); on --ei-bg #000000: (0.2834+0.05)/0.05 = 6.67:1 AA; on --ei-surface #111111 (L=0.0056): 0.3334/0.0556 = 6.00:1 AA. Hue 21deg vs accent #e3b25c hue 38deg (Delta17, visibly apart); danger #ff8a7a hue 7deg but L=0.4084 much lighter — distinct by hue+lightness. Warm muted, harmonises with dark warm-neutral palette.
+Pixel proof (pre-warn set A vs post-warn set B, same capture window/protocol, masked diffs):
+ files: 4260 diffpx, of which 1862 are exact accent->burnt-orange transitions confined to bbox x66-624 y332-354 (root-broad-ack status text/border crop verified: gold -> burnt orange, same glyphs).
+ home: 0 warn-transition px (diffs = pointer artifacts only). brain: 0 warn-transition px.
+ spark/settings: small diffs at pointer coords (227,921) area, 0/negligible warn transitions.
+ library: 1927 masked diffpx incl 568 warn-transition-coloured px (pointer over warm elements; no --ei-warn usage in library code — grep verified).
+ files-dest: INVALID pair (storage drift between sessions changed listing/sheet state, 332209px whole-screen) — excluded, documented.
+Brain corrupt status does not use --ei-warn (class ei-status only, ui/brain.ts) — unaffected by design; files ack is the warn surface. Crop: evidence/g2/pre-warn/files.png vs post-warn/files.png region (36,302)-(654,384).
+Item3 spots (pre-warn set vs post-z): settings 3860px bbox x46 w355 (wordmark 48px + input targets), brain 6076px same region — localized to sanctioned 44->48px elements. files-dest spot INVALID (storage drift). Item 3 -> CLOSED-PENDING-DIFF (spots landed settings/brain; files-dest excluded with reason).
+Suite 409 passed.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:23:43Z

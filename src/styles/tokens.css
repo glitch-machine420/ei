@@ -31,7 +31,9 @@
   --ei-scrim: rgba(0, 0, 0, 0.72);
   --ei-scrim-high: rgba(0, 0, 0, 0.78);
   --ei-ok: #8fd694;
-  --ei-warn: #e3b25c;
+  /* G2 item 6: distinct from accent gold (#e3b25c, hue 38) — burnt orange
+     hue 21, AA on bg (6.67:1) and surface (6.00:1). Was identical to accent. */
+  --ei-warn: #d97742;
 
   --ei-radius-s: 6px;
   --ei-radius-m: 12px;

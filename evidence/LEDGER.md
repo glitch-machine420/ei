@@ -182,3 +182,4 @@
 | G2-4 | spacing/type drift: 5px 1->0, 13px 16->0, 34px 5->0 via --ei-space-05/--ei-font-sm/--ei-icon-box (value-identical); fractional/999px listed for blessing; suite 409 | 0 | `9e4bd5593fb845d745d8d0b9c61f1f754f01e67b73bc743019a552c00180c726` |
 | G2-5 | overlay/border hex tokens: 7 sites tokenised, zero raw hex/rgba outside tokens; two scrims kept (hierarchy argument), composites identical; suite 409 | 0 | `36737dd7810572aa6c1a8f8ac3d034390aed887e8c7cc3b754732409cff22215` |
 | G2-7 | ratio comment truthed: 17.94/10.79/8.63 computed; faint/accent-dim corrected to AA-large only; suite 409 | 0 | `dcf970573328ce502a6f73d289215b44ec60bb567fea4034a67227d051f9b935` |
+| G2-6 | warn #e3b25c->#d97742 (hue21, 6.67/6.00 AA): pixel-colour proof 1862 transitions in files ack bbox; item3 spots settings/brain localized, files-dest invalid (drift); suite 409 | 0 | `0543faa48da86b6f410a807943342cb7c19c472c873134277c17c5226f9c074e` |
