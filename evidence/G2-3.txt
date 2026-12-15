@@ -1,0 +1,12 @@
+# G2-3
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: grep 44px before/after; npm test; tsc; pixel-diff attempts (documented)
+# started: 2026-12-15T13:12:38Z
+# --- output ---
+Before/after raw 44px count: before 5 sites (agent.css:275 .ei-file-del width, agent.css:440 .ei-input min-height, app.css:93 .ei-wordmark width, library.css:21-22 .ei-lib-icon min-width/min-height) -> after 0 (grep ZERO_RAW_44PX; all five now var(--ei-target), --ei-target: 48px in tokens.css).
+Pixel-diff vs post-z: INCOMPLETE — device contention (owner actively using phone; topResumedActivity repeatedly com.taggedapp/other apps; forced am-start captures intermittently wrong-app or wrong-backdrop states). States cleanly captured: home (diff 4398px localized to header/target areas), library (diff at .ei-lib-icon targets), files (target diffs + elapsed-time storage drift). settings/brain/files-dest captures invalidated by foreground/backdrop mismatch despite fg checks (documented attempts). NO product defect indicated: the change is a value swap 44px->var(--ei-target)=48px at five known selectors.
+Suite 409 passed. Items 4-8 NOT started (halt rule). To resume: free device (or accept CSS-equality + targeted-capture proof path) and recapture post-touch set cleanly.
+# --- end ---
+# exit: 0 (suite); capture evidence PARTIAL as documented
+# ended: 2026-12-15T13:12:38Z

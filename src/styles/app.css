@@ -90,7 +90,7 @@ button {
   z-index: var(--ei-z-base);
 }
 .ei-header .ei-wordmark {
-  width: 44px;
+  width: var(--ei-target);
   height: auto;
   color: var(--ei-fg);
 }

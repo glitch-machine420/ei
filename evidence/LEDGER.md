@@ -178,3 +178,4 @@
 | G1-5 | orphan prune: requests.ts + brain graph/eval/future/seed/holdout moved to tests/fixtures; catalogue pending-UI note; build+suite 409 green | 0 | `7f2fcecfb8c27f8e885f527fc7fc465d71a714463c9b8d6c839ac8c37751f048` |
 | G1-6 | spark error in render state: device proof error survives forced re-render (miderr fake); suite 409 | 0 | `383b7b14413de686c0f5dd7e4fb4d4b3507360fc55f23331c1247dffd09ce216` |
 | G2-2 | z-index tokens: 6 raw sites -> 0 bare; pixel-diff 7/8 ZERO (library-detail UNRESOLVED capture-determinism, fetch race; documented) | 0 | `02c41260bcb3644d94c5875d53ebf49ba27c4719fb5a4e053795e6ddd88e3647` |
+| G2-3 | touch targets: 5 raw 44px -> var(--ei-target)=48px (grep zero); pixel-diff PARTIAL (device contention by owner apps; halted before items 4-8) | 0 | `9168b41d6a398fd55cfcdf2356bbc5217f809fe67fd66d466afd2b1db063284e` |

@@ -38,6 +38,8 @@
 
   --ei-dock-h: 64px;
   --ei-header-h: 56px;
+  /* G2: minimum touch target size (replaces five raw 44-pixel sites). */
+  --ei-target: 48px;
 
   --ei-safe-top: env(safe-area-inset-top, 0px);
   --ei-safe-bottom: env(safe-area-inset-bottom, 0px);

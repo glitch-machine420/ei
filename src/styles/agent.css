@@ -272,7 +272,7 @@
   font-family: var(--ei-font-mono);
 }
 .ei-file-del {
-  width: 44px;
+  width: var(--ei-target);
   color: var(--ei-fg-faint);
   border-left: 1px solid var(--ei-line);
 }
@@ -437,7 +437,7 @@
   border: 1px solid var(--ei-line);
   border-radius: var(--ei-radius-s);
   padding: 10px 12px;
-  min-height: 44px;
+  min-height: var(--ei-target);
 }
 .ei-input:focus-visible {
   outline: 2px solid var(--ei-accent);

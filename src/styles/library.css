@@ -18,8 +18,8 @@
   flex: 1;
 }
 .ei-lib-icon {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--ei-target);
+  min-height: var(--ei-target);
   border: 1px solid var(--ei-line);
   border-radius: 999px;
   color: var(--ei-fg);
