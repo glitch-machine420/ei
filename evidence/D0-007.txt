@@ -1,0 +1,33 @@
+# D0-007
+# cwd: /home/prp/Downloads/ei
+# cmd: git stash branch parked/d0-device-evidence stash@{0}; git commit -m 'D0: park eef6c75 device evidence on parked/d0-device-evidence'; git diff --quiet 0d526e0 parked/d0-device-evidence; git stash list; git status --porcelain
+# started: 2026-12-15T10:46:44Z
+# P1 result: stash 0d526e0e00a27ae466c1ae793197364fbdfcd6fd (parent 62f45e4, 4 modified evidence files) -> branch parked/d0-device-evidence commit 70f9ba3cb7708ca14776f735a3ea9f8c800961ef. Only stash that existed was the disclosed device-evidence stash. Stash list now empty.
+# --- output ---
+HEAD_before=62f45e4219c94714863c690f8ea6f6437291b13c phase/d0-foundation clean
+stash_before=stash@{0}: On phase/d0-foundation: park device evidence from install
+stash_commit=0d526e0e00a27ae466c1ae793197364fbdfcd6fd parent=62f45e4219c94714863c690f8ea6f6437291b13c
+stash_files:
+
+ evidence/device/device-dom.txt           |  10 +++++++---
+ evidence/device/device-logcat-errors.txt |  13 +++++++++----
+ evidence/device/device-screen.png        | Bin 195028 -> 174179 bytes
+ evidence/device/device-splash.png        | Bin 33687 -> 33254 bytes
+ 4 files changed, 16 insertions(+), 7 deletions(-)
+parked_branch_commit=70f9ba3cb7708ca14776f735a3ea9f8c800961ef
+parked_tree=9b1f18bca6eb1bd6a175c65df2ab1e01a126eb86
+stash_tree=9b1f18bca6eb1bd6a175c65df2ab1e01a126eb86
+DIFF_STASH_VS_PARKED=empty
+parked_file_hashes:
+device-dom.txt e10b581dfd9d41e40114d20b1b19ba63c00b9c83cde731afb66e31f9ee818853
+device-logcat-errors.txt c439876f6921923c5571ee97be75e03ac202e4aaf00d4dcd4c126df54ba4b643
+device-screen.png 1983618323e9d9a2d9d5ae391a39bce6311f3b3ca7e58d7cad2b3891d9e37d1d
+device-splash.png 67895a84cb8154329fa88d41b576721046998e41f24566a019bb69e205f99ef3
+stash_list_after:
+(end stash list)
+phase_branch_status:
+?? evidence/D0-007.txt
+(end status)
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T10:46:44Z

@@ -8,11 +8,12 @@ Updated: 2026-12-15. Read this first when resuming; then `PROGRESS.md`, `DECISIO
 - Gates passed with evidence: `gate-e0`, `gate-e1`, `gate-e2`, `gate-e2b`, `gate-e1b`,
   `gate-e3a`, `gate-e3b`, `gate-e4a`, `gate-e4b`.
 - PROGRESS total: **61%** (D0 in progress).
-- Branch: `phase/d0-foundation`.
-- Tests: **367 passed, 0 skipped, 25 files**; typecheck clean. Last APK
-  `artifacts/ei-twin-ba32d5aa2245.apk` (pre-diagnostics) sha `268ce67...`; the
-  diagnostic build was not committed.
-- Apk stamp head at last clean build: `ba32d5aa2245`.
+- Branch: `phase/d0-foundation`, HEAD `62f45e4`, clean tree. `gate-d0` points at
+  `62f45e4` and is PROVISIONAL (D-039). Parked branch `parked/d0-device-evidence`
+  (70f9ba3) holds the eef6c75 device evidence; stash list is empty.
+- Tests: **373 passed, 0 skipped, 27 files**; typecheck clean (D0-008). Installed APK
+  sha `a73f91e8...` == `artifacts/ei-twin-eef6c75c3231.apk` (build-info gitHead eef6c75;
+  HEAD advanced to 62f45e4 by docs-only commit).
 
 ## Done in D0 (so far)
 
@@ -47,11 +48,17 @@ Task 4 (tokens) — DONE (uncommitted refactor was present; now committed):
 - Gate D0, tag gate-d0, bundle, report, PASTE_TO_CLAUDE.md.
 - Push (blocked on repo).
 
+## Progress this run (2026-12-15 resume)
+
+- P1 DONE: device-evidence stash 0d526e0 -> branch `parked/d0-device-evidence`
+  (70f9ba3, tree identical); stash list empty; ledger D0-007/D0-008; D-039 recorded.
+- Verification (D0-008): installed == eef6c75 artifact; 373 tests pass; tsc clean.
+  Mismatches vs older docs: test count 373 not 367; latest build eef6c75 not ba32d5a.
+
 ## Next task
 
-Resume D0: write UI inventory (`docs/ei/UI_INVENTORY.md`) and UI contract/facade
-(`docs/ei/UI_CONTRACT.md`), then gate D0 (clean build, install, sha compare,
-tag `gate-d0`, bundle, report, PASTE_TO_CLAUDE.md). Verify no visual change.
+P2 push as glitch-machine420 (device flow), then P3 C2 device proof, P4 C3/C4 evidence
+ids, P5 gate-d0-final, P6 six screen migrations, P7 tokens redo if P6 complete.
 
 ## Open owner asks
 

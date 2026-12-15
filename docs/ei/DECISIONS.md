@@ -518,3 +518,13 @@ later phase with a new decision entry.
 **Correction (D-037).** The option's wording changed: extra ROOT anchors cannot help
 because the roots are already in the store. Only bundling specific INTERMEDIATES could
 help, at a maintenance cost. Option (b) remains NOT implemented.
+
+## D-039 — Owner decisions at D0 resume (2026-12-15)
+
+Recorded verbatim from the owner:
+
+- gate-d0 (62f45e4) is PROVISIONAL, not closed: C1 (push) and the C2 device evidence are missing. It closes as gate-d0-final only when P1-P4 below have evidence. PROGRESS.md earns no weight for anything unproven.
+- Owner steps are only things that need a human (browser login, a physical action on the phone, secrets). Your own tasks, such as tests, proofs and migrations, are never listed as owner steps.
+- Parked work lives on branches, never in stashes.
+
+Reverse: supersede with a new dated decision entry.
