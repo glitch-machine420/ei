@@ -168,8 +168,11 @@
   font-size: 11px;
   color: var(--ei-fg-muted);
   border: 1px solid var(--ei-line);
-  border-radius: 999px;
-  padding: 3px 9px;
+  border-radius: var(--ei-radius-s);
+  min-height: var(--ei-ctrl-h-sm);
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
 }
 .ei-lib-selbar {
   display: flex;

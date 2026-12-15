@@ -11,10 +11,13 @@
   align-self: flex-start;
 }
 .ei-seg {
-  padding: var(--ei-space-05) 14px;
-  border-radius: 999px;
+  padding: 0 14px;
+  min-height: var(--ei-ctrl-h-sm);
+  border-radius: var(--ei-radius-m);
   font-size: 12px;
   color: var(--ei-fg-muted);
+  display: inline-flex;
+  align-items: center;
 }
 .ei-seg.is-active {
   background: var(--ei-surface);
@@ -435,8 +438,11 @@
 
 /* ---------- header controls ---------- */
 .ei-icon-btn {
-  width: var(--ei-icon-box);
-  height: var(--ei-icon-box);
+  /* G7.5: 48dp hit target wrapping a 34px visual (CONTROLS.md scale). */
+  width: var(--ei-target);
+  height: var(--ei-target);
+  padding: calc((var(--ei-target) - var(--ei-icon-box)) / 2);
+  box-sizing: border-box;
   display: grid;
   place-items: center;
   border: 1px solid var(--ei-line);

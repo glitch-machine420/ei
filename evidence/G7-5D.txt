@@ -1,0 +1,23 @@
+# G7-5D
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: CDP computed-style table (5 themes); 5 spark captures + histogram; grep; npm test
+# started: 2026-12-15T18:48:02Z
+# --- output ---
+STAGE 1 DIAGNOSIS (device, build 1519ba3, CDP getComputedStyle table):
+| theme | --ei-bg | surface card | primary btn | btn radius |
+| nightshift | #05070d | rgb(10,14,23) | rgb(45,212,191) | 14px |
+| alabaster | #e9e4d8 | rgb(242,238,228) | rgb(13,95,79) | 14px |
+| obsidian | #000000 | rgb(12,12,14) | rgb(122,162,247) | 14px |
+| coastal | #f7f2e7 | rgb(250,245,234) | rgb(181,78,42)=#B54E2A | 14px |
+| midnight | #070812 | rgb(13,15,29) | rgb(179,161,255) | 14px |
+=> Engine NOT broken: five distinct rows; applied at root on selection (and pre-paint relaunch proven G7-10). Header audit: identical children on all surfaces (wordmark svg + spacer + hidden chips + gear); no title; conforms to logo-left/gear-right.
+ITEM 5 PROOF (dominant-colour histogram, 108x240 Spark captures):
+ nightshift mean (12,17,25) dom (0,0,0)x21875/25920; alabaster (227,224,212) dom (224,224,192)x11842; obsidian (12,12,14) dom (0,0,0)x24133; coastal (241,235,224) dom (224,224,224)x22168; midnight (16,18,31) dom (0,0,0)x20486. All five measurably distinct.
+ITEM 4 grep: zero component-level colour values outside token/theme files (G6-G7 rule re-verified; suites).
+ITEM 7 AUDIT + FIXES (commit): .ei-icon-btn was 34px -> 48dp hit target wrapping 34 visual; .ei-seg + .ei-lib-op now min-height 40 (sm scale), radius family (999px -> radius-s/m). Serif voice confined to reading surfaces (splash tag, home-gone hero removed, library titles/takes/detail, settings notes) — unchanged this pass; mono on instruments (dock labels, crumbs, file names, chips) — unchanged.
+Ledger: header/controls deltas above; theme rows intentional (G7.9/10).
+Suite 414/36 at fixes commit.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T18:48:02Z

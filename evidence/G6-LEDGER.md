@@ -21,3 +21,4 @@ Every pixel change outside this ledger is a defect. Regions are frame-relative.
 | G7.8 controls | all screens | Button heights/radius/variants/states; run=lg primary; ghost on cancel/reject; row ops 40px |
 | G7.9 theme engine | all (when chosen) | data-theme token overrides; 4 new palettes, all AA |
 | G7.10 theme switcher | settings + all frames under chosen theme | +theme row; instant+persisted switch |
+| G7.5 redo | header/controls | icon-btn 48dp target; seg+lib-op 40/radius family; engine verified working (table+histogram) |
