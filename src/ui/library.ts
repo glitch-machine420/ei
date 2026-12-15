@@ -319,8 +319,6 @@ function render(): void {
   if (mount) {
     mount.innerHTML = `<div class="ei-lib-page" data-testid="library-page">
       <header class="ei-lib-header">
-        <button class="ei-lib-icon" data-lib-back="1" aria-label="back">‹</button>
-        <h1 class="ei-lib-h1">Library</h1>
         <span class="ei-lib-spacer"></span>
         <button class="ei-lib-icon" data-lib-search-toggle="1" aria-label="search">⌕</button>
         <button class="ei-lib-icon" data-lib-settings-toggle="1" aria-label="library settings">⚙</button>
@@ -533,9 +531,6 @@ function wire(mount: HTMLElement): void {
   const on = (sel: string, fn: (b: HTMLButtonElement) => void) =>
     mount.querySelectorAll<HTMLButtonElement>(sel).forEach((b) => b.addEventListener('click', () => fn(b)));
 
-  on('[data-lib-back]', () => {
-    location.hash = '#/spark';
-  });
   on('[data-lib-search-toggle]', () => {
     state.searchOpen = !state.searchOpen;
     render();

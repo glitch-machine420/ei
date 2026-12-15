@@ -38,13 +38,12 @@ export function renderDock(active: TabId): string {
   ).join('')}</nav>`;
 }
 
-export function renderHeader(title: string): string {
+export function renderHeader(_title: string): string {
   return `<header class="ei-header">
     ${wordmarkSvg()}
-    <span class="ei-header-title">${esc(title)}</span>
     <span class="ei-header-spacer"></span>
-    <button class="ei-chip" id="ei-model-chip" data-testid="model-chip" title="the model that will run">no model</button>
-    <span class="ei-chip is-ok" title="evolution baseline">gen 0</span>
+    <button class="ei-chip" id="ei-model-chip" data-testid="model-chip" title="the model that will run" hidden></button>
+    <span class="ei-chip is-ok" id="ei-providers-chip" data-testid="providers-chip" title="providers" hidden>providers: none</span>
     <button class="ei-icon-btn" data-open-settings="1" aria-label="settings" data-testid="open-settings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M12 17.5v3M4.5 12h3M16.5 12h3M6.7 6.7l2.1 2.1M15.2 15.2l2.1 2.1M17.3 6.7l-2.1 2.1M8.8 15.2l-2.1 2.1"/></svg>
     </button>
