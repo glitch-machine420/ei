@@ -531,12 +531,17 @@ export function updateModelChip(): void {
   const chip = document.getElementById('ei-model-chip');
   if (!chip) return;
   const p = activeProvider(state.providers.length ? state.providers : loadProviders());
+  const nameEl = chip.querySelector<HTMLElement>('.ei-model-name');
+  const setName = (v: string) => {
+    if (nameEl) nameEl.textContent = v;
+    else chip.textContent = v;
+  };
   if (!p) {
-    chip.textContent = EI_DEBUG ? 'mock' : 'no model';
+    setName(EI_DEBUG ? 'mock' : 'no model');
     chip.setAttribute('title', EI_DEBUG ? 'twin build: mock provider' : 'no provider configured');
     return;
   }
-  chip.textContent = p.defaultModel ?? 'no model picked';
+  setName(p.defaultModel ?? 'no model picked');
   chip.setAttribute('title', `${p.name}${p.defaultModel ? '' : ' · pick a model in settings'}`);
 }
 
@@ -545,9 +550,9 @@ function isDestructiveView(): boolean {
   return typeof v === 'object' && v !== null && 'confirmDelete' in v;
 }
 
-export function openSettings(): void {
+export function openSettings(view: View = 'list'): void {
   refreshProviders();
-  state.view = 'list';
+  state.view = view;
   state.notice = '';
   root().classList.add('is-open');
   render();

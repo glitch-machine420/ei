@@ -3,8 +3,7 @@ import './styles/themes.css';
 import './styles/app.css';
 import './styles/agent.css';
 import './styles/library.css';
-import { wordmarkSvg } from './identity/wordmark';
-import { renderDock, renderHeader, renderScreen, type TabId, TABS } from './ui/shell';
+import { renderDock, renderHeader, renderScreen, wordmarkText, type TabId, TABS } from './ui/shell';
 import { mountSpark } from './ui/spark';
 import { mountFiles } from './ui/files';
 import { initLibraryIntake, mountLibrary } from './ui/library';
@@ -48,6 +47,7 @@ function render(): void {
     b.addEventListener('click', () => openSettings()),
   );
   document.getElementById('ei-model-chip')?.addEventListener('click', () => openSettings());
+  document.querySelector<HTMLButtonElement>('[data-open-brain]')?.addEventListener('click', () => openSettings('brain'));
   updateModelChip();
   updateProviderChip();
 }
@@ -57,16 +57,32 @@ function showSplash(): void {
   splash.className = 'ei-splash';
   splash.setAttribute('data-testid', 'splash');
   splash.innerHTML = `<div class="ei-splash-inner">
-    ${wordmarkSvg()}
+    ${wordmarkText()}
     <div class="ei-splash-tag">${APP.tagline}</div>
-  </div>`;
+  </div>
+  <div class="ei-splash-skip">tap to skip</div>`;
   document.body.appendChild(splash);
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const hold = reduced ? 250 : 850;
-  window.setTimeout(() => {
+  // BUILD_PROMPT §4: <= 400 ms hold; warm relaunch within 24 h skips the hold.
+  const LAST_KEY = 'ei-splash-last';
+  let last = 0;
+  try {
+    last = Number(localStorage.getItem(LAST_KEY) ?? 0) || 0;
+    localStorage.setItem(LAST_KEY, String(Date.now()));
+  } catch {
+    /* storage unavailable: treat as cold */
+  }
+  const warm = last > 0 && Date.now() - last < 24 * 60 * 60 * 1000;
+  const hold = warm ? 0 : reduced ? 250 : 400;
+  let gone = false;
+  const dismiss = () => {
+    if (gone) return;
+    gone = true;
     splash.classList.add('is-leaving');
-    window.setTimeout(() => splash.remove(), 300);
-  }, hold);
+    window.setTimeout(() => splash.remove(), reduced ? 0 : 300);
+  };
+  splash.addEventListener('pointerdown', dismiss, { once: true });
+  window.setTimeout(dismiss, hold);
 }
 
 window.addEventListener('hashchange', render);
