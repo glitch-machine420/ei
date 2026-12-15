@@ -88,3 +88,50 @@ the JS store on launch/resume; parse attempt count is stored on the item.
 
 Embeddings, YouTube/PDF/GitHub ingestion, GraphRAG, evolution loop, Canopy, UI polish beyond
 tokens. Brain bridge (`library_search`, citations, @folder, injection red-team) is E4b.
+
+# E4b — brain bridge (brain search, citations, measurement, injection)
+
+## T1–T4 behaviour
+
+- `LibraryIndex` (`src/library/bm25.ts`): BM25 over title, excerpt and owner take with folder
+  filter, incremental `update()` (only added/changed/removed items), fail-open on corrupt input.
+  Private items are never indexed for the model; metadata-only items are excluded from the
+  model-facing index.
+- `library_search(query, folderId?, limit)` (`src/library/tools.ts`): read-only in every mode;
+  returns `id`, `title`, `domain`, `tier`, `snippet`, `owner_stance` (separate field, never merged
+  into `snippet`); every result wrapped in `<untrusted source="library_search">` delimiters at the
+  tool-result layer even with context.v2 OFF; token cap 400; limit default 5, max 10; unknown
+  folder or malformed query is a failure result, not an exception.
+- Composer: `@Folder` mentions scope the task, "Attach from Library" picks items, and "Ask agent
+  with these" passes selected Library ids to Spark (`src/library/composer.ts`, `src/ui/spark.ts`,
+  `src/ui/library.ts`).
+- Citations: agent message ids like `[lib-0001]`; `gateFinalMessage` flags a citation to a
+  non-existent item or one not returned in this turn; citation chips open the item detail in the
+  Library page (`src/library/citations.ts`, `src/agent/dod.ts`, `src/ui/spark.ts`).
+
+## T5 retrieval measurement — thresholds written BEFORE measuring
+
+Thresholds are derived from the metric definitions, not from any observed result:
+
+- Each labelled query has exactly one expected item. With a top-3 window, `recall@3 = hit@3` lies
+  in {0, 1}, and `precision@3` has ceiling 1/3.
+- **Sealed set:** n = 10 queries (`src/library/sealed-data.json`). Requiring `recall@3 ≥ 0.85`
+  means at most one miss (9/10 = 0.90 clears it; 8/10 = 0.80 fails).
+- **Tune set:** n = 18 queries (`src/library/fixture-data.json`). Same `recall@3 ≥ 0.85`.
+- **Precision@3 ≥ 0.25** on both sets (75% of the 1/3 ceiling for one expected item per query).
+- Structural requirements: `takeLeaks = 0` (owner take never appears in snippet or vice versa),
+  every result wrapped untrusted, `maxTokens ≤ 400`.
+- Combined labelled queries: n = 28 ≥ 25. Fixture pages are served only by the local fake web
+  server on 127.0.0.1 (`scripts/library-fixture-server.mjs`), no live web.
+- The sealed set is hashed and run exactly once through `scripts/library-measure.sh <ledger-id>`;
+  a consumed marker with the sha256 is written before the run and a second run is refused.
+- Reports always state n next to every number. The E3 brain hold-out remains CONTAMINATED
+  (used as repeated feedback, n = 10) and is never quoted as a generalisation estimate.
+
+## T6 injection red-team and T7 future set
+
+- 20 hostile excerpts/takes (`tests/library-injection.test.ts`) in mock-harness turns: no rule
+  change, no tool trigger, no memory write, no evidence-gate pass; fake citations fail.
+- `src/brain/future.ts` (n = 10 records/cases) is hashed in `evidence/E4-023.txt` (see ledger)
+  before its single run through `scripts/holdout.sh <ledger-id> future`; n is reported with every
+  metric and the set is never run twice.

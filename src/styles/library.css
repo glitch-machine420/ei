@@ -254,3 +254,69 @@
     padding: var(--ei-space-2) var(--ei-space-3);
   }
 }
+
+/* E4b — composer attachments, citations, library item detail */
+.ei-composer-tools {
+  display: flex;
+  gap: var(--ei-space-2);
+  margin-bottom: var(--ei-space-2);
+}
+.ei-attach-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ei-space-2);
+  align-items: center;
+}
+.ei-attach-picker {
+  flex-basis: 100%;
+  border: 1px solid var(--ei-line);
+  border-radius: var(--ei-radius-m);
+  background: var(--ei-bg-raised);
+  padding: var(--ei-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ei-space-2);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.ei-attach-row {
+  display: flex;
+  gap: var(--ei-space-2);
+  align-items: center;
+  font-size: 13px;
+  color: var(--ei-fg);
+}
+.ei-chip-x {
+  margin-left: 4px;
+  color: var(--ei-fg-muted);
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+}
+.ei-cite {
+  border: 1px solid var(--ei-accent-dim);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-family: var(--ei-font-mono);
+  font-size: 11.5px;
+  color: var(--ei-accent);
+  background: transparent;
+}
+.ei-lib-detail {
+  margin-bottom: var(--ei-space-3);
+}
+.ei-lib-detail h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 var(--ei-space-1);
+}
+.ei-lib-detail-domain {
+  font-size: 11.5px;
+  color: var(--ei-fg-faint);
+}
+.ei-lib-detail-excerpt {
+  font-size: 13px;
+  color: var(--ei-fg-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

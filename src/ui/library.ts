@@ -11,6 +11,7 @@
 import { parseLink } from '../library/canonical';
 import { consumePendingShare, drainScheduledResults, library, onShare, returnToSource, saveLink } from '../library/runtime';
 import { exportLibrarySnapshot, importLibrarySnapshot, LIBRARY_SNAPSHOT_DIR } from '../library/snapshot';
+import { setAskWithSelection } from '../library/composer';
 import { TIERS, type LibraryItem, type Tier } from '../library/types';
 import { EiWorkspace } from '../workspace/native';
 
@@ -68,6 +69,7 @@ interface UiState {
   share: ShareState | null;
   tierDomain: string;
   tierValue: Tier;
+  openId: string | null;
 }
 
 const state: UiState = {
@@ -86,7 +88,15 @@ const state: UiState = {
   share: null,
   tierDomain: '',
   tierValue: 'Unrated',
+  openId: null,
 };
+
+/** Opens one item when a citation chip is followed from Spark. */
+export function openLibraryItem(id: string): void {
+  state.openId = /^lib-\d+$/.test(id) ? id : null;
+  state.panel = 'list';
+  if (state.openId) state.folderId = 'all';
+}
 
 let intakeStarted = false;
 
@@ -188,6 +198,7 @@ function renderSelectionBar(): string {
   return `<div class="ei-lib-selbar" data-testid="library-selection">
     <span>${state.selection.size} selected</span>
     <span class="ei-lib-spacer"></span>
+    <button class="ei-chip is-ok" data-lib-ask="1" data-testid="ask-with-selection">Ask agent with these</button>
     <button class="ei-chip" data-lib-sel-move="1">move</button>
     <button class="ei-chip" data-lib-sel-delete="1">delete</button>
     <button class="ei-chip" data-lib-sel-clear="1">clear</button>
@@ -206,6 +217,26 @@ function renderMovePicker(): string {
       <div class="ei-actions"><button class="ei-btn" data-lib-move-cancel="1">cancel</button></div>
     </div>
   </div>`;
+}
+
+function renderOpenItem(): string {
+  if (!state.openId) return '';
+  const it = library().get(state.openId);
+  if (!it) return `<div class="ei-status is-err" data-testid="library-open-missing">That item is no longer in the library (${esc(state.openId)}).</div>`;
+  if (it.fetchStatus === 'private') {
+    return `<section class="ei-card ei-lib-detail" data-testid="library-item-detail" data-open-id="${esc(it.id)}">
+      <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
+      <h2>${esc(itemTitle(it))}</h2>
+      <div class="ei-note">This item is private (${esc(it.privateReason ?? 'login wall or credential-looking link')}); its page text was never fetched, so there is no excerpt to show.</div>
+    </section>`;
+  }
+  return `<section class="ei-card ei-lib-detail" data-testid="library-item-detail" data-open-id="${esc(it.id)}">
+    <div class="ei-card-head"><span class="ei-card-kicker">${esc(it.id)} · ${esc(it.tier)}</span><button class="ei-chip" data-lib-open-close="1">close</button></div>
+    <h2>${esc(itemTitle(it))}</h2>
+    <div class="ei-mono ei-lib-detail-domain">${esc(it.domain)} · ${esc(statusLabel(it))}</div>
+    ${it.excerpt ? `<p class="ei-lib-detail-excerpt">${esc(it.excerpt)}</p>` : ''}
+    ${it.ownerTake ? `<blockquote class="ei-lib-take">${esc(it.ownerTake)}</blockquote>` : ''}
+  </section>`;
 }
 
 function renderSettings(): string {
@@ -287,6 +318,7 @@ function render(): void {
       ${state.notice ? `<div class="ei-status is-ok" data-testid="library-notice">${esc(state.notice)}</div>` : ''}
       ${state.panel === 'settings' ? renderSettings() : `${renderChips()}
         ${renderSelectionBar()}
+        ${renderOpenItem()}
         ${renderList()}`}
       ${renderComposer()}
       ${renderMovePicker()}
@@ -571,6 +603,15 @@ function wire(mount: HTMLElement): void {
   });
   on('[data-lib-sel-clear]', () => {
     state.selection.clear();
+    render();
+  });
+  on('[data-lib-ask]', () => {
+    setAskWithSelection([...state.selection]);
+    state.selection.clear();
+    location.hash = '#/spark';
+  });
+  on('[data-lib-open-close]', () => {
+    state.openId = null;
     render();
   });
   on('[data-lib-move-to]', (b) => {

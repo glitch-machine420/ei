@@ -1,4 +1,5 @@
 import { checkClaim } from '../brain/gate';
+import { checkLibraryCitations, type CitationCheckResult } from '../library/citations';
 import type { CheckStatus, DodItem, EvidenceEvent } from './types';
 
 export interface VerificationResult {
@@ -88,13 +89,26 @@ export function gateFinalMessage(
   items: DodItem[],
   message: string,
   evidenceIds: string[],
-): { ok: boolean; unverifiedSentences: string[]; headline: string } {
+  library?: { existingIds: Iterable<string>; retrievedIds: Iterable<string> },
+): {
+  ok: boolean;
+  unverifiedSentences: string[];
+  headline: string;
+  citations?: CitationCheckResult;
+} {
   const claim = checkClaim({ text: message, citations: [], records: [], evidenceIds });
+  // E4b T4 hook: library citations must exist AND have been retrieved this turn.
+  const citations = library ? checkLibraryCitations(message, library) : undefined;
+  const citationsOk = citations ? citations.ok : true;
+  const ok = claim.ok && citationsOk;
   return {
-    ok: claim.ok,
+    ok,
     unverifiedSentences: claim.unverifiedSentences,
-    headline: claim.ok
+    citations,
+    headline: ok
       ? dodHeadline(items)
-      : "not done — the final message claims more than this turn's evidence shows",
+      : citations && !citations.ok
+        ? `not done — ${citations.problems[0]}`
+        : "not done — the final message claims more than this turn's evidence shows",
   };
 }

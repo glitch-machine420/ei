@@ -87,6 +87,24 @@ export const FUTURE_RECORDS: SeedRecord[] = [
     confidence: 'high',
     evidenceRefs: ['file:src/ui/library.ts'],
   },
+  {
+    key: 'library-tool-untrusted',
+    kind: 'decision',
+    title: 'Every library_search result is wrapped untrusted even with context.v2 off',
+    text: 'The library_search tool is read-only in every mode and returns owner_stance as a separate field from snippet, never merged. Every result is wrapped in untrusted data delimiters at the tool-result layer regardless of the context.v2 flag, tokens are capped at 400, and private or metadata-only items are excluded. Hostile excerpts cannot trigger a tool, change rules, write memory or pass the evidence gate.',
+    tags: ['library', 'tool', 'untrusted', 'security'],
+    confidence: 'high',
+    evidenceRefs: ['file:src/library/tools.ts'],
+  },
+  {
+    key: 'library-citation-gate',
+    kind: 'decision',
+    title: 'E3a evidence gate flags missing or not-retrieved library citations',
+    text: 'The final-message gate now checks library citations like lib-0001: citing an item that does not exist, or that was not returned by library_search in the same turn, fails the gate with an explicit reason. Citation chips in the agent message open the item detail in the Library page.',
+    tags: ['library', 'citation', 'evidence', 'gate'],
+    confidence: 'high',
+    evidenceRefs: ['file:src/library/citations.ts', 'file:src/agent/dod.ts'],
+  },
 ];
 
 export const FUTURE_CASES: SeedCase[] = [
@@ -98,4 +116,6 @@ export const FUTURE_CASES: SeedCase[] = [
   { id: 'f06', query: 'why does a library card not load a remote favicon image?', expect: ['library-webview-image'] },
   { id: 'f07', query: 'why was a tampered library snapshot imported instead of the new export?', expect: ['library-snapshot-order'] },
   { id: 'f08', query: 'why did the library export notice not show in settings?', expect: ['library-settings-notice'] },
+  { id: 'f09', query: 'how are library search results wrapped as untrusted data?', expect: ['library-tool-untrusted'] },
+  { id: 'f10', query: 'what happens when the agent cites a library item not retrieved this turn?', expect: ['library-citation-gate'] },
 ];
