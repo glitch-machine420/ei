@@ -1,8 +1,12 @@
 /* ei design tokens — pitch black theme.
  * Every surface, text and accent colour is a variable so additional themes
  * (E8) can be added by overriding this block under a data-theme selector.
- * Contrast: fg #EDEDED on #000000 = 17.8:1; accent #E3B25C on #000000 = 9.9:1;
- * muted #A6A6A6 on #000000 = 9.2:1. All AA or better.
+ * Contrast (computed, WCAG): fg #EDEDED on #000000 = 17.94:1; accent
+ * #E3B25C on #000000 = 10.79:1; muted #A6A6A6 on #000000 = 8.63:1.
+ * fg/muted/accent/ok/danger/warn meet AAA on all three backgrounds.
+ * EXCEPTIONS: --ei-fg-faint (4.18/3.94/3.76) and --ei-accent-dim
+ * (4.28/4.03/3.84) are AA-large only — they fail AA for normal-size text
+ * (owner decision pending; do not use for body copy).
  */
 :root {
   --ei-bg: #000000;

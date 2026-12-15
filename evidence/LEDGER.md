@@ -181,3 +181,4 @@
 | G2-3 | touch targets: 5 raw 44px -> var(--ei-target)=48px (grep zero); pixel-diff PARTIAL (device contention by owner apps; halted before items 4-8) | 0 | `9168b41d6a398fd55cfcdf2356bbc5217f809fe67fd66d466afd2b1db063284e` |
 | G2-4 | spacing/type drift: 5px 1->0, 13px 16->0, 34px 5->0 via --ei-space-05/--ei-font-sm/--ei-icon-box (value-identical); fractional/999px listed for blessing; suite 409 | 0 | `9e4bd5593fb845d745d8d0b9c61f1f754f01e67b73bc743019a552c00180c726` |
 | G2-5 | overlay/border hex tokens: 7 sites tokenised, zero raw hex/rgba outside tokens; two scrims kept (hierarchy argument), composites identical; suite 409 | 0 | `36737dd7810572aa6c1a8f8ac3d034390aed887e8c7cc3b754732409cff22215` |
+| G2-7 | ratio comment truthed: 17.94/10.79/8.63 computed; faint/accent-dim corrected to AA-large only; suite 409 | 0 | `dcf970573328ce502a6f73d289215b44ec60bb567fea4034a67227d051f9b935` |

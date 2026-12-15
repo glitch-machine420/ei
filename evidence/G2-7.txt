@@ -1,0 +1,11 @@
+# G2-7
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: edit tokens.css comment; npm test
+# started: 2026-12-15T13:16:00Z
+# --- output ---
+tokens.css comment now states computed ratios (fg 17.94 / accent 10.79 / muted 8.63 on #000) and corrects the false all-AA claim: --ei-fg-faint and --ei-accent-dim documented AA-large only (fail AA normal text), decision pending owner.
+Suite 409 passed. Comment-only change (no values).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:16:00Z
