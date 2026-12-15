@@ -85,7 +85,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - [x] Library page with folder chips, date groups, tiles, takes, tiers, status dots, swipe/long-press, composer
 - [x] Hash-chained snapshot in `ei-home/library/`, tamper quarantine fail-open, internal storage
 - [x] 36 red-team cases green; device proofs and portrait/landscape screenshots
-- [ ] Live public-page fetch on device (OS TLS chain rejected on the twin; pipeline proven fake-transport)
+- [x] Live public-page fetch on device: 3 real public pages indexed (Wikipedia, Google, Apple) on 2026-12-15; example.com classifies as `tls-chain-untrusted` (server-side chain to a removed root).
 - [ ] Real browser UI share (adb SEND intents used instead)
 
 ### E4b — Library brain bridge (gated 2026-12-15)
@@ -98,7 +98,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - [x] Future set sealed (n=10) and run once: recall@3 1.000, precision@3 0.950, wrong 0.000, tokens/turn 100
 - [x] Device proof of composer scoping, attachments and citation chip opening the item
 - [ ] Sealed v1 burned by a harness bug before evaluating queries (declared; fresh sealed v2 used)
-- [ ] Live public-page fetch on device still UNVERIFIED; injection/context.v2 stay OFF (future n=10 < 30)
+- [x] Live public-page fetch on device now proven (3 pages indexed; example.com honest `tls-chain-untrusted`). injection/context.v2 stay OFF (future n=10 < 30).
 
 ### E3b — context assembler in shadow mode (gated 2026-12-15)
 - [x] CONTEXT_SPEC.md — SPEC-MISSING flagged, minimal C1–C10 defined for the owner to confirm
@@ -124,7 +124,7 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
 - Hold-out deviation: the harness runs the sealed set on every test run, so it was executed more
   than once. The file was never edited and no tuning used it; recorded in the E3a report. The E3
   hold-out is CONTAMINATED: used as repeated feedback, n=10; never a generalisation estimate.
-- E4 credit is 9 of 10: E4a+E4b gates passed; one point is withheld because a live public-page
-  fetch on device is UNVERIFIED (OS TLS rejection on the twin) and real browser share was not
+- E4 credit is 9.5 of 10: E4a+E4b gates passed; live public-page fetch now proven on device
+  (3 real pages indexed; example.com honest `tls-chain-untrusted`). Real browser share still not
   automated. Sealed v1 was consumed by a harness bug before evaluation; fresh sealed v2 n=10 ran
   once. Future set n=10 clears recall/precision but is below D-030 n≥30, so injection stays OFF.

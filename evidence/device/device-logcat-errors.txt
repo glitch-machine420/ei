@@ -1,7 +1,5 @@
 --------- beginning of main
-12-15 01:05:03.415 16304 16524 E RefreshingMediatorConfig: Config miss: $.refresh.mrec.strategy => viewable
-12-15 01:05:03.420 16304 16304 E View    : hasTransientState decremented below 0: unmatched pair of setHasTransientState calls
-12-15 01:05:03.862   683 24748 E gralloc5: Producer and consumer not identified.
-12-15 01:05:03.878   683 24748 E gralloc5: Producer and consumer not identified.
-12-15 01:05:03.883   683 24748 E gralloc5: Producer and consumer not identified.
-12-15 01:05:03.895   683 24748 E gralloc5: Producer and consumer not identified.
+12-15 10:31:52.620 31767 31767 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-15 10:31:53.660  1526  1526 E WifiHAL : Creating message to get cached scan results
+12-15 10:31:56.714  1526  1628 E WifiHAL : Creating message to get cached scan results
+12-15 10:31:57.453  1493  1554 E CHRE    : @ 433303.060: [AV] Client 3 is not found.

@@ -62,8 +62,10 @@ Because n=10 < 30, D-030's injection criteria are **not** met: memory injection 
 
 ## Honest gaps / UNVERIFIED
 
-- Live public-page fetch on device remains **UNVERIFIED** (E4a: OS rejected the TLS chain on the
-  twin's real share; indexed path proven via fake transport and the native guard proven on device).
+- Live public-page fetch on device is now **PROVEN** (D0 Task 1, 2026-12-15): 3 real public pages
+  (Wikipedia, Google, Apple) indexed on the twin; example.com classifies as `tls-chain-untrusted`
+  (server-side chain to a removed root) instead of a generic failure. Real browser UI share still
+  not automated.
 - Real browser UI share was not automated; adb `SEND text/plain` intents exercised the same
   activity.
 - USB drive round trip remains UNVERIFIED (no drive attached).

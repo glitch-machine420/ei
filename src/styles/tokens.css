@@ -1,34 +1,73 @@
-/* ei design tokens — pitch black theme.
- * Every surface, text and accent colour is a variable so additional themes
- * (E8) can be added by overriding this block under a data-theme selector.
- * Contrast: fg #EDEDED on #000000 = 17.8:1; accent #E3B25C on #000000 = 9.9:1;
- * muted #A6A6A6 on #000000 = 9.2:1. All AA or better.
+/*
+ * ei design tokens — the single source of truth for every raw value in the UI.
+ *
+ * Rules:
+ *   1. Raw colors, sizes and timings live in this file and nowhere else.
+ *   2. Component CSS consumes tokens only (plus 0, percentages, viewport
+ *      units and grid tracks, which are layout, not design values).
+ *   3. Green (ok) marks STATE only (status dots, granted/active markers).
+ *      Gold (accent) marks the ONE primary action or active navigation item
+ *      per screen. Red (danger) marks destructive actions.
+ *
+ * Hierarchy map (dark, pitch-black theme):
+ *   bg #000 → surface-1 #0A0A0A (cards/sheets) → surface-2 #141414 (inputs,
+ *   wells) → surface-hover #1A1A1A (pressed/hover fills).
+ *   Ink: #EDEDED primary → #A6A6A6 secondary → #6F6F6F tertiary.
+ *   Contrast: ink 17.8:1, accent 9.9:1, ink-2 9.2:1, ink-3 4.8:1 on bg.
+ *
+ * Additional themes (E8) override this block under a data-theme selector.
  */
 :root {
-  --ei-bg: #000000;
-  --ei-bg-raised: #0a0a0a;
-  --ei-bg-sunken: #000000;
-  --ei-surface: #111111;
-  --ei-surface-hover: #171717;
-  --ei-line: #232323;
-  --ei-line-strong: #3a3a3a;
-  --ei-fg: #ededed;
-  --ei-fg-muted: #a6a6a6;
-  --ei-fg-faint: #6f6f6f;
+  /* ---------- 1. background ---------- */
+  --ei-bg: #000000; /* app background */
+  --ei-bg-sunken: #000000; /* recessed wells (diff view) */
+
+  /* ---------- 2. surface containers ---------- */
+  --ei-surface-1: #0a0a0a; /* cards, notes, sheets — one step above bg */
+  --ei-surface-2: #141414; /* inputs, tiles, tracks — two steps above bg */
+  --ei-surface-hover: #1a1a1a; /* hover/pressed fill on any surface */
+
+  /* ---------- 3. lines and borders ---------- */
+  --ei-line: #232323; /* hairline */
+  --ei-line-strong: #3a3a3a; /* emphasized hairline */
+  --ei-bw: 1px;
+  --ei-bw-strong: 2px; /* quote/edge markers */
+
+  /* ---------- 4. ink (text hierarchy) ---------- */
+  --ei-ink: #ededed; /* primary text */
+  --ei-ink-2: #a6a6a6; /* secondary text */
+  --ei-ink-3: #6f6f6f; /* tertiary: kickers, meta, labels */
+
+  /* ---------- 5. primary accent (one focal action per screen) ---------- */
   --ei-accent: #e3b25c;
-  --ei-accent-dim: #8a6c34;
-  --ei-accent-ink: #000000;
-  --ei-danger: #ff8a7a;
-  --ei-ok: #8fd694;
-  --ei-warn: #e3b25c;
+  --ei-accent-dim: #8a6c34; /* accent borders, focus rings */
+  --ei-accent-ink: #000000; /* ink on accent fills */
 
-  --ei-radius-s: 6px;
-  --ei-radius-m: 12px;
-  --ei-radius-l: 20px;
+  /* ---------- 6. semantic status (state, never actions) ---------- */
+  --ei-ok: #8fd694; /* success / active state */
+  --ei-ok-line: color-mix(in srgb, var(--ei-ok) 30%, transparent);
+  --ei-ok-wash: color-mix(in srgb, var(--ei-ok) 10%, var(--ei-bg));
+  --ei-danger: #ff8a7a; /* destructive */
+  --ei-danger-line: color-mix(in srgb, var(--ei-danger) 30%, transparent);
+  --ei-danger-wash: color-mix(in srgb, var(--ei-danger) 10%, var(--ei-bg));
+  --ei-warn: #e3b25c; /* attention shares the accent hue by design */
 
+  /* ---------- 7. overlay ---------- */
+  --ei-backdrop: rgba(0, 0, 0, 0.75); /* every modal sheet */
+
+  /* ---------- 8. type scale (7 steps) ---------- */
+  --ei-font-2xs: 11px; /* kickers, dock labels, caps, tiers, cites */
+  --ei-font-xs: 12px; /* chips, meta, mono small, segmented control */
+  --ei-font-s: 13px; /* buttons, notes, status, crumbs, takes */
+  --ei-font-m: 14px; /* messages, item titles, rows */
+  --ei-font-body: 15px; /* base body text, inputs, provider names */
+  --ei-font-l: 16px; /* card headings */
+  --ei-font-title: 20px; /* screen titles */
   --ei-font-ui: -apple-system, "Roboto", "Segoe UI", system-ui, sans-serif;
   --ei-font-mono: ui-monospace, "SF Mono", "Roboto Mono", monospace;
 
+  /* ---------- 9. spacing scale ---------- */
+  --ei-space-0: 2px;
   --ei-space-1: 4px;
   --ei-space-2: 8px;
   --ei-space-3: 12px;
@@ -36,9 +75,47 @@
   --ei-space-5: 24px;
   --ei-space-6: 32px;
 
+  /* ---------- 10. radius ---------- */
+  --ei-radius-s: 6px;
+  --ei-radius-m: 12px;
+  --ei-radius-l: 20px;
+  --ei-radius-pill: 999px;
+  --ei-radius-circle: 50%;
+
+  /* ---------- 11. controls and layout ---------- */
+  --ei-touch: 44px; /* minimum touch target */
+  --ei-ctl: 34px; /* small controls: icon buttons, tiles */
+  --ei-icon-l: 22px; /* dock icons */
+  --ei-icon-s: 17px; /* header icons */
+  --ei-dot: 9px; /* status dots */
+  --ei-input-h: 44px; /* input minimum height */
+  --ei-composer-h: 84px; /* task textarea minimum height */
+  --ei-progress-h: 6px; /* transfer progress bar */
+  --ei-max-w: 720px; /* main column, portrait */
+  --ei-max-w-wide: 960px; /* main column, landscape */
+  --ei-sheet-w: 560px; /* modal sheet width */
+  --ei-sheet-h: 78vh; /* modal sheet max height */
+  --ei-preview-h: 320px; /* file preview max height */
+  --ei-picker-h: 260px; /* attach picker max height */
+  --ei-brand: 44px; /* header wordmark width */
+  --ei-brand-hero: 168px; /* splash wordmark width */
   --ei-dock-h: 64px;
   --ei-header-h: 56px;
 
+  /* ---------- 12. z-index ladder ---------- */
+  --ei-z-header: 5;
+  --ei-z-dock: 10;
+  --ei-z-sheet: 30;
+  --ei-z-modal: 40;
+  --ei-z-splash: 100;
+
+  /* ---------- 13. motion ---------- */
+  --ei-speed-fast: 120ms; /* card transform */
+  --ei-speed: 160ms; /* progress */
+  --ei-speed-slow: 260ms; /* splash fade */
+  --ei-ease: ease;
+
+  /* ---------- 14. safe areas ---------- */
   --ei-safe-top: env(safe-area-inset-top, 0px);
   --ei-safe-bottom: env(safe-area-inset-bottom, 0px);
 
