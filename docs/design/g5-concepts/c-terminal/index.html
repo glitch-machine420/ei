@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset="utf-8"><title>C — Terminal Grid (Brutalist Console) — G5 concepts</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;color:#eee;font-family:system-ui;padding:32px}
+h1.page{font-size:20px;margin-bottom:4px} .sub{opacity:.7;margin-bottom:24px;max-width:900px}
+.frames{display:flex;flex-wrap:wrap;gap:28px}
+.frame{width:360px;height:780px;border:1px solid #333;border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:var(--body)}
+.frame .cap{position:absolute;top:-22px;left:4px;font-size:12px;color:#999}
+.wrap{position:relative;margin-top:22px}
+.statusbar{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+.hdr{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.hdr .t{font-family:var(--display);font-size:19px;font-weight:700;flex:1}
+.chip{font-family:var(--mono);font-size:11px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--pill);color:var(--muted);min-height:28px;display:inline-flex;align-items:center}
+.chip.ok{color:var(--ok);border-color:var(--ok)} .chip.warn{color:var(--warn);border-color:var(--warn)} .chip.bad{color:var(--danger);border-color:var(--danger)}
+.iconbtn{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--rs);color:var(--fg);background:var(--surface);font-size:17px}
+.body{flex:1;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:var(--rm);padding:14px}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.mut{color:var(--muted)} .faint{color:var(--faint)} .mono{font-family:var(--mono)}
+.btn{min-height:48px;padding:0 18px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.dan{background:var(--danger);color:#1c0a08;border-color:var(--danger);font-weight:700}
+.btn.ghost{background:transparent}
+.diff{font-family:var(--mono);font-size:12.5px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:var(--rs);padding:10px;white-space:pre;overflow:hidden}
+.add{color:var(--ok)} .del{color:var(--danger)} .ctx{color:var(--muted)}
+.dod li{list-style:none;display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.box{width:20px;height:20px;border:1.5px solid var(--faint);border-radius:5px;display:grid;place-items:center;font-size:13px;flex:none}
+.box.done{border-color:var(--ok);color:var(--ok)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);min-height:48px}
+.tile{width:40px;height:40px;flex:none;border-radius:var(--rs);background:var(--surface2);display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--accent)}
+.sheetwrap{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}
+.sheet{background:var(--raised);border:1px solid var(--line);border-bottom:none;border-radius:var(--rl) var(--rl) 0 0;padding:16px;width:100%}
+.composer{border-top:1px solid var(--line);padding:12px 16px;background:var(--raised)}
+textarea.fake{width:100%;min-height:52px;border:1px solid var(--line);border-radius:var(--rm);background:var(--surface);color:var(--muted);padding:12px;font-family:var(--body);font-size:15px}
+/* dock variants */
+.dock{display:flex;border-top:1px solid var(--line);background:var(--raised);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.dock a{flex:1;text-align:center;font-size:11px;color:var(--faint);text-decoration:none;padding:8px 0 4px;border-radius:var(--rs)}
+.dock a.on{color:var(--fg)} .dock a.on b{color:var(--accent)}
+.dock-pill{margin:0 14px 14px;border:1px solid var(--line);border-radius:999px;background:var(--raised);padding:8px}
+.dock-pill a{border-radius:999px}
+.orb{width:58px;height:58px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:24px;margin:-22px auto 0;border:2px solid var(--bg)}
+.segtabs{display:flex;border-bottom:1px solid var(--line)}
+.segtabs a{flex:1;text-align:center;padding:13px 2px;font-family:var(--mono);font-size:12px;color:var(--faint);text-decoration:none;border-right:1px solid var(--line)}
+.segtabs a.on{color:var(--fg);background:var(--surface);box-shadow:inset 0 -3px 0 var(--accent)}
+.gridcard{border:1px solid var(--line);background:var(--raised);padding:12px}
+.journalcard{border-left:4px solid var(--accent);background:var(--raised);border-radius:var(--rm);padding:16px}
+.tickcard{position:relative}
+.statusstrip{display:flex;gap:14px;padding:8px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.skel{height:14px;border-radius:4px;background:var(--surface2);margin:8px 0}
+.switch{width:52px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);position:relative;flex:none}
+.switch::after{content:'';position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--faint)}
+.switch.on::after{left:22px;background:var(--accent)}
+</style></head>
+<body><h1 class="page">C — Terminal Grid (Brutalist Console)</h1><div class="sub">A hacker control room: visible grid lines, square corners, mono everywhere, top segmented tabs. Zero decoration — structure is the aesthetic. For owners who trust density and distrust chrome. Frames are static concepts (390px-class phone, 48dp targets, states per Blueprint 1F). Tokens + computed contrast: tokens.md in this folder.</div>
+<div class="frames"><div class="wrap"><div class="cap">Home — populated + first-run note</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">evolving intelligence</span><span class="chip">gen 0</span><span class="iconbtn">⚙</span></div>
+    <div class="body">
+      <div style="font-family:var(--display);font-size:27px;line-height:1.25;font-weight:700">An agent that gets <span style="color:var(--accent)">measurably better</span> from your use of it.</div>
+      <div class="gridcard"><div class="kick">Today in the control room</div>
+        <div style="font-size:26px;font-weight:700;margin-top:8px">3 runs · 1 library source · 0 mistakes repeated</div>
+        <div class="mut" style="font-size:14px;margin-top:6px">Memory is recording decisions only. Nothing is injected yet — say so plainly, always.</div></div>
+      <div class="gridcard"><div class="kick">Latest</div>
+        <div class="row"><span class="tile">E</span><div style="flex:1"><b>Example Domain</b><div class="faint" style="font-size:12px">indexed · proof take one</div></div><span class="chip ok">ESTABLISHED</span></div>
+        <div class="row"><span class="tile">A</span><div style="flex:1"><b>Apple — environment</b><div class="faint" style="font-size:12px">indexed · official</div></div><span class="chip">UNRATED</span></div>
+      </div>
+      <div class="gridcard"><div class="kick">First run</div><div class="mut" style="font-size:14px;margin-top:6px">No provider yet. Add one in Settings — your key stays on this phone.</div>
+      <div style="margin-top:10px"><span class="btn pri">Add a provider</span></div></div>
+    </div><nav class="segtabs"><a class="on" href="#">HOME</a><a class="" href="#">FILES</a><a class="" href="#">SPARK</a><a class="" href="#">LIBRARY</a><a class="" href="#">BUILD</a></nav></div></div>
+<div class="wrap"><div class="cap">Spark — populated run (plan + diff + DoD)</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">Spark</span><span class="chip ok">mock · demo</span><span class="iconbtn">⚙</span></div>
+    <div class="body">
+      <div><div class="kick">You</div><div style="font-size:15px;margin-top:4px">Create a greeting file and verify it.</div></div>
+      <div><div class="kick">ei</div><div style="font-size:15px;margin-top:4px">I will create one small file, then machine-verify it. The write stays proposed until you approve.</div></div>
+      <div class="gridcard"><div class="kick">Plan</div>
+        <div style="margin-top:8px;font-size:15px"><b>1.</b> Propose <span class="mono">hello.txt</span> containing a greeting</div>
+        <div style="font-size:15px"><b>2.</b> Verify content after approval</div>
+        <div style="display:flex;gap:10px;margin-top:12px"><span class="btn pri">Approve plan</span><span class="btn ghost">Reject</span></div></div>
+      <div class="gridcard"><div class="kick">Proposed write · hello.txt</div>
+        <div class="diff" style="margin-top:8px"><span class="ctx">@@ -0,0 +1 @@</span>
+<span class="add">+hello from ei</span></div>
+        <div style="display:flex;gap:10px;margin-top:12px"><span class="btn pri">Approve &amp; apply</span><span class="btn ghost">Reject</span></div></div>
+      <div class="gridcard"><div class="kick">Definition of done</div><ul class="dod" style="margin-top:6px">
+        <li><span class="box done">✓</span> Plan approved by owner</li>
+        <li><span class="box"></span> Change applied from an approved diff</li>
+        <li><span class="box"></span> Verified by machine check</li></ul></div>
+    </div>
+    <div class="composer"><textarea class="fake">Ask ei to do something…</textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="chip">📎 Library</span><span class="btn pri">Run</span></div></div>
+    <nav class="segtabs"><a class="" href="#">HOME</a><a class="" href="#">FILES</a><a class="on" href="#">SPARK</a><a class="" href="#">LIBRARY</a><a class="" href="#">BUILD</a></nav></div></div>
+<div class="wrap"><div class="cap">Spark — busy (progress + budget + stop)</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">Spark</span><span class="chip warn">running</span><span class="iconbtn">⚙</span></div>
+    <div class="body">
+      <div><div class="kick">You</div><div style="font-size:15px;margin-top:4px">Summarise the solar-system page into my folder.</div></div>
+      <div class="gridcard"><div class="kick">Running · 00:42</div>
+        <div class="skel" style="width:82%"></div><div class="skel" style="width:64%"></div><div class="skel" style="width:71%"></div>
+        <div class="mono faint" style="font-size:12px;margin-top:8px">step 2 of 4 · searching library · nothing written yet</div></div>
+      <div class="card" style="border-color:var(--warn)"><div class="kick" style="color:var(--warn)">Budget</div>
+        <div style="font-size:14px;margin-top:6px">Task budget 62% used · daily 18% · hard cap enforced on-device</div></div>
+    </div>
+    <div class="composer"><div style="display:flex;justify-content:space-between;align-items:center"><span class="chip warn">working…</span><span class="btn dan">Stop run</span></div></div>
+    <nav class="segtabs"><a class="" href="#">HOME</a><a class="" href="#">FILES</a><a class="on" href="#">SPARK</a><a class="" href="#">LIBRARY</a><a class="" href="#">BUILD</a></nav></div></div>
+<div class="wrap"><div class="cap">Spark — error (calm, specific, recoverable)</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">Spark</span><span class="chip">gen 0</span><span class="iconbtn">⚙</span></div>
+    <div class="body">
+      <div class="card" style="border-color:var(--danger)"><div class="kick" style="color:var(--danger)">Run stopped safely</div>
+        <div style="font-size:15px;margin-top:8px"><b>The provider rejected the key.</b></div>
+        <div class="mut" style="font-size:14px;margin-top:6px">Nothing was sent further and no files changed. Check the key in Settings → Providers, or pick another model.</div>
+        <div style="display:flex;gap:10px;margin-top:12px"><span class="btn pri">Open provider settings</span><span class="btn ghost">Retry</span></div></div>
+      <div class="gridcard"><div class="kick">What happened</div>
+        <div class="mono" style="font-size:12.5px;margin-top:8px;line-height:1.6">validate · anthropic · HTTP 401<br>fingerprint · sk-•••4f2a (masked)<br>writes proposed · 0 · applied · 0</div></div>
+    </div>
+    <div class="composer"><textarea class="fake">Ask ei to do something…</textarea>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px"><span class="btn pri">Run</span></div></div>
+    <nav class="segtabs"><a class="" href="#">HOME</a><a class="" href="#">FILES</a><a class="on" href="#">SPARK</a><a class="" href="#">LIBRARY</a><a class="" href="#">BUILD</a></nav></div></div>
+<div class="wrap"><div class="cap">Library — list + one failing item</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">Library</span><span class="chip">General</span><span class="iconbtn">⚙</span></div>
+    <div class="body">
+      <div style="display:flex;gap:8px"><span class="chip ok">All</span><span class="chip">General</span><span class="chip">Reading</span><span class="chip">＋ Folder</span></div>
+      <div class="gridcard"><div class="kick">Today</div>
+        <div class="row"><span class="tile">E</span><div style="flex:1"><b>Example Domain</b><div class="faint" style="font-size:12px">example.com · indexed</div><div style="font-size:14px;margin-top:2px">“proof take one”</div></div><span class="dot" style="background:var(--ok)"></span></div>
+        <div class="row"><span class="tile">A</span><div style="flex:1"><b>Apple — Environment</b><div class="faint" style="font-size:12px">apple.com · indexed</div><div style="font-size:14px;margin-top:2px">“proof take two”</div></div><span class="dot" style="background:var(--ok)"></span></div>
+        <div class="row" style="border-bottom:none"><span class="tile">N</span><div style="flex:1"><b>Nightwire story</b><div class="faint" style="font-size:12px">nightwire.example · TLS chain untrusted</div>
+        <div style="display:flex;gap:10px;margin-top:8px"><span class="btn pri">Retry fetch</span><span class="btn ghost">Save metadata only</span></div></div><span class="dot" style="background:var(--danger)"></span></div>
+      </div>
+      <div class="gridcard"><div class="kick">Yesterday</div>
+        <div class="row" style="border-bottom:none"><span class="tile">W</span><div style="flex:1"><b>Wikipedia — Solar System</b><div class="faint" style="font-size:12px">en.wikipedia.org · indexed · established</div></div><span class="dot" style="background:var(--ok)"></span></div></div>
+    </div><nav class="segtabs"><a class="" href="#">HOME</a><a class="" href="#">FILES</a><a class="" href="#">SPARK</a><a class="on" href="#">LIBRARY</a><a class="" href="#">BUILD</a></nav></div></div>
+<div class="wrap"><div class="cap">Files — list + root-warning</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">Files</span><span class="chip">gen 0</span><span class="iconbtn">⚙</span></div>
+    <div class="body">
+      <div class="card" style="border-color:var(--warn)"><div class="kick" style="color:var(--warn)">Broad root in use</div>
+        <div style="font-size:14px;margin-top:6px">ei keeps its own files in <span class="mono">ei-home</span> inside this folder. Nothing outside it is touched.</div>
+        <div style="display:flex;gap:10px;margin-top:10px"><span class="btn pri">Understood</span><span class="btn ghost">Choose narrower</span></div></div>
+      <div class="mono" style="font-size:13px;color:var(--muted)">Documents / ei-home / drafts</div>
+      <div class="gridcard"><div class="kick">Folder</div>
+        <div class="row"><span class="tile">▸</span><div style="flex:1"><b>research</b><div class="faint" style="font-size:12px">folder</div></div><span class="chip">copy</span><span class="chip">move</span></div>
+        <div class="row"><span class="tile">·</span><div style="flex:1"><b class="mono" style="font-size:13.5px">notes.txt</b><div class="faint" style="font-size:12px">9.1 KB</div></div><span class="chip">copy</span><span class="chip">move</span></div>
+        <div class="row" style="border-bottom:none"><span class="tile">·</span><div style="flex:1"><b class="mono" style="font-size:13.5px">engine.txt</b><div class="faint" style="font-size:12px">9.1 KB</div></div><span class="chip">copy</span><span class="chip">move</span></div>
+      </div>
+      <div style="display:flex;gap:10px"><span class="btn">New folder</span><span class="btn ghost">Trash (2)</span></div>
+    </div><nav class="segtabs"><a class="" href="#">HOME</a><a class="on" href="#">FILES</a><a class="" href="#">SPARK</a><a class="" href="#">LIBRARY</a><a class="" href="#">BUILD</a></nav></div></div>
+<div class="wrap"><div class="cap">Settings sheet — open (providers)</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">Home</span><span class="chip">gen 0</span><span class="iconbtn">⚙</span></div>
+    <div class="body" style="filter:brightness(.55)"><div style="font-size:24px;font-family:var(--display);font-weight:700">evolving intelligence</div></div>
+    <div class="sheetwrap"><div class="sheet"><div class="kick">Settings · Providers</div>
+      <div class="row"><span class="tile">O</span><div style="flex:1"><b>OpenAI</b><div class="faint" style="font-size:12px">openai · key saved ····9f2a · gpt-5</div></div><span class="chip ok">valid</span></div>
+      <div class="row"><span class="tile">A</span><div style="flex:1"><b>Anthropic</b><div class="faint" style="font-size:12px">anthropic · no key</div></div><span class="chip warn">needs key</span></div>
+      <div class="row"><span class="tile">+</span><div style="flex:1"><b>Add a provider</b><div class="faint" style="font-size:12px">25+ presets · guided custom</div></div></div>
+      <div class="row" style="border-bottom:none"><span class="tile">◍</span><div style="flex:1"><b>Brain &amp; memory</b><div class="faint" style="font-size:12px">recording · granted · 4 records</div></div><span class="switch on"></span></div>
+      <div style="display:flex;gap:10px;margin-top:14px"><span class="btn pri" style="flex:1">Add provider</span><span class="btn ghost">Close</span></div>
+    </div></div></div></div>
+<div class="wrap"><div class="cap">Settings — destructive confirm (backdrop-safe)</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">Home</span><span class="chip">gen 0</span><span class="iconbtn">⚙</span></div>
+    <div class="body" style="filter:brightness(.55)"><div style="font-size:24px;font-family:var(--display);font-weight:700">evolving intelligence</div></div>
+    <div class="sheetwrap"><div class="sheet" style="border-color:var(--danger)"><div class="kick" style="color:var(--danger)">Delete provider</div>
+      <div style="font-size:16px;margin-top:10px">Delete <b>Anthropic</b> and its stored key?</div>
+      <div class="mut" style="font-size:14px;margin-top:6px">The saved key is destroyed and the model cache cleared. This cannot be undone. Back or Escape cancels — nothing happens until you confirm.</div>
+      <div style="display:flex;gap:10px;margin-top:16px"><span class="btn dan" style="flex:1">Delete for good</span><span class="btn ghost">Keep it</span></div>
+    </div></div></div></div>
+<div class="wrap"><div class="cap">States — splash / empty / denied / consent / offline / loading</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">States</span><span class="chip">gen 0</span><span class="iconbtn">⚙</span></div>
+    <div class="body">
+      <div class="gridcard"><div class="kick">Splash + first-run</div><div style="font-family:var(--display);font-size:26px;font-weight:800;margin-top:6px">ei</div><div class="mut" style="font-size:13px">No provider yet — honest empty state, one clear next step.</div></div>
+      <div class="gridcard"><div class="kick">Library empty</div><div class="mut" style="font-size:14px;margin-top:6px">No links here yet. Share a link from any app or paste one below.</div></div>
+      <div class="gridcard"><div class="kick">Files · no root (denied)</div><div style="font-size:14px;margin-top:6px"><b>Choose a root folder.</b> ei works inside exactly one folder.</div><div style="margin-top:10px"><span class="btn pri">Choose folder</span></div></div>
+      <div class="gridcard"><div class="kick">Brain · consent</div><div class="row" style="border:none"><span style="flex:1;font-size:14px">Recording is <b>off</b></span><span class="switch"></span></div><div class="faint" style="font-size:12px">Nothing is stored while off. Turn on to record decisions.</div></div>
+      <div class="card" style="border-color:var(--warn)"><div class="kick" style="color:var(--warn)">Offline</div><div style="font-size:14px;margin-top:6px">Library and files still work. Runs wait for a connection — nothing is sent.</div></div>
+      <div class="gridcard"><div class="kick">Loading</div><div class="skel" style="width:88%"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:79%"></div></div>
+    </div><nav class="segtabs"><a class="on" href="#">HOME</a><a class="" href="#">FILES</a><a class="" href="#">SPARK</a><a class="" href="#">LIBRARY</a><a class="" href="#">BUILD</a></nav></div></div>
+<div class="wrap"><div class="cap">Design system sheet</div><div class="frame" style="--bg:#0a0a0b;--raised:#111113;--surface:#17171a;--surface2:#1f1f23;--line:#2a2a2e;--fg:#e8e8e8;--muted:#a3a3a3;--faint:#8a8a8a;--accent:#a78bfa;--accent-ink:#17102e;--ok:#7ee787;--warn:#e3b341;--danger:#ff7b72;--display:ui-monospace, 'SF Mono', Menlo, monospace;--body:ui-monospace, 'SF Mono', Menlo, monospace;--mono:ui-monospace, 'SF Mono', Menlo, monospace;--rs:0px;--rm:2px;--rl:4px;--pill:999px"><div class="statusbar"><span>9:41</span><span>5G ▰▰▰▱ 🔋</span></div><div class="hdr"><span style="font-family:var(--display);font-weight:800;font-size:21px">ei</span><span class="t">System</span><span class="chip">gen 0</span><span class="iconbtn">⚙</span></div>
+    <div class="body">
+      <div class="gridcard"><div class="kick">Palette</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><div style="flex:1;min-width:64px"><div style="height:44px;border-radius:var(--rs);background:#0a0a0b;border:1px solid var(--line)"></div><div class="mono" style="font-size:10.5px;margin-top:4px">--ei-bg<br>#0a0a0b</div></div><div style="flex:1;min-width:64px"><div style="height:44px;border-radius:var(--rs);background:#111113;border:1px solid var(--line)"></div><div class="mono" style="font-size:10.5px;margin-top:4px">--ei-raised<br>#111113</div></div><div style="flex:1;min-width:64px"><div style="height:44px;border-radius:var(--rs);background:#17171a;border:1px solid var(--line)"></div><div class="mono" style="font-size:10.5px;margin-top:4px">--ei-surface<br>#17171a</div></div><div style="flex:1;min-width:64px"><div style="height:44px;border-radius:var(--rs);background:#a78bfa;border:1px solid var(--line)"></div><div class="mono" style="font-size:10.5px;margin-top:4px">--ei-accent<br>#a78bfa</div></div><div style="flex:1;min-width:64px"><div style="height:44px;border-radius:var(--rs);background:#7ee787;border:1px solid var(--line)"></div><div class="mono" style="font-size:10.5px;margin-top:4px">--ei-ok<br>#7ee787</div></div><div style="flex:1;min-width:64px"><div style="height:44px;border-radius:var(--rs);background:#e3b341;border:1px solid var(--line)"></div><div class="mono" style="font-size:10.5px;margin-top:4px">--ei-warn<br>#e3b341</div></div><div style="flex:1;min-width:64px"><div style="height:44px;border-radius:var(--rs);background:#ff7b72;border:1px solid var(--line)"></div><div class="mono" style="font-size:10.5px;margin-top:4px">--ei-danger<br>#ff7b72</div></div><div style="flex:1;min-width:64px"><div style="height:44px;border-radius:var(--rs);background:#e8e8e8;border:1px solid var(--line)"></div><div class="mono" style="font-size:10.5px;margin-top:4px">--ei-fg<br>#e8e8e8</div></div></div></div>
+      <div class="gridcard"><div class="kick">Type scale</div>
+        <div style="font-family:var(--display);font-size:28px;font-weight:700;margin-top:8px">Display 28</div>
+        <div style="font-size:20px;font-weight:600">Title 20</div>
+        <div style="font-size:16px;font-weight:600">Heading 16</div>
+        <div style="font-size:15px">Body 15 — messages and rows</div>
+        <div style="font-size:13px;color:var(--muted)">Small 13 — meta text</div>
+        <div class="kick" style="margin-top:6px">Micro 11 · mono/data 12 · diffs &amp; paths in mono</div></div>
+      <div class="gridcard"><div class="kick">Spacing · radius · targets</div>
+        <div class="mono" style="font-size:12.5px;margin-top:8px;line-height:1.8">space 4·8·12·16·24·32·48<br>radius s 0px · m 2px · l 4px<br>touch ≥48dp · scrim rgba(0,0,0,.6)<br>motion ≤200ms ease-out · reduced-motion: off</div></div>
+    </div><nav class="segtabs"><a class="on" href="#">HOME</a><a class="" href="#">FILES</a><a class="" href="#">SPARK</a><a class="" href="#">LIBRARY</a><a class="" href="#">BUILD</a></nav></div></div></div></body></html>
