@@ -152,3 +152,4 @@
 | D0-006 | `npx vitest run tests/real-provider-fixtures.test.ts` | 0 | `e43c30547fbbedf87a8bae9a57978e63672fd7b7613e4e7d02049fd822d487ea` |
 | D0-007 | `git stash branch parked/d0-device-evidence stash@{0}` + commit 4 evidence files; tree==stash tree; stash list empty | 0 | `aa33ef4775bb29788cab5b4af41d208afad143a562eedaaa34d5053aadf67fee` |
 | D0-008 | read-only verification: HEAD 62f45e4 phase/d0-foundation clean, 12 tags, 1 stash at start ($DEVICE omitted), installed sha a73f91e8==artifact eef6c75, npm test 373/373, tsc OK | 0 | `d8e97933ad25f6ed67e0358223d921359cb0f3d8dba960b09fd85c33385b3f1a` |
+| D0-009 | gh device flow as glitch-machine420 (active), repo visible private, push --all + --tags, ls-remote verified (no force; artifacts/ never pushed) | 0 | `df1996cffb264549b9971acc47bf9892400d081980344cc97f8c5edbeaf6c6f2` |
