@@ -32,12 +32,20 @@ Task 4 (tokens) — DONE (uncommitted refactor was present; now committed):
 - `src/styles/tokens.css` + component CSS migrated to token-only values; all
   used tokens defined; build passes.
 
+## Done in D0 (B-series)
+
+- B1: origin added (https://github.com/glitch-machine420/ei). PUSH BLOCKED: repo does not exist (404); gh authenticated as zerocopies. Owner must create/provide repo. No history rewrite (D-036). History contains phone IP 192.168.1.168 in docs/inherited/think_tank/REPORT_ATTACH_3.md (accepted).
+- B2: real provider fixtures captured (openai 401, anthropic 401, gemini 400, openrouter 200/470 models). parseModels passes all; no parser fix needed. OpenRouter device "malformed" was transport/bridge, not parser.
+- B3: trust-store discrimination. Android 17 / patch 2026-12-05 / sdk 37. Device store has needed roots (USERTrust ECC/RSA, GlobalSign R3/R5/E46/R46, SSL.com 2022, Sectigo R46/E46). openssl verifies all 5 chains OK against device store. Conclusion: platform path-building limit (Conscrypt), not stale store. AAA root absent but alternative valid path exists.
+- B4: token refactor originated as uncommitted work swept into commit 1e23c1b ("Keep token refactor"). Reverted in 9b743e3.
+- B5: docs/ei/ui/baseline/ created with SCREENSHOTS.md + CONTROLS.md.
+
 ## Not done in D0
 
-- Task 2: UI inventory (no doc yet).
-- Task 3: UI contract + facade (no doc yet).
-- Gate D0, tag, bundle, report, PASTE_TO_CLAUDE.md.
-- Remote add/push (origin not configured).
+- B6: UI contract + facade (Task 3): screen-by-screen migration, one commit each, zero pixel-diff.
+- B7: tokens redo (Task 4) after B6.
+- Gate D0, tag gate-d0, bundle, report, PASTE_TO_CLAUDE.md.
+- Push (blocked on repo).
 
 ## Next task
 
