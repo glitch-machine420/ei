@@ -168,3 +168,4 @@
 | U0-004 | T4 features/gaps: musts = real adapter+workspace, budgets, activity feed+undo, risk tiers, seed packets, deterministic capture | 0 | `ef9b8a4962c1a5b7b504468d2ba34535094eed94138cab32e355f8269e9b84d5` |
 | V-001 | model meta/muse-ember-1.1:free (context not exposed); owner rulings recorded D-042 | 0 | `bc2799ff2bebe94c33d4b38ca159978e7ba31d350583cb65c85c1dbd62f2880e` |
 | V-002 | remote: stub main renamed to archive/stub-main (preserved), main now gate line 7268de4 + default; phase branches kept; no force | 0 | `28d4693816ca6aa538bbcb423fc337c19398e55b36eba184fc40fd40903f3b8d` |
+| V-003 | V3 device proof: native SSE transport (openai-chat/tool/anthropic/gemini/bigstream) vs fake server all ok; host real-provider tests 12/12 | 0 | `914c46ca502acc8e346b61c22e35cc6910e8c8e9a6271a469b032567d38a2925` |

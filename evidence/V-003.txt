@@ -1,0 +1,101 @@
+# V-003
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: bash scripts/android-build.sh; bash scripts/device-install.sh d0-v3; node scripts/fake-provider.mjs 8787 + adb reverse; bash scripts/device-check.sh scripts/checks/d0-v3-stream-device.js; npx vitest run tests/real-provider.test.ts
+# started: 2026-12-15T11:50:47Z
+# --- output ---
+built ei-twin-df071d5c709d.apk sha 906b4c854a53130f5da7b3d723b8566d20d4d000b06270219285d5a43476dbc4 installed sha identical; fake server /stream* routes via adb reverse; host tests tests/real-provider.test.ts 12/12 (dialects, tool, retry, cancel, midstream, big, 401, budget refuse/record); full suite green before commit.
+--- device output ---
+device: $DEVICE
+{
+ "hasRunChat": true,
+ "results": [
+  {
+   "label": "openai-chat",
+   "ok": true,
+   "reply": {
+    "message": "Hello from fake streaming",
+    "messageLength": 25,
+    "toolCalls": null,
+    "hasPlan": false
+   },
+   "usage": {
+    "input": 11,
+    "output": 7,
+    "estimated": false
+   }
+  },
+  {
+   "label": "openai-tool",
+   "ok": true,
+   "reply": {
+    "message": "（empty reply）",
+    "messageLength": 13,
+    "toolCalls": [
+     {
+      "id": "call_1",
+      "name": "library_search",
+      "args": {
+       "query": "election"
+      }
+     }
+    ],
+    "hasPlan": false
+   },
+   "usage": {
+    "input": 20,
+    "output": 9,
+    "estimated": false
+   }
+  },
+  {
+   "label": "anthropic",
+   "ok": true,
+   "reply": {
+    "message": "Anthropic fake reply",
+    "messageLength": 20,
+    "toolCalls": null,
+    "hasPlan": false
+   },
+   "usage": {
+    "input": 13,
+    "output": 4,
+    "estimated": false
+   }
+  },
+  {
+   "label": "gemini",
+   "ok": true,
+   "reply": {
+    "message": "Gemini fake reply",
+    "messageLength": 17,
+    "toolCalls": null,
+    "hasPlan": false
+   },
+   "usage": {
+    "input": 9,
+    "output": 6,
+    "estimated": false
+   }
+  },
+  {
+   "label": "bigstream",
+   "ok": true,
+   "reply": {
+    "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "messageLength": 2000,
+    "toolCalls": null,
+    "hasPlan": false
+   },
+   "usage": {
+    "input": 765,
+    "output": 500,
+    "estimated": true
+   }
+  }
+ ]
+}
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T11:50:47Z
