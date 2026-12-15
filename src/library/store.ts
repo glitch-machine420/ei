@@ -143,6 +143,30 @@ export class LibraryStore {
   private readonly storage: LibraryStorage;
   private readonly now: () => Date;
   private loadReason: string | null = null;
+  private readonly listeners = new Set<() => void>();
+
+  /**
+   * G3: synchronous change notification. Fires once per mutation (every
+   * mutating method ends in persist(), which notifies after writing).
+   * Subscriber errors are isolated: a throwing listener never reaches
+   * store internals or other listeners.
+   */
+  subscribe(fn: () => void): () => void {
+    this.listeners.add(fn);
+    return () => {
+      this.listeners.delete(fn);
+    };
+  }
+
+  private notify(): void {
+    for (const fn of [...this.listeners]) {
+      try {
+        fn();
+      } catch {
+        /* isolate subscriber errors from the store */
+      }
+    }
+  }
 
   constructor(opts: { storage?: LibraryStorage; now?: () => Date } = {}) {
     this.storage = opts.storage ?? defaultLibraryStorage();
@@ -179,6 +203,7 @@ export class LibraryStore {
     } catch {
       /* quota/full storage must not crash the library UI */
     }
+    this.notify();
   }
 
   loadStateReason(): string | null {

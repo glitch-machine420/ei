@@ -1,0 +1,11 @@
+# G3-1
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npx vitest run tests/store-subscribe.test.ts; npm test; tsc
+# started: 2026-12-15T13:30:44Z
+# --- output ---
+LibraryStore.subscribe(fn)->unsubscribe; notify() at end of persist() (every mutation persists exactly once): synchronous, per-subscriber try/catch isolation.
+tests/store-subscribe.test.ts (library section): fires once per mutation (addLink/setTake/addFolder/moveItem/markFetching/applyFetchOutcome/setTier/setMetadataOnly/setLastFolder/deleteItem), throwing listener isolated + unsubscribe works, 25 chained actions = 25 notifications (no loops). Full suite 412 passed, tsc clean.
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:30:44Z
