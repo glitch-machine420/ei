@@ -1,0 +1,51 @@
+# D0-012
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/d0-library-large-device.js
+# started: 2026-12-15T10:57:00Z
+# --- output ---
+host sizes: Solar_System 1897832 bytes; List_of_highest-grossing_films 2256391 bytes; Gutenberg attempts failed tls-chain-untrusted (known D0 Task-1 chain issue, not cap)
+device: $DEVICE
+{
+ "hasLibraryHook": true,
+ "nearCapSimulated": {
+  "bodyBytes": 1900000,
+  "outcomeStatus": "indexed",
+  "itemStatus": "indexed",
+  "excerptHasMarker": true
+ },
+ "overCapSimulated": {
+  "bodyBytes": 2200000,
+  "outcomeStatus": "failed",
+  "outcomeReason": "body exceeds 2 MB",
+  "itemStatus": "failed",
+  "itemReason": "body exceeds 2 MB"
+ },
+ "realNear": {
+  "url": "https://en.wikipedia.org/wiki/Solar_System",
+  "id": "lib-0003",
+  "status": "indexed",
+  "error": null,
+  "title": "Solar System - Wikipedia",
+  "excerptBytes": 8993
+ },
+ "realOver": {
+  "url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+  "id": "lib-0004",
+  "status": "failed",
+  "error": "body exceeds 2 MB",
+  "title": null,
+  "excerptBytes": 0
+ },
+ "counts": {
+  "total": 4,
+  "indexed": 2,
+  "pending": 0,
+  "failed": 2,
+  "private": 0,
+  "metadataOnly": 0
+ }
+}
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T10:56:23Z

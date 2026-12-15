@@ -20,6 +20,26 @@
  *   /gemini/v1beta/models 200 Gemini-shaped body
  */
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
+
+// D0 C2 regression body: >= 1.5 MB valid OpenAI-style models list (the real
+// OpenRouter list is ~936 KB; this proves the transport does not stop at the
+// old 512 KB cap). Deterministic: same bytes every run.
+function buildBigBody() {
+  const data = [];
+  for (let i = 0; i < 16000; i++) {
+    data.push({ id: `fake-model-${String(i).padStart(6, '0')}`, object: 'model' });
+  }
+  let body = JSON.stringify({ object: 'list', data });
+  const padTarget = 1650000;
+  if (body.length < padTarget) {
+    const padLen = padTarget - body.length - 32;
+    body = JSON.stringify({ object: 'list', data, pad: 'p'.repeat(Math.max(0, padLen)) });
+  }
+  return body;
+}
+const BIG_BODY = buildBigBody();
+const BIG_SHA256 = createHash('sha256').update(BIG_BODY).digest('hex');
 
 const port = Number(process.argv[2] ?? 8787);
 
@@ -62,6 +82,7 @@ const server = createServer(async (req, res) => {
   };
 
   const p = url.pathname;
+  if (p.startsWith('/big/')) return send(200, BIG_BODY);
   if (p.startsWith('/ok/')) return send(200, { object: 'list', data: MODELS });
   if (p.startsWith('/gemini/')) {
     return send(200, {
@@ -90,4 +111,5 @@ const server = createServer(async (req, res) => {
 
 server.listen(port, '127.0.0.1', () => {
   console.log(`fake provider listening on http://127.0.0.1:${port}`);
+  console.log(`big-body bytes=${Buffer.byteLength(BIG_BODY)} sha256=${BIG_SHA256}`);
 });

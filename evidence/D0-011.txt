@@ -1,0 +1,29 @@
+# D0-011
+# cwd: /home/prp/Downloads/ei
+# cmd: node scripts/fake-provider.mjs 8787 + adb reverse tcp:8787 + bash scripts/device-check.sh scripts/checks/d0-bigbody-device.js
+# started: 2026-12-15T10:55:00Z
+# --- output ---
+host curl /big/models: 1649977 bytes sha256 4217ee50970c2041386b62954f456a1ec01593e4495f8aea96bf95921ac25de5
+device: $DEVICE
+{
+ "hasProvidersHook": true,
+ "validate": {
+  "state": "valid",
+  "statusClass": "2xx",
+  "httpStatus": 200,
+  "message": "16000 models available",
+  "modelsCount": 16000,
+  "firstModel": "fake-model-000000",
+  "lastModel": "fake-model-015999"
+ },
+ "raw": {
+  "status": 200,
+  "truncated": false,
+  "jsBodyBytes": 1649977,
+  "jsBodySha256": "4217ee50970c2041386b62954f456a1ec01593e4495f8aea96bf95921ac25de5"
+ }
+}
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T10:56:23Z

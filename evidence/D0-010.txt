@@ -1,0 +1,60 @@
+# D0-010
+# cwd: /home/prp/Downloads/ei
+# cmd: bash scripts/device-check.sh scripts/checks/d0-providers-device.js + curl https://openrouter.ai/api/v1/models
+# started: 2026-12-15T10:54:00Z
+# --- output ---
+host curl same-moment: HTTP 200 936209 bytes sha256 85b5e5c5b779f02ac3ff9ce8f084edd653b2bff136f92653782f615f0c947220
+device: $DEVICE
+{
+ "hasProvidersHook": true,
+ "results": [
+  {
+   "kind": "openai",
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "httpStatus": 401,
+   "providerErrorType": "invalid_request_error",
+   "message": "Incorrect API key provided: [probe-key-echo-masked-by-provider]. You can find your API key at https://platform.openai.com/account/api-keys.",
+   "modelsCount": 0
+  },
+  {
+   "kind": "anthropic",
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "httpStatus": 401,
+   "providerErrorType": "authentication_error",
+   "message": "invalid x-api-key",
+   "modelsCount": 0
+  },
+  {
+   "kind": "gemini",
+   "state": "bad-key",
+   "statusClass": "4xx",
+   "httpStatus": 400,
+   "providerErrorType": "INVALID_ARGUMENT",
+   "message": "API key not valid. Please pass a valid API key.",
+   "modelsCount": 0
+  },
+  {
+   "kind": "openrouter",
+   "state": "valid",
+   "statusClass": "2xx",
+   "httpStatus": 200,
+   "providerErrorType": "",
+   "message": "470 models available",
+   "modelsCount": 470
+  }
+ ],
+ "openrouterRaw": {
+  "status": 200,
+  "ms": 482,
+  "truncated": false,
+  "jsBodyBytes": 936209,
+  "jsBodySha256": "85b5e5c5b779f02ac3ff9ce8f084edd653b2bff136f92653782f615f0c947220",
+  "parsedModels": 470
+ }
+}
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T10:56:23Z

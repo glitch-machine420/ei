@@ -54,13 +54,16 @@ Task 4 (tokens) — DONE (uncommitted refactor was present; now committed):
   (70f9ba3, tree identical); stash list empty; ledger D0-007/D0-008; D-039 recorded.
 - P2 DONE: `glitch-machine420/ei` pushed (all branches + 12 tags, ls-remote verified,
   D0-009). Repo pre-existing `main` untouched.
+- P3 DONE: C2 device proof complete (D0-010/011/012). Root cause: the old 512KB
+  native cap truncated the ~936KB OpenRouter models JSON, so JS parse failed as
+  malformed. Library cap: near-2MB indexed, over-cap honest failure (real + simulated).
 - Verification (D0-008): installed == eef6c75 artifact; 373 tests pass; tsc clean.
   Mismatches vs older docs: test count 373 not 367; latest build eef6c75 not ba32d5a.
 
 ## Next task
 
-P3 C2 device proof, P4 C3/C4 evidence ids, P5 gate-d0-final, P6 six screen migrations,
-P7 tokens redo if P6 complete.
+P4 C3/C4 evidence ids, P5 gate-d0-final, P6 six screen migrations, P7 tokens redo
+if P6 complete.
 
 ## Open owner asks
 
