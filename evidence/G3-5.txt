@@ -1,0 +1,17 @@
+# G3-5
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: device-check g3-seeded-detail(+reopen), g3-seeded-dest(+reopen); pixel-diff self pairs
+# started: 2026-12-15T13:40:24Z
+# --- output ---
+Seeded capture protocol (capture-side only, scripts/checks/g3-seeded-*.js):
+- Library detail: __eiLibrary.reset+seed(2 items, frozen addedAt=1797332130000) -> simulateFetch fixed body -> seeded ei-session-v1 with lib-0001 citation -> open detail via citation click -> blur -> settle 3500ms (scrollbar fade) -> screencap. Background fetch cannot overwrite within window (seed schedules no fetch; no visibility toggles; no tap-park).
+- Files dest: open dest sheet from first [data-copy] -> settle -> screencap; cancel + reopen identically.
+Self-diffs (same session, same build d149c8e artifact f4995521):
+ library-detail A vs B: ZERO (0 differing px outside masks) — after fixing thumb-fade settle (332px tip at 900ms -> 0 at 3500ms).
+ files-dest A vs B: ZERO.
+This resolves DEBT-G2-A/B instrument-wise: seeded protocol is deterministic; cross-install diffs remain subject to store/fetch timing noted in G2-2.
+Suite context: 414 passed at G3.4; capture scripts are tooling only (no product change).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T13:40:24Z

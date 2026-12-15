@@ -188,3 +188,4 @@
 | G3-2 | brain store subscribe/notify (per-append persist); propose/confirm/supersede/retract/remove counts proven; suite 413 | 0 | `83130a2353a35defd3db4269aecf812c209f7dc8b690800bb2cebdd81460f01e` |
 | G3-3 | provider store subscribeProviders (per public write, error-isolated); suite 414 | 0 | `b6568545758fbeb473b8962561a2c76880acdc880f4ebf6a0d1576467014bb01` |
 | G3-4 | UI binding: library auto-render on store notify; settings/brain/chips on provider+brain notify; loop-safe (renders read-only); suite 414 | 0 | `10a3622fb32119b3e0c0e7635e85ee7ba21296263acf3d445c9d7c045482e41d` |
+| G3-5 | seeded capture protocol: library-detail + files-dest self-diffs ZERO (byte-identical pairs); resolves DEBT-G2-A/B instrument-wise | 0 | `4403b962972624082735924f3c5ecf722cb52c1b7e16ebeec34f3ecbd3a3acc0` |
