@@ -401,3 +401,19 @@ reusing the same file would break the one-run protocol. A new uncontaminated fil
 hash is the only honest replacement, and thresholds stay fixed.
 **Reverse.** The v1 and v2 consumed markers are under `evidence/library-consumed/`; future marker
 under `evidence/holdout-consumed/`. Deleting a marker re-enables a set (not recommended).
+
+## D-033 — Owner answers received before D0
+
+Recorded verbatim, as the owner wrote them:
+
+- LIBRARY_SPEC.md (minimal): CONFIRMED.
+- CONTEXT_SPEC.md reconciliation (D-027): HOLD, not yet reviewed by me.
+- Memory injection and context.v2: stay OFF.
+- Sealed v1 harness burn: ACKNOWLEDGED.
+
+**Decision.** The minimal Library spec is confirmed. R-CTX reconciliation remains on HOLD (D-027
+is not approved yet, so context.v2 stays off). Memory injection and context.v2 stay OFF. The
+sealed v1 harness burn is acknowledged; fresh sealed v2 measurement stands as recorded.
+
+**Reason.** Owner answers to the batched asks at the end of E4b.
+**Reverse.** A later owner message can change any of these; edit a new dated entry, not this one.

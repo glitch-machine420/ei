@@ -1,0 +1,18 @@
+# D0-005
+# cwd: /home/prp/Downloads/ei
+# cmd: npx vitest run tests/holdout-dryrun.test.ts
+# started: 2026-12-15T02:46:01Z
+# --- output ---
+
+ RUN  v3.2.4 /home/prp/Downloads/ei
+
+ ✓ tests/holdout-dryrun.test.ts (4 tests) 95ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  06:46:03
+   Duration  814ms (transform 96ms, setup 0ms, collect 81ms, tests 95ms, environment 0ms, prepare 160ms)
+
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T02:46:04Z

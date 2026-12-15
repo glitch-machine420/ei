@@ -283,3 +283,17 @@ DEFAULT_FLAGS = {
 | Mobile agent concept mockups | `CONCEPT_MOCKUPS.html` | PRESENT |
 
 No SPEC-MISSING entries at E0.
+
+---
+
+## 10. Inserted phases D0 and D1 (owner request after E4)
+
+These are inserted between E4 and E5. No visual change is allowed in D0.
+
+| Phase | Scope | Weight |
+|---|---|---|
+| **D0** | Real-device HTTPS fix, design safety net (UI inventory/baseline, UI contract + facade, tokens/components, zero visual change) | 4% |
+| **D1** | Design foundation: apply the chosen look (not started until the owner picks the look) | 6% |
+
+To keep the total at 100% without changing any weight already earned (E0–E4 unchanged), the
+unearned later phases were adjusted: E5 8%, E6 11%, E7 6%, E8 3%, E9 2%.
