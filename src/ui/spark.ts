@@ -25,6 +25,7 @@ import {
   takeAskWithSelection,
 } from '../library/composer';
 import { openLibraryItem } from './library';
+import { brain } from '../brain/instance';
 
 /**
  * V2 (D-042): the mock brain exists only in twin/debug builds. Release builds
@@ -132,6 +133,35 @@ let runError: string | null = null;
 let workspace = new MemoryWorkspace('/workspace');
 const traces = new TraceRecorder('unset');
 
+/** Calm replacements for raw engine codes (05_MESSAGES targets). */
+function calmError(msg: string): string {
+  if (msg.includes('SECURITY_VIOLATION') || msg.includes('escapes') || msg.includes('traversal')) {
+    return 'That change points outside your chosen folder, so it was stopped. Nothing was written.';
+  }
+  if (msg.includes('BUDGET')) {
+    return "Today's token cap is reached, so nothing was sent. You can raise the cap in Settings, or carry on tomorrow.";
+  }
+  return msg;
+}
+
+let budgetInfo: { dayTokens: number; dayCap: number } | null = null;
+let budgetFetching = false;
+let micNote: string | null = null;
+const micIcon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+
+function fmtTokens(n: number): string {
+  if (n < 1000) return String(n);
+  return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+}
+function hhmmOf(d: Date): string {
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+function runTimeOf(id: string): string {
+  const m = /run-(\d{14})/.exec(id);
+  if (!m) return '';
+  return `${m[1].slice(8, 10)}:${m[1].slice(10, 12)}`;
+}
+
 let run: AgentRun | null = null;
 let mode: Mode = 'build';
 let busy = false;
@@ -142,7 +172,7 @@ let mentionedFolders: string[] = [];
 function verify(ws: Workspace) {
   const files = ws.list();
   if (files.length === 0) return { ok: false, detail: 'No file exists after approval.' };
-  return { ok: true, detail: `Machine check: ${files.length} file(s) present (${files.join(', ')}).` };
+  return { ok: true, detail: `Machine check: ${files.length} file(s) present.` };
 }
 
 function restore(): void {
@@ -160,52 +190,65 @@ function currentState(): RunState | null {
   return run?.state ?? lastSaved;
 }
 
-function statusClass(phase: string): string {
-  if (phase === 'done' || phase === 'rejected') return 'is-muted';
-  if (phase === 'awaiting_plan' || phase === 'awaiting_write') return 'is-wait';
-  return '';
-}
-
 function renderPlan(state: RunState): string {
   if (!state.plan) return '';
   const steps = state.plan.steps.map((s) => `<li>${escapeHtml(s.text)}</li>`).join('');
   const actionable = state.phase === 'awaiting_plan';
-  return `<section class="ei-card ei-plan" data-testid="plan-card">
-    <div class="ei-card-head"><span class="ei-card-kicker">plan</span><span class="ei-chip">${MODE_POLICY[state.mode].label}</span></div>
-    <h2>${escapeHtml(state.plan.title)}</h2>
-    <p class="ei-muted">${escapeHtml(state.plan.rationale)}</p>
+  return `<section class="ei-card" data-testid="plan-card">
+    <div class="ei-card-head"><span class="ei-card-kicker">plan · ${MODE_POLICY[state.mode].label}</span></div>
+    <div class="ei-plan-title">${escapeHtml(state.plan.title)}</div>
+    <p class="ei-plan-rationale">${escapeHtml(state.plan.rationale)}</p>
     <ol class="ei-steps">${steps}</ol>
+    <div class="ei-risk"><span><b>Needs your approval</b> — today, everything "e"i proposes does. Nothing is written without your tap on the diff.</span></div>
+    <div class="ei-skeptic"><span><b>skeptic reviewer</b> — an independent second look at each plan. <span class="ei-tag is-planned">planned</span></span></div>
     ${
       actionable
-        ? `<div class="ei-actions"><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button>
-           <button class="ei-btn ei-btn-ghost" data-action="reject-plan">reject</button></div>`
-        : `<div class="ei-chip">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
+        ? `<div class="ei-actions"><button class="ei-btn ei-btn-ghost" data-action="reject-plan">reject</button><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button></div>`
+        : `<div class="ei-chip ${state.planStatus === 'approved' ? 'is-ok' : ''}">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
     }
   </section>`;
 }
 
+function diffPlain(w: RunState['writes'][number]): string {
+  let adds = 0;
+  let dels = 0;
+  for (const h of w.diff.hunks) {
+    for (const l of h.lines) {
+      if (l.startsWith('+')) adds++;
+      else if (l.startsWith('-')) dels++;
+    }
+  }
+  if (w.diff.created) {
+    return `Adds ${adds} line${adds === 1 ? '' : 's'} to a new file. Nothing is overwritten.`;
+  }
+  if (dels > 0 && adds === 0) return `Removes ${dels} line${dels === 1 ? '' : 's'} from this file.`;
+  if (adds > 0 && dels === 0) return `Adds ${adds} line${adds === 1 ? '' : 's'} to this file.`;
+  return `Changes ${adds + dels} lines in this file.`;
+}
+
 function renderWrite(w: RunState['writes'][number]): string {
+  const hunkLabel = w.diff.created ? 'new file' : 'changed';
   const lines = w.diff.hunks
     .flatMap((h) => [
-      `<div class="ei-hunk-head">@@ -${h.oldStart},${h.oldLines} +${h.newStart},${h.newLines} @@</div>`,
+      `<div class="ei-hunk-head">@@ ${escapeHtml(w.diff.path)} · ${hunkLabel} @@</div>`,
       ...h.lines.map((l) => {
         const kind = l[0] === '+' ? 'add' : l[0] === '-' ? 'del' : 'ctx';
-        return `<div class="ei-diff-line is-${kind}">${escapeHtml(l)}</div>`;
+        const gutter = kind === 'add' ? '+' : kind === 'del' ? '−' : ' ';
+        const body = kind === 'ctx' ? l : l.slice(1);
+        return `<div class="ei-diff-line is-${kind}"><span class="ei-diff-gutter" aria-hidden="true">${gutter}</span><span>${escapeHtml(body)}</span></div>`;
       }),
     ])
     .join('');
   const actionable = w.status === 'proposed';
-  return `<section class="ei-card ei-write" data-testid="write-card" data-write-id="${w.id}">
-    <div class="ei-card-head">
-      <span class="ei-card-kicker">${w.diff.created ? 'new file' : 'write gate'}</span>
-      <span class="ei-mono">${escapeHtml(w.diff.path)}</span>
-    </div>
+  return `<section class="ei-card" data-testid="write-card" data-write-id="${escapeHtml(w.id)}">
+    <div class="ei-path" style="margin-top:0">${escapeHtml(w.diff.path)} <span class="ei-path-k">· ${hunkLabel}</span></div>
+    <p class="ei-diff-plain">${escapeHtml(diffPlain(w))}</p>
     <div class="ei-diff">${lines}</div>
     ${
       actionable
         ? `<div class="ei-actions">
-             <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button>
              <button class="ei-btn ei-btn-ghost" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button>
+             <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button>
            </div>`
         : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
     }
@@ -218,7 +261,7 @@ function renderDod(state: RunState): string {
       (i) => `<li class="ei-dod-item is-${i.status}" data-check="${i.id}">
         <span class="ei-dod-dot" aria-hidden="true"></span>
         <span class="ei-dod-label">${escapeHtml(i.label)}</span>
-        <span class="ei-dod-status">${i.status}</span>
+        <span class="ei-dod-status">${i.status === 'unverified' ? 'not checked yet' : i.status}</span>
         ${i.detail ? `<span class="ei-dod-detail">${escapeHtml(i.detail)}</span>` : ''}
       </li>`,
     )
@@ -236,7 +279,8 @@ function renderAssistant(text: string): string {
   let at = 0;
   for (const c of chips) {
     out += escapeHtml(text.slice(at, c.start));
-    out += `<button class="ei-cite" data-cite-id="${escapeHtml(c.id)}">${escapeHtml(c.id)}</button>`;
+    const num = Number(c.id.replace(/^lib-/, '')) || 0;
+    out += `<button class="ei-cite" data-cite-id="${escapeHtml(c.id)}" aria-label="saved page ${num}">${num ? `saved page ${num}` : escapeHtml(c.id)}</button>`;
     at = c.end;
   }
   out += escapeHtml(text.slice(at));
@@ -283,6 +327,164 @@ function renderAttachments(): string {
   </div>`;
 }
 
+
+function feedRows(state: RunState | null): string {
+  const rows: { ts: number; html: string }[] = [];
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  const t0 = startOfToday.getTime();
+  try {
+    const items = library().items().filter((it) => it.addedAt >= t0);
+    const folders = library().folders();
+    for (const it of items.slice(0, 3)) {
+      const fname = folders.find((f) => f.id === it.folderId)?.name ?? 'General';
+      rows.push({
+        ts: it.addedAt,
+        html: `<span class="ei-feed-t">${hhmmOf(new Date(it.addedAt))}</span><span>saved <b>${escapeHtml(it.domain)}</b> to Library · <span class="ei-feed-u">${escapeHtml(fname)}</span></span>`,
+      });
+    }
+  } catch {
+    /* library unavailable: feed simply omits those rows */
+  }
+  try {
+    const recs = brain().records().filter((r) => r.status === 'active' && Date.parse(r.createdAt) >= t0);
+    const decisions = recs.filter((r) => r.kind === 'decision');
+    const failures = recs.filter((r) => r.kind === 'failure');
+    const mk = (list: typeof recs, noun: string) => {
+      if (!list.length) return;
+      const latest = Math.max(...list.map((r) => Date.parse(r.createdAt)));
+      rows.push({
+        ts: latest,
+        html: `<span class="ei-feed-t">${hhmmOf(new Date(latest))}</span><span>recorded <b>${list.length} ${noun}</b> to memory — <span class="ei-feed-u">you confirmed ${list.length === 1 ? 'it' : 'them'}</span></span>`,
+      });
+    };
+    mk(decisions, decisions.length === 1 ? 'decision' : 'decisions');
+    mk(failures, failures.length === 1 ? 'failure' : 'failures');
+  } catch {
+    /* brain unavailable: omit */
+  }
+  if (state) {
+    for (const w of state.writes) {
+      if (w.status !== 'approved') continue;
+      const ts = w.decidedAt ? Date.parse(w.decidedAt) || 0 : 0;
+      if (ts < t0) continue;
+      rows.push({
+        ts,
+        html: `<span class="ei-feed-t">${w.decidedAt ? hhmmOf(new Date(ts)) : runTimeOf(state.id)}</span><span>applied <b>${escapeHtml(w.diff.path)}</b> — <span class="ei-feed-u">you approved the diff</span></span>`,
+      });
+    }
+  }
+  rows.sort((a, b) => b.ts - a.ts);
+  if (!rows.length) return '';
+  return `<section class="ei-card" data-testid="activity-feed">
+    <div class="ei-card-head"><span class="ei-card-kicker">what "e"i did today</span><span class="ei-tag is-new">new</span></div>
+    <div class="ei-feed">${rows.map((r) => `<div class="ei-feed-row">${r.html}</div>`).join('')}</div>
+  </section>`;
+}
+
+function budgetLine(): string {
+  if (!budgetInfo) return '';
+  const { dayTokens, dayCap } = budgetInfo;
+  const pct = dayCap > 0 ? Math.min(100, Math.round((dayTokens / dayCap) * 100)) : 9;
+  return `<div class="ei-budget-line" data-testid="budget-line">
+    <span>today ${fmtTokens(dayTokens)} tokens · cap ${dayCap > 0 ? fmtTokens(dayCap) : 'unlimited'}</span>
+    <span class="ei-budget-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+    <button class="ei-budget-change" data-open-budget="1">change cap</button>
+  </div>`;
+}
+
+function railNode(
+  cls: string,
+  step: string,
+  time: string,
+  extra: string,
+  inner: string,
+): string {
+  return `<div class="ei-rnode ${cls}">
+    <span class="ei-ndot" aria-hidden="true"></span>
+    <div class="ei-rstep">${step}${time ? ` <span class="ei-rstep-time">· ${time}</span>` : ''}${extra}</div>
+    ${inner}
+  </div>`;
+}
+
+function renderRail(state: RunState): string {
+  const pending = state.writes.filter((w) => w.status === 'proposed').length;
+  const runTime = runTimeOf(state.id);
+  const chipText =
+    state.phase === 'blocked'
+      ? 'That change was stopped before anything was written.'
+      : pending > 0
+        ? `${pending} change${pending === 1 ? '' : 's'} awaiting review — nothing applied yet`
+        : state.statusLine;
+  const chipCls = state.phase === 'done' ? 'ei-run-state is-ok' : 'ei-run-state';
+  const head = `<div class="ei-run-head">
+      <span class="ei-run-id">run · ${MODE_POLICY[state.mode].label} · ${runTime}</span>
+      <span class="ei-header-spacer"></span>
+      <span class="${chipCls}" data-testid="status">${escapeHtml(calmError(chipText))}</span>
+    </div>`;
+
+  const cleanTask = state.task.split('\n\n[library scope:')[0].trim();
+  const nodes: string[] = [];
+  nodes.push(
+    railNode(
+      'is-done',
+      'asked',
+      runTime,
+      '',
+      cleanTask
+        ? `<p class="ei-rquote">"${escapeHtml(cleanTask)}"</p>`
+        : `<p class="ei-rquote">an earlier ask — its text is not saved</p>`,
+    ),
+  );
+  const answers = state.messages.filter((m) => m.role === 'assistant');
+  if (answers.length) {
+    nodes.push(
+      railNode(
+        state.phase === 'running' && !state.plan ? 'is-active' : 'is-done',
+        'answered',
+        '',
+        '',
+        answers.map((m) => renderAssistant(m.text)).join(''),
+      ),
+    );
+  }
+  if (state.plan) {
+    const approvedAt =
+      run?.events.find((e) => e.type === 'plan-approved')?.at ?? '';
+    const atTime = approvedAt ? hhmmOf(new Date(Date.parse(approvedAt))) : runTime;
+    const cls =
+      state.phase === 'awaiting_plan'
+        ? 'is-active'
+        : state.planStatus === 'approved'
+          ? 'is-done'
+          : 'is-pend';
+    const tag =
+      state.planStatus === 'approved'
+        ? `<span class="ei-approved-tag">you approved${atTime ? ` · ${atTime}` : ''}</span>`
+        : '';
+    nodes.push(railNode(cls, 'planned', cls === 'is-active' ? '' : runTime, tag, renderPlan(state)));
+  }
+  if (state.writes.length) {
+    const cls =
+      pending > 0 ? 'is-active' : state.phase === 'rejected' || state.phase === 'blocked' ? 'is-pend' : 'is-done';
+    nodes.push(
+      railNode(
+        cls,
+        'write gate',
+        '',
+        '',
+        state.writes.map(renderWrite).join(''),
+      ).replace('write gate', `write gate <span class="ei-rstep-time">· ${pending} of ${state.writes.length}</span>`),
+    );
+  }
+  if (state.mode !== 'ask') {
+    nodes.push(
+      railNode(state.phase === 'done' ? 'is-done' : 'is-pend', 'verified', '', '', renderDod(state)),
+    );
+  }
+  return `${head}<div class="ei-rail">${nodes.join('')}</div>`;
+}
+
 function render(): void {
   const mount = document.getElementById('ei-spark');
   if (!mount) return;
@@ -294,17 +496,27 @@ function render(): void {
     )
     .join('');
 
+  const cleanStoredTask = (state?.task ?? '').split('\n\n[library scope:')[0];
   mount.innerHTML = `<div class="ei-spark">
-    <div class="ei-seg-group" role="group" aria-label="mode">${modeButtons}</div>
-    <p class="ei-mode-desc">${MODE_POLICY[mode].description}</p>
+    ${feedRows(state)}
+    <div>
+      <div class="ei-seg-group" role="group" aria-label="mode">${modeButtons}</div>
+      <p class="ei-mode-desc">${MODE_POLICY[mode].description}</p>
+    </div>
+    ${budgetLine()}
     ${providerHint()}
     <div class="ei-composer">
       <div class="ei-composer-tools">
         <button class="ei-chip" data-open-attach="1" data-testid="attach-from-library">Attach from Library</button>
       </div>
       ${renderAttachments()}
-      <textarea id="ei-task" rows="3" placeholder="ask ei to do something… (@Folder scopes the library)">${escapeHtml(state?.task ?? '')}</textarea>
-      <button class="ei-btn ei-btn-primary ei-btn-lg ei-run" data-action="run" ${busy ? 'disabled' : ''}>${busy ? 'running…' : 'run'}</button>
+      <textarea id="ei-task" rows="3" placeholder="ask "e"i to do something… (@Folder scopes the library)">${escapeHtml(cleanStoredTask)}</textarea>
+      ${micNote ? `<div class="ei-note" data-testid="mic-note">${escapeHtml(micNote)}</div>` : ''}
+      <div class="ei-composer-foot">
+        <button class="ei-icon-btn ei-mic-btn" data-action="mic" aria-label="voice input" data-testid="mic-button">${micIcon}</button>
+        <span class="ei-header-spacer"></span>
+        <button class="ei-btn ei-btn-primary ei-btn-lg ei-run" data-action="run" ${busy ? 'disabled' : ''}>${busy ? 'running…' : 'run'}</button>
+      </div>
     </div>
     ${advancedVisible() ? `<div class="ei-chips-row">
       <span class="ei-chip">${EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'}</span>
@@ -312,17 +524,10 @@ function render(): void {
       <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span>
       <span class="ei-chip">library: local</span>
     </div>` : ''}
-    ${runError ? `<div class="ei-status is-err" data-testid="spark-error">${escapeHtml(runError)}</div>` : ''}
+    ${runError ? `<div class="ei-status is-err" data-testid="spark-error">${escapeHtml(calmError(runError))}</div>` : ''}
     ${
       state
-        ? `<div class="ei-status ${statusClass(state.phase)}" data-testid="status">${escapeHtml(state.statusLine)}</div>
-           <div class="ei-messages">${state.messages
-             .filter((m) => m.role === 'assistant')
-             .map((m) => renderAssistant(m.text))
-             .join('')}</div>
-           ${renderPlan(state)}
-           ${state.writes.map(renderWrite).join('')}
-           ${state.mode === 'ask' ? '' : renderDod(state)}`
+        ? renderRail(state)
         : firstRunNotice
           ? `<div class="ei-note" data-testid="first-run-note">${escapeHtml(firstRunNotice)}</div>`
           : EI_DEBUG
@@ -338,8 +543,33 @@ function render(): void {
     }),
   );
   mount.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((b) =>
-    b.addEventListener('click', () => void act(b.dataset.action!, b.dataset.id)),
+    b.addEventListener('click', () => {
+      if (b.dataset.action === 'mic') {
+        micNote = "Voice input isn't available in this build yet.";
+        render();
+        return;
+      }
+      void act(b.dataset.action!, b.dataset.id);
+    }),
   );
+  mount.querySelectorAll<HTMLButtonElement>('[data-open-budget]').forEach((b) =>
+    b.addEventListener('click', () => openSettings()),
+  );
+  if (!budgetInfo && !budgetFetching) {
+    budgetFetching = true;
+    void governor
+      .check()
+      .then((v) => {
+        budgetInfo = { dayTokens: v.dayTokens, dayCap: v.dayCap };
+      })
+      .catch(() => {
+        budgetInfo = null;
+      })
+      .finally(() => {
+        budgetFetching = false;
+        if (document.getElementById('ei-spark')) render();
+      });
+  }
   mount.querySelectorAll<HTMLButtonElement>('[data-hint-open-settings]').forEach((b) =>
     b.addEventListener('click', () => openSettings()),
   );
@@ -413,7 +643,7 @@ async function act(action: string, id?: string): Promise<void> {
       if (provider instanceof RealProvider) {
         const verdict = await governor.check();
         if (!verdict.ok) {
-          firstRunNotice = `Budget reached: ${verdict.reason}. Raise the cap in Settings → Providers or wait for tomorrow. Nothing was sent.`;
+          firstRunNotice = `${verdict.reason} Raise the cap in Settings, or carry on tomorrow. Nothing was sent.`;
           render();
           return;
         }
@@ -435,6 +665,7 @@ async function act(action: string, id?: string): Promise<void> {
       });
       await run.start();
       await flushNativeWorkspace();
+      budgetInfo = null;
       lastSaved = run.state;
       busy = false;
       render();

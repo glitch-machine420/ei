@@ -845,6 +845,19 @@
   border-radius: 999px;
   padding: 4px 11px;
 }
+.ei-run-state.is-ok {
+  color: var(--cream);
+  border-color: var(--line-cream);
+  background: var(--cream-soft-bg);
+}
+.ei-attach-bar .ei-chip {
+  color: var(--pink);
+  border-color: var(--line-pink);
+}
+.ei-attach-bar [data-scope-chip] {
+  color: var(--cream-dim);
+  border-color: var(--line-cream);
+}
 .ei-rail {
   position: relative;
   padding-left: 28px;

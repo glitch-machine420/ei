@@ -10,20 +10,23 @@ TABS.map((t) => dockItem(t.id, t.label, active), ).join('')
 THEME_IDS.map((id) => `<button class="ei-theme-swatch ${currentTheme() === id ? 'is-active' : ''}" data-theme-set="${id}" aria-label="${id}" title="${id}"></button>`).join('')
 TIERS.map((t) => `<option value="${t}" ${t === tier ? 'selected' : ''}>${t}</option>`).join('')
 TIERS.map((t) => `<option value="${t}">${t}</option>`).join('')
-actionable ? `<div class="ei-actions"> <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button> <button class="ei-btn ei-btn-ghost" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button> </div>` : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
-actionable ? `<div class="ei-actions"><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button> <button class="ei-btn ei-btn-ghost" data-action="reject-plan">reject</button></div>` : `<div class="ei-chip">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
+actionable ? `<div class="ei-actions"> <button class="ei-btn ei-btn-ghost" data-action="reject-write" data-id="${escapeHtml(w.id)}">reject</button> <button class="ei-btn ei-btn-primary" data-action="approve-write" data-id="${escapeHtml(w.id)}">approve &amp; apply</button> </div>` : `<div class="ei-chip ${w.status === 'approved' ? 'is-ok' : ''}">${w.status}</div>`
+actionable ? `<div class="ei-actions"><button class="ei-btn ei-btn-ghost" data-action="reject-plan">reject</button><button class="ei-btn ei-btn-primary" data-action="approve-plan">approve plan</button></div>` : `<div class="ei-chip ${state.planStatus === 'approved' ? 'is-ok' : ''}">${state.planStatus === 'rejected' ? 'plan rejected' : 'plan approved'}</div>`
 active ? '<span class="ei-chip is-ok">active</span>' : `<button class="ei-chip" data-activate="${esc(p.id)}">use</button>`
 advancedVisible() ? `<div class="ei-chips-row"> <span class="ei-chip">${EI_DEBUG ? 'provider: mock (demo)' : 'provider: none yet'}</span> <span class="ei-chip">workspace: ${nativeRootLabel ? 'native root' : 'demo workspace'}</span> <span class="ei-chip">traces: ${traces.enabled ? 'recording' : 'off (no consent)'}</span> <span class="ei-chip">library: local</span> </div>` : ''
+atTime ? ` · ${atTime}` : ''
 badge('image', caps.image)
 badge('stt', caps.stt)
 badge('text', caps.text)
 body
 brainUi.notice ? `<div class="ei-status is-ok" data-testid="brain-notice">${esc(brainUi.notice)}</div>` : ''
 breadth.reasons.map((r) => `<li>${esc(r)}</li>`).join('')
+budgetLine()
 busy ? 'disabled' : ''
 busy ? 'running…' : 'run'
 cap
 chip('all', 'All')
+chipCls
 chips.map((c) => `<span class="ei-chip" data-attached-id="${escapeHtml(c.id)}">${escapeHtml(c.label)} <button class="ei-chip-x" data-remove-attach="${escapeHtml(c.id)}">×</button></span>`).join('')
 clipDomain ? `<button class="ei-chip is-ok" data-lib-clipboard-save="1">Save ${esc(clipDomain)}?</button>` : ''
 cls
@@ -31,21 +34,28 @@ consent === 'granted' ? 'denied' : 'granted'
 consent === 'granted' ? 'is-ok' : ''
 consent === 'granted' ? 'turn recording off' : 'turn recording on'
 crumbs.join('')
+dayCap > 0 ? fmtTokens(dayCap) : 'unlimited'
 dna.lines.length
 entries .map( (e) => `<li class="ei-file" data-path="${esc(e.path)}"> <button class="ei-file-main" data-${e.isDirectory ? 'dir' : 'file'}="${esc(e.path)}"> <span class="ei-file-icon">${e.isDirectory ? '▸' : '·'}</span> <span class="ei-file-name">${esc(e.name)}</span> <span class="ei-file-meta">${e.isDirectory ? 'folder' : human(e.size)}</span> </button> <button class="ei-file-op" data-menu="${esc(e.path)}" data-isdir="${e.isDirectory ? '1' : '0'}" aria-label="actions">···</button> </li>`, ) .join('')
+extra
+feedRows(state)
 filtered.length
+fmtTokens(dayTokens)
 folders .map((f) => `<button class="ei-btn" data-lib-move-to="${esc(f.id)}">${esc(f.name)}</button>`) .join('')
 folders.length ? '' : 'hidden'
 folders.map((f) => chip(f.id, f.name)).join('')
 g
 groups[g].map(renderCard).join('')
-h.newLines
-h.newStart
-h.oldLines
-h.oldStart
+gutter
+head
+hhmmOf(new Date(it.addedAt))
+hhmmOf(new Date(latest))
+hunkLabel
 i.detail ? `<span class="ei-dod-detail">${escapeHtml(i.detail)}</span>` : ''
 i.id
 i.status
+i.status === 'unverified' ? 'not checked yet' : i.status
+inner
 it.excerpt ? `<p class="ei-lib-detail-excerpt">${esc(it.excerpt)}</p>` : ''
 it.fetchStatus === 'failed' ? `<span class="ei-lib-failed-note">${esc(it.error === 'tls-chain-untrusted' ? 'TLS chain untrusted' : (it.retryScheduled ? 'retry scheduled' : 'failed'))}</span>` : ''
 it.ownerTake ? `<blockquote class="ei-lib-take" data-lib-take="${esc(it.id)}">${esc(it.ownerTake)}</blockquote>` : ''
@@ -59,18 +69,27 @@ label
 last4 ? `saved ····${esc(last4)}` : 'no key saved'
 last4 ? `saved ····${esc(last4)}` : 'no key'
 lines
+list.length
+list.length === 1 ? 'it' : 'them'
 load.corruptReason ? `<div class="ei-status" data-testid="brain-corrupt">memory is not fully trusted: ${esc(load.corruptReason)}</div>` : ''
 m
 m === mode ? 'is-active' : ''
 mic ? '<button class="ei-chip is-ok" data-testid="mic" disabled title="speech-to-text adapters land later">mic</button>' : '<span class="ei-chip" data-testid="no-mic">no speech-to-text</span>'
+micIcon
+micNote ? `<div class="ei-note" data-testid="mic-note">${escapeHtml(micNote)}</div>` : ''
 modeButtons
 models.length
 models.length === 0 ? `<div class="ei-note" data-testid="models-empty">No model list yet. Validate, or refresh — the list is cached for 30 minutes.</div>` : `<ul class="ei-files" data-testid="model-list">${filtered .slice(0, 200) .map( (m) => `<li class="ei-file"><button class="ei-file-main" data-pick="${esc(m.id)}"> <span class="ei-file-icon">${p.defaultModel === m.id ? '●' : '·'}</span> <span class="ei-file-name">${esc(m.label ?? m.id)}</span> <span class="ei-file-meta">${esc(m.id)}</span> </button></li>`, ) .join('')}</ul>`
+nodes.join('')
+noun
+num
+num ? `saved page ${num}` : escapeHtml(c.id)
 options
 out
 p.defaultModel ? esc(p.defaultModel) : 'no model picked'
 p.defaultModel ? esc(p.defaultModel) : 'none picked'
 pct
+pending
 picker
 providerHint()
 record.supersedes ? `<div class="ei-mono ei-muted">supersedes ${esc(record.supersedes)}</div>` : ''
@@ -83,7 +102,9 @@ renderRowMenu()
 renderSheet()
 renderUndo()
 rows || '<span class="ei-muted">no domains mapped yet</span>'
-runError ? `<div class="ei-status is-err" data-testid="spark-error">${escapeHtml(runError)}</div>` : ''
+rows.map((r) => `<div class="ei-feed-row">${r.html}</div>`).join('')
+runError ? `<div class="ei-status is-err" data-testid="spark-error">${escapeHtml(calmError(runError))}</div>` : ''
+runTime
 s.metadataOnly() ? 'checked' : ''
 selected ? 'is-selected' : ''
 selected ? '✓' : 'select'
@@ -92,7 +113,7 @@ sheet.dirs .map( (d) => `<li class="ei-file"><button class="ei-file-main" data-d
 sheet.mode
 stale ? ' · stale' : ''
 stampLine()
-state ? `<div class="ei-status ${statusClass(state.phase)}" data-testid="status">${escapeHtml(state.statusLine)}</div> <div class="ei-messages">${state.messages .filter((m) => m.role === 'assistant') .map((m) => renderAssistant(m.text)) .join('')}</div> ${renderPlan(state)} ${state.writes.map(renderWrite).join('')} ${state.mode === 'ask' ? '' : renderDod(state)}` : firstRunNotice ? `<div class="ei-note" data-testid="first-run-note">${escapeHtml(firstRunNotice)}</div>` : EI_DEBUG ? `<div class="ei-note">No run yet. Build mode with the offline mock provider proposes one file write, so you can approve or reject a real hunk diff.</div>` : `<div class="ei-note">No run yet. Add a provider in Settings → Providers to start — nothing is sent until you do.</div>`
+state ? renderRail(state) : firstRunNotice ? `<div class="ei-note" data-testid="first-run-note">${escapeHtml(firstRunNotice)}</div>` : EI_DEBUG ? `<div class="ei-note">No run yet. Build mode with the offline mock provider proposes one file write, so you can approve or reject a real hunk diff.</div>` : `<div class="ei-note">No run yet. Add a provider in Settings → Providers to start — nothing is sent until you do.</div>`
 state.busy ? 'disabled' : ''
 state.busy ? 'working…' : ''
 state.folderId === id ? 'is-ok' : ''
@@ -105,6 +126,7 @@ state.providers.length === 0 ? `<div class="ei-note">No providers yet. Add one a
 state.searchOpen ? `<input id="lib-search" class="ei-input" type="search" placeholder="search the library" value="${esc(state.search)}" data-testid="library-search" />` : ''
 state.selection.size
 state.verdict[p.id] ? `<div class="ei-status" data-testid="validate-result">${esc(state.verdict[p.id])}</div>` : ''
+state.writes.length
 stats.active
 stats.deleted
 stats.logLength
@@ -112,6 +134,7 @@ stats.proposed
 stats.total
 statusChip(r)
 statusClass(it)
+step
 steps
 supported ? '' : ' · unknown'
 supported ? 'is-on' : 'is-off'
@@ -121,8 +144,8 @@ t.paused ? 'is-warn' : ''
 tab
 tab === active ? 'page' : 'false'
 tile
+time ? ` <span class="ei-rstep-time">· ${time}</span>` : ''
 trashEntries.length
 trashEntries.length === 0 ? `<div class="ei-note">The trash is empty. Deleted files and folders wait here until you purge them.</div>` : `<ul class="ei-files" data-testid="trash-list">${trashEntries .map( (t) => `<li class="ei-file" data-trash-id="${esc(t.id)}"> <span class="ei-file-main"> <span class="ei-file-icon">${t.kind === 'directory' ? '▸' : '·'}</span> <span class="ei-file-name">${esc(t.name)}</span> <span class="ei-file-meta">${t.originalPath ? esc(t.originalPath) : 'unknown origin'} · ${human(t.bytes)}</span> </span> <span class="ei-file-ops"> <button class="ei-file-op" data-restore="${esc(t.id)}">restore</button> <button class="ei-file-op" data-purge="${esc(t.id)}">purge</button> </span> </li>`, ) .join('')}</ul>`
-w.diff.created ? 'new file' : 'write gate'
-w.id
-wordmarkSvg()
+w.decidedAt ? hhmmOf(new Date(ts)) : runTimeOf(state.id)
+wordmarkText()

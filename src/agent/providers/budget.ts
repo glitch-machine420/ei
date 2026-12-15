@@ -62,7 +62,7 @@ export class BudgetGovernor {
       // memory is impossible — surface honestly instead of spending blind.
       return {
         ok: false,
-        reason: `budget state unavailable (${nativeErrorCode(e)})`,
+        reason: "ei can't read today's usage right now, so it stopped. Nothing was sent.",
         dayTokens: 0,
         dayCap: 0,
         taskCap: 0,
@@ -76,17 +76,17 @@ export class BudgetGovernor {
       taskTokens: this.taskTokens,
     };
     if (state.dayCap > 0 && state.dayTokens >= state.dayCap) {
-      return { ...base, ok: false, reason: `daily budget reached (${state.dayTokens} tokens)` };
+      return { ...base, ok: false, reason: `Today's token cap is reached (${state.dayTokens} tokens).` };
     }
     if (state.taskCap > 0 && this.taskTokens >= state.taskCap) {
-      return { ...base, ok: false, reason: `task budget reached (${this.taskTokens} tokens)` };
+      return { ...base, ok: false, reason: `This task's token cap is reached (${this.taskTokens} tokens).` };
     }
     return { ...base, ok: true };
   }
 
   async assertWithinBudget(): Promise<BudgetVerdict> {
     const v = await this.check();
-    if (!v.ok) throw new BudgetExceededError(v.reason ?? 'budget reached');
+    if (!v.ok) throw new BudgetExceededError(v.reason ?? "Today's token cap is reached.");
     return v;
   }
 
