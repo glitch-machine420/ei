@@ -1,0 +1,12 @@
+# G6-4
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: pixel-diff spark-pop post-home vs post-spark; npm test
+# started: 2026-12-15T14:48:23Z
+# --- output ---
+Spark skin (agent.css): plan/write cards get 2px accent-dim top rule + tracked kickers; composer textarea surface bg + radius-l.
+Pixel: spark-pop post-spark vs post-home 198464px — composer surface area (bg raised->surface + radius) + plan/write top rules (ledger regions). Seeded populated session identical both sides (same seed script).
+Suite 414 at commit. Sheet/back behavior untouched (no spark sheet changes; primitive spot-verified in G4).
+# --- end ---
+# exit: 0
+# ended: 2026-12-15T14:48:23Z

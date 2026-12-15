@@ -20,6 +20,16 @@
   background: var(--ei-surface);
   color: var(--ei-fg);
 }
+
+/* G6 spark skin: instrument top-rules on plan/write cards, mono kickers. */
+.ei-plan,
+.ei-write {
+  border-top: 2px solid var(--ei-accent-dim);
+}
+.ei-plan .ei-card-kicker,
+.ei-write .ei-card-kicker {
+  letter-spacing: 0.08em;
+}
 .ei-mode-desc {
   margin: 0;
   color: var(--ei-fg-faint);
@@ -32,9 +42,9 @@
 }
 .ei-composer textarea {
   width: 100%;
-  background: var(--ei-bg-raised);
+  background: var(--ei-surface);
   border: 1px solid var(--ei-line);
-  border-radius: var(--ei-radius-m);
+  border-radius: var(--ei-radius-l);
   color: var(--ei-fg);
   padding: var(--ei-space-3);
   font: inherit;

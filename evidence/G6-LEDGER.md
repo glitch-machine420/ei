@@ -7,3 +7,4 @@ Every pixel change outside this ledger is a defect. Regions are frame-relative.
 | G6.1 tokens (575249e) | all frames | Palette + radius everywhere (colour substitution only; layout identical — verified home pair). library-detail: + fetch-status region (capture race, documented) |
 | G6.2 shell/home (18a7a5d) | home, spark-pop (header) | Header strip (raised bg/strong border/mono title+chips), serif hero 30px, note left accent rule — header+hero regions only. spark-pop tokens-step capture blank (documented); chain via PRE |
 | G6.3 dock (da0c4f9) | all frames (dock) | Spark orb disc + uppercase mono dock labels — bottom dock strip only |
+| G6.4 spark (4d1f0dd) | spark-pop | Composer surface (bg+radius) + plan/write top rules + kicker tracking — spark frame regions |
