@@ -573,3 +573,17 @@ Recorded verbatim from the owner:
 - Requirements still binding: top-notch quality, no unpleasant or harsh shade anywhere (error and warning colours included), calm and recoverable copy, AA contrast, 48dp targets, reduced motion.
 
 Reverse: supersede with a new dated decision entry. (This supersedes the G7-A sign-off claim in evidence/audit/G7-AUDIT.md and REPORT_UI_UX.md; both amended same date.)
+
+## D-044 — ei mark is the brand anchor (owner, 2026-12-15)
+
+Recorded from the owner (BR run, native assets only):
+
+- The ei mark is the app logo and the new brand anchor: cream, ink black
+  and a single yellow. The mark: heavy black lowercase "e" in typographic
+  quote marks, followed by black "i" whose dot is a yellow circle.
+- The yellow is a fill colour only (black on top) or used on dark
+  backgrounds. Never yellow text or thin yellow lines on light (about 1.3:1).
+- The logo was AI-generated: add a store-release checklist item for a
+  similarity search.
+
+Reverse: supersede with a new dated decision entry.
