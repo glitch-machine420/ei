@@ -68,7 +68,7 @@ hunkLabel
 i.detail ? `<span class="ei-dod-detail">${escapeHtml(i.detail)}</span>` : ''
 i.id
 i.status
-i.status === 'unverified' ? 'not checked yet' : i.status
+i.status === 'unverified' || i.status === 'pending' ? 'not checked yet' : i.status
 inner
 it.excerpt ? `<p class="ei-lib-detail-excerpt">${esc(it.excerpt)}</p>` : ''
 it.fetchStatus === 'failed' ? ' is-warn' : ''
