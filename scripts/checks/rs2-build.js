@@ -1,0 +1,1 @@
+(async()=>{ const w=(ms)=>new Promise(r=>setTimeout(r,ms)); location.hash='#/build'; await w(1500); document.activeElement?.blur(); return 'ok'; })()

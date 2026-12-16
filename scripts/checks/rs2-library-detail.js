@@ -1,0 +1,1 @@
+(async()=>{ const w=(ms)=>new Promise(r=>setTimeout(r,ms)); document.querySelector('[data-lib-card]')?.click(); await w(1500); document.activeElement?.blur(); return 'ok'; })()

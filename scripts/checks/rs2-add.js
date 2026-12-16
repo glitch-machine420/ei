@@ -1,0 +1,1 @@
+(async()=>{ const w=(ms)=>new Promise(r=>setTimeout(r,ms)); document.querySelector('[data-view="add"]')?.click(); await w(1200); document.activeElement?.blur(); return 'ok'; })()

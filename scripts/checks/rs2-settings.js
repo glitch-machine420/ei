@@ -1,0 +1,1 @@
+(async()=>{ const w=(ms)=>new Promise(r=>setTimeout(r,ms)); document.querySelector('[data-open-settings]')?.click(); await w(1800); document.activeElement?.blur(); return 'ok'; })()
