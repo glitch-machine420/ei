@@ -13,7 +13,9 @@ export const MODE_POLICY: Record<Mode, ModePolicy> = {
   ask: {
     label: 'ask',
     writes: 'none',
-    planGate: true,
+    // Ask issues no writes, so there is nothing for a plan approval to
+    // authorise. The run answers immediately (Wave 0.4).
+    planGate: false,
     description: 'Answers and explanations only. No file writes.',
   },
   debug: {

@@ -183,6 +183,38 @@ describe('agent run', () => {
     expect(run.state.statusLine).toMatch(/answered/);
   });
 
+  it('ask mode never waits on a plan card, even when the provider proposes one', async () => {
+    // Wave 0.4: ask cannot write, so a plan approval tap is meaningless.
+    // A real provider may still reply plan-shaped; the run must answer
+    // immediately, propose no writes, and drop the plan checklist item.
+    const stubPlanProvider = {
+      id: 'stub-plan',
+      label: 'stub returning a plan',
+      validateKey: async () => ({ ok: true, detail: 'stub' }),
+      listModels: async () => [],
+      capabilities: async () => ({ text: true, image: false, stt: false }),
+      respond: async () => ({
+        message: 'Here is the answer.',
+        plan: {
+          title: 'Plan-shaped reply to an ask',
+          rationale: 'Real providers may format answers this way.',
+          steps: [{ id: 's1', text: 'Answer the question' }],
+        },
+        writes: [{ path: 'hello.txt', content: 'hello from ei\n' }],
+      }),
+    };
+    const d = deps({ provider: stubPlanProvider });
+    const run = AgentRun.create('what is a hunk?', 'ask', d);
+    await run.start();
+    expect(run.state.phase).toBe('done');
+    expect(run.state.writes).toHaveLength(0);
+    expect(d.workspace.list()).toEqual([]);
+    expect(run.state.dod.map((i) => i.id)).not.toContain('plan');
+    expect(isGreen(run.state.dod)).toBe(false);
+    expect(run.state.statusLine).toMatch(/answered/);
+    expect(() => run.approvePlan()).toThrow(/no plan is awaiting/);
+  });
+
   it('blocks a plan that proposes a path escape, writing nothing', async () => {
     const d = deps();
     const run = AgentRun.create('escape the root', 'build', d);

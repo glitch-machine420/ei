@@ -1,5 +1,5 @@
 import { evaluateDod, dodHeadline, type VerificationResult } from './dod';
-import { canProposeWrites } from './modes';
+import { MODE_POLICY, canProposeWrites } from './modes';
 import type { ProviderAdapter } from './providers/provider';
 import { TraceRecorder } from './traces';
 import type { EvidenceEvent, Mode, RunState } from './types';
@@ -129,6 +129,14 @@ export class AgentRun {
       this.sync();
       return this.state;
     }
+    if (!MODE_POLICY[this.state.mode].planGate) {
+      // Modes without a plan gate (ask) answer immediately: the plan card
+      // would authorise nothing, since these modes propose no writes.
+      this.state.phase = 'done';
+      this.state.statusLine = 'answered — this mode needs no plan approval';
+      this.sync();
+      return this.state;
+    }
     this.state.phase = 'awaiting_plan';
     this.state.statusLine = 'plan ready — waiting for your approval';
     this.sync();
@@ -209,7 +217,7 @@ export class AgentRun {
 
   private sync(): void {
     this.state.dod = evaluateDod(this.events, this.verification, {
-      requirePlan: this.deps.runtime !== 'legacy',
+      requirePlan: this.deps.runtime !== 'legacy' && MODE_POLICY[this.state.mode].planGate,
     });
     if (this.state.phase === 'done' && this.state.mode !== 'ask') {
       this.state.statusLine = dodHeadline(this.state.dod);
