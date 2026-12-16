@@ -1,0 +1,6 @@
+--------- beginning of main
+12-15 17:06:22.412  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 17:06:24.205 14682 14682 E View    : hasTransientState decremented below 0: unmatched pair of setHasTransientState calls
+12-15 17:06:25.475  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 17:06:25.759  2806  3078 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-15 17:06:28.546  1155  3553 E WifiHAL : Creating message to get cached scan results

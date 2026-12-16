@@ -1,0 +1,13 @@
+--------- beginning of main
+12-15 18:45:18.674  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 18:45:18.684  1155  3553 E libbinder.IPCThreadState: binder thread pool (1 threads) starved for 128 ms
+12-15 18:45:21.779  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 18:45:21.938  2493  2493 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-15 18:45:24.639  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 18:45:24.873  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 18:45:25.239  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 18:45:25.240  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 18:45:25.241  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 18:45:25.254  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 18:45:25.255  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 18:45:25.256  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state

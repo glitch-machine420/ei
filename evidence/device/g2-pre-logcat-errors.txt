@@ -1,0 +1,9 @@
+--------- beginning of main
+12-15 16:36:00.764   530 15124 E gralloc5: Producer and consumer not identified.
+12-15 16:36:00.780   530 15124 E gralloc5: Producer and consumer not identified.
+12-15 16:36:00.829   530 15124 E gralloc5: Producer and consumer not identified.
+12-15 16:36:00.846   530 15124 E gralloc5: Producer and consumer not identified.
+12-15 16:36:01.030   530 15124 E gralloc5: Producer and consumer not identified.
+12-15 16:36:01.050   530 15124 E gralloc5: Producer and consumer not identified.
+12-15 16:36:01.264  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 16:36:01.840  1111  1173 E CHRE    : @ 19629.864: [AV] Client 3 is not found.

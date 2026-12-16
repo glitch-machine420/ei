@@ -1,0 +1,22 @@
+--------- beginning of main
+12-15 19:21:56.868  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 19:21:56.904  1633  2229 E InputDispatcher: Got hover event MotionEvent but the device is already down TouchedWindows:
+12-15 19:21:56.904  1633  2229 E InputDispatcher:   0: name='1b0be48 com.ei.agent.test/com.ei.agent.MainActivity', targetFlags=FOREGROUND, forwardingWindowToken=0x0, mDeviceStates=
+12-15 19:21:56.904  1633  2229 E InputDispatcher:     DeviceId(6):[touchingPointers=[Pointer(id=0, MOUSE)], downTimeInTarget=29583335518000, hoveringPointers=[], pilferingPointerIds=<none>]
+12-15 19:21:56.904  1633  2229 E InputDispatcher:   1: name='PointerEventDispatcherOverlay0', targetFlags=0x0, forwardingWindowToken=0x0, mDeviceStates=
+12-15 19:21:56.904  1633  2229 E InputDispatcher:     DeviceId(6):[touchingPointers=[Pointer(id=0, MOUSE)], downTimeInTarget=29583335518000, hoveringPointers=[], pilferingPointerIds=<none>]
+12-15 19:21:56.904  1633  2229 E InputDispatcher:   2: name='[Gesture Monitor] Quick Tap', targetFlags=0x0, forwardingWindowToken=0x0, mDeviceStates=
+12-15 19:21:56.904  1633  2229 E InputDispatcher:     DeviceId(6):[touchingPointers=[Pointer(id=0, MOUSE)], downTimeInTarget=29583335518000, hoveringPointers=[], pilferingPointerIds=<none>]
+12-15 19:21:56.904  1633  2229 E InputDispatcher:   3: name='[Gesture Monitor] swipe-up', targetFlags=0x0, forwardingWindowToken=0x0, mDeviceStates=
+12-15 19:21:56.904  1633  2229 E InputDispatcher:     DeviceId(6):[touchingPointers=[Pointer(id=0, MOUSE)], downTimeInTarget=29583335518000, hoveringPointers=[], pilferingPointerIds=<none>]
+12-15 19:21:56.904  1633  2229 E InputDispatcher:   4: name='[Gesture Monitor] edge-swipe', targetFlags=0x0, forwardingWindowToken=0x0, mDeviceStates=
+12-15 19:21:56.904  1633  2229 E InputDispatcher:     DeviceId(6):[touchingPointers=[Pointer(id=0, MOUSE)], downTimeInTarget=29583335518000, hoveringPointers=[], pilferingPointerIds=<none>]
+12-15 19:21:56.904  1633  2229 E InputDispatcher:   5: name='[Gesture Monitor] onehanded-touch', targetFlags=0x0, forwardingWindowToken=0x0, mDeviceStates=
+12-15 19:21:56.904  1633  2229 E InputDispatcher:     DeviceId(6):[touchingPointers=[Pointer(id=0, MOUSE)], downTimeInTarget=29583335518000, hoveringPointers=[], pilferingPointerIds=<none>]
+12-15 19:21:56.913  2836  2836 E PagedView: validateNewPage: failed to find a page > mMinScrollX
+12-15 19:21:56.913  2836  2836 E PagedView: validateNewPage: failed to find a page > mMinScrollX
+12-15 19:21:56.938  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 19:21:56.938  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 19:21:56.938  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+--------- beginning of system
+12-15 19:21:57.147  1633  2239 E HandwritingModeController: Cannot get requestId: Handwriting was not initialized.

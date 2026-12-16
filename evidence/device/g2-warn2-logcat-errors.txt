@@ -1,0 +1,10 @@
+--------- beginning of main
+12-15 17:21:30.104  6856  6856 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-15 17:21:30.252  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 17:21:31.839  1111  1173 E CHRE    : @ 22359.865: [AV] Client 3 is not found.
+12-15 17:21:32.604 22655 22876 E msys    : E[N WA]_WAJMNSStreamImplOnMNSFailure(472)=>[LogLevel:I] WAJMNSStream/impl/callback/onMNSFailure/p=0xb4000077929c0ec0 (error=MNSTCPSocketReceive(): Software caused connection abort)
+12-15 17:21:32.605 22655 22876 E msys    : E[N WA]_WAJMNSStreamImplCreateConnectionReport(301)=>[LogLevel:I] WAJMNSStream/impl/report result=failure, error=MNSTCPSocketReceive(): Software caused connection abort, tls=No, impl=Raw, networkHandle=0, port=5222, connectedIPVersion=4, resolvedIPAddressCount=1, dnsResolutionMS=0, dnsCacheHit=Yes, connectMS=162, proxyConnectMS=-1
+12-15 17:21:32.606 22655 22876 E msys    : E[N WA]_WAJMNSStreamImplUpdateStreamStateImpl(379)=>[LogLevel:I] WAJMNSStream/impl/state-changed/p=0xb4000077929c0ec0 (connected=>disconnected)
+12-15 17:21:32.602 22655 22794 E msys    : E[N WA]WAJMNSStreamImplForceDisconnectSync(809)=>[LogLevel:W] WAJMNSStream/impl/disconnect/force/p=0xb4000077929c0ec0 (bytesSent=2772)(bytesRecv=3235)
+12-15 17:21:33.377  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 17:21:36.495  1155  1155 E WifiHAL : Creating message to get cached scan results

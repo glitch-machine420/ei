@@ -1,0 +1,18 @@
+--------- beginning of main
+12-15 18:50:08.448  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 18:50:08.448  1155  1155 E WifiHAL : Set apf filter for iface = wlan0
+12-15 18:50:08.455  2902 24763 E NearbyMediums: MEDIUM_ERROR [SYSTEM][WIFI_LAN][START_LISTENING_INCOMING_CONNECTION][ACCEPT_CONNECTION_FAILED][SOCKET_CLOSED], service-id=NearbySharing
+12-15 18:50:08.455  2902 24763 E NearbyMediums: Extra Sensitive/PII message : Socket closed
+12-15 18:50:08.463  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 18:50:08.463  1155  1155 E WifiHAL : Set apf filter for iface = wlan0
+12-15 18:50:08.478  1155  3553 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 18:50:08.478  1155  3553 E WifiHAL : Set apf filter for iface = wlan0
+12-15 18:50:08.847  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 18:50:09.199  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 18:50:09.199  1155  1155 E WifiHAL : Set apf filter for iface = wlan0
+12-15 18:50:09.215  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 18:50:09.216  1155  1155 E WifiHAL : Set apf filter for iface = wlan0
+12-15 18:50:10.198  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 18:50:10.198  1155  1155 E WifiHAL : Set apf filter for iface = wlan0
+12-15 18:50:10.212  1155  1155 E WifiHAL : Setting APF program, halHandle = 0xb400007a67696190
+12-15 18:50:10.212  1155  1155 E WifiHAL : Set apf filter for iface = wlan0

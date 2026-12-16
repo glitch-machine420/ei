@@ -1,0 +1,24 @@
+TITLE: ei
+STAMP: 
+TEXT:
+SPARK
+fake-1
+gen 0
+ask
+debug
+build
+
+Full access, still through the plan card and the write gate.
+
+Attach from Library
+run
+provider: mock (demo)
+workspace: in-memory (E2)
+traces: off (no consent)
+library: local
+answered
+see lib-0001 for details
+files
+spark
+library
+build

@@ -1,0 +1,8 @@
+--------- beginning of main
+12-15 18:54:44.263   530   530 E gralloc5: Producer and consumer not identified.
+12-15 18:54:44.595   530   530 E gralloc5: Producer and consumer not identified.
+12-15 18:54:44.638  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 18:54:44.679   530   530 E gralloc5: Producer and consumer not identified.
+12-15 18:54:44.776   530   530 E gralloc5: Producer and consumer not identified.
+12-15 18:54:44.852   530   530 E gralloc5: Producer and consumer not identified.
+12-15 18:54:45.074   530   530 E gralloc5: Producer and consumer not identified.

@@ -1,0 +1,25 @@
+--------- beginning of main
+12-15 21:40:52.705  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 21:40:55.767  1155  1220 E WifiHAL : Creating message to get cached scan results
+12-15 21:40:56.283  3997  3997 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-15 21:40:57.285  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 21:40:57.285  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 21:40:57.289  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 21:40:57.323  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 21:40:57.323  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 21:40:57.325  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 21:40:58.740 28955 28986 E TraceManagerImpl: Trace com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults timed out after 910627 ms. Complete trace: # ikp@78aad079
+12-15 21:40:58.740 28955 28986 E TraceManagerImpl: ikt: 
+12-15 21:40:58.740 28955 28986 E TraceManagerImpl: 	at tk_trace.Update TaskPeriods(Started After:0)
+12-15 21:40:58.740 28955 28986 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults(Started After:0)
+12-15 21:40:58.740 28955 28986 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults(Started After:0)
+12-15 21:40:58.740 28955 28988 E TraceManagerImpl: Trace Create gRPC Service Impl com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector timed out after 1786214 ms. Complete trace: # ikp@f100281c
+12-15 21:40:58.740 28955 28988 E TraceManagerImpl: ikt: 
+12-15 21:40:58.740 28955 28988 E TraceManagerImpl: 	at tk_trace.Create gRPC Service Impl com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector(Started After:0)
+12-15 21:40:58.741 28955 28989 E TraceManagerImpl: Trace com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults timed out after 1786063 ms. Complete trace: # ikp@6a57d63f
+12-15 21:40:58.741 28955 28989 E TraceManagerImpl: ikt: 
+12-15 21:40:58.741 28955 28989 E TraceManagerImpl: 	at tk_trace.Read TaskPeriods(Started After:0)
+12-15 21:40:58.741 28955 28989 E TraceManagerImpl: 	at tk_trace.Update TaskPeriods(Started After:0)
+12-15 21:40:58.741 28955 28989 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults(Started After:0)
+12-15 21:40:58.741 28955 28989 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.pixel.launcherconnector.proto.LauncherConnector/GetSearchResults(Started After:0)
+12-15 21:40:58.827  1155  1155 E WifiHAL : Creating message to get cached scan results

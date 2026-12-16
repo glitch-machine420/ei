@@ -1,0 +1,6 @@
+--------- beginning of main
+12-15 17:44:57.024  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 17:44:57.031  1155  1155 E libbinder.IPCThreadState: binder thread pool (1 threads) starved for 123 ms
+12-15 17:44:59.279 12948 12948 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-15 17:45:00.107  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 17:45:01.840  1111  1173 E CHRE    : @ 23769.866: [AV] Client 3 is not found.

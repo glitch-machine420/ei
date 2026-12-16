@@ -1,0 +1,17 @@
+TITLE: ei
+STAMP: 
+TEXT:
+ask
+debug
+build
+
+Full access, still through the plan card and the write gate.
+
+Attach from Library
+run
+answered
+see lib-0001 for details
+files
+spark
+library
+build

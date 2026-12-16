@@ -1,0 +1,18 @@
+--------- beginning of main
+12-15 17:35:48.580  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 17:35:48.581  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 17:35:48.583  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 17:35:48.600  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 17:35:48.601  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 17:35:48.602  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 17:35:48.959  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 17:35:50.101  9897  9897 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-15 17:35:52.137  1155  1155 E libbinder.IPCThreadState: binder thread pool (1 threads) starved for 118 ms
+12-15 17:35:52.137  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 17:35:52.786  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 17:35:52.786  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 17:35:52.787  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 17:35:52.808  1651  1699 E mitigation-adaptive: process: AdaptiveConfig SeverityWeights is missing 'NONE' entry.
+12-15 17:35:52.854  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 17:35:52.854  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 17:35:52.871  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state

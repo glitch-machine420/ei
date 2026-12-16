@@ -1,0 +1,38 @@
+TITLE: ei
+STAMP: 
+TEXT:
+ask
+debug
+build
+
+Full access, still through the plan card and the write gate.
+
+Attach from Library
+run
+done — verified
+I will create one small file, then machine-verify it. The write stays proposed until you approve.
+PLAN
+build
+Create a greeting file
+
+Minimal task exercising plan, gate and checklist.
+
+Propose hello.txt containing a greeting
+Verify the file content after approval
+plan approved
+NEW FILE
+hello.txt
+@@ -0,0 +1,1 @@
++hello from ei
+approved
+DEFINITION OF DONE
+Plan approved by owner
+pass
+Change applied from an approved diff
+pass
+Change verified by a machine check
+pass
+files
+spark
+library
+build

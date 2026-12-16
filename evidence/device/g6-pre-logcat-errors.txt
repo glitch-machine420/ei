@@ -1,0 +1,12 @@
+--------- beginning of main
+12-15 18:19:44.606  2806  3078 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-15 18:19:45.889 25579 25579 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-15 18:19:46.704  1155  3553 E WifiHAL : Creating message to get cached scan results
+12-15 18:19:47.292  1155  1155 E WifiHAL : Creating message to get cached scan results
+12-15 18:19:47.689  2806  3078 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-15 18:19:48.616  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 18:19:48.617  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 18:19:48.624  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 18:19:48.656  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state
+12-15 18:19:48.656  1118  1118 E BatteryDefender: Failed to write /sys/devices/platform/google,charger/adv_state
+12-15 18:19:48.657  1118  1118 E BatteryDefender: Failed to read /sys/devices/platform/google,charger/adv_state

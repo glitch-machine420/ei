@@ -1,0 +1,22 @@
+TITLE: ei
+STAMP: build 0.1.0 · 18a7a5d · 2026-12-15 14:39Z · com.ei.agent.test / stamp is generated from git HEAD at build time
+TEXT:
+EVOLVING INTELLIGENCE
+fake-1
+gen 0
+evolving intelligence
+
+ei is an agent that gets measurably better from your use of it — memory, behaviour and self-tuning, each proven by evidence and reversible.
+
+Library release. This build is E4a: a scoped workspace, safe file copy/move/trash, provider keys kept in the Keystore, a brain that records confirmed decisions and failures, and a Library with share-sheet intake, native fetch, folders and hash-chained snapshots. Memory is recorded but not injected into prompts yet; the Library is not wired to the agent until E4b; the build sandbox and evolution engine are still not here. Each tab says honestly what it does not do.
+evolution: baseline
+memory: off
+library: local
+providers: 1
+build 0.1.0 · 18a7a5d · 2026-12-15 14:39Z · com.ei.agent.test
+stamp is generated from git HEAD at build time
+home
+files
+spark
+library
+build
