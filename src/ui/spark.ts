@@ -138,6 +138,9 @@ function calmError(msg: string): string {
   if (msg.includes('SECURITY_VIOLATION') || msg.includes('escapes') || msg.includes('traversal')) {
     return 'That change points outside your chosen folder, so it was stopped. Nothing was written.';
   }
+  if (msg.includes('ENOKEY') || msg.includes('no key')) {
+    return 'That provider has no key saved on this phone. Add one in Settings, or validate it again.';
+  }
   if (msg.includes('BUDGET')) {
     return "Today's token cap is reached, so nothing was sent. You can raise the cap in Settings, or carry on tomorrow.";
   }
@@ -159,7 +162,9 @@ function hhmmOf(d: Date): string {
 function runTimeOf(id: string): string {
   const m = /run-(\d{14})/.exec(id);
   if (!m) return '';
-  return `${m[1].slice(8, 10)}:${m[1].slice(10, 12)}`;
+  const s = m[1];
+  const utc = Date.UTC(Number(s.slice(0, 4)), Number(s.slice(4, 6)) - 1, Number(s.slice(6, 8)), Number(s.slice(8, 10)), Number(s.slice(10, 12)));
+  return hhmmOf(new Date(utc));
 }
 
 let run: AgentRun | null = null;
@@ -261,7 +266,7 @@ function renderDod(state: RunState): string {
       (i) => `<li class="ei-dod-item is-${i.status}" data-check="${i.id}">
         <span class="ei-dod-dot" aria-hidden="true"></span>
         <span class="ei-dod-label">${escapeHtml(i.label)}</span>
-        <span class="ei-dod-status">${i.status === 'unverified' ? 'not checked yet' : i.status}</span>
+        <span class="ei-dod-status">${i.status === 'unverified' || i.status === 'pending' ? 'not checked yet' : i.status}</span>
         ${i.detail ? `<span class="ei-dod-detail">${escapeHtml(i.detail)}</span>` : ''}
       </li>`,
     )
