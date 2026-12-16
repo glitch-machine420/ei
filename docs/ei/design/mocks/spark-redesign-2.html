@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"e"i — spark mock · variant 2 (obsidian / cream / pink)</title>
+<style>
+  /* ============================================================
+     "e"i design mock — variant 2 · same screen anatomy as variant 1
+     · theme: true black + greys, yellow-cream primary, pink voice
+     · type: serif display (Georgia) + mono micro-labels + sans body
+       — a different voice, still system fonts only (platform rule)
+     · controls keep 14px radius; pill only for chips/segments/dots
+     · no tag = today's behaviour, restyled · "new" = added surface
+       "planned" = PLANNED feature, labelled honestly
+     ============================================================ */
+  :root{
+    --bg:#070708;
+    --screen:#0e0e10;
+    --surface:#161619;
+    --surface-2:#1e1e22;
+    --line:#28282e;
+    --fg:#f0ede4;          /* warm off-white */
+    --muted:#aaa69d;
+    --faint:#7e7a72;
+    --cream:#ecd9a0;       /* yellow-cream — the primary accent */
+    --cream-ink:#191307;   /* text on cream fill */
+    --cream-dim:#cbb878;
+    --pink:#f0a8c0;        /* pink — the secondary voice */
+    --pink-deep:#e88ba4;
+    --ink-soft:#f3dfe8;    /* pink-tinted text on dark */
+    --add-bg:rgba(236,217,160,.09);
+    --del-bg:rgba(240,168,192,.10);
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--fg);font-family:var(--sans);
+    display:flex;flex-direction:column;align-items:center;
+    padding:40px 16px 72px;min-height:100vh;
+  }
+  .page-head{max-width:720px;text-align:center;margin-bottom:28px}
+  .page-head h1{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:.2px}
+  .page-head h1 em{font-style:italic;color:var(--cream)}
+  .page-head p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.6}
+  .page-head .mono{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.22em;text-transform:uppercase}
+
+  /* ---------- phone frame ---------- */
+  .phone{
+    width:min(420px,100%);background:#000;border-radius:40px;padding:10px;
+    box-shadow:0 34px 90px #000000d0,0 0 0 1px #ffffff0e;
+  }
+  .screen{
+    background:var(--screen);border-radius:32px;overflow:hidden;
+    height:860px;display:flex;flex-direction:column;position:relative;
+  }
+  .statusbar{
+    height:34px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;font-family:var(--mono);font-size:10px;color:var(--faint);
+    letter-spacing:.08em;flex:none;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    flex:none;padding:8px 16px 14px;border-bottom:1px solid var(--line);
+    background:var(--screen);
+  }
+  .hrow{display:flex;align-items:center;gap:10px}
+  .wordmark{font-family:var(--serif);font-size:21px;letter-spacing:.5px;font-style:italic}
+  .wordmark b{color:var(--pink);font-weight:400}
+  .h-title{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.2em;text-transform:uppercase;margin-left:2px}
+  .h-spacer{flex:1}
+  .icon-btn{
+    width:48px;height:48px;flex:none;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);display:flex;align-items:center;
+    justify-content:center;cursor:pointer;font-size:15px;
+  }
+  .icon-btn.memory{
+    color:var(--pink);border-color:#f0a8c044;width:auto;padding:0 14px;
+    font-size:12px;font-family:var(--mono);letter-spacing:.06em;gap:6px;
+  }
+  .model-chip{
+    margin-top:12px;display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  }
+  .dot{width:7px;height:7px;border-radius:999px;background:var(--cream);flex:none}
+
+  /* ---------- scroll body ---------- */
+  .body{flex:1;overflow-y:auto;padding:16px 16px 20px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+  .body::-webkit-scrollbar{display:none}
+
+  /* ---------- tags & callouts ---------- */
+  .tag{
+    font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+    border-radius:999px;padding:3px 9px;flex:none;
+  }
+  .tag.new{color:var(--pink);border:1px solid #f0a8c055}
+  .tag.planned{color:var(--faint);border:1px dashed #7e7a7266}
+  .co{
+    width:20px;height:20px;flex:none;border-radius:999px;background:var(--cream);
+    color:var(--cream-ink);font-family:var(--mono);font-size:11px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  }
+
+  /* ---------- activity feed ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:15px;
+  }
+  .kicker{
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--faint);display:flex;align-items:center;gap:8px;
+  }
+  .kicker .h-spacer{flex:1}
+  .feed{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+  .feed-row{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--fg);line-height:1.45}
+  .feed-row .t{font-family:var(--mono);font-size:10px;color:var(--faint);flex:none;width:38px;padding-top:2px}
+  .feed-row .u{color:var(--muted)}
+  .feed-row b{color:var(--cream-dim);font-weight:600}
+
+  /* ---------- segments ---------- */
+  .segments{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .segment{
+    flex:1;text-align:center;font-size:13px;padding:10px 0;border-radius:999px;
+    color:var(--faint);cursor:pointer;
+  }
+  .segment.active{background:var(--surface-2);color:var(--cream);font-weight:600}
+  .mode-desc{font-size:12px;color:var(--faint);margin-top:7px;text-align:center;font-style:italic;font-family:var(--serif)}
+
+  /* ---------- budget line ---------- */
+  .budget{
+    display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted);
+    padding:2px 4px;
+  }
+  .budget .bar{flex:1;height:4px;border-radius:999px;background:var(--surface-2);overflow:hidden;max-width:130px}
+  .budget .bar i{display:block;height:100%;width:9%;background:var(--pink);border-radius:999px}
+  .budget a{color:var(--pink);text-decoration:none;border-bottom:1px dotted #f0a8c066}
+
+  /* ---------- composer ---------- */
+  .composer{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{
+    font-family:var(--mono);font-size:11px;color:var(--pink);
+    border:1px solid #f0a8c055;border-radius:999px;padding:5px 11px;background:transparent;
+  }
+  .chip.folder{color:var(--cream-dim);border-color:#ecd9a044}
+  .chip .x{color:var(--faint);margin-left:5px}
+  textarea{
+    width:100%;background:transparent;border:none;resize:none;color:var(--fg);
+    font-family:var(--serif);font-size:15.5px;line-height:1.55;min-height:66px;outline:none;
+  }
+  .composer-foot{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .mic{
+    width:48px;height:48px;flex:none;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .btn{
+    border-radius:14px;font-size:14px;font-weight:600;padding:0 22px;height:48px;
+    border:1px solid transparent;cursor:pointer;font-family:var(--sans);flex:none;
+    letter-spacing:.01em;
+  }
+  .btn-primary{background:var(--cream);color:var(--cream-ink)}
+  .btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+  .btn-danger{background:transparent;color:var(--pink-deep);border-color:#e88ba455}
+  .h-spacer{flex:1}
+
+  /* ---------- status ---------- */
+  .status{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--pink);
+    border:1px solid #f0a8c033;background:#f0a8c00a;border-radius:14px;padding:10px 14px;
+  }
+
+  /* ---------- messages ---------- */
+  .msg{font-size:14.5px;line-height:1.7;color:var(--fg);font-family:var(--serif)}
+  .msg .cite{
+    font-family:var(--mono);font-size:11px;color:var(--pink);border:1px solid #f0a8c055;
+    border-radius:999px;padding:2px 10px;text-decoration:none;white-space:nowrap;
+  }
+  .msg .who{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px}
+
+  /* ---------- plan card ---------- */
+  .plan-title{font-family:var(--serif);font-style:italic;font-size:20px;margin-top:12px;color:var(--cream)}
+  .plan-rationale{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.55}
+  ol.steps{margin:13px 0 0 18px;display:flex;flex-direction:column;gap:8px}
+  ol.steps li{font-size:13px;color:var(--fg);line-height:1.5}
+  ol.steps li::marker{font-family:var(--mono);color:var(--pink);font-size:10px}
+  .risk{
+    margin-top:13px;display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);
+    background:var(--surface-2);border-radius:14px;padding:11px 13px;line-height:1.55;
+  }
+  .risk b{color:var(--cream)}
+  .skeptic{
+    margin-top:11px;display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);
+    border:1px dashed #7e7a7255;border-radius:14px;padding:11px 13px;line-height:1.55;
+  }
+  .skeptic b{color:var(--pink)}
+  .card-actions{display:flex;gap:10px;margin-top:15px}
+  .card-actions .btn{flex:1}
+  .state-chip{
+    font-family:var(--mono);font-size:10px;color:var(--cream);border:1px solid #ecd9a044;
+    border-radius:999px;padding:3px 10px;letter-spacing:.06em;
+  }
+
+  /* ---------- write card / diff ---------- */
+  .path{font-family:var(--mono);font-size:12px;color:var(--cream-dim);margin-top:12px;display:flex;align-items:center;gap:8px}
+  .path .k{color:var(--faint)}
+  .diff-plain{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.55;font-style:italic;font-family:var(--serif)}
+  .diff{
+    margin-top:11px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    font-family:var(--mono);font-size:11.5px;line-height:1.75;
+  }
+  .dl{padding:2px 12px;white-space:pre;display:flex;gap:10px}
+  .dl .g{width:10px;flex:none;color:var(--faint)}
+  .dl.add{background:var(--add-bg)}.dl.add .g{color:var(--cream)}
+  .dl.del{background:var(--del-bg)}.dl.del .g{color:var(--pink-deep)}
+  .dl.ctx{color:var(--muted)}
+  .dl.hunk{color:var(--faint);background:#ffffff05;font-size:10.5px;padding-top:5px;padding-bottom:5px;letter-spacing:.06em}
+
+  /* ---------- definition of done ---------- */
+  .dod{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .dod-row{display:flex;align-items:center;gap:10px;font-size:13px}
+  .dod-row .lbl{flex:1}
+  .dod-row .st{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em}
+  .st.pass{color:var(--cream)}
+  .st.unver{color:var(--faint)}
+  .st.fail{color:var(--pink-deep)}
+  .mini{width:8px;height:8px;border-radius:999px;flex:none}
+  .mini.pass{background:var(--cream)}
+  .mini.unver{background:var(--faint);opacity:.5}
+
+  /* ---------- honesty footer ---------- */
+  .stamp{
+    font-family:var(--mono);font-size:10px;color:var(--faint);text-align:center;
+    padding:8px 0 4px;line-height:1.9;letter-spacing:.1em;
+  }
+  .stamp em{font-family:var(--serif);font-style:italic;letter-spacing:.02em;color:var(--muted)}
+
+  /* ---------- legend ---------- */
+  .legend{max-width:720px;margin-top:40px}
+  .legend h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;margin-bottom:6px}
+  .legend h2 em{color:var(--cream)}
+  .legend .sub{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:18px}
+  .legend ol{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .legend li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.6;color:var(--fg)}
+  .legend li .co{margin-top:1px}
+  .legend li b{font-weight:600;color:var(--cream-dim)}
+  .legend li .why{color:var(--muted)}
+  .tagline-row{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+  .tagline-row span{font-size:12px;color:var(--muted);display:inline-flex;gap:8px;align-items:center}
+  .tagline-row .tag{font-size:9px}
+
+  @media (prefers-reduced-motion:no-preference){
+    .body{scroll-behavior:smooth}
+  }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <div class="mono">"e"i · design mock · variant 2 · obsidian / cream / pink</div>
+  <h1>the gate, in <em>black &amp; cream</em></h1>
+  <p>Same honest moment as variant 1 — plan approved, one diff waiting — in a different voice:
+     true black and greys, yellow-cream as the primary accent, pink as the secondary,
+     serif display + mono micro-labels instead of the teal system look.</p>
+</div>
+
+<div class="phone">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>"e"i · no backend</span><span>▰▰▰▱</span></div>
+
+    <header>
+      <div class="hrow">
+        <span class="wordmark"><b>"</b>e<b>"</b>i</span>
+        <span class="h-title">spark</span>                    <!-- ① -->
+        <span class="h-spacer"></span>
+        <span class="icon-btn memory">memory ·</span>         <!-- ⑨ -->
+        <span class="icon-btn" aria-label="settings">⚙</span>
+      </div>
+      <span class="model-chip"><span class="dot"></span> mistral-large-latest · saved ····4f2a</span>
+    </header>
+
+    <div class="body">
+
+      <!-- activity feed -->
+      <div class="card">
+        <div class="kicker">what "e"i did today <span class="h-spacer"></span> <span class="tag new">new</span> <span class="co">2</span></div>
+        <div class="feed">
+          <div class="feed-row"><span class="t">09:12</span><span>saved <b>2 pages</b> to Library · <span class="u">Reading</span></span></div>
+          <div class="feed-row"><span class="t">09:30</span><span>applied <b>notes/hello.txt</b> — <span class="u">you approved the diff</span></span></div>
+          <div class="feed-row"><span class="t">09:31</span><span>recorded <b>1 decision</b> to memory — <span class="u">you confirmed it</span></span></div>
+        </div>
+      </div>
+
+      <!-- mode segments -->
+      <div>
+        <div class="segments" role="group" aria-label="mode">
+          <div class="segment">ask</div><div class="segment">debug</div><div class="segment active">build</div>
+        </div>
+        <div class="mode-desc">Full access — still through the plan card and the write gate.</div>
+      </div>
+
+      <!-- budget line -->
+      <div class="budget">
+        <span class="co">3</span>
+        <span>today 1.2k tokens · cap unlimited</span>
+        <span class="bar"><i></i></span>
+        <a href="#">change cap</a>                            <!-- ③ -->
+      </div>
+
+      <!-- composer -->
+      <div class="composer">
+        <div class="chips">
+          <span class="chip">lib-0001 <span class="x">×</span></span>
+          <span class="chip folder">@Reading</span>
+        </div>
+        <textarea rows="3">Create notes/hello.txt with a short greeting. Use the tone from the saved page.</textarea>
+        <div class="composer-foot">
+          <span class="mic" aria-label="voice input">🎙</span> <!-- ④ -->
+          <span class="h-spacer"></span>
+          <button class="btn btn-primary">run</button>
+        </div>
+      </div>
+
+      <!-- status -->
+      <div class="status">1 change awaiting your review — nothing applied yet.</div>
+
+      <!-- assistant message with citation -->
+      <div class="msg">
+        <span class="who">"e"i</span>
+        I'll keep the tone plain and warm, matching what you saved
+        <a class="cite" href="#">saved page 1</a>.
+        Here is my plan and the exact change.
+      </div>
+
+      <!-- plan card -->
+      <div class="card">
+        <div class="kicker">plan · build <span class="h-spacer"></span> <span class="state-chip">plan approved</span></div>
+        <div class="plan-title">Create a greeting file</div>
+        <div class="plan-rationale">One new file inside your folder. Nothing else is touched.</div>
+        <ol class="steps">
+          <li>Create <b>notes/hello.txt</b> with two short lines.</li>
+          <li>Keep the wording consistent with your saved page.</li>
+          <li>Verify the file exists after writing.</li>
+        </ol>
+        <div class="risk"><span class="co">5</span><span><b>Needs your approval</b> — today, everything "e"i proposes does. Nothing is written without your tap on the diff.</span></div> <!-- ⑤ -->
+        <div class="skeptic"><span class="co">6</span><span><b>skeptic:</b> path stays inside notes/ · no overwrite risk · no concerns raised. <span class="tag planned" style="margin-left:6px">planned</span></span></div> <!-- ⑥ -->
+      </div>
+
+      <!-- write card -->
+      <div class="card">
+        <div class="kicker">write gate · 1 of 1</div>
+        <div class="path">notes/hello.txt <span class="k">· new file</span></div>
+        <div class="diff-plain"><span class="co">7</span>&nbsp; Adds 2 lines to a new file. Nothing is overwritten.</div> <!-- ⑦ -->
+        <div class="diff">
+          <div class="dl hunk">@@ notes/hello.txt · new file @@</div>
+          <div class="dl add"><span class="g">+</span>Hello from "e"i.</div>
+          <div class="dl add"><span class="g">+</span>This file exists because you approved it.</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost">reject</button>
+          <button class="btn btn-primary">approve &amp; apply</button>
+        </div>
+      </div>
+
+      <!-- definition of done -->
+      <div class="card">
+        <div class="kicker">definition of done <span class="h-spacer"></span> <span class="co">8</span></div>
+        <div class="dod">
+          <div class="dod-row"><span class="mini pass"></span><span class="lbl">plan approved</span><span class="st pass">pass</span></div>
+          <div class="dod-row"><span class="mini unver"></span><span class="lbl">change applied</span><span class="st unver">not checked yet</span></div>
+          <div class="dod-row"><span class="mini unver"></span><span class="lbl">machine verified</span><span class="st unver">not checked yet</span></div>
+        </div>
+      </div>
+
+      <div class="stamp">
+        <em>"e"i · evolving intelligence</em><br>
+        NOTHING RUNS WITHOUT YOU · UNPROVEN IS NEVER SHOWN AS DONE
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== legend ==================== -->
+<div class="legend">
+  <h2>What each number answers — <em>same map as variant 1</em></h2>
+  <p class="sub">The anatomy is unchanged from variant 1; only the voice is new. Full explanations live in that file's legend — the short form:</p>
+  <ol>
+    <li><span class="co">1</span><span><b>Rendered screen title</b> — fixes the empty header title (<span class="why">shell.ts:41</span>).</span></li>
+    <li><span class="co">2</span><span><b>Activity feed as a Spark-area panel</b> — decision 1; dock stays at four tabs.</span></li>
+    <li><span class="co">3</span><span><b>Budget line + "change cap"</b> — decision 4; ends the J12 dead end.</span></li>
+    <li><span class="co">4</span><span><b>Mic in the composer only</b> — decision 8, voice v1.</span></li>
+    <li><span class="co">5</span><span><b>Risk tier as today's truth</b> — decision 6: everything needs approval, stated plainly.</span></li>
+    <li><span class="co">6</span><span><b>Skeptic dissent</b> — decision 7, dashed and tagged <span class="tag planned">planned</span>.</span></li>
+    <li><span class="co">7</span><span><b>Diff de-jargoned</b> — plain sentence above the exact lines; the gate itself never changes.</span></li>
+    <li><span class="co">8</span><span><b>DoD honest tints</b> — unverified is faint grey, never cream, never green.</span></li>
+    <li><span class="co">9</span><span><b>Memory at header level</b> — decision 5; Brain one tap from every screen.</span></li>
+    <li><span class="co">✕</span><span><b>Not shown, on purpose</b> — Canopy (decision 2), auto tiers, in-app reader (decision 9), splash behaviour (decision 10).</span></li>
+  </ol>
+  <div class="tagline-row">
+    <span><span class="tag new">new</span> surface this redesign adds</span>
+    <span><span class="tag planned">planned</span> PLANNED feature, labelled honestly</span>
+    <span>no tag → today's behaviour, restyled</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"e"i — complete app mock · variant 2 (obsidian / cream / pink)</title>
+<style>
+  /* ============================================================
+     "e"i complete-app mock — variant 2 design system
+     · interactive: dock switches tabs, gear opens settings,
+       settings views are clickable, splash auto-fades (tap skips)
+     · same tokens as spark-redesign-2.html — this file is the
+       visual source of truth for the whole app
+     · no tag = today's behaviour, restyled · "new" = added surface
+       "planned" = PLANNED feature, labelled honestly
+     ============================================================ */
+  :root{
+    --bg:#070708;
+    --screen:#0e0e10;
+    --surface:#161619;
+    --surface-2:#1e1e22;
+    --line:#28282e;
+    --fg:#f0ede4;
+    --muted:#aaa69d;
+    --faint:#8a867f;
+    --cream:#ecd9a0;
+    --cream-ink:#191307;
+    --cream-dim:#cbb878;
+    --pink:#f0a8c0;
+    --pink-deep:#e88ba4;
+    --add-bg:rgba(236,217,160,.09);
+    --del-bg:rgba(240,168,192,.10);
+    --accent-fill:#ecd9a0;   /* fill for primary buttons, active disc, dots */
+    --line-pink:#f0a8c055; --line-pink-soft:#f0a8c033; --glow-pink:#f0a8c01f;
+    --pink-soft-bg:#f0a8c00a; --line-pinkdeep:#e88ba455;
+    --line-cream:#ecd9a044; --ring-cream:#ecd9a077; --line-faint:#8a867f55;
+    --cream-soft-bg:#ecd9a00d;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  /* ---------- theme: manuscript (light) — warm paper, amber + rose ---------- */
+  [data-theme="manuscript"]{
+    --bg:#dcd4c0; --screen:#f6f1e6; --surface:#efe8d7; --surface-2:#e6dcc6;
+    --line:#d8cbaf;
+    --fg:#292317; --muted:#665c49; --faint:#6a6250;
+    --accent-fill:#c9a349; --cream-ink:#241b06; --cream:#7d5a12; --cream-dim:#6f4f0e;
+    --pink:#a34357; --pink-deep:#8f3245;
+    --add-bg:rgba(125,90,18,.10); --del-bg:rgba(160,60,80,.09);
+    --line-pink:#a3435755; --line-pink-soft:#a3435733; --glow-pink:#a343571f;
+    --pink-soft-bg:#a343570d; --line-pinkdeep:#8f324555;
+    --line-cream:#7d5a1244; --ring-cream:#7d5a1277; --line-faint:#6a625066;
+    --cream-soft-bg:#7d5a120d;
+  }
+  /* ---------- theme: juniper (dark) — green-black, sage-cream + apricot ---------- */
+  [data-theme="juniper"]{
+    --bg:#050a07; --screen:#0c130f; --surface:#131d17; --surface-2:#1a271f;
+    --line:#25352b;
+    --fg:#e9efe6; --muted:#a4b1a5; --faint:#7a897e;
+    --accent-fill:#cfe3a8; --cream-ink:#182310; --cream:#cfe3a8; --cream-dim:#a9bd80;
+    --pink:#e8a87c; --pink-deep:#d98060;
+    --add-bg:rgba(207,227,168,.09); --del-bg:rgba(217,128,96,.10);
+    --line-pink:#e8a87c55; --line-pink-soft:#e8a87c33; --glow-pink:#e8a87c1f;
+    --pink-soft-bg:#e8a87c0d; --line-pinkdeep:#d9806055;
+    --line-cream:#cfe3a844; --ring-cream:#cfe3a877; --line-faint:#7a897e55;
+    --cream-soft-bg:#cfe3a80d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--fg);font-family:var(--sans);
+    display:flex;flex-direction:column;align-items:center;
+    padding:40px 16px 72px;min-height:100vh;
+  }
+  .page-head{max-width:720px;text-align:center;margin-bottom:28px}
+  .page-head h1{font-family:var(--serif);font-weight:400;font-size:30px}
+  .page-head h1 em{font-style:italic;color:var(--cream)}
+  .page-head p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.6}
+  .page-head .mono{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.22em;text-transform:uppercase}
+
+  .stage{display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+
+  /* ---------- phone frame ---------- */
+  .phone{
+    width:min(420px,100%);background:#000;border-radius:40px;padding:10px;
+    box-shadow:0 34px 90px #000000d0,0 0 0 1px #ffffff0e;flex:none;
+  }
+  .screen{
+    background:var(--screen);border-radius:32px;overflow:hidden;position:relative;
+    height:860px;display:flex;flex-direction:column;
+  }
+  .statusbar{
+    height:34px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;font-family:var(--mono);font-size:10px;color:var(--faint);
+    letter-spacing:.08em;flex:none;
+  }
+
+  /* ---------- header ---------- */
+  header{flex:none;padding:8px 16px 14px;border-bottom:1px solid var(--line)}
+  .hrow{display:flex;align-items:center;gap:10px}
+  .wordmark{font-family:var(--serif);font-size:21px;font-style:italic}
+  .wordmark b{color:var(--pink);font-weight:400}
+  .h-title{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.2em;text-transform:uppercase;margin-left:2px}
+  .h-spacer{flex:1}
+  .icon-btn{
+    width:48px;height:48px;flex:none;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);display:flex;align-items:center;
+    justify-content:center;cursor:pointer;font-size:15px;
+  }
+  .icon-btn.memory{color:var(--pink);border-color:var(--line-pink);width:auto;padding:0 14px;font-size:12px;font-family:var(--mono);letter-spacing:.06em}
+  .model-chip{
+    margin-top:12px;display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  }
+  .dot{width:7px;height:7px;border-radius:999px;background:var(--accent-fill);flex:none}
+
+  /* ---------- views ---------- */
+  .views{flex:1;overflow:hidden;display:flex;flex-direction:column}
+  .view{display:none;flex:1;overflow-y:auto;padding:16px 16px 20px;flex-direction:column;gap:14px;scrollbar-width:none}
+  .view.active{display:flex}
+  .view::-webkit-scrollbar{display:none}
+
+  /* ---------- dock ---------- */
+  .dock{
+    flex:none;display:flex;border-top:1px solid var(--line);background:var(--screen);
+    padding:8px 8px 14px;
+  }
+  .dock-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+    color:var(--faint);font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;cursor:pointer;background:none;border:none;
+  }
+  .dock-item .ic{font-size:17px;font-style:normal}
+  .dock-item.active{color:var(--cream)}
+  .dock-item .disc{
+    width:44px;height:44px;border-radius:999px;background:var(--surface-2);
+    display:flex;align-items:center;justify-content:center;margin-top:-18px;font-size:18px;
+    border:1px solid var(--line);
+  }
+  .dock-item.active .disc{background:var(--accent-fill);color:var(--cream-ink);border-color:var(--cream)}
+
+  /* ---------- tags & callouts ---------- */
+  .tag{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;border-radius:999px;padding:3px 9px;flex:none}
+  .tag.new{color:var(--pink);border:1px solid var(--line-pink)}
+  .tag.planned{color:var(--faint);border:1px dashed var(--line-faint)}
+
+  /* ---------- shared components ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:15px}
+  .kicker{
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--faint);display:flex;align-items:center;gap:8px;
+  }
+  .kicker .h-spacer{flex:1}
+  .btn{
+    border-radius:14px;font-size:14px;font-weight:600;padding:0 20px;height:48px;
+    border:1px solid transparent;cursor:pointer;font-family:var(--sans);
+  }
+  .btn-primary{background:var(--accent-fill);color:var(--cream-ink)}
+  .btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+  .btn-danger{background:transparent;color:var(--pink-deep);border-color:var(--line-pinkdeep)}
+  .btn-sm{height:40px;padding:0 14px;font-size:12.5px}
+  .status{
+    font-family:var(--mono);font-size:11.5px;color:var(--pink);
+    border:1px solid var(--line-pink-soft);background:var(--pink-soft-bg);border-radius:14px;padding:10px 14px;
+  }
+  .status.ok{color:var(--cream);border-color:var(--line-cream);background:var(--cream-soft-bg)}
+  .note{font-size:12px;color:var(--muted);line-height:1.55;border-left:2px solid var(--line);padding:2px 0 2px 12px}
+  .input{
+    width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+    color:var(--fg);font-family:var(--sans);font-size:14px;padding:13px 14px;outline:none;
+  }
+  .input::placeholder{color:var(--faint)}
+  .field{margin-top:10px}
+  .field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+
+  /* ---------- spark ---------- */
+  .segments{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .segment{flex:1;text-align:center;font-size:13px;padding:10px 0;border-radius:999px;color:var(--faint);cursor:pointer}
+  .segment.active{background:var(--surface-2);color:var(--cream);font-weight:600}
+  .mode-desc{font-size:12px;color:var(--faint);margin-top:7px;text-align:center;font-family:var(--serif);font-style:italic}
+  .feed{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+  .feed-row{display:flex;gap:12px;font-size:13px;line-height:1.45}
+  .feed-row .t{font-family:var(--mono);font-size:10px;color:var(--faint);flex:none;width:38px;padding-top:2px}
+  .feed-row .u{color:var(--muted)}
+  .feed-row b{color:var(--cream-dim);font-weight:600}
+  .budget{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted);padding:2px 4px}
+  .budget .bar{flex:1;height:4px;border-radius:999px;background:var(--surface-2);overflow:hidden;max-width:130px}
+  .budget .bar i{display:block;height:100%;width:9%;background:var(--pink);border-radius:999px}
+  .budget a{color:var(--pink);text-decoration:none;border-bottom:1px dotted var(--line-pink)}
+  .composer{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{font-family:var(--mono);font-size:11px;color:var(--pink);border:1px solid var(--line-pink);border-radius:999px;padding:5px 11px}
+  .chip.folder{color:var(--cream-dim);border-color:var(--line-cream)}
+  .chip .x{color:var(--faint);margin-left:5px}
+  textarea{width:100%;background:transparent;border:none;resize:none;color:var(--fg);font-family:var(--serif);font-size:15.5px;line-height:1.55;min-height:66px;outline:none}
+  .composer-foot{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .mic{width:48px;height:48px;flex:none;border-radius:999px;border:1px solid var(--line);color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .msg{font-size:14.5px;line-height:1.7;font-family:var(--serif)}
+  .msg .cite{font-family:var(--mono);font-size:11px;color:var(--pink);border:1px solid var(--line-pink);border-radius:999px;padding:2px 10px;text-decoration:none;white-space:nowrap}
+  .msg .who{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px}
+  .plan-title{font-family:var(--serif);font-style:italic;font-size:20px;margin-top:12px;color:var(--cream)}
+  .plan-rationale{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.55}
+  ol.steps{margin:13px 0 0 18px;display:flex;flex-direction:column;gap:8px}
+  ol.steps li{font-size:13px;line-height:1.5}
+  ol.steps li::marker{font-family:var(--mono);color:var(--pink);font-size:10px}
+  .risk{margin-top:13px;display:flex;gap:9px;font-size:12px;color:var(--muted);background:var(--surface-2);border-radius:14px;padding:11px 13px;line-height:1.55}
+  .risk b{color:var(--cream)}
+  .skeptic{margin-top:11px;display:flex;gap:9px;font-size:12px;color:var(--muted);border:1px dashed var(--line-faint);border-radius:14px;padding:11px 13px;line-height:1.55}
+  .skeptic b{color:var(--pink)}
+  .card-actions{display:flex;gap:10px;margin-top:15px}
+  .card-actions .btn{flex:1}
+  .state-chip{font-family:var(--mono);font-size:10px;color:var(--cream);border:1px solid var(--line-cream);border-radius:999px;padding:3px 10px;letter-spacing:.06em}
+  .path{font-family:var(--mono);font-size:12px;color:var(--cream-dim);margin-top:12px}
+  .path .k{color:var(--faint)}
+  .diff-plain{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.55;font-family:var(--serif);font-style:italic}
+  .diff{margin-top:11px;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:11.5px;line-height:1.75}
+  .dl{padding:2px 12px;white-space:pre;display:flex;gap:10px}
+  .dl .g{width:10px;flex:none;color:var(--faint)}
+  .dl.add{background:var(--add-bg)}.dl.add .g{color:var(--cream)}
+  .dl.hunk{color:var(--faint);background:#ffffff05;font-size:10.5px;padding:5px 12px;letter-spacing:.06em}
+  .dod{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .dod-row{display:flex;align-items:center;gap:10px;font-size:13px}
+  .dod-row .lbl{flex:1}
+  .dod-row .st{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em}
+  .st.pass{color:var(--cream)}.st.unver{color:var(--faint)}
+  .mini{width:8px;height:8px;border-radius:999px;flex:none}
+  .mini.pass{background:var(--accent-fill)}.mini.unver{background:var(--faint);opacity:.5}
+
+  /* ---------- files ---------- */
+  .chips-row{display:flex;gap:8px;flex-wrap:wrap}
+  .fchip{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .crumbs{display:flex;gap:6px;font-family:var(--mono);font-size:11px;color:var(--faint);flex-wrap:wrap}
+  .crumbs b{color:var(--cream-dim);font-weight:400}
+  .action-row{display:flex;gap:8px;flex-wrap:wrap}
+  .frow{display:flex;align-items:center;gap:12px;padding:13px 10px;border-bottom:1px solid var(--line);font-size:14px}
+  .frow:last-child{border-bottom:none}
+  .frow .ic{color:var(--faint);font-size:13px;width:16px}
+  .frow .nm{flex:1}
+  .frow .mt{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+  .frow .op{color:var(--faint);font-size:16px;padding:0 6px}
+
+  /* ---------- library ---------- */
+  .lcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px;display:flex;gap:12px}
+  .tile{width:40px;height:40px;border-radius:14px;background:var(--surface-2);color:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;flex:none}
+  .lbody{flex:1;min-width:0}
+  .lmeta{font-family:var(--mono);font-size:10px;color:var(--faint);display:flex;align-items:center;gap:7px}
+  .sdot{width:7px;height:7px;border-radius:999px;flex:none}
+  .sdot.ok{background:var(--accent-fill)}
+  .sdot.fail{background:var(--pink-deep)}
+  .ltitle{font-family:var(--serif);font-size:15px;margin-top:5px}
+  .ltake{font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--muted);margin-top:4px}
+  .tier{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-top:8px;display:inline-block}
+  .composer-pill{
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:14px 18px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;
+  }
+  .detail-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+  /* ---------- spark run rail (redesigned) ---------- */
+  .run-head{display:flex;align-items:center;gap:10px}
+  .run-id{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .run-state{font-family:var(--mono);font-size:10px;color:var(--pink);border:1px solid var(--line-pink-soft);background:var(--pink-soft-bg);border-radius:999px;padding:4px 11px}
+  .rail{position:relative;padding-left:28px;display:flex;flex-direction:column;gap:16px}
+  .rail::before{content:'';position:absolute;left:8px;top:10px;bottom:16px;width:2px;background:var(--line)}
+  .rnode{position:relative}
+  .ndot{
+    position:absolute;left:-28px;top:2px;width:18px;height:18px;border-radius:999px;
+    background:var(--surface-2);border:2px solid var(--line);box-sizing:border-box;
+  }
+  .rnode.done .ndot{background:var(--accent-fill);border-color:var(--accent-fill)}
+  .rnode.done .ndot::after{
+    content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:9px;color:var(--cream-ink);font-weight:700;
+  }
+  .rnode.active .ndot{background:var(--screen);border-color:var(--pink);box-shadow:0 0 0 4px var(--glow-pink)}
+  .rnode.pend .ndot{background:var(--surface)}
+  .rstep{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--faint);margin-bottom:7px;display:flex;align-items:center;gap:8px;
+  }
+  .rstep .tm{letter-spacing:.06em;text-transform:none}
+  .rnode.active .rstep{color:var(--pink)}
+  .rquote{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .rnode.pend .card{opacity:.55}
+  .approved-tag{
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--cream);
+    border:1px solid var(--line-cream);border-radius:999px;padding:2px 8px;text-transform:none;
+  }
+
+  /* ---------- files (redesigned) ---------- */
+  .ws-name{font-family:var(--serif);font-style:italic;font-size:24px;margin-top:10px}
+  .ws-name .ic{color:var(--pink);font-style:normal;font-size:18px;margin-right:6px}
+  .ws-meta{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:5px;letter-spacing:.04em}
+  .ws-head .crumbs{margin-top:12px}
+  .ws-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .sysgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .syscard{
+    border:1px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .syscard .sg{color:var(--cream);font-size:14px}
+  .syscard b{font-size:13px;font-weight:600}
+  .syscard small{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+  .group-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin:2px 2px 0}
+  .frow .when{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.04em}
+  .reader .rmeta{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:5px;letter-spacing:.06em}
+  .reader .rbody{font-family:var(--serif);font-size:15px;line-height:1.8;margin-top:10px}
+  .trow{display:flex;align-items:center;gap:10px;font-size:13px;margin-top:10px}
+  .trow .tm{flex:1;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+
+  /* ---------- library (redesigned) ---------- */
+  .statline{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .statline .attn{color:var(--pink)}
+  .search-wrap{position:relative}
+  .search-wrap .sic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:15px}
+  .search-wrap .input{padding-left:40px}
+  .chips-row .on{color:var(--cream);border-color:var(--line-cream)}
+  .lcard.sel{border-color:var(--ring-cream);box-shadow:0 0 0 1px var(--line-cream)}
+  .lcard.warn{border-left:3px solid var(--pink-deep)}
+  .ltake{position:relative;padding-left:14px}
+  .ltake::before{content:'"';position:absolute;left:0;top:-2px;color:var(--cream);font-family:var(--serif);font-size:18px}
+  .lmeta .cited{color:var(--cream-dim)}
+  .lops{display:flex;gap:6px;margin-top:10px}
+  .lop{
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+    background:transparent;cursor:pointer;height:auto;
+  }
+  .lop.hot{color:var(--pink);border-color:var(--line-pink)}
+  .selbar{
+    display:flex;align-items:center;gap:10px;background:var(--surface-2);
+    border:1px solid var(--line-cream);border-radius:14px;padding:10px 14px;
+    font-family:var(--mono);font-size:11px;color:var(--cream);
+  }
+  .selbar a{color:var(--muted);text-decoration:none}
+  .snack{
+    display:flex;align-items:center;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:12.5px;color:var(--muted);
+  }
+  .snack a{color:var(--pink);text-decoration:none;font-weight:600;margin-left:auto}
+  .save-card .clip{
+    display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
+    color:var(--cream);border:1px dashed var(--line-cream);border-radius:999px;padding:7px 13px;
+    margin-top:10px;cursor:pointer;
+  }
+
+  /* ---------- build ---------- */
+  .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:0 30px}
+  .empty .wm{font-family:var(--serif);font-style:italic;font-size:40px}
+  .empty .wm b{color:var(--pink);font-weight:400}
+  .empty h2{font-family:var(--serif);font-weight:400;font-size:22px}
+  .empty p{color:var(--muted);font-size:13px;line-height:1.65}
+  .empty .chip2{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);border:1px solid var(--line-cream);border-radius:999px;padding:5px 12px}
+
+  /* ---------- settings sheet ---------- */
+  .sheet-wrap{position:absolute;inset:0;background:#000000b8;display:none;align-items:flex-end;z-index:30}
+  .sheet-wrap.open{display:flex}
+  .sheet{
+    width:100%;max-height:84%;overflow-y:auto;background:var(--surface);
+    border-radius:24px 24px 0 0;border-top:1px solid var(--line);
+    padding:14px 16px 26px;flex-direction:column;gap:12px;scrollbar-width:none;
+  }
+  .sheet::-webkit-scrollbar{display:none}
+  .sheet-grab{width:40px;height:4px;border-radius:999px;background:var(--line);margin:0 auto 8px}
+  .sheet-head{display:flex;align-items:center;gap:10px}
+  .sheet-title{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex:1}
+  .sview{display:none;flex-direction:column;gap:12px}
+  .sview.active{display:flex}
+  .prov-row{border:1px solid var(--line);border-radius:16px;padding:13px}
+  .prov-row .pn{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+  .prov-row .pm{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:5px}
+  .active-chip{font-family:var(--mono);font-size:9px;color:var(--cream);border:1px solid var(--line-cream);border-radius:999px;padding:2px 8px;margin-left:auto}
+  .switch{width:46px;height:27px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);position:relative;flex:none;cursor:pointer}
+  .switch i{position:absolute;top:2.5px;left:3px;width:20px;height:20px;border-radius:999px;background:var(--faint);transition:left .15s}
+  .switch.on i{left:21px;background:var(--accent-fill)}
+  .set-row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+  .set-row .lbl{flex:1;line-height:1.4}
+  .set-row .lbl small{display:block;color:var(--faint);font-size:11px;margin-top:2px}
+  .swatches{display:flex;gap:12px}
+  .swatch{width:40px;height:40px;border-radius:999px;border:2px solid transparent;cursor:pointer}
+  .swatch.active{border-color:var(--cream)}
+  .swatch.planned{border:1px dashed var(--faint)}
+  .model-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .model-row.def{color:var(--cream-dim);border-color:var(--line-cream)}
+  .kind-chip{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .kind-chip.sel{color:var(--cream);border-color:var(--line-cream)}
+  .kv{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);padding:8px 2px;border-bottom:1px solid var(--line)}
+  .kv b{color:var(--fg);font-weight:400}
+  .rec-row{border:1px solid var(--line);border-radius:16px;padding:13px}
+  .rec-row .rt{font-size:14px;font-weight:600}
+  .rec-row .rm{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:5px}
+
+  /* ---------- splash overlay ---------- */
+  .splash{
+    position:absolute;inset:0;background:var(--bg);z-index:100;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    transition:opacity .3s;
+  }
+  .splash.hide{opacity:0;pointer-events:none}
+  .splash .wm{font-family:var(--serif);font-style:italic;font-size:64px}
+  .splash .wm b{color:var(--pink);font-weight:400}
+  .splash .tg{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:15px}
+  .splash .skip{position:absolute;bottom:40px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+
+  /* ---------- side panel ---------- */
+  .side{max-width:340px;display:flex;flex-direction:column;gap:18px}
+  .side h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:20px}
+  .side .blk{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px}
+  .side ol{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .side li{font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .side li a{color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--line-cream);cursor:pointer}
+  .side li b{color:var(--cream-dim);font-weight:600}
+  .tagline-row{display:flex;gap:10px;flex-wrap:wrap}
+  .stamp{
+    font-family:var(--mono);font-size:10px;color:var(--faint);text-align:center;
+    padding:8px 0 4px;line-height:1.9;letter-spacing:.1em;
+  }
+  .stamp em{font-family:var(--serif);font-style:italic;letter-spacing:.02em;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <div class="mono">"e"i · complete-app mock · variant 2 · obsidian / cream / pink</div>
+  <h1>the whole app, in <em>black &amp; cream</em></h1>
+  <p>Interactive: the dock switches tabs, the gear opens Settings (its views are clickable),
+     the splash auto-fades — tap it to skip. Every surface from the atlas is here or named on the side panel.</p>
+</div>
+
+<div class="stage">
+
+<div class="phone">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>"e"i · no backend</span><span>▰▰▰▱</span></div>
+
+    <header>
+      <div class="hrow">
+        <span class="wordmark"><b>"</b>e<b>"</b>i</span>
+        <span class="h-title" id="h-title">spark</span>
+        <span class="h-spacer"></span>
+        <span class="icon-btn memory" onclick="openSettings('brain')">memory ·</span>
+        <span class="icon-btn" aria-label="settings" onclick="openSettings('providers')">⚙</span>
+      </div>
+      <span class="model-chip"><span class="dot"></span> mistral-large-latest · saved ····4f2a</span>
+    </header>
+
+    <div class="views">
+
+      <!-- ============ SPARK ============ -->
+      <section class="view active" id="view-spark" data-title="spark">
+        <div class="card">
+          <div class="kicker">what "e"i did today <span class="h-spacer"></span> <span class="tag new">new</span></div>
+          <div class="feed">
+            <div class="feed-row"><span class="t">09:12</span><span>saved <b>2 pages</b> to Library · <span class="u">Reading</span></span></div>
+            <div class="feed-row"><span class="t">09:30</span><span>applied <b>notes/hello.txt</b> — <span class="u">you approved the diff</span></span></div>
+            <div class="feed-row"><span class="t">09:31</span><span>recorded <b>1 decision</b> to memory — <span class="u">you confirmed it</span></span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="segments" role="group" aria-label="mode">
+            <div class="segment">ask</div><div class="segment">debug</div><div class="segment active">build</div>
+          </div>
+          <div class="mode-desc">Full access — still through the plan card and the write gate.</div>
+        </div>
+
+        <div class="budget">
+          <span>today 1.2k tokens · cap unlimited</span>
+          <span class="bar"><i></i></span>
+          <a href="#" onclick="openSettings('providers');return false">change cap</a>
+        </div>
+
+        <div class="composer">
+          <div class="chips">
+            <span class="chip">lib-0001 <span class="x">×</span></span>
+            <span class="chip folder">@Reading</span>
+          </div>
+          <textarea rows="3">Create notes/hello.txt with a short greeting. Use the tone from the saved page.</textarea>
+          <div class="composer-foot">
+            <span class="mic" aria-label="voice input">🎙</span>
+            <span class="h-spacer"></span>
+            <button class="btn btn-primary">run</button>
+          </div>
+        </div>
+
+        <!-- the run, as a rail: nothing happens outside this line -->
+        <div class="run-head">
+          <span class="run-id">run 14 · build · 09:32</span>
+          <span class="h-spacer"></span>
+          <span class="run-state">1 change awaiting review</span>
+        </div>
+
+        <div class="rail">
+
+          <div class="rnode done">
+            <span class="ndot"></span>
+            <div class="rstep">asked <span class="tm">· 09:32</span></div>
+            <p class="rquote">"Create notes/hello.txt with a short greeting. Use the tone from the saved page."</p>
+          </div>
+
+          <div class="rnode done">
+            <span class="ndot"></span>
+            <div class="rstep">answered <span class="tm">· 09:33</span></div>
+            <div class="msg">
+              I'll keep the tone plain and warm, matching what you saved
+              <a class="cite" href="#">saved page 1</a>.
+              Here is my plan and the exact change.
+            </div>
+          </div>
+
+          <div class="rnode done">
+            <span class="ndot"></span>
+            <div class="rstep">planned <span class="tm">· 09:33</span> <span class="h-spacer"></span> <span class="approved-tag">you approved · 09:33</span></div>
+            <div class="card">
+              <div class="kicker">plan · build</div>
+              <div class="plan-title">Create a greeting file</div>
+              <div class="plan-rationale">One new file inside your folder. Nothing else is touched.</div>
+              <ol class="steps">
+                <li>Create <b>notes/hello.txt</b> with two short lines.</li>
+                <li>Keep the wording consistent with your saved page.</li>
+                <li>Verify the file exists after writing.</li>
+              </ol>
+              <div class="risk"><span><b>Needs your approval</b> — today, everything "e"i proposes does. Nothing is written without your tap on the diff.</span></div>
+              <div class="skeptic"><span><b>skeptic:</b> path stays inside notes/ · no overwrite risk · no concerns raised. <span class="tag planned" style="margin-left:6px">planned</span></span></div>
+            </div>
+          </div>
+
+          <div class="rnode active">
+            <span class="ndot"></span>
+            <div class="rstep">write gate <span class="tm">· 1 of 1</span></div>
+            <div class="card">
+              <div class="path" style="margin-top:0">notes/hello.txt <span class="k">· new file</span></div>
+              <div class="diff-plain">Adds 2 lines to a new file. Nothing is overwritten.</div>
+              <div class="diff">
+                <div class="dl hunk">@@ notes/hello.txt · new file @@</div>
+                <div class="dl add"><span class="g">+</span>Hello from "e"i.</div>
+                <div class="dl add"><span class="g">+</span>This file exists because you approved it.</div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-ghost">reject</button>
+                <button class="btn btn-primary">approve &amp; apply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rnode pend">
+            <span class="ndot"></span>
+            <div class="rstep">verified</div>
+            <div class="card">
+              <div class="kicker">definition of done</div>
+              <div class="dod">
+                <div class="dod-row"><span class="mini pass"></span><span class="lbl">plan approved</span><span class="st pass">pass</span></div>
+                <div class="dod-row"><span class="mini unver"></span><span class="lbl">change applied</span><span class="st unver">not checked yet</span></div>
+                <div class="dod-row"><span class="mini unver"></span><span class="lbl">machine verified</span><span class="st unver">not checked yet</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="stamp"><em>"e"i · evolving intelligence</em><br>NOTHING RUNS WITHOUT YOU · UNPROVEN IS NEVER SHOWN AS DONE</div>
+      </section>
+
+      <!-- ============ FILES ============ -->
+      <section class="view" id="view-files" data-title="files">
+        <div class="card ws-head">
+          <div class="kicker">workspace</div>
+          <div class="ws-name"><span class="ic">▸</span>Documents</div>
+          <div class="ws-meta">internal · read/write · 14 entries</div>
+          <div class="crumbs">Documents / <b>ei-home</b></div>
+          <div class="ws-actions">
+            <button class="btn btn-ghost btn-sm">new folder</button>
+            <button class="btn btn-ghost btn-sm">create ei-home</button>
+            <button class="btn btn-ghost btn-sm">refresh</button>
+            <button class="btn btn-ghost btn-sm">trash</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kicker">"e"i's own folders</div>
+          <div class="sysgrid">
+            <div class="syscard"><span class="sg">◍</span><b>brain</b><small>memory records</small></div>
+            <div class="syscard"><span class="sg">▤</span><b>library</b><small>saved pages</small></div>
+            <div class="syscard"><span class="sg">◎</span><b>traces</b><small>run recordings</small></div>
+            <div class="syscard"><span class="sg">✕</span><b>trash</b><small>deleted · restorable</small></div>
+          </div>
+        </div>
+
+        <div class="group-lbl">in ei-home</div>
+        <div class="card" style="padding:2px 12px">
+          <div class="frow"><span class="ic">▸</span><span class="nm">canopy</span><span class="when">·</span><span class="mt">folder</span><span class="op">···</span></div>
+          <div class="frow"><span class="ic">▸</span><span class="nm">notes</span><span class="when">changed 09:30</span><span class="mt">folder</span><span class="op">···</span></div>
+          <div class="frow"><span class="ic">·</span><span class="nm">notes/hello.txt</span><span class="when">09:30 today</span><span class="mt">42 B</span><span class="op">···</span></div>
+          <div class="frow"><span class="ic">·</span><span class="nm">notes/tone-guide.md</span><span class="when">yesterday</span><span class="mt">1.2 KB</span><span class="op">···</span></div>
+        </div>
+
+        <div class="card reader">
+          <div class="kicker">preview <span class="h-spacer"></span><span class="tag new">pinned, in view</span></div>
+          <div class="path" style="margin-top:10px">notes/hello.txt</div>
+          <div class="rmeta">42 B · changed 09:30 today · plain text</div>
+          <p class="rbody">Hello from "e"i.<br>This file exists because you approved it.</p>
+          <p class="note" style="margin-top:10px">read-only — file changes go through the write gate in spark</p>
+        </div>
+
+        <div class="card">
+          <div class="kicker">trash · 1 item</div>
+          <div class="trow">
+            <span class="nm">hello-old.txt</span>
+            <span class="tm">9 B · from notes/ · yesterday</span>
+            <button class="btn btn-ghost btn-sm">restore</button>
+            <button class="btn btn-danger btn-sm">purge…</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIBRARY ============ -->
+      <section class="view" id="view-library" data-title="library">
+        <div class="statline">7 pages · 2 folders · <span class="attn">1 needs attention</span></div>
+
+        <div class="search-wrap">
+          <span class="sic">⌕</span>
+          <input class="input" placeholder="search titles, notes, and page text">
+        </div>
+
+        <div class="chips-row">
+          <span class="chip folder on" style="padding:6px 13px">All</span>
+          <span class="chip folder" style="padding:6px 13px">Reading</span>
+          <span class="chip folder" style="padding:6px 13px">Research</span>
+          <span class="chip folder" style="padding:6px 13px">+</span>
+        </div>
+
+        <div class="group-lbl">today</div>
+
+        <div class="lcard sel">
+          <div class="tile">E</div>
+          <div class="lbody">
+            <div class="lmeta"><span class="sdot ok"></span> example.com · 14:55 · indexed · <span class="cited">cited 09:31</span></div>
+            <div class="ltitle">Example Domain</div>
+            <div class="ltake">keep the tone plain and warm"</div>
+            <span class="tier">no rating yet</span>
+            <div class="lops">
+              <button class="lop">select ✓</button>
+              <button class="lop">move</button>
+              <button class="lop hot">delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="selbar">
+          1 selected <span class="h-spacer"></span>
+          <a href="#">ask "e"i with these</a> · <a href="#">move</a> · <a href="#">clear</a>
+        </div>
+
+        <div class="lcard">
+          <div class="tile">W</div>
+          <div class="lbody">
+            <div class="lmeta"><span class="sdot ok"></span> wikipedia.example.org · 09:10 · indexed</div>
+            <div class="ltitle">Background reading</div>
+            <span class="tier">established</span>
+          </div>
+        </div>
+
+        <div class="lcard warn">
+          <div class="tile" style="color:var(--pink)">N</div>
+          <div class="lbody">
+            <div class="lmeta"><span class="sdot fail"></span> news.example.net · 08:02</div>
+            <div class="ltitle">Morning briefing</div>
+            <p class="note" style="margin-top:6px">This site couldn't be verified securely on this phone. Your link and note are kept.</p>
+            <div class="lops">
+              <button class="lop">retry</button>
+              <button class="lop">keep as link only</button>
+              <button class="lop">open original</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-lbl">earlier</div>
+
+        <div class="lcard">
+          <div class="tile">R</div>
+          <div class="lbody">
+            <div class="lmeta"><span class="sdot ok"></span> reference.example.org · yesterday · indexed</div>
+            <div class="ltitle">Style reference</div>
+            <div class="ltake">short sentences, no jargon</div>
+            <span class="tier">primary</span>
+          </div>
+        </div>
+
+        <div class="snack">Removed "Old recipe blog" <a href="#">Undo</a></div>
+
+        <div class="card save-card">
+          <div class="kicker">save a link <span class="h-spacer"></span> <span class="tag new">one place to save</span></div>
+          <div class="clip">⧉ save example.org from your clipboard?</div>
+          <div class="field"><input class="input" placeholder="https://…"></div>
+          <div class="card-actions" style="margin-top:12px">
+            <span class="h-spacer"></span>
+            <button class="btn btn-primary">save</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BUILD ============ -->
+      <section class="view" id="view-build" data-title="build">
+        <div class="empty">
+          <div class="wm"><b>"</b>e<b>"</b>i</div>
+          <h2>Build is arriving</h2>
+          <p>Soon you will ask "e"i to build small things with you: a live preview, an honest error view, and every change still passing through your approval. Nothing about this tab is faked.</p>
+          <span class="chip2">coming next</span>
+          <span class="tag planned">planned — not in the current build</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ DOCK ============ -->
+    <nav class="dock">
+      <button class="dock-item" data-v="files" onclick="go('files')"><span class="ic">▸</span>files</button>
+      <button class="dock-item active" data-v="spark" onclick="go('spark')"><span class="disc">✦</span>spark</button>
+      <button class="dock-item" data-v="library" onclick="go('library')"><span class="ic">▤</span>library</button>
+      <button class="dock-item" data-v="build" onclick="go('build')"><span class="ic">◇</span>build</button>
+    </nav>
+
+    <!-- ============ SETTINGS SHEET ============ -->
+    <div class="sheet-wrap" id="settings" onclick="if(event.target===this&&document.getElementById('sv-confirm').classList.contains('active')===false)closeSettings()">
+      <div class="sheet">
+
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <span class="sheet-title" id="settings-title">settings · providers</span>
+          <span class="icon-btn" style="width:40px;height:40px" onclick="closeSettings()">✕</span>
+        </div>
+
+        <!-- providers list -->
+        <div class="sview active" id="sv-providers">
+          <div class="prov-row">
+            <div class="pn">Mistral <span class="active-chip">active</span></div>
+            <div class="pm">preset · saved ····4f2a · mistral-large-latest</div>
+          </div>
+          <div class="prov-row">
+            <div class="pn">Home LLM</div>
+            <div class="pm">custom openai-compatible · no key · not validated</div>
+          </div>
+
+          <div class="card">
+            <div class="kicker">daily token cap <span class="h-spacer"></span> <span class="tag new">new</span></div>
+            <div class="set-row" style="margin-top:12px">
+              <span class="lbl">Global daily cap <small>0 = unlimited · checked before anything is sent</small></span>
+              <input class="input" style="width:90px;text-align:center;padding:9px" value="0">
+            </div>
+            <p class="note" style="margin-top:10px">Per-provider caps live on each provider's page. When a cap is reached, nothing is sent and you'll be told calmly.</p>
+          </div>
+
+          <div class="card">
+            <div class="kicker">appearance</div>
+            <div class="swatches" style="margin-top:12px">
+              <span class="swatch active" title="obsidian · default" onclick="setTheme('',this)" style="background:linear-gradient(135deg,#0e0e10 50%,#ecd9a0 50%)"></span>
+              <span class="swatch" title="manuscript · new — light" onclick="setTheme('manuscript',this)" style="background:linear-gradient(135deg,#f6f1e6 50%,#c9a349 50%)"></span>
+              <span class="swatch" title="juniper · new — green-black" onclick="setTheme('juniper',this)" style="background:linear-gradient(135deg,#0c130f 50%,#cfe3a8 50%)"></span>
+              <span class="swatch planned" title="planned — not designed yet"></span>
+              <span class="swatch planned" title="planned — not designed yet"></span>
+            </div>
+            <p class="note" style="margin-top:10px">manuscript and juniper are new — tap to try them live. the dashed circles are honest placeholders, not themes.</p>
+          </div>
+
+          <div class="card">
+            <div class="kicker">advanced <span class="h-spacer"></span> <span class="tag new">new</span></div>
+            <div class="set-row" style="margin-top:12px">
+              <span class="lbl">Advanced diagnostics <small>shows provider / workspace / traces chips on spark — off by default</small></span>
+              <span class="switch" onclick="this.classList.toggle('on')"><i></i></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="kicker">about "e"i</div>
+            <p class="note" style="margin-top:10px;border-left:none;padding-left:0">
+              Private AI that runs on your phone. Your key stays in Android's Keystore and is never
+              shown again. No account, no server, no ads, no telemetry unless you say yes.
+              Memory is recorded only after you confirm it — and today it is recorded, not yet used.
+            </p>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="sview('add')">add provider</button>
+            <button class="btn btn-ghost" onclick="sview('brain')">memory</button>
+          </div>
+        </div>
+
+        <!-- add provider -->
+        <div class="sview" id="sv-add">
+          <div class="chips-row">
+            <span class="kind-chip">1 · choose</span>
+            <span class="kind-chip">2 · paste key</span>
+            <span class="kind-chip">3 · validate</span>
+          </div>
+          <div class="chips-row" style="flex-wrap:wrap">
+            <span class="kind-chip sel">Mistral</span>
+            <span class="kind-chip">OpenAI</span>
+            <span class="kind-chip">Anthropic</span>
+            <span class="kind-chip">Gemini</span>
+            <span class="kind-chip">OpenRouter</span>
+            <span class="kind-chip">xAI Grok</span>
+            <span class="kind-chip">DeepSeek</span>
+            <span class="kind-chip">Groq</span>
+            <span class="kind-chip">+ 12 more</span>
+            <span class="kind-chip">custom…</span>
+          </div>
+          <p class="note"><span class="tag planned" style="margin-right:6px">planned</span> full catalogue picker — 330 providers, verified presets</p>
+          <div class="field"><label>name</label><input class="input" value="Mistral"></div>
+          <div class="field"><label>base url</label><input class="input" value="https://api.mistral.ai/v1"></div>
+          <div class="field"><label>api key</label><input class="input" type="password" placeholder="paste the key from your provider"></div>
+          <p class="note">The key is encrypted with Android's Keystore and is never shown again. Validation spends no tokens — it reads the model list with one request.</p>
+          <div class="card-actions">
+            <button class="btn btn-ghost" onclick="sview('providers')">back</button>
+            <button class="btn btn-primary">save &amp; validate</button>
+          </div>
+        </div>
+
+        <!-- provider detail -->
+        <div class="sview" id="sv-detail">
+          <div class="status ok">Key works · 40 models found · saved just now</div>
+          <div>
+            <div class="kv"><span>key</span><b>saved ····4f2a</b></div>
+            <div class="kv"><span>endpoint</span><b>api.mistral.ai/v1</b></div>
+            <div class="kv"><span>default model</span><b>mistral-large-latest</b></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-ghost btn-sm">validate</button>
+            <button class="btn btn-ghost btn-sm">refresh models</button>
+          </div>
+          <div class="model-row def">● mistral-large-latest · default</div>
+          <div class="model-row">○ mistral-small-latest</div>
+          <div class="model-row">○ codestral-latest</div>
+          <span class="chip folder">no speech-to-text</span>
+          <div class="card-actions">
+            <button class="btn btn-ghost" onclick="sview('providers')">back</button>
+            <button class="btn btn-danger" onclick="sview('confirm')">delete…</button>
+          </div>
+        </div>
+
+        <!-- brain / memory -->
+        <div class="sview" id="sv-brain">
+          <div class="set-row">
+            <span class="lbl">Memory recording is on <small>only decisions and failures you confirm are kept</small></span>
+            <span class="switch on" onclick="this.classList.toggle('on')"><i></i></span>
+          </div>
+          <p class="note" style="font-family:var(--mono);font-size:10.5px">active 2 · proposed 0 · deleted 0 · log 4 — DNA lines 3</p>
+          <div class="rec-row" onclick="sview('record')" style="cursor:pointer">
+            <div class="rt">Prefer plain, warm tone in generated files</div>
+            <div class="rm">dec-0001 · decision · high · confirmed by you · today</div>
+          </div>
+          <div class="rec-row">
+            <div class="rt">Long fetches need a progress note, not silence</div>
+            <div class="rm">fail-0002 · failure · medium · confirmed by you · yesterday</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-ghost btn-sm">export snapshot</button>
+            <button class="btn btn-ghost btn-sm">import latest</button>
+            <button class="btn btn-ghost btn-sm" onclick="sview('providers')">back</button>
+          </div>
+          <p class="note">Snapshots are signed, line by line — a damaged line is skipped, never trusted.</p>
+        </div>
+
+        <!-- record detail -->
+        <div class="sview" id="sv-record">
+          <div class="kv"><span>record</span><b>dec-0001 · decision · high</b></div>
+          <p style="font-family:var(--serif);font-size:14.5px;line-height:1.7">Files "e"i writes should read plainly and warmly, matching the owner's saved reading.</p>
+          <p class="note" style="font-family:var(--mono);font-size:10.5px">evidence: notes/hello.txt · trace 09:30 today · confirmed by you</p>
+          <div class="card-actions">
+            <button class="btn btn-ghost" onclick="sview('brain')">back</button>
+            <button class="btn btn-danger" onclick="sview('confirm')">delete…</button>
+          </div>
+        </div>
+
+        <!-- delete confirm (backdrop-proof) -->
+        <div class="sview" id="sv-confirm">
+          <p style="font-family:var(--serif);font-size:16px;line-height:1.6">Delete this memory? It will also leave Project DNA. This can't be undone.</p>
+          <p class="note">This box ignores taps outside it — use back or keep it to cancel.</p>
+          <div class="card-actions">
+            <button class="btn btn-ghost" onclick="sview('record')">keep it</button>
+            <button class="btn btn-danger">delete</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ SPLASH ============ -->
+    <div class="splash" id="splash" onclick="hideSplash()">
+      <div class="wm"><b>"</b>e<b>"</b>i</div>
+      <div class="tg">evolving intelligence</div>
+      <span class="skip">tap to skip · ≤ 400 ms on warm opens</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ side panel ============ -->
+<div class="side">
+  <h2>Every surface, accounted for</h2>
+  <div class="blk">
+    <div class="kicker">tap to jump</div>
+    <ol style="margin-top:12px">
+      <li><a onclick="go('spark')">spark</a> — the run as a rail: asked → answered → planned → write gate → verified; budget line, activity feed <span class="tag new">new</span></li>
+      <li><a onclick="go('files')">files</a> — workspace header, "e"i's folders grid, reader-style preview, trash inline</li>
+      <li><a onclick="go('library')">library</a> — stats, search, day groups, quote takes, selection bar, undo snack, save composer</li>
+      <li><a onclick="go('build')">build</a> — honest empty state, labelled <span class="tag planned">planned</span></li>
+      <li><a onclick="openSettings('providers')">settings · providers</a> — budget caps <span class="tag new">new</span>, advanced switch <span class="tag new">new</span>, real theme swatches</li>
+      <li><a onclick="openSettings('add')">add provider</a> — guided 3 steps, catalogue tagged <span class="tag planned">planned</span></li>
+      <li><a onclick="openSettings('detail')">provider detail</a> — calm verdict, model list, mic chip</li>
+      <li><a onclick="openSettings('brain')">memory</a> — consent, records, plain snapshot copy</li>
+      <li><a onclick="openSettings('record')">memory record</a> — provenance, delete</li>
+      <li><a onclick="sview('confirm')">delete confirm</a> — backdrop-proof, escape cancels</li>
+    </ol>
+  </div>
+  <div class="blk">
+    <div class="kicker">decisions answered</div>
+    <ol style="margin-top:12px">
+      <li><b>1</b> activity feed = spark panel, dock stays 4</li>
+      <li><b>2</b> canopy: nowhere in the UI until purpose is confirmed</li>
+      <li><b>3</b> advanced = settings switch, off by default</li>
+      <li><b>4</b> budget caps in settings + line on composer</li>
+      <li><b>5</b> memory chip in the header of every screen</li>
+      <li><b>6</b> risk tier published as today's truth</li>
+      <li><b>7</b> skeptic dissent on plan card, <span class="tag planned">planned</span></li>
+      <li><b>8</b> mic in composer only (voice v1)</li>
+      <li><b>9</b> excerpt + "open original", no in-app reader</li>
+      <li><b>10</b> splash ≤ 400 ms, skip on warm relaunch</li>
+    </ol>
+  </div>
+  <div class="tagline-row">
+    <span><span class="tag new">new</span> added surface</span>
+    <span><span class="tag planned">planned</span> labelled future work, never faked</span>
+  </div>
+</div>
+
+</div>
+
+<script>
+  var titles={spark:'spark',files:'files',library:'library',build:'build'};
+  function go(v){
+    document.querySelectorAll('.view').forEach(function(x){x.classList.remove('active')});
+    document.getElementById('view-'+v).classList.add('active');
+    document.querySelectorAll('.dock-item').forEach(function(d){d.classList.toggle('active',d.dataset.v===v)});
+    document.getElementById('h-title').textContent=titles[v];
+  }
+  function openSettings(v){
+    document.getElementById('settings').classList.add('open');
+    sview(v||'providers');
+  }
+  function sview(v){
+    document.querySelectorAll('.sview').forEach(function(x){x.classList.remove('active')});
+    document.getElementById('sv-'+v).classList.add('active');
+    document.getElementById('settings-title').textContent={
+      providers:'settings · providers',add:'add provider',detail:'provider · mistral',
+      brain:'memory',record:'memory record',confirm:'delete memory'
+    }[v];
+  }
+  function closeSettings(){document.getElementById('settings').classList.remove('open')}
+  function setTheme(t,el){
+    if(t){document.documentElement.setAttribute('data-theme',t)}
+    else{document.documentElement.removeAttribute('data-theme')}
+    document.querySelectorAll('.swatch').forEach(function(x){x.classList.remove('active')});
+    el.classList.add('active');
+  }
+  function hideSplash(){
+    var s=document.getElementById('splash');
+    s.classList.add('hide');
+    setTimeout(function(){s.style.display='none'},320);
+  }
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      var s=document.getElementById('splash');
+      if(s.style.display!=='none')hideSplash();
+    },1400);
+  });
+</script>
+
+</body>
+</html>
