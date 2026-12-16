@@ -229,3 +229,7 @@
 | BR-003 | git add android/app/src/main/res docs/brand && git commit -m "brand BR2/BR3: adaptive ei icon, legacy mipmaps, store 512, splash light/dark, notification silhouette" && git push origin phase/d0-foundation | 0 | `91e6400aef740e5e` |
 | BR-004 | npm run typecheck && npm test (414 pass) + bash scripts/android-build.sh --allow-dirty + release-apk-audit PASS | 0 | `85c0cafb2f2069e5` |
 | BR-005 | device: install 16b9375; launcher/splash frames; Library before/after pixel-diff zero app px (clock+pointer only) | 0 | `ba7d07e0de42450e` |
+| W0-001 | resume at a156c33: suite 413/414 (escape-lint regression from a156c33); allowlist line updated -> ESCAPE LINT PASS, tsc clean, 415/415 — evidence/W0-001.txt | 0 | `308b317b344927cf433a4b9fbb60d3735eca6fda0a8b545da22f9f3aa6b19191` |
+| W0-002 | Wave 0.4a ask planGate=false wired in runloop+DoD; new test red (awaiting_plan) -> green; targeted 38/38, full 415/415 — evidence/W0-002.txt | 0 | `69883e16c941cf793be402e51cf8d35cdf5a16b284965918b863ed3f54ac101e` |
+| W0-003 | commits: 8b7914b allowlist fix; efc5a9f wave0.4a; 9d7a3be unified audit+mocks; 227ab38 rs2 checks; 96f957b G7-2 + 229 device evidence files (serial/IP scan clean) | 0 | `96f957b` |
+| W0-004 | PROGRESS/HANDOFF/RESUME_PROMPT refreshed to redesign-complete + Wave 0 state; branch pushed | 0 | `see git log` |

@@ -1,62 +1,38 @@
-# Resume prompt — ei relook (RL track), written 2026-12-15 (context stop)
+# Resume prompt — ei Wave 0 (written 2026-12-16, W0 resume run)
 
-You are continuing "ei" in /home/prp/Downloads/ei at HEAD 6d9d9b4 + report
-commit. UI/UX program is NOT signed off — OWNER-PASS WITHDRAWN (D-043, only
-the exact line "OWNER-PASS UI" counts). Read docs/design/REPORT_UI_UX.md,
-docs/ei/design/{REQUIREMENTS,RESEARCH,PATTERNS,FEATURE_MATRIX,UX_AUDIT_OLD}.md,
-docs/ei/DECISIONS.md (D-043), docs/ei/STANDING_RULES.md; obey standing rules.
-Ledger ids: RL-NNN (RL-000 done). Record model/context in ledger first.
-No paid model calls. Keep engineering gains (tokens, sheet primitive, store
-subscriptions, capture protocol, pixel-diff tool, theme engine, lints, AA).
+You are continuing "ei" in /home/prp/Downloads/ei on branch
+`feature/ei-redesign`. Read FIRST: `docs/ei/HANDOFF.md`,
+`docs/ei/UNIFIED_AUDIT.md` (roadmap — Wave 0 items 0.1–0.8 with file:line
+targets), `docs/ei/PROGRESS.md` (RD + W0 sections), `docs/ei/DECISIONS.md`,
+`docs/ei/STANDING_RULES.md`. Obey standing rules: tests first, evidence
+file + LEDGER row per task (ids W0-NNN, continue from W0-004), explicit
+`git add` paths only (never -A), commit per item, push branch, zero paid
+model calls, no serial/IP in new evidence.
 
-Taste anchors: owner will answer next message (2-3 loved apps, 2 disliked,
-what feels wrong). Record verbatim into DECISIONS.md (D-044) before L2.
-If still absent, ask ONE batched question, then stop.
+State at handoff: tests 415/415, typecheck clean, tree clean and pushed.
+Done in Wave 0: 0.4a ask-mode plan gate (ask answers immediately; see
+`src/agent/modes.ts`, `src/agent/runloop.ts`, test in `tests/agent.test.ts`).
 
-L0 EVIDENCE (first, before any critique): capture every screen+state portrait
-AND landscape under the seeded deterministic protocol into
-docs/ei/design/relook/before/ with index.md (state, theme=nightshift,
-orientation, sha256, capture script used). Reuse: scripts/checks/g3-seeded-*.js,
-seeded session/library scripts in /tmp/g2cap (may need regen), run-set3 pattern
-(foreground-force am start). States: spark (populated/busy/error/first-run),
-library list/detail/empty, files list/no-root/warning, build, settings open,
-destructive confirm, brain, splash.
+Next, in order (each: failing test first, then implement, run full suite,
+evidence + ledger, commit, push):
+- 0.2 Call `gateFinalMessage` in the run path; flag UNVERIFIED sentences in
+  the assistant rendering; dead library citations get a warning chip.
+- 0.3 Trace consent UI + durable JSONL trace sink in ei-home (mirror brain
+  snapshot pattern); `spark.ts` hardcoded consent `'unset'` reads the flag;
+  record retrievedIds co-occurrence.
+- 0.4b/c Restored sessions render read-only with a re-run button (no silent
+  no-op approve/reject); "approve all remaining" on the write-gate list.
+- 0.5 Two-step provider setup: infer kind from key prefix, drop name/base
+  URL from the default form.
+- 0.6 Streaming render: `onDelta` through the provider into the Spark UI.
+- 0.8 Flow micro-fixes (library card tap opens detail — Retry reachable;
+  select-all; folder-chip ask; one-tap ei-home creation on broad-root).
+- 0.7 Prune/truth: DEFAULT_FLAGS honesty, catalogue decision, BM25 merge.
 
-L1 CRITIQUE -> docs/ei/design/relook/CRITIQUE.md: test hypotheses (1) concept
-choice too narrow (2) system Georgia/mono reads default/dated (3) mono chrome
-= developer tool feel (4) hierarchy/density/rhythm (5) icon quality (6) empty/
-first-run/copy tone (7) delight/motion/illustration (8) layout problems a skin
-cannot fix. Screenshot crop per claim (from L0). >=15 defects marked objective/
-taste. Compare vs PATTERNS.md + leading assistants. Re-verify F1-F10 (old audit
-attachment arrived EMPTY at U0 — see docs/ei/design/UX_AUDIT_OLD.md; owner may
-re-paste; else mark UNVERIFIABLE and audit capabilities afresh).
+HARD GATE: 0.1 (memory injection / context.v2 live) needs an explicit
+owner GO recorded in DECISIONS.md. Do not enable it, and do not retire the
+n≥30 gate, without that GO. Ask once, batched, in HANDOFF open owner asks.
 
-L2 LOOK LAB: Settings > Appearance > "Looks": >=5 looks via tokens+CSS only,
-NO markup change, nightshift unchanged + Soft Dark / Calm Paper / Graphite
-Studio / Ink and Serif. Each: palette (harmonised, soft, never alarming),
-type pairing (bundled OFL fonts as subset woff2: Inter/Geist/DM Sans/Manrope/
-Newsreader/JetBrains Mono — verify licences, note in About), radius, density,
-elevation, icon style (ONE OFL set e.g. Lucide/Phosphor tree-shaken inline SVG),
-motion personality, empty-state tone. All text x all backgrounds AA per look
-(computed table per look in docs/ei/design/relook/LOOKS.md); reduced motion
-honoured; APK growth reported. Switch instantly, persist. No proprietary copying.
-
-L3 FEEDBACK: Appearance "Look feedback" sheet: tap tags (too techy/too plain/
-cramped/cheap fonts/colours/layout/love it), 1-5 rating, optional note,
-"Copy summary" -> clipboard compact text. Local only.
-
-L4 PROOF: pixel-diff nightshift vs L0 (must be unchanged); capture every screen
-in every look into docs/ei/design/relook/looks/; suite green; install, device
-verify; STOP with ONE batched message (owner steps + "try the looks for a day
-and paste the Copy summary"). Update PROGRESS honestly; commit+push; write
-PASTE_TO_CLAUDE.md (top-10 critique, look list+intents, owner questions).
-
-L5 STRUCTURE PASS only after owner chooses + says "GO STRUCTURE": plan first
-(open F1-F10 + skin-unfixable items: composer position/sticky bottom composer,
-tappable Library cards + detail, single undo model, memory capture path,
-settings sections, system-back handling); markup only via UI contract, one
-item per commit, tests first, goldens in chosen look only.
-
-Out of scope: E5+ engine, injection/context.v2, provider-system changes,
-building chosen look before owner chooses. Halt on first failure; context
-protocol on low context.
+Out of scope until Wave 0 lands: Wave 1 loop primitive (1.1) and beyond.
+After every task: update HANDOFF.md. On low context: finish cleanly, write
+HANDOFF + this prompt, stop with "STOPPED: CONTEXT".

@@ -1,0 +1,15 @@
+# W0-001
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: node scripts/check-escape.mjs src/ui; npm run typecheck; npm test
+# context: resume at HEAD a156c33 (feature/ei-redesign). Suite was 413/414:
+# escape-lint failed on src/ui/spark.ts dod-status interpolation added by
+# a156c33 without an allowlist update (same pattern as a83b279 fix).
+# --- output ---
+ESCAPE LINT PASS (src/ui, 170 allowlisted expressions)
+LINT_EXIT=0
+> tsc --noEmit (exit 0)
+Test Files  36 passed (36)
+Tests  415 passed (415)
+# --- end ---
+# exit: 0

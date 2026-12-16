@@ -1,0 +1,17 @@
+# W0-002
+# cwd: /home/prp/Downloads/ei
+# model: meta/muse-ember-1.1:free
+# cmd: npx vitest run tests/agent.test.ts (red, before fix); npx vitest run tests/agent.test.ts tests/escape-lint.test.ts tests/brain-dod.test.ts (green, after fix); npm test (full)
+# context: Wave 0.4a (UNIFIED_AUDIT §5): ask mode skipped plan gate.
+# modes.ts ask.planGate=false; runloop start() answers immediately when
+# planGate is false; sync() requirePlan respects planGate. New test:
+# 'ask mode never waits on a plan card, even when the provider proposes one'
+# (stub provider returns plan+writes in ask mode).
+# --- output ---
+RED: Expected "done" Received "awaiting_plan" (tests/agent.test.ts:209)
+GREEN targeted: Test Files 3 passed (3), Tests 38 passed (38)
+GREEN full: Test Files 36 passed (36), Tests 415 passed (415); tsc clean.
+UI note: approve/reject buttons key on phase==='awaiting_plan'
+(src/ui/spark.ts:201,461), so ask runs reaching 'done' render no dead tap.
+# --- end ---
+# exit: 0

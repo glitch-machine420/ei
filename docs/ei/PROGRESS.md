@@ -171,3 +171,32 @@ thesis, not line count. A phase is only counted when its gate passed **with evid
   + pointer glyph moved). Themed-icon toggle could not be applied via adb
   secure key that Pixel launcher reads — monochrome layer verified inside
   APK instead (aapt2 monochrome element present); needs owner toggle check.
+
+## RD — Redesign on feature/ei-redesign (2026-12-16, steps 1–7 + fixes)
+
+Implemented from `docs/ei/design/mocks/BUILD_PROMPT.md` + `app-complete.html`
+(visual source of truth) against the atlas (behavioural source of truth).
+- [x] Step 1 tokens/themes wholesale (obsidian/manuscript/juniper); step 2
+  chrome/wordmark/header chip/splash; step 3 spark run rail/activity/budget/
+  mic/calm errors; step 4 files workspace/ei-home grid/reader/trash;
+  step 5 library stats/search/cards/save; step 6 settings caps/advanced/
+  themes/about + guided add + brain switch; step 7 copy sweep, a11y, calm
+  summaries. Follow-ups: settings sheet flex fix, calm ENOKEY copy,
+  pending = "not checked yet", run time in local time.
+- [x] Resume fix (W0-001): a156c33 changed a DoD interpolation without an
+  allowlist update; suite was 413/414 at resume, now 415/415.
+- [ ] NOT done: device re-proof of redesign HEAD (no device touched this
+  run); DP table row above is stale (mockups were approved/used) — weights
+  unchanged pending owner re-weighting. Total stays 61%.
+
+## W0 — Unified Audit Wave 0 (docs/ei/UNIFIED_AUDIT.md, 2026-12-16)
+
+- [x] 0.4a ask-mode plan gate: `ask.planGate=false` wired in runloop/DoD;
+  ask answers immediately even if the provider replies plan-shaped;
+  test red→green (W0-002, commit efc5a9f).
+- [ ] 0.4b/c restored-session read-only + approve-all (spark.ts).
+- [ ] 0.1 memory injection LIVE — BLOCKED on owner GO (audit recommends
+  retiring the n≥30 gate; prior record needs explicit owner GO).
+- [ ] 0.2 gateFinalMessage wiring; 0.3 trace consent + durable sink;
+  0.5 two-step provider setup; 0.6 streaming render; 0.7 prune/truth;
+  0.8 flow micro-fixes.
