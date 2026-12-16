@@ -691,6 +691,9 @@
   padding: 14px var(--ei-space-4) 26px;
   padding-bottom: calc(26px + var(--ei-safe-bottom));
 }
+.ei-settings > * {
+  flex: none;
+}
 .ei-settings::before {
   content: '';
   width: 40px;

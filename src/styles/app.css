@@ -134,9 +134,10 @@ button {
 .ei-header-memory {
   height: var(--ei-target);
 }
-.ei-header-memory {
+.ei-header .ei-header-memory {
   width: auto;
   padding: 0 14px;
+  white-space: nowrap;
   color: var(--pink);
   border-color: var(--line-pink);
   font-family: var(--mono);
